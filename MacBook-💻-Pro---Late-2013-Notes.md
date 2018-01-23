@@ -38,6 +38,21 @@ To format a filesystem to a disk
 ```fish
 mkfs.ext4 /dev/partition
 ```
+To convert a `.dmg` to an `.iso` follow the below steps
+> Debian based distro
+```fish
+apt-get install dmg2img
+```
+```fish
+dmg2img my-fancy-pants.dmg
+```
+> After the process completes, rename **my-fancy-pants.img** to **my-fancy-pants.iso**
+```fish
+mv my-fancy-pants.img my-fancy-pants.iso
+```
+
+#### Useful Links 🔗
+  * [Arch wiki - badblocks](https://wiki.archlinux.org/index.php/Badblocks)
 
 ### Working with the kernel
 > a kernel module can be inserted into a running kernel with `insmod`
@@ -176,8 +191,9 @@ To pass through USB device to qemu
 > You will need to find the appropriate Device ID for this work
 
 ### Useful Links
-[libvirt - A useful app for managing VM's](https://wiki.archlinux.org/index.php/libvirt)
-[KVM/QEMU hypervisor driver](http://libvirt.org/drvqemu.html)
+  * [libvirt - A useful app for managing VM's](https://wiki.archlinux.org/index.php/libvirt)
+  * [KVM/QEMU hypervisor driver](http://libvirt.org/drvqemu.html)
+  * [A nice 👌 little write up on using macOS with qemu](https://blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/)
 
 
 ## Arch Linux
@@ -220,6 +236,9 @@ Where is `xorg.conf` on an Arch Linux system?
   * [9 Linux Parted Command Examples – mkpart, mkpartfs, resize partitions](https://www.thegeekstuff.com/2011/09/parted-command-examples/)
   * [LiveUSB/Guide - Gentoo wiki](https://wiki.gentoo.org/wiki/LiveUSB/Guide)
   * [Set partition labels - cyberciti](https://www.cyberciti.biz/faq/linux-partition-howto-set-labels/)
+  * [Arch Linux BBS thread on mounting a Time Capsule](https://bbs.archlinux.org/viewtopic.php?pid=485813#p485813)
+  * [😬 Click at your own risk ⚠️](https://www.x.org/wiki/Building_the_X_Window_System/)
+
 
 
 ## TODO
