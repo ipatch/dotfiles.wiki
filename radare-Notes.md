@@ -30,3 +30,16 @@ rax2 -b 01111010
 ```fish
 z
 ```
+
+## rabin2
+> A little program that prints diagnostic information about other compiled programs
+Example,
+```fish
+rabin2 -g /bin/ls
+```
+
+## radare2
+To launch a GUI web frontend for examining a binary
+```fish
+r2 -c=H </path/to/binary>
+```
