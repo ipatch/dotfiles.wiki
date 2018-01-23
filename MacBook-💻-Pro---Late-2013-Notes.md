@@ -216,6 +216,8 @@ pacman -Rs <packageName>
   * [How to setup a Live USB to boot an Arch Linux ISO](https://bbs.archlinux.org/viewtopic.php?pid=1415507#p1415507)
   * [Dual booting macOS and Arch Linux](http://panks.me/posts/2013/06/arch-linux-installation-with-os-x-on-macbook-air-dual-boot/)
   * [Arch wiki - HiDPI explained](https://wiki.archlinux.org/index.php/HiDPI)
+  * [Great 👌 writeup about setting up Arch on a 💻](http://loicpefferkorn.net/2015/01/arch-linux-on-macbook-pro-retina-2014-with-dm-crypt-lvm-and-suspend-to-disk/)
+
 
 
 ### X11
