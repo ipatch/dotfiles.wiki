@@ -156,6 +156,12 @@ python import sys;print sys.version
 ```
 > The above command must be run within the **(gdb)** prompt
 
+## Working with QEMU
+To attach an iPhone / iPod within qemu
+```fish
+
+```
+
  
 
 
