@@ -5,7 +5,8 @@
 ## macOS
 ### Useful Links 🔗
   * [Driver Porting Basics for macOS](https://developer.apple.com/library/content/documentation/Porting/Conceptual/PortingDrivers/unix-model/unix-model.html)
-
+  * [GitHub - AppleHardwareTest](https://github.com/upekkha/AppleHardwareTest)
+  
 ## Linux
 To find the model # of MBPr in Linux
 ```fish
@@ -158,11 +159,22 @@ python import sys;print sys.version
 
 ## Working with QEMU
 To attach an iPhone / iPod within qemu
+> see [🙈](https://superuser.com/questions/830890)
+To launch a Windows 7 VM via qemu
 ```fish
-
+qemu-system-x86_64 -m 2048 -enable-kvm -vga qxl VM/windows7.img -usbdevice tablet -monitor stdio
 ```
 
- 
+
+## Arch Linux
+To list network interfaces on a system
+```fish
+ip link
+```
+To find wireless interface name
+```fish
+iw dev
+```
 
 
 ### X11
@@ -176,6 +188,7 @@ Where is `xorg.conf` on an Arch Linux system?
 ### Useful Links 🔗
   * [Arch wiki covering MacBook 11,x](https://wiki.archlinux.org/index.php/MacBookPro11,x)
   * [GitHub wiki for broadcom webcam driver](https://github.com/patjak/bcwc_pcie/wiki)
+  * [How to mount a Time Capsule volume under GNU/Linux](https://ineed.coffee/418/how-to-automatically-mount-and-umount-apple-time-capsule-on-linux/)
 
 ## TODO
  - [ ] check to see if the below statement is still valid.
