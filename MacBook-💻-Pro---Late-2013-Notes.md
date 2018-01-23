@@ -8,6 +8,8 @@
   * [GitHub - AppleHardwareTest](https://github.com/upekkha/AppleHardwareTest)
   
 ## Linux
+> [Great 👌 explanation for contributing to the Linux kernel](https://github.com/torvalds/linux/pull/499#issuecomment-349078363)<br />
+
 To find the model # of MBPr in Linux
 ```fish
 dmidecode -s system-product-name
@@ -22,6 +24,11 @@ grub-install --target=x86_64-efi --efi-directory=/mnt/usb --boot-directory=/mnt/
 ```fish
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
+#### Useful Links for working with GRUB2
+  * [MultiBoot USB with Grub2 - boot directly from iso files](http://www.panticz.de/MultiBootUSB)
+  * [GRUB 2 bootloader - Full tutorial](https://www.dedoimedo.com/computers/grub-2.html)
+  * [GRUB ISO boot Examples - Ubuntu](https://help.ubuntu.com/community/Grub2/ISOBoot/Examples)
+
 ### Working with storage
 To see a partition layout of a disk
 ```fish
@@ -31,8 +38,6 @@ To format a filesystem to a disk
 ```fish
 mkfs.ext4 /dev/partition
 ```
-
-
 
 ### Working with the kernel
 > a kernel module can be inserted into a running kernel with `insmod`
@@ -71,7 +76,6 @@ To print a list of devices attached to the PCI bus
 lspci -nn
 ```
 
-
 ### Working with processes
 In UNIX / Linux a process is created using _**fork()**_ and is composed of
   * address space
@@ -99,7 +103,6 @@ module_init(hello_init);
 module_exit(hello_exit);
 </pre>
 </details>
-
 
 ### Troubleshooting Audio
 > ALSA replaced OSS as the audio engine in Linux
@@ -164,6 +167,17 @@ To launch a Windows 7 VM via qemu
 ```fish
 qemu-system-x86_64 -m 2048 -enable-kvm -vga qxl VM/windows7.img -usbdevice tablet -monitor stdio
 ```
+To setup macOS within qemu
+> see [🙈](http://www.contrib.andrew.cmu.edu/~somlo/OSXKVM/)
+To pass through USB device to qemu
+```fish
+(qemu) usb_add host:03eb:6124
+```
+> You will need to find the appropriate Device ID for this work
+
+### Useful Links
+[libvirt - A useful app for managing VM's](https://wiki.archlinux.org/index.php/libvirt)
+[KVM/QEMU hypervisor driver](http://libvirt.org/drvqemu.html)
 
 
 ## Arch Linux
@@ -175,6 +189,17 @@ To find wireless interface name
 ```fish
 iw dev
 ```
+To remove a package and all it’s dependencies
+```fish
+pacman -Rs <packageName>
+```
+### Useful Links 🔗
+  * [MBP 11,3 setting up Arch Linux](http://lukeluo.blogspot.com/2014/04/mac-book-pro-113-linux-customization-1.html)
+  * [Apple Mac EFI systems](https://help.ubuntu.com/community/UEFIBooting#Apple_Mac_EFI_systems_.28both_EFI_architecture.29)
+  * [Arch wiki - Broadcom wireless](https://wiki.archlinux.org/index.php/broadcom_wireless)
+  * [How to setup a Live USB to boot an Arch Linux ISO](https://bbs.archlinux.org/viewtopic.php?pid=1415507#p1415507)
+  * [Dual booting macOS and Arch Linux](http://panks.me/posts/2013/06/arch-linux-installation-with-os-x-on-macbook-air-dual-boot/)
+  * [Arch wiki - HiDPI explained](https://wiki.archlinux.org/index.php/HiDPI)
 
 
 ### X11
@@ -189,6 +214,13 @@ Where is `xorg.conf` on an Arch Linux system?
   * [Arch wiki covering MacBook 11,x](https://wiki.archlinux.org/index.php/MacBookPro11,x)
   * [GitHub wiki for broadcom webcam driver](https://github.com/patjak/bcwc_pcie/wiki)
   * [How to mount a Time Capsule volume under GNU/Linux](https://ineed.coffee/418/how-to-automatically-mount-and-umount-apple-time-capsule-on-linux/)
+  * [How to mount and ISO filesystem in GNU/Linux](https://www.cyberciti.biz/tips/how-to-mount-iso-image-under-linux.html)
+  * [How to mount DMG images within a GNU/Linux](http://slopjong.de/2013/01/22/mount-apple-disk-images-dmg-in-linux/)
+  * [Debian EFI mode boot on a Macbook Pro, without rEFIt](https://glandium.org/blog/?p=2830)
+  * [9 Linux Parted Command Examples – mkpart, mkpartfs, resize partitions](https://www.thegeekstuff.com/2011/09/parted-command-examples/)
+  * [LiveUSB/Guide - Gentoo wiki](https://wiki.gentoo.org/wiki/LiveUSB/Guide)
+  * [Set partition labels - cyberciti](https://www.cyberciti.biz/faq/linux-partition-howto-set-labels/)
+
 
 ## TODO
  - [ ] check to see if the below statement is still valid.
