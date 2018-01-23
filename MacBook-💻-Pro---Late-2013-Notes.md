@@ -26,24 +26,23 @@ In UNIX / Linux a process is created using _**fork()**_ and is composed of
 
 #### A simple **Hello Kernel** program
 <details>
-<summary> >hello.c </summary>
-```fish
+<summary> <strong>hello.c</strong> </summary>
+<pre>
 #include <linux/init.h>
 #include <linux/module.h>
 
 static int hello_init(void){
-    printk(KERN_ALERT “TEST: Hello Kernel!\n”);
+  printk(KERN_ALERT “TEST: Hello Kernel!\n”);
 return 0;
-
 }
 
 static void hello_exit(void) {
-    printk(KERN_ALERT “EXIT: Goodbye Kernel!\n”);
+  printk(KERN_ALERT “EXIT: Goodbye Kernel!\n”);
 }
 
 module_init(hello_init);
 module_exit(hello_exit);
-```
+</pre>
 </details>
 
 
