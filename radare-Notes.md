@@ -9,19 +9,23 @@ rax2 42
 ```fish
 0x2a
 ```
+
 To convert a string of characters
 ```fish
 rax2 -S HelloWorld
 ```
+
 **Output**
 ```fish
 48656c6c6f576f726c64
 ```
 > H = 48, e = 65, etc etc, each char is appended to the number.
+
 To convert binary using **rax2**
 ```fish
 rax2 -b 01111010
 ```
+
 **Output**
 ```fish
 z
