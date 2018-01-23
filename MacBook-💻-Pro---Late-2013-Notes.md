@@ -1,10 +1,16 @@
 ## My daily [🚗er](https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.3-15-iris-only-late-2013-retina-display-specs.html)
+> the early 2013 MBPr model # is A1398 _Ivy Bridge_<br />
+> the late 2013 MBPr model # is A1398 _Haswell_
 
 ## macOS
 ### Useful Links 🔗
   * [Driver Porting Basics for macOS](https://developer.apple.com/library/content/documentation/Porting/Conceptual/PortingDrivers/unix-model/unix-model.html)
 
 ## Linux
+To find the model # of MBPr in Linux
+```fish
+dmidecode -s system-product-name
+```
 
 ### Working with the kernel
 > a kernel module can be inserted into a running kernel with `insmod`
@@ -25,6 +31,24 @@ To list known modules loaded in a Linux kernel
 ```fish
 lsmod
 ```
+To list info about a specific kernel module
+```fish
+modinfo <moduleName>
+```
+To load the **vfio** kernel module
+```fish
+sudo modprobe vfio
+```
+### Printing useful info about system hardware
+To get megahertz of CPU
+```fish
+lscpu
+```
+To print a list of devices attached to the PCI bus
+```fish
+lspci -nn
+```
+
 
 ### Working with processes
 In UNIX / Linux a process is created using _**fork()**_ and is composed of
