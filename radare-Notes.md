@@ -3,7 +3,7 @@
 
 > **rax2** is a program that will convert decimal numbers to hex
 ```fish
-rax2
+rax2 42
 ```
 **Output**
 ```fish
