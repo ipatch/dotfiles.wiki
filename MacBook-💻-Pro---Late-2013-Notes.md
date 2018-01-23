@@ -4,7 +4,8 @@
 
 ### Working with the kernel
 > a kernel module can be inserted into a running kernel with `insmod`
-> a kernel module can be removed from a running kernel with `rmmod`
+> a kernel module can be removed from a running kernel with `rmmod`<br />
+> a kernel module is code that is inserted into and unloaded out of the static kernel image at run time.
 
 #### The three types of modules
   1. **char module** - is a device that can be accessed like a file, stream of bytes.
@@ -21,6 +22,7 @@ In UNIX / Linux a process is created using _**fork()**_ and is composed of
   * address space
   * one thread upon creation 
   * a process contains one thread
+> user space programs talk to the kernel via system calls, and the kernel talks to the hardware via interrupts.
 
 
 ### Troubleshooting Audio
