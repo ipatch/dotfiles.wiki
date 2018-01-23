@@ -12,6 +12,27 @@ To find the model # of MBPr in Linux
 dmidecode -s system-product-name
 ```
 
+### Working with GRUB2
+To install grub2 to a removable USB drive from a Live Linux USB
+```fish
+grub-install --target=x86_64-efi --efi-directory=/mnt/usb --boot-directory=/mnt/usb/boot --removable --modules=part_gpt --bootloader-id=grub
+```
+> a configuration file `grub.cfg` will be needed in order to bootstrap an ISO
+```fish
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+### Working with storage
+To see a partition layout of a disk
+```fish
+lsblk
+```
+To format a filesystem to a disk
+```fish
+mkfs.ext4 /dev/partition
+```
+
+
+
 ### Working with the kernel
 > a kernel module can be inserted into a running kernel with `insmod`
 > a kernel module can be removed from a running kernel with `rmmod`<br />
