@@ -24,6 +24,28 @@ In UNIX / Linux a process is created using _**fork()**_ and is composed of
   * a process contains one thread
 > user space programs talk to the kernel via system calls, and the kernel talks to the hardware via interrupts.
 
+#### A simple **Hello Kernel** program
+<details>
+<summary> >hello.c </summary>
+```fish
+#include <linux/init.h>
+#include <linux/module.h>
+
+static int hello_init(void){
+    printk(KERN_ALERT “TEST: Hello Kernel!\n”);
+return 0;
+
+}
+
+static void hello_exit(void) {
+    printk(KERN_ALERT “EXIT: Goodbye Kernel!\n”);
+}
+
+module_init(hello_init);
+module_exit(hello_exit);
+```
+</details>
+
 
 ### Troubleshooting Audio
 > ALSA replaced OSS as the audio engine in Linux
