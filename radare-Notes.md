@@ -1,6 +1,6 @@
 ### Useful Links
-[A demo of using radare with python to solve a password prompt](https://www.youtube.com/watch?v=zhQ1GhlgCMY)
-[Reverse engineering embedded software using Radare2](https://www.youtube.com/watch?v=R3sGlzXfEkU)
+  * [A demo of using radare with python to solve a password prompt](https://www.youtube.com/watch?v=zhQ1GhlgCMY)
+  * [Reverse engineering embedded software using Radare2](https://www.youtube.com/watch?v=R3sGlzXfEkU)
 
 
 > **rax2** is a program that will convert decimal numbers to hex
