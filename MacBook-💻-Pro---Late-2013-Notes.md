@@ -1,5 +1,9 @@
 ## My daily [🚗er](https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.3-15-iris-only-late-2013-retina-display-specs.html)
 
+## macOS
+### Useful Links 🔗
+  * [Driver Porting Basics for macOS](https://developer.apple.com/library/content/documentation/Porting/Conceptual/PortingDrivers/unix-model/unix-model.html)
+
 ## Linux
 
 ### Working with the kernel
@@ -16,6 +20,11 @@
 > **block device** - asynchronous
 
 > `/proc/iomem` should show what area of memory a device is occupying
+
+To list known modules loaded in a Linux kernel
+```fish
+lsmod
+```
 
 ### Working with processes
 In UNIX / Linux a process is created using _**fork()**_ and is composed of
