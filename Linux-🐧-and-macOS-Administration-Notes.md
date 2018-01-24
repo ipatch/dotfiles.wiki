@@ -56,6 +56,9 @@ show grants for 'database_user'@'localhost';
 
 ### MediaWiki
 > Make sure the proper user ie, the php user associated with the system has write permissions the `images` directory
+### Useful Links
+[MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
+
 
 ### SSH Notes
 To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
