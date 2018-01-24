@@ -11,6 +11,14 @@ To add a user to a group, ie,
 ```fish
 sudo dseditgroup -o edit -a ipatch -t user wheel
 ```
+
+To install Xcode Command Line Tools
+```fish
+xcode-select --install
+```
+>**Install Command Line Developer Tools.app** can be located within _/System/Library/CoreServices_
+
+
 ## Linux
 To add an existing Linux system user to a existing group
 ```fish
