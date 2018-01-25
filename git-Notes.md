@@ -33,5 +33,5 @@ To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line
 > **/.DS_Store
 ---
 ### Useful Links 🔗
-[Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
-[StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
+* [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
+* [StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
