@@ -1,6 +1,8 @@
 ## My daily [🚗er](https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.3-15-iris-only-late-2013-retina-display-specs.html)
 > the early 2013 MBPr model # is A1398 _Ivy Bridge_<br />
 > the late 2013 MBPr model # is A1398 _Haswell_
+### Hardware
+*  Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
 
 ## macOS
 ### Useful Links 🔗
