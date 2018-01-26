@@ -80,6 +80,10 @@ To show local permissions a particular user has on a system 📦
 ```sql
 show grants for 'database_user'@'localhost';
 ```
+Sometimes the below command will need to be run after making permission changes
+```sql
+flush privileges;
+```
 
 ### MediaWiki
 > Make sure the proper user ie, the php user associated with the system has write permissions the `images` directory
