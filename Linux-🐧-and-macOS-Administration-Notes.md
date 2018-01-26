@@ -84,7 +84,11 @@ show grants for 'database_user'@'localhost';
 ### MediaWiki
 > Make sure the proper user ie, the php user associated with the system has write permissions the `images` directory
 ### Useful Links
-[MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
+* [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
+* [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
+
+To see if Google Analytics is installed within mediawiki
+> Special:Version
 
 
 ### SSH Notes
