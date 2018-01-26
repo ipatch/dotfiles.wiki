@@ -28,6 +28,11 @@ Example
 ```fish
 usermod -a -G prettyladies diana
 ```
+To list the locales on a system
+```fish
+locale -a
+```
+
 ### Debain
 To print the major & minor release version of a Debian system
 ```fish
