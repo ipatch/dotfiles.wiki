@@ -18,6 +18,12 @@ xcode-select --install
 ```
 >**Install Command Line Developer Tools.app** can be located within _/System/Library/CoreServices_
 
+### Working with Disk Images
+To convert an ISO filesystem to a macOS image file
+```fish
+hdiutil convert /path/to/ISO -format UDRW -o /path/to/destination
+```
+
 
 ## Linux
 To add an existing Linux system user to a existing group
