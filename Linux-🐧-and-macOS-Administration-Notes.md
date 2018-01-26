@@ -33,6 +33,12 @@ To print the major & minor release version of a Debian system
 ```fish
 lsb_release -a
 ```
+To test the various cron tasks on a Debian system
+```fish
+run-parts /etc/cron.daily
+run-parts /etc/cron.weekly
+run-parts /etc/cron.monthly
+```
 
 ### PHP Related Info
 To restart the PHP service / process
