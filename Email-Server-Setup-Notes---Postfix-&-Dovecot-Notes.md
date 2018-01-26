@@ -1,3 +1,12 @@
+## Useful Debian commands
+* To set the timezone
+```fish
+dpkg-reconfigure tzdata
+```
+
+## Definitions
+* dovecot - an open source pop3 / imap mail server
+
 ## Useful dovecot commands
 * To install dovecot on a Debian based distro
 ```fish
@@ -7,15 +16,21 @@ apt-get install dovecot
 ```fish
 dovecot --version 
 ```
+* dovecot configuration file location
+> /etc/dovecot/dovecot.conf
+
 
 ## Useful postfix commands
 To install postfix on a Debian based system
 ```fish
 apt-get install postfix
 ```
+To print the currently isntalled version of postfix
 ```fish
 postconf -d | grep mail_version
 ```
+> the main configuration files for postfix are `main.cf` and `master.cf`
+
 To restart postfix after editing configuration files
 ```fish
 postfix restart
@@ -25,6 +40,8 @@ To reload postfix configuration file, `main.cf`
 ```fish
 postfix reload
 ```
+To mail aliases edit the below file
+> /etc/aliases
 
 ## Configuration settings for postfix
 ### SSL parameters / configuration
@@ -34,8 +51,29 @@ postfix reload
 * **smtp_tls_CAfile** - /etc/ssl/certs/ca-certificate.crt
 * **smtpd_use_tls** - yes
 
+## troubleshooting
+> fatal: no SASL authentication mechanisms
+```fish
+apt-get install sasl2-bin
+```
+> warning: SASL: Connect to private/auth failed: No such file or directory
+[see 🙈](https://www.howtoforge.com/postfix-dovecot-warning-sasl-connect-to-private-auth-failed-no-such-file-or-directory)
+
+
 ## terminal based email clients
 * mutt
 To install mutt
 ```fish
 apt-get install mutt
+
+## mutt Notes
+edit the below file to set where mutt will look for the inbox
+```fish
+/etc/Muttrc
+```
+
+## Useful Links
+* [Digital Ocean - setup postfix](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-postfix-e-mail-server-with-dovecot)
+* [Debian - Postfix and SASL](https://wiki.debian.org/PostfixAndSASL)
+* [Debian - Maildir Configuration](https://wiki.debian.org/MaildirConfiguration)
+* [Debian Mail Server with Postfix and Dovecot](https://scaron.info/blog/debian-mail-postfix-dovecot.html)
