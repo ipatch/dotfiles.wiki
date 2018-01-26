@@ -28,6 +28,11 @@ Example
 ```fish
 usermod -a -G prettyladies diana
 ```
+### Debain
+To print the major & minor release version of a Debian system
+```fish
+lsb_release -a
+```
 
 ### PHP Related Info
 To restart the PHP service / process
