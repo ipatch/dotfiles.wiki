@@ -23,7 +23,11 @@ To convert an ISO filesystem to a macOS image file
 ```fish
 hdiutil convert /path/to/ISO -format UDRW -o /path/to/destination
 ```
-
+To create an ISO to be burnt as a data DVD for PC and MAC
+```fish
+mkisofs -J -r -o myimage.iso data_dir
+```
+> `mkisofs` is not native on macOS 10.12.x
 
 ## Linux
 To add an existing Linux system user to a existing group
