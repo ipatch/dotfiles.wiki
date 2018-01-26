@@ -1,3 +1,17 @@
+## General tmux Notes
+* By default all tmux key bindings will require a **_prefix_** key sequence before they are active.<br /> The **_prefix_** is initially defined as <kbd>control</kbd>+<kbd>b</kbd>
+
+* tmux can be used for a 👩‍💻 paired programming 👨🏽‍💻 session, ie two people can login into the same tmux session and edit the same files.
+
+General tmux Usage
+To list available tmux sessions
+```fish
+tmux list-sessions
+```
+To detach from a tmux session<br />
+<kbd>control</kbd>+<kbd>prefix</kbd> then <kbd>d</kbd>
+
+
 To get scroll back history when using tmux with iTerm2, see [💳](https://stackoverflow.com/a/37879399/708807)
 
 ---
