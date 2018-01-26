@@ -1,3 +1,19 @@
+## Working with processes
+To show the process ID of a process by the _string_ name
+```fish
+pgrep <processName>
+```
+To kill a process by the name of the process
+```
+pkill <processName>
+```
+To listen to see which process ID / name is listening on a port
+```fish
+netstat -tulpn | grep :25
+```
+> _25_ denotes the port number
+
+
 ### strace Notes
 ```fish
 strace /usr/bin/ld -lsasl2
