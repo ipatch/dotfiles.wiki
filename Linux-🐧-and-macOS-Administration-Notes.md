@@ -49,6 +49,14 @@ To restart nginx web server
 service nginx restart
 ```
 ### MySQL
+To install MySQL on a Debian based distro
+```fish
+apt-get install mysql-server
+```
+To complete the MySQL installation
+```fish
+mysql_secure_installation
+```
 To access the MySQL shell as the root user
 ```fish
 mysql -u root -p
