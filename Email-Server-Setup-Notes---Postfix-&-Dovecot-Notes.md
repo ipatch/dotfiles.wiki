@@ -1,10 +1,18 @@
 ## Useful dovecot commands
+* To install dovecot on a Debian based distro
+```fish
+apt-get install dovecot
+```
 * To print the installed version of dovecot
 ```fish
 dovecot --version 
 ```
 
 ## Useful postfix commands
+To install postfix on a Debian based system
+```fish
+apt-get install postfix
+```
 ```fish
 postconf -d | grep mail_version
 ```
@@ -26,3 +34,8 @@ postfix reload
 * **smtp_tls_CAfile** - /etc/ssl/certs/ca-certificate.crt
 * **smtpd_use_tls** - yes
 
+## terminal based email clients
+* mutt
+To install mutt
+```fish
+apt-get install mutt
