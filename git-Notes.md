@@ -1,4 +1,10 @@
-# Useful nuggets for working with git
+## GitHub.com Notes
+To search for a particular file on GitHub.com
+```
+“tmux.conf” in:path
+```
+
+## Useful nuggets for working with git
 To work with git submodules check [this](https://git-scm.com/book/en/v2/Git-Tools-Submodules) out.
 
 ## `git` clone
