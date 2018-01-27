@@ -1,4 +1,5 @@
 ## Definitions
+* BIND - Berkley Internet Name Domain
 * Forward lookup - IP addresses to known names
 * Reverse lookup - known names to IP addresses
 
