@@ -34,6 +34,14 @@ To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line
 ---
 ## Working with `diff` and `patch`
 [A great 👌 write up for working with `diff` and `patch`](https://code.tutsplus.com/articles/10-terminal-commands-that-will-boost-your-productivity--net-14105)
+The diff command can be used to update an old file against a new file.
+```fish
+diff originalFile newFile > changes.patch
+```
+To update the original file
+```fish
+patch originalFile changes.patch
+```
 
 ### Useful Links 🔗
 * [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
