@@ -68,7 +68,13 @@ To copy the contents of an ISO to a USB drive
 ```fish
 dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 ```
-
+### Legacy communication *nix and macOS
+To write a message to another user on the system
+```fish
+write <user>
+My friendly message 8)
+EOF
+```
 ## Linux
 To add an existing Linux system user to a existing group
 ```fish
