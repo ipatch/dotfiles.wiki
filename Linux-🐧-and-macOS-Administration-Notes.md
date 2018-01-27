@@ -76,6 +76,15 @@ My friendly message 8)
 EOF
 ```
 ## Linux
+To mount a partition with an ext2 filesytem
+```fish
+mount -t ext2 /dev/sda1 /opt
+```
+### Working users and groups
+To print user and groups values of a particular user
+```fish
+id <user_name>
+```
 To add an existing Linux system user to a existing group
 ```fish
 usermod -a -G <name_of_group> <name_of_user>
