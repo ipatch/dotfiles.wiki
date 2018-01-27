@@ -14,6 +14,16 @@ To paste code from the clipboard with indentation
 ```vim
 :set paste
 ```
+## Working with tabs
+To create a new tab within a session 
+```vim
+:tabnew
+```
+To go forward a tab<br />
+<kbd>g</kbd><kbd>t</kbd><br />
+To go backwards a tab<br />
+<kbd>g</kbd><kbd>T</kbd>
+
 
 To launch the help system within nvim
 ```
