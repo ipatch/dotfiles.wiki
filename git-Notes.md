@@ -1,6 +1,12 @@
 # Useful nuggets for working with git
 To work with git submodules check [this](https://git-scm.com/book/en/v2/Git-Tools-Submodules) out.
 
+## `git` clone
+To clone a repository with a specified history use the `--depth` flag, ie. 50 specifies the last number of commits to be cloned into the local git repo.
+```fish
+git clone --depth 50 git@github.com:ipatch/dotfiles.git
+```
+
 To remove a link related to a submodule
 ```shell
 git ls-files --stage | grep 160000
