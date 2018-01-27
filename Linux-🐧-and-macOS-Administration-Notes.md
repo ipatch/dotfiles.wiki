@@ -18,6 +18,35 @@ xcode-select --install
 ```
 >**Install Command Line Developer Tools.app** can be located within _/System/Library/CoreServices_
 
+### Working with files, ie. Finder
+To hide all icons on the desktop
+```fish
+defaults write com.apple.finder CreateDesktop -bool false
+killall Finder
+```
+To show all files & folders including hidden files and folders in macOS Finder
+```fish
+defualts wirte com.apple.finder AppleShowAllFiles TRUE
+killall Finder
+```
+To show Finder command variables
+```fish
+defaults read com.apple.Finder
+```
+To show full path in Finder windows
+```
+fishdefaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
+```
+### macOS Automating CLI tasks
+The below directories run commands automatically
+```fish
+/etc/periodic/daily
+/etc/periodic/weekly
+/etc/periodic/monthly
+```
+
+
+
 ### Working with Disk Images
 To convert an ISO filesystem to a macOS image file
 ```fish
