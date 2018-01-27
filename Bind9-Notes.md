@@ -1,3 +1,7 @@
+## Definitions
+* Forward lookup - IP addresses to known names
+* Reverse lookup - known names to IP addresses
+
 ## Useful commands
 To check the local `named.conf` file
 ```fish
