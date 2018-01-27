@@ -44,9 +44,15 @@ The below directories run commands automatically
 /etc/periodic/weekly
 /etc/periodic/monthly
 ```
-
-
-
+To run the _periodic_ scripts in macOS
+```fish
+periodic daily weekly monthly
+```
+### macOS working with Audio
+To determine the value of `SystemAudioVolume`
+```fish
+nvram SystemAudioVolume
+```
 ### Working with Disk Images
 To convert an ISO filesystem to a macOS image file
 ```fish
@@ -57,6 +63,11 @@ To create an ISO to be burnt as a data DVD for PC and MAC
 mkisofs -J -r -o myimage.iso data_dir
 ```
 > `mkisofs` is not native on macOS 10.12.x
+
+To copy the contents of an ISO to a USB drive
+```fish
+dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
+```
 
 ## Linux
 To add an existing Linux system user to a existing group
