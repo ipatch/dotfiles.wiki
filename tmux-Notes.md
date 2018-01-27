@@ -1,9 +1,25 @@
 ## General tmux Notes
+
+> tmux is short for terminal multiplexer
+
 * By default all tmux key bindings will require a **_prefix_** key sequence before they are active.<br /> The **_prefix_** is initially defined as <kbd>control</kbd>+<kbd>b</kbd>
 
 * tmux can be used for a 👩‍💻 paired programming 👨🏽‍💻 session, ie two people can login into the same tmux session and edit the same files.
 
-General tmux Usage
+## General tmux Usage
+To start a new tmux session with a particular name
+```fish
+tmux new-session -s <session_name>
+```
+To list all the tmux commands
+```fish
+tmux list-commands
+```
+To list all the current key-bindings
+```fish
+tmux list-keys
+```
+
 To list available tmux sessions
 ```fish
 tmux list-sessions
