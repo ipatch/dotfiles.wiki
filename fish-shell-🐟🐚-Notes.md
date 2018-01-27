@@ -1,3 +1,9 @@
+## General Usage
+To create four new files using _**brace**_ expansion
+```fish
+touch {macOS,windows,linux,freebsd}
+```
+
 To display the know <kbd>tab</kbd> completions for a command within fish shell.
 ```shell
 fish_update_completions
