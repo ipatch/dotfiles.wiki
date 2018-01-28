@@ -75,6 +75,9 @@ write <user>
 My friendly message 8)
 EOF
 ```
+### Useful Links
+[macOS - adding user / group via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
+
 ## Linux
 ### cron
 * [crontab.guru - generate cron entries](https://crontab.guru/)
@@ -198,7 +201,6 @@ To list all enabled services from systemctl
 ```fish
 systemctl list-unit-files | grep enabled
 ```
-
 
 ### Working with ld
 To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
