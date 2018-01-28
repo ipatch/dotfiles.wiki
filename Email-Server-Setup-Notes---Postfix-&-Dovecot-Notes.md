@@ -77,3 +77,4 @@ edit the below file to set where mutt will look for the inbox
 * [Debian - Postfix and SASL](https://wiki.debian.org/PostfixAndSASL)
 * [Debian - Maildir Configuration](https://wiki.debian.org/MaildirConfiguration)
 * [Debian Mail Server with Postfix and Dovecot](https://scaron.info/blog/debian-mail-postfix-dovecot.html)
+* [set up a simple mail server on Debian in 5 easy steps](https://cnedelcu.blogspot.com/2014/01/how-to-set-up-simple-mail-server-debian-linux.html)
