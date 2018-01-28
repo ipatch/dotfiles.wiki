@@ -34,4 +34,5 @@ To repeat the previous command<br />
 <kbd>.</kbd>
 
 ## Useful Links
-  * [nice 👍 little write up about your 👩‍⚕️ brain on vim](http://kevinw.github.io/2010/12/15/this-is-your-brain-on-vim/)
+* [nice 👍 little write up about your 👩‍⚕️ brain on vim](http://kevinw.github.io/2010/12/15/this-is-your-brain-on-vim/)
+* [Viemo - Vim Videos](http://derekwyatt.org/vim/tutorials/)
