@@ -76,6 +76,9 @@ My friendly message 8)
 EOF
 ```
 ## Linux
+### cron
+* [crontab.guru - generate cron entries](https://crontab.guru/)
+
 To mount a partition with an ext2 filesytem
 ```fish
 mount -t ext2 /dev/sda1 /opt
