@@ -3,6 +3,11 @@ To search for a particular file on GitHub.com
 ```
 “tmux.conf” in:path
 ```
+### GitHub.com Useful Links
+* [performing searches on GitHub.com](https://help.github.com/articles/searching-code/)
+* [hub](https://hub.github.com/)
+* [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
+
 ## Adding a Github .wiki as a submodule to an existing repo
 To add a `.wiki` GitHub repo as submodule to the parent repo
 ```fish
@@ -28,13 +33,19 @@ will output something similar to,
 ```shell
 git rm --cached config/config/base16-shell
 ```
----
+
 To test, and make sure you can properly authenticate with a git server such as github.com or bitbucket.org
 ```fish
 ssh -T git@bitbucket.org
 ssh -T git@github.com
 ```
----
+
+### Unstaging commits
+To undo the currently staged commits
+```fish
+git reset
+```
+
 To set the `origin` URL for a git repo
 ```fish
 git remote set-url origin git@github.com:<user_name>/<repo_name>.git
