@@ -1,4 +1,5 @@
 ## macOS
+### Working with users and groups
 To list all users on a macOS 📦
 ```fish
 dscl . list /users
@@ -11,6 +12,13 @@ To add a user to a group, ie,
 ```fish
 sudo dseditgroup -o edit -a ipatch -t user wheel
 ```
+#### Useful Links
+* [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
+* [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
+
+### Image Processing
+#### Useful Links
+* [StackExchange - combine images](https://apple.stackexchange.com/a/52882/43460)
 
 To install Xcode Command Line Tools
 ```fish
@@ -68,6 +76,16 @@ To copy the contents of an ISO to a USB drive
 ```fish
 dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 ```
+### Working with filesystems
+#### Useful Links
+
+
+### Building macOS install / boot media
+* To create a bootable macOS Mavericks install media _USB_
+```fish
+sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
+```
+
 ### Legacy communication *nix and macOS
 To write a message to another user on the system
 ```fish
@@ -76,7 +94,8 @@ My friendly message 8)
 EOF
 ```
 ### Useful Links
-[macOS - adding user / group via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
+* [macOS - adding user / group via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
+* [objective-see.com](https://objective-see.com/index.html)
 
 ## Linux
 ### cron
@@ -201,6 +220,10 @@ To list all enabled services from systemctl
 ```fish
 systemctl list-unit-files | grep enabled
 ```
+
+## Working with man pages
+### Useful Links
+* [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
 
 ### Working with ld
 To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
