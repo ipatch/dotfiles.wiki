@@ -71,5 +71,6 @@ toggle homebrew python 🐍
 ---
 
 ### Useful Links 🔗
-  * [Useful nuggets about fish shell from the Arch 🏹 wiki](https://wiki.archlinux.org/index.php/Fish)
-  * [My personal journey to troubleshooting a busted `config.fish`](https://serverfault.com/questions/888936/)
+* [Useful nuggets about fish shell from the Arch 🏹 wiki](https://wiki.archlinux.org/index.php/Fish)
+* [My personal journey to troubleshooting a busted `config.fish`](https://serverfault.com/questions/888936/)
+* [Great 👌 writeup for setting up fish shell on macOS](https://ellerbrock.github.io/fish-shell-setup-osx/)
