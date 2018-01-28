@@ -3,6 +3,11 @@ To search for a particular file on GitHub.com
 ```
 “tmux.conf” in:path
 ```
+## Adding a Github .wiki as a submodule to an existing repo
+To add a `.wiki` GitHub repo as submodule to the parent repo
+```fish
+git submodule add https://github.com/ipatch/theairportwiki.wiki.git .wiki
+```
 
 ## Useful nuggets for working with git
 To work with git submodules check [this](https://git-scm.com/book/en/v2/Git-Tools-Submodules) out.
