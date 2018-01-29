@@ -136,8 +136,14 @@ To toggle the buffer list in weechat with a sane key binding
 > The meta key is the <kbd>option</kbd> / <kbd>alt</kbd>
 
 ### Useful Links 🔗 <a name="useful-links"></a>
-[How to make multi line links clickable within weechat](https://weechat.org/blog/post/2014/02/16/Bare-display)<br />
-[How to find channels on freenode](https://freenode.net/kb/answer/findingchannels)<br />
+* [How to make multi line links clickable within weechat](https://weechat.org/blog/post/2014/02/16/Bare-display)<br />
+* [How to find channels on freenode](https://freenode.net/kb/answer/findingchannels)<br />
+* [Using Slack in your terminal with WeeChat](https://blog.bennycornelissen.nl/post/using-slack-in-your-terminal-with-weechat/)
+* [GitHub - weechat fork to get to compile](https://github.com/ipatch/homebrew-core/blob/fix-python-support-for-weechat-2.0.1/Formula/weechat.rb)
+* [A Guide for Setting Up Weechat and Bitlbee](https://zanshin.net/2015/01/10/a-guide-for-setting-up-weechat-and-bitlbee/)
+#### Useful Links - Notifications
+* [GitHub - weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
+* [GitHub - weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
 
 ---
 
