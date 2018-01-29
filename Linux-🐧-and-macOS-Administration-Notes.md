@@ -96,6 +96,8 @@ EOF
 ### Useful Links
 * [macOS - adding user / group via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 * [objective-see.com](https://objective-see.com/index.html)
+* [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
+
 
 ## Linux
 ### cron
