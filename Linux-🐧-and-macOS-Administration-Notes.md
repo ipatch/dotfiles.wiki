@@ -128,11 +128,24 @@ To print the major & minor release version of a Debian system
 ```fish
 lsb_release -a
 ```
+To upgrade a Debian system
+```fish
+apt-get update
+apt-get dist-upgrade
+```
 To test the various cron tasks on a Debian system
 ```fish
 run-parts /etc/cron.daily
 run-parts /etc/cron.weekly
 run-parts /etc/cron.monthly
+```
+To change the hostname of the system
+```fish
+hostnamectl set-hostname mr-fancy-pants-hostname-here
+```
+To restart pam.d service
+```fish
+/usr/sbin/pam-auth-update
 ```
 
 ### PHP Related Info
@@ -220,6 +233,10 @@ To list all enabled services from systemctl
 ```fish
 systemctl list-unit-files | grep enabled
 ```
+To analyze system boot performance
+```fish
+systemd-analyze
+``` 
 
 ## Working with man pages
 ### Useful Links
