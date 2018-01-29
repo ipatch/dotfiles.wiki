@@ -33,6 +33,11 @@ To launch the help system within nvim
 To repeat the previous command<br />
 <kbd>.</kbd>
 
+## Plugins
+### Airline
+#### Useful Links
+* [StackExchange - fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
+
 ## Useful Links
 * [nice 👍 little write up about your 👩‍⚕️ brain on vim](http://kevinw.github.io/2010/12/15/this-is-your-brain-on-vim/)
 * [Viemo - Vim Videos](http://derekwyatt.org/vim/tutorials/)
