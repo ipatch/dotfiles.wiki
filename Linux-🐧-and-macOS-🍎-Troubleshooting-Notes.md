@@ -47,6 +47,8 @@ strace -t df -h
 ```
 
 
-### Useful Links
-[some commands working with strace](http://forum.directadmin.com/showthread.php?t=42397)<br />
-some useful commands when working with strace, see [🙈](https://www.tecmint.com/strace-commands-for-troubleshooting-and-debugging-linux/)
+## Useful Links
+* [some commands working with strace](http://forum.directadmin.com/showthread.php?t=42397)
+* some useful commands when working with strace, see [🙈](https://www.tecmint.com/strace-commands-for-troubleshooting-and-debugging-linux/)
+* [StackExchange QnA - recovering from a grub rescue crash](https://unix.stackexchange.com/a/148042/33002)
+* [Ubuntu.com - Grub2 Troubleshooting](https://help.ubuntu.com/community/Grub2/Troubleshooting)
