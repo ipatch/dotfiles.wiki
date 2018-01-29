@@ -194,6 +194,8 @@ Sometimes the below command will need to be run after making permission changes
 ```sql
 flush privileges;
 ```
+### Useful links
+* [Official - MySQL - reset root password](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
 
 ### MediaWiki
 > Make sure the proper user ie, the php user associated with the system has write permissions the `images` directory
