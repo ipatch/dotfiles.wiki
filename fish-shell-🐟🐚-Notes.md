@@ -70,7 +70,10 @@ toggle homebrew python 🐍
 
 ---
 
-### Useful Links 🔗
+## Useful Links 🔗
 * [Useful nuggets about fish shell from the Arch 🏹 wiki](https://wiki.archlinux.org/index.php/Fish)
 * [My personal journey to troubleshooting a busted `config.fish`](https://serverfault.com/questions/888936/)
 * [Great 👌 writeup for setting up fish shell on macOS](https://ellerbrock.github.io/fish-shell-setup-osx/)
+* [GitHub - fish-shell cookbook](https://github.com/JorgeBucaran/fish-shell-cookbook)
+* [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
+* [Great 👍 explanation of bracketed paste](https://cirw.in/blog/bracketed-paste)
