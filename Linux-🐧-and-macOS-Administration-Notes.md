@@ -247,3 +247,7 @@ systemd-analyze
 ### Working with ld
 To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
 
+## Useful Links
+* [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
+* [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
+
