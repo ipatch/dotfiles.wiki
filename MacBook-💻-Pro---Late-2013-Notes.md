@@ -54,7 +54,7 @@ mv my-fancy-pants.img my-fancy-pants.iso
 ```
 
 #### Useful Links 🔗
-  * [Arch wiki - badblocks](https://wiki.archlinux.org/index.php/Badblocks)
+* [Arch wiki - badblocks](https://wiki.archlinux.org/index.php/Badblocks)
 
 ### Working with the kernel
 > a kernel module can be inserted into a running kernel with `insmod`
@@ -62,9 +62,9 @@ mv my-fancy-pants.img my-fancy-pants.iso
 > a kernel module is code that is inserted into and unloaded out of the static kernel image at run time.
 
 #### The three types of modules
-  1. **char module** - is a device that can be accessed like a file, stream of bytes.
-  2. **block module** - block drivers have a completely different interface than char drivers.
-  3. **network module**
+1. **char module** - is a device that can be accessed like a file, stream of bytes.
+2. **block module** - block drivers have a completely different interface than char drivers.
+3. **network module**
 
 > **char module** - synchronous<br />
 > **block device** - asynchronous
@@ -162,6 +162,8 @@ How to fix the distorted audio / sound playback?
 ```fish
 --audio-drv-list=alsa
 ```
+#### Useful Links
+* [StackExchange - Full duplex audio](https://unix.stackexchange.com/questions/189322/how-to-troubleshoot-audio-problems-issues-in-arch)
 
 ## Working with QEMU and GDB
 To start qemu with gdb
