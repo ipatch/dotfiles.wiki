@@ -51,6 +51,12 @@ To show full path in Finder windows
 ```
 fishdefaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
 ```
+### Working with files via CLI
+To delete all `.DS_Store` files in the current working directory & and all sub directories recurisvely
+```fish
+find . -name '.DS_Store' -delete
+```
+
 ### macOS Automating CLI tasks
 The below directories run commands automatically
 ```fish
