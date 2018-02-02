@@ -40,6 +40,12 @@ ssh -T git@bitbucket.org
 ssh -T git@github.com
 ```
 
+### Removing checked-in files locally & remotely from source control
+To remove a file from source control tracking
+```fish
+git rm --cached /path/to/file/to/be/removed.js
+```
+
 ### Unstaging commits
 To undo the currently staged commits
 ```fish
