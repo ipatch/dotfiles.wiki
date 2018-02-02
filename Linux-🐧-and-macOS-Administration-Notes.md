@@ -1,4 +1,10 @@
 ## macOS
+### searching for files via CLI
+To `find` files from the current working directory
+```fish
+find . -name '.DS_Store'
+```
+
 ### Working with users and groups
 To list all users on a macOS 📦
 ```fish
