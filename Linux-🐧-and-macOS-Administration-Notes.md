@@ -1,7 +1,7 @@
 # Table of Contents
 - [macOS](#macOS)
 - [Linux](#Linux)
-- [Useful Links](#useful-links)
+- [Useful Links](#all-useful-links)
 - [TODO](#todo)
 
 <a name="macOS"></a>
@@ -308,7 +308,7 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 
 <div id='useful-links' />
 
-<a name="useful-links"></a>
+<a name="all-useful-links"></a>
 ## Useful Links 
 * [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
 * [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
@@ -318,5 +318,5 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 
 <a name="todo"></a>
 ## TODO 
-- [ ] Add Table of Contents to this document.
+- [x] ~~~Add Table of Contents to this document.~~~
 
