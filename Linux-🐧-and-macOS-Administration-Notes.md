@@ -49,6 +49,12 @@ To show Finder command variables
 ```fish
 defaults read com.apple.Finder
 ```
+
+To show a specific setting for a Finder variable
+```fish
+defaults read com.apple.Finder AppleShowAllFiles
+```
+
 To show full path in Finder windows
 ```fish
 defaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
