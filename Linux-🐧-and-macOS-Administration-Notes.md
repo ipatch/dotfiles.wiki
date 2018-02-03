@@ -1,3 +1,9 @@
+# Table of Contents
+1. [macOS](##macOS)
+2. [Linux](##Linux)
+3. [Useful Links](##Useful-Links)
+4. [TODO](##TODO)
+
 ## macOS
 ### searching for files via CLI
 To `find` files from the current working directory
