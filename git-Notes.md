@@ -83,7 +83,17 @@ To update the original file
 patch originalFile changes.patch
 ```
 
+## git TroubleShooting
+To restore from a detached head
+```fish
+git checkout master
+```
+> Make sure to create a local branch if changes have been made.
+
 ### Useful Links 🔗
 * [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
 * [StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
 * [DigitalOcean - Setting Up a `git` server](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-git-server-on-a-vps)
+
+## TODO
+- [ ] add a Table on Contents to this document.
