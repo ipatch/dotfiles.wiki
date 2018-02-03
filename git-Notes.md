@@ -96,3 +96,4 @@ git checkout master
 * [DigitalOcean - Setting Up a `git` server](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-git-server-on-a-vps)
 
 ## TODO
+- [ ] add a Table on Contents to this document.
