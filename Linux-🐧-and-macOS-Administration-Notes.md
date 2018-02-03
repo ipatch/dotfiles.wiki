@@ -4,9 +4,7 @@
 - [Useful Links](#useful-links)
 - [TODO](#todo)
 
-<div id='macOS' />
-
-## macOS
+## macOS <a name="macOS"></a>
 ### searching for files via CLI
 To `find` files from the current working directory
 ```fish
@@ -128,7 +126,7 @@ EOF
 
 <div id='Linux' />
 
-## Linux
+## Linux <a name="Linux"></a>
 ### Upgrading a Debian Jessie box to Debian Stretch
 > Make sure all Jessie updates have been applied to the system first.
 To test to make sure no updates need to be applied
@@ -309,13 +307,13 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 
 <div id='useful-links' />
 
-## Useful Links
+## Useful Links <a name="useful-links"></a>
 * [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
 * [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
 * [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
 
 <div id='todo' />
 
-## TODO
+## TODO <a name="todo"></a>
 - [ ] Add Table of Contents to this document.
 
