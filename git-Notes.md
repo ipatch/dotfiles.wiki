@@ -23,6 +23,12 @@ To clone a repository with a specified history use the `--depth` flag, ie. 50 sp
 git clone --depth 50 git@github.com:ipatch/dotfiles.git
 ```
 
+## git branch
+To create a new branch and switch to it after creating it with one command _to rule them all_
+```fish
+git checkout -b "mr-fancy-pants-branch"
+```
+
 To remove a link related to a submodule
 ```shell
 git ls-files --stage | grep 160000
