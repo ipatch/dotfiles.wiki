@@ -14,6 +14,11 @@ also python support will not compile using homebrew properly if multiple pythons
 
 ---
 
+To search for a particular channel on a specific server
+```irc
+/msg alis LIST *searchterm*
+```
+
 
 To toggle the buffer list, ie. the list of channels within weechat.
 ```shell
