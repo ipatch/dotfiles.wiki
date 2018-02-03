@@ -1,9 +1,10 @@
 # Table of Contents
-1. [macOS](#macOS)
-2. [Linux](#Linux)
-3. [Useful Links](#Useful-Links)
-4. [TODO](#TODO)
+- [macOS](#macOS)
+- [Linux](#Linux)
+- [Useful Links](#useful-links)
+- [TODO](#todo)
 
+<div id='macOS' />
 ## macOS
 ### searching for files via CLI
 To `find` files from the current working directory
@@ -124,7 +125,7 @@ EOF
 * [objective-see.com](https://objective-see.com/index.html)
 * [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
 
-
+<div id='Linux' />
 ## Linux
 ### Upgrading a Debian Jessie box to Debian Stretch
 > Make sure all Jessie updates have been applied to the system first.
@@ -304,11 +305,13 @@ systemd-analyze
 ### Working with ld
 To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
 
+<div id='useful-links' />
 ## Useful Links
 * [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
 * [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
 * [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
 
+<div id='todo' />
 ## TODO
 - [ ] Add Table of Contents to this document.
 
