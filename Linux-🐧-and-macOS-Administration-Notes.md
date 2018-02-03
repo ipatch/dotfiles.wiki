@@ -120,6 +120,35 @@ EOF
 
 
 ## Linux
+### Upgrading a Debian Jessie box to Debian Stretch
+> Make sure all Jessie updates have been applied to the system first.
+To test to make sure no updates need to be applied
+```fish
+apt-get update upgrade --dry-run
+```
+Then run the two below commands to make sure there are no issues pending
+```fish
+dpkg --audit
+dpkg --get-selection | grep hold
+```
+Then edit `sources.list`
+```fish
+nvim /etc/apt/sources.list
+```
+Remove or comment out source entries related to jessie and add the below entries related for stretch
+```fish
+deb http://mirrors.digitalocean.com/debian stretch main
+deb-src http://mirrors.digitalocean.com/debian stretch main
+
+deb http://security.debian.org/ stretch/updates main
+deb-src http://security.debian.org/ stretch/updates main
+
+deb http://mirrors.digitalocean.com/debian stretch-updates main
+deb-src http://mirrors.digitalocean.com/debian stretch-updates main
+```
+
+---
+
 ### cron
 * [crontab.guru - generate cron entries](https://crontab.guru/)
 
