@@ -50,8 +50,8 @@ To show Finder command variables
 defaults read com.apple.Finder
 ```
 To show full path in Finder windows
-```
-fishdefaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
+```fish
+defaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
 ```
 ### Working with files via CLI
 To delete all `.DS_Store` files in the current working directory & and all sub directories recurisvely
