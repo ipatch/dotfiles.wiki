@@ -43,6 +43,8 @@ To show all files & folders including hidden files and folders in macOS Finder
 defualts wirte com.apple.finder AppleShowAllFiles TRUE
 killall Finder
 ```
+> ⚠️ on MacOS >= Sierra `.DS_Store` files are still hidden from Finder when setting `AppleShowAllFiles` `TRUE`
+
 To show Finder command variables
 ```fish
 defaults read com.apple.Finder
