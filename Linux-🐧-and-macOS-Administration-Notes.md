@@ -113,7 +113,7 @@ dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
 ```
 
-### Legacy communication *nix and macOS
+### Legacy communication \*nix and macOS
 To write a message to another user on the system
 ```fish
 write <user>
@@ -127,24 +127,33 @@ EOF
 
 
 <a name="Linux"></a>
-## Linux 
+## Linux
 ### Upgrading a Debian Jessie box to Debian Stretch
+
 > Make sure all Jessie updates have been applied to the system first.
 To test to make sure no updates need to be applied
+
 ```fish
 apt-get update upgrade --dry-run
 ```
+
 Then run the two below commands to make sure there are no issues pending
+
 ```fish
 dpkg --audit
 dpkg --get-selection | grep hold
 ```
+
 Then edit `sources.list`
+
 ```fish
 nvim /etc/apt/sources.list
 ```
+
 Remove or comment out source entries related to jessie and add the below entries related for stretch
-```fish
+<!-- NOTE: make sure to add a newline before and after fenced code blocks -->
+
+```
 deb http://mirrors.digitalocean.com/debian stretch main
 deb-src http://mirrors.digitalocean.com/debian stretch main
 
@@ -153,6 +162,34 @@ deb-src http://security.debian.org/ stretch/updates main
 
 deb http://mirrors.digitalocean.com/debian stretch-updates main
 deb-src http://mirrors.digitalocean.com/debian stretch-updates main
+```
+
+<!-- </pre> -->
+
+Then run the below commands again
+
+```fish
+apt-get update
+apt-get upgrade
+```
+
+Then run the below command
+
+```fish
+apt-get dist-upgrade
+```
+
+> Services such as postgres will need to be halted when performing a system upgrade because tools / libs ie, lib-c require them to be halted during the upgrade process.
+To stop the postgres service on Debian jessie
+
+```fish
+/etc/init.d/postgresql-[version] stop
+```
+
+To resume the upgrade process
+
+```fish
+apt-get -f dist-upgrade
 ```
 
 ---
@@ -297,7 +334,7 @@ systemctl list-unit-files | grep enabled
 To analyze system boot performance
 ```fish
 systemd-analyze
-``` 
+```
 
 ## Working with man pages
 ### Useful Links
@@ -309,7 +346,7 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 <div id='useful-links' />
 
 <a name="all-useful-links"></a>
-## Useful Links 
+## Useful Links
 * [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
 * [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
 * [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
@@ -317,6 +354,5 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 <div id='todo' />
 
 <a name="todo"></a>
-## TODO 
+## TODO
 - [x] ~~~Add Table of Contents to this document.~~~
-
