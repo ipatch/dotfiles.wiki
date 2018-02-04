@@ -173,3 +173,5 @@ git reset
 ## TODO
 - [x] ~~add a Table on Contents to this document.~~
 - [ ] figure out how to work with submodules, ie. `add`, `commit`, `push`
+
+<!--  -->
