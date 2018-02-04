@@ -14,17 +14,29 @@ find . -name '.DS_Store'
 
 ### Working with users and groups
 To list all users on a macOS 📦
+
 ```fish
 dscl . list /users
 ```
+
 To list all groups on a macOS 📦
+
 ```fish
 dscl . list /groups
 ```
+
 To add a user to a group, ie,
+
 ```fish
 sudo dseditgroup -o edit -a ipatch -t user wheel
 ```
+
+To add a user to the system
+
+```fish
+sysadminctl -addUser [ipatch]
+```
+
 #### Useful Links
 * [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 * [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
