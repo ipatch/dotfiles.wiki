@@ -47,6 +47,12 @@ Output will look something similar to,
 git rm --cached config/config/base16-shell
 ```
 
+To push all git repos including submodules with staged commits
+
+```fish
+git push --recurse-submodules=on-demand
+```
+
 <a name="git-clone"></a>
 ## git clone
 To clone a repository with a specified history use the `--depth` flag, ie. 50 specifies the last number of commits to be cloned into the local git repo.
