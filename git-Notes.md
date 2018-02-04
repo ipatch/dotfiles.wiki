@@ -121,6 +121,11 @@ Edit `config.fish`
 
 <a name="git-troubleshooting"></a>
 ## git Troubleshooting
+git fatal The current branch master has multiple upstream branches, refusing to push
+```fish
+git config remote.origin.push HEAD
+```
+
 To restore from a detached head
 
 ```fish
