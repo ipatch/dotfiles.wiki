@@ -4,7 +4,7 @@
 To install a brew formula from a cask, ie. `kodi`
 
 ```fish
-brew search kodi`
+brew search kodi
 ```
 Output:
 ```fish
@@ -20,6 +20,8 @@ Then to install kodi
 ```fish
 brew cask install kodi
 ```
+
+---
 
 Homebrew 🍻 formula are stored in the following location on macOS (10.12.6)
 ```shell
