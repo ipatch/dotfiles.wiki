@@ -119,6 +119,8 @@ Edit `config.fish`
  set -gx GPG_TTY (tty)
  ```
 
+ > iTerm2 may need to be restarted for gpg to pick up on new passphrase settings, and the passphrase may need to be entered at least once for the gpg-agent to capture the passphrase permanently.
+
 <a name="git-troubleshooting"></a>
 ## git Troubleshooting
 git fatal The current branch master has multiple upstream branches, refusing to push
