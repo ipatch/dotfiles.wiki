@@ -6,6 +6,7 @@
 - [git branch](#git-branch)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
+- [git GPG](#git-setu)
 - [git Troubleshooting](#git-troubleshooting)
 - [Useful Links](#useful-links)
 - [TODO](#todo)
@@ -92,6 +93,31 @@ To update the original file
 ```fish
 patch originalFile changes.patch
 ```
+
+<a name="git-gpg"></a>
+## git GPG
+To get GPG to play nice with git
+
+```fish
+git config --global gpg.program gpg
+brew install pinentry
+gpgconf --kill gpg-agent
+gpg -K --keyid-format SHORT
+gpg2 --gen-key
+
+gpg2 -K --keyid-format SHORT
+```
+> sec rsa2048/12345678
+
+```fish
+git config --global user.signingkey 12345678
+```
+
+Edit `config.fish`
+
+```fish
+ set -gx GPG_TTY (tty)
+ ```
 
 <a name="git-troubleshooting"></a>
 ## git Troubleshooting
