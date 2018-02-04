@@ -9,4 +9,3 @@ For information pertaining to Elixir, phx, & friends 👫
 For information pertaining to Apple AirPort devices
 * [GitHub - theairportwiki](https://github.com/ipatch/theairportwiki/wiki)
 
-<!-- expiermenting with git submodules -->
