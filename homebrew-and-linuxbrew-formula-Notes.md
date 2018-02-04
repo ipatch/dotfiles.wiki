@@ -1,3 +1,26 @@
+# TOC
+
+## working homebrew casks
+To install a brew formula from a cask, ie. `kodi`
+
+```fish
+brew search kodi`
+```
+Output:
+```fish
+brew search kodi                                                                    0 < 14:24:28
+==> Searching local taps...
+==> Searching taps on GitHub...
+caskroom/cask/kodi                                 caskroom/versions/kodi-development
+==> Searching blacklisted, migrated and deleted formulae...
+```
+
+Then to install kodi
+
+```fish
+brew cask install kodi
+```
+
 Homebrew 🍻 formula are stored in the following location on macOS (10.12.6)
 ```shell
 /usr/local/Homebrew/Library/Taps/homebrew/homebrew-core/Formula/
@@ -40,3 +63,6 @@ shasum -a 256 <name_of_file> | awk '{printf $1}' | pbcopy
 * [Formula Cookbook for developers](https://github.com/Homebrew/brew/blob/master/docs/Formula-Cookbook.md)<br />
 * [Python for Formula Authors](https://github.com/Homebrew/brew/blob/master/docs/Python-for-Formula-Authors.md)<br />
 * [A deep dive 🏊 into homebrew dependencies](http://blog.jpalardy.com/posts/untangling-your-homebrew-dependencies/)
+
+## TODO
+- [ ] add entries to table of contents for this .md file
