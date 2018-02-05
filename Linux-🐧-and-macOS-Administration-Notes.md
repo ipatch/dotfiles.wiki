@@ -176,8 +176,6 @@ deb http://mirrors.digitalocean.com/debian stretch-updates main
 deb-src http://mirrors.digitalocean.com/debian stretch-updates main
 ```
 
-<!-- </pre> -->
-
 Then run the below commands again
 
 ```fish
@@ -202,6 +200,19 @@ To resume the upgrade process
 
 ```fish
 apt-get -f dist-upgrade
+```
+
+After everything has been installed, and the system has been rebooted, the old kernels can be purged.
+
+```fish
+dpkg --list | grep linux-image
+aptitude purge ~ilinux-image-\[0-9\]\(\!`uname -r`\)
+```
+
+To purge / remove unneeded packages from the system
+
+```fish
+apt-get remove purge
 ```
 
 ---
@@ -254,6 +265,11 @@ hostnamectl set-hostname mr-fancy-pants-hostname-here
 To restart pam.d service
 ```fish
 /usr/sbin/pam-auth-update
+```
+
+To remove / purge old packages `.deb` files on a Debian system
+```fish
+aptitude clean
 ```
 
 ### PHP Related Info
