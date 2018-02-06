@@ -78,6 +78,6 @@ and placing the single line within it:
 Pheww, take a deep breath, pat yourself on the back, and if everything goes well, you should see something like the below. Obviously your mileage 🏎 will vary depending on what you put in your scripts, but for my particular use case, I see something like the following in my terminal now:
 
 ***
-![custom-motd](https://github.com/ipatch/dotfiles/blob/master/lib/custom-motd.png)
+![custom-motd](https://github.com/ipatch/dotfiles/wiki/blob/master/lib/custom-motd.png)
 
 
