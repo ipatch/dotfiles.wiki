@@ -3,6 +3,7 @@
 > the late 2013 MBPr model # is A1398 _Haswell_
 ### Hardware
 *  Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
+* Native screen resolution - 2880 x 1800
 
 ## macOS
 ### Useful Links 🔗
