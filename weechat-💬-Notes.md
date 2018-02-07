@@ -4,7 +4,15 @@
 3. [Useful Links 🔗](#useful-links)
 4. [TODO](#todo)
 
----
+## Scripts
+To get a list of the current loaded scripts within a weechat session
+```irc
+/script list
+```
+To permanently remove a script from starting up in future weechat sessions
+```irc
+/script remove [mr_fancy_pants_script]
+```
 
 TL;DR
 
