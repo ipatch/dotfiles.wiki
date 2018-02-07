@@ -68,6 +68,7 @@ apt-get install sasl2-bin
 To install mutt
 ```fish
 apt-get install mutt
+```
 
 ## mutt Notes
 edit the below file to set where mutt will look for the inbox
@@ -78,9 +79,11 @@ edit the below file to set where mutt will look for the inbox
 ## Troubleshooting - Postfix
 > When upgrading from Debian Jessie 8.x to Debian Stretch 9.x postfix was not automatically starting via systemd, ie. would not start when the server was rebooted.
 To fix the above mentioned issue.
+
 ```
 systemctl enable postfix@-
 ```
+
 > [Thanks Kurt 👍](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=877992#40)
 
 
