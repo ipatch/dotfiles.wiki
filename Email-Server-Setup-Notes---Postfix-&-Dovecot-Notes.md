@@ -73,6 +73,7 @@ edit the below file to set where mutt will look for the inbox
 ```
 
 ## Useful Links
+* [VULTR 👍 - Postifx & dovecot setup](https://www.vultr.com/docs/simple-mailserver-with-postfix-dovecot-and-sieve-on-debian-9)
 * [Digital Ocean - setup postfix](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-postfix-e-mail-server-with-dovecot)
 * [Debian - Postfix and SASL](https://wiki.debian.org/PostfixAndSASL)
 * [Debian - Maildir Configuration](https://wiki.debian.org/MaildirConfiguration)
