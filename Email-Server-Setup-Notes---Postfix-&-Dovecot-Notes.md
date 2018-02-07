@@ -1,3 +1,6 @@
+# Table of Contents
+
+
 ## Useful Debian commands
 * To set the timezone
 ```fish
@@ -72,6 +75,15 @@ edit the below file to set where mutt will look for the inbox
 /etc/Muttrc
 ```
 
+## Troubleshooting - Postfix
+> When upgrading from Debian Jessie 8.x to Debian Stretch 9.x postfix was not automatically starting via systemd, ie. would not start when the server was rebooted.
+To fix the above mentioned issue.
+```
+systemctl enable postfix@-
+```
+> [Thanks Kurt 👍](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=877992#40)
+
+
 ## Useful Links
 * [VULTR 👍 - Postifx & dovecot setup](https://www.vultr.com/docs/simple-mailserver-with-postfix-dovecot-and-sieve-on-debian-9)
 * [Digital Ocean - setup postfix](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-postfix-e-mail-server-with-dovecot)
@@ -79,3 +91,6 @@ edit the below file to set where mutt will look for the inbox
 * [Debian - Maildir Configuration](https://wiki.debian.org/MaildirConfiguration)
 * [Debian Mail Server with Postfix and Dovecot](https://scaron.info/blog/debian-mail-postfix-dovecot.html)
 * [set up a simple mail server on Debian in 5 easy steps](https://cnedelcu.blogspot.com/2014/01/how-to-set-up-simple-mail-server-debian-linux.html)
+
+## TODO
+- [ ]flesh out table of contents!
