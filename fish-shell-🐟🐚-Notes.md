@@ -14,7 +14,7 @@ then to display a list of completions for a command, ie.<br />
 ```
 > the <kbd>tab</kbd> key must be pressed after inserting the <kbd>-</kbd> to display a list of completions.
 
-To reload the fish shell environment with closing the current shell session, ie. closing a tab / window in iTerm
+To reload the fish shell environment without closing the current shell session, ie. closing a tab / window in iTerm
 ```fish
 exec fish
 ```
