@@ -35,6 +35,14 @@ To unmount the previously mounted filesystem
 umount /Users/capin/mnt/ext4
 ```
 
+## Gotchas
+If a physical USB keyboard is not present install
+```
+apt-get install matchbox-keyboard
+```
+The matchbox-keyboard can be started from the GUI,
+> Menu >> Accessories >> Keyboard
+
 ## Useful Links
 * [GitHub - PiCast](https://github.com/lanceseidman/picast)
 ### Kodi
