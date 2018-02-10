@@ -3,6 +3,7 @@
 ## Working with ext filesystems on macOS
 ### To enable read / write support ext filesystems in macOS
 - [GitHub - great repo for building ext tools](https://github.com/alperakcan/fuse-ext2)
+
 To mount an ext filesystem with the newly built tools
 ```fish
 sudo mount -t fuse-ext2 /dev/disk2s2 ~/mnt/ext4
