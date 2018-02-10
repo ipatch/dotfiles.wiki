@@ -16,6 +16,10 @@ Then mount the filesystem
 mount -t fuse-ext2 /dev/disk2s2 ~/mnt/ext4
 ext4fuse /dev/disk2s2 ~/mnt/ext4
 ```
+To unmount the previously mounted filesystem
+```fish
+umount /Users/capin/mnt/ext4
+```
 
 ## Useful Links
 * [GitHub - PiCast](https://github.com/lanceseidman/picast)
