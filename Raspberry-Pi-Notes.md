@@ -1,12 +1,27 @@
 # Table of Contents
 
+## Working with ext filesystems on macOS
+```fish
+brew cask install osxfuse
+brew install ext4fuse
+brew install ext2fuse
+```
+To list the available ext filesystems on macOS
+```fish
+diskutil list
+```
+Make sure a mount point is created for the filesystem, ie. `~/mnt/ext4`
+Then mount the filesystem
+```fish
+mount -t fuse-ext2 /dev/disk2s2 ~/mnt/ext4
+ext4fuse /dev/disk2s2 ~/mnt/ext4
+```
+
 ## Useful Links
 * [GitHub - PiCast](https://github.com/lanceseidman/picast)
 ### Kodi
 * [kodi.wiki - Raspberry Pi](https://kodi.wiki/view/Raspberry_Pi)
-
-
-### Articles
+### Kodi - Articles
 * [kodi.wiki - Install Kodi on RasPi](https://kodi.wiki/view/HOW-TO:Install_Kodi_on_Raspberry_Pi)
 
 ## TODO
