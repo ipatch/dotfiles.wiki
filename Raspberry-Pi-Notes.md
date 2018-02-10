@@ -1,6 +1,19 @@
 # Table of Contents
 
 ## Working with ext filesystems on macOS
+### To enable read / write support ext filesystems in macOS
+- [GitHub - great repo for building ext tools](https://github.com/alperakcan/fuse-ext2)
+To mount an ext filesystem with the newly built tools
+```fish
+sudo mount -t fuse-ext2 /dev/disk2s2 ~/mnt/ext4
+```
+Now the filesystem should be available for reading and writing ✧*｡٩(ˊᗜˋ*)و✧*｡
+
+To umount the filesystem
+```fish
+sudo unmount ~/mnt/ext4
+``` 
+
 ```fish
 brew cask install osxfuse
 brew install ext4fuse
