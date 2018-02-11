@@ -272,6 +272,24 @@ To remove / purge old packages `.deb` files on a Debian system
 aptitude clean
 ```
 
+## Debian - apt-get
+To remove a specific version of an old package, ie. Postgres
+```fish
+apt-cache show postgresql
+```
+will list the install versions of postgres on the box
+
+To remove a specific version from the list
+```fish
+apt-get remove postgresql=9.6+181+deb9u1
+```
+
+To list all packages related to particular string, ie. [postgres]
+```fish
+dpkg --get-selections | grep postgres
+```
+
+
 ### PHP Related Info
 To restart the PHP service / process
 ```fish
