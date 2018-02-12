@@ -12,6 +12,13 @@ To `find` files from the current working directory
 find . -name '.DS_Store'
 ```
 
+### Working with SSH
+To set up password less login, ie. public key authentication
+```fish
+cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && echo "Key copied"'
+```
+> If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen` 
+
 ### Working with users and groups
 To list all users on a macOS 📦
 
