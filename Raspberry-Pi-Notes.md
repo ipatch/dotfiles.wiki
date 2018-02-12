@@ -45,6 +45,13 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 9BDB3D89CE49EC21
 sudo apt update && sudo apt install firefox
 ```
 
+## Unified Remote
+### Installation on Raspberry Pi
+To install go [here](https://www.unifiedremote.com/tutorials/how-to-install-unified-remote-server-deb-via-terminal)
+To start Unified Remote as a background service go here [👉](https://github.com/qbwaggle/vpnkillswitch/tree/master/urserver)
+
+
+
 ## Gotchas
 If a physical USB keyboard is not present install
 ```
