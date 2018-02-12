@@ -17,7 +17,41 @@ To set up password less login, ie. public key authentication
 ```fish
 cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && echo "Key copied"'
 ```
-> If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen` 
+> If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
+
+### Use `sshd` provided by homebrew
+1. copy `cp -iv /System/Library/LaunchDaemons/ssh.plist /Library/LaunchDaemons/homebrew.mxcl.sshd.plist`
+
+2. edit the file to your liking.
+
+3. Then stop the Apple provided `sshd` service
+```
+launchctl stop com.openssh.sshd
+```
+4. Unload the service from starting in the future
+```
+launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
+```
+5. The launch newly created `sshd` service provided by homebrew
+```
+launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
+```
+#### Gotchas
+> Couldn't get password login in working, so setup public key auth
+> Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
+
+#### Setting Up X11 Forwarding through SSH
+> ⚠️ Native macOS apps won't run on a raspi or other *nix distros because their not _X11_ apps their Cocoa apps.
+
+To allow for X11 forwarding through SSH, edit `sshd_config`
+```
+X11Forwarding yes
+```
+
+#### Connecting to a X11 Server with X11 forwarding enabled
+```fish
+ssh -Y [user]@[host]
+```
 
 ### Working with users and groups
 To list all users on a macOS 📦
