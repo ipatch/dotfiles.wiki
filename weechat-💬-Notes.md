@@ -157,6 +157,7 @@ To toggle the buffer list in weechat with a sane key binding
 #### Useful Links - Notifications
 * [GitHub - weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
 * [GitHub - weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
+* [Gist - setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
 
 ---
 
