@@ -6,11 +6,17 @@
 
 <a name="macOS"></a>
 ## macOS
-### searching for files via CLI
+### searching for files using `find`
 To `find` files from the current working directory
 ```fish
 find . -name '.DS_Store'
 ```
+### search for files using `locate`
+To `locate` a file with a particular extension
+```fish
+locate "*.csv"
+```
+> Make sure the locate database has been updated recently before running the `locate` command, ie. `/usr/libexec/locate.updatedb`
 
 ### Working with SSH
 To set up password less login, ie. public key authentication
