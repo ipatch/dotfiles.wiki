@@ -149,6 +149,7 @@ To toggle the buffer list in weechat with a sane key binding
 > The meta key is the <kbd>option</kbd> / <kbd>alt</kbd>
 
 ### Useful Links 🔗 <a name="useful-links"></a>
+* [Gist - Setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
 * [How to make multi line links clickable within weechat](https://weechat.org/blog/post/2014/02/16/Bare-display)<br />
 * [How to find channels on freenode](https://freenode.net/kb/answer/findingchannels)<br />
 * [Using Slack in your terminal with WeeChat](https://blog.bennycornelissen.nl/post/using-slack-in-your-terminal-with-weechat/)
