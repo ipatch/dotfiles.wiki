@@ -1,6 +1,24 @@
 # Table of Contents
 - [macOS](#macOS)
+  - [Working with SSH](#working-with-ssh)
+  - [Working with homebrew sshd](#use-sshd-provided-by-homebrew)
+  - [Gotchas](#gotchas)
+  - [Setting Up X11 Forwarding through SSH](#-setting-up-x11-forwarding-through-ssh)
+  - [Working with users and groups](#working-with-users-and-groups)
+  - [macOS Useful Links](#macos-useful-links)
+  - [Working with files in Finder](#working-with-files-in-finder)
+  - [Building macOS install boot media](#building-macOS-install-boot-media)
+
+
 - [Linux](#Linux)
+  - [Upgrading a Debian Jessie box to Debian Stretch](#upgrading-a-debian-jessie-box-to-debian-stretch)
+  - [cron](#cron)
+  - [Linux - Working with Users and Groups](#linux-working-with-users-and-groups)
+  - [Debian](#debian)
+  - [apt-get](#apt-get)
+  - [Working with `man` pages](#working-with-man-pages)
+  - [systemd](#systemd)
+
 - [Useful Links](#all-useful-links)
 - [TODO](#todo)
 
@@ -18,6 +36,14 @@ locate "*.csv"
 ```
 > Make sure the locate database has been updated recently before running the `locate` command, ie. `/usr/libexec/locate.updatedb`
 
+<a name="ncurses"></a>
+### ncures
+To print / show the current version of ncures installed on a system, ie. macOS
+```fish
+cat /usr/include/ncurses.h | grep -i "version"
+```
+
+<a name="working-with-ssh"></a>
 ### Working with SSH
 To set up password less login, ie. public key authentication
 ```fish
@@ -25,6 +51,7 @@ cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && ec
 ```
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
 
+<a name="use-sshd-provided-by-homebrew"></a>
 ### Use `sshd` provided by homebrew
 1. copy `cp -iv /System/Library/LaunchDaemons/ssh.plist /Library/LaunchDaemons/homebrew.mxcl.sshd.plist`
 
@@ -42,10 +69,12 @@ launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
 ```
 launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 ```
+<a name="gotchas"></a>
 #### Gotchas
 > Couldn't get password login in working, so setup public key auth
 > Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
 
+<a name="setting-up-x11-forwarding-through-ssh"></a>
 #### Setting Up X11 Forwarding through SSH
 > ⚠️ Native macOS apps won't run on a raspi or other *nix distros because their not _X11_ apps their Cocoa apps.
 
@@ -58,7 +87,7 @@ X11Forwarding yes
 ```fish
 ssh -Y [user]@[host]
 ```
-
+<a name="working-with-users-and-groups"></a>
 ### Working with users and groups
 To list all users on a macOS 📦
 
@@ -83,7 +112,7 @@ To add a user to the system
 ```fish
 sysadminctl -addUser [ipatch]
 ```
-
+<a name="macos-useful-links"></a>
 #### Useful Links
 * [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 * [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
@@ -98,6 +127,7 @@ xcode-select --install
 ```
 >**Install Command Line Developer Tools.app** can be located within _/System/Library/CoreServices_
 
+<a name="working-with-files-in-finder"></a>
 ### Working with files, ie. Finder
 To hide all icons on the desktop
 ```fish
@@ -163,9 +193,8 @@ To copy the contents of an ISO to a USB drive
 dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 ```
 ### Working with filesystems
-#### Useful Links
 
-
+<a name="building-macOS-install-boot-media"></a>
 ### Building macOS install / boot media
 * To create a bootable macOS Mavericks install media _USB_
 ```fish
@@ -187,6 +216,8 @@ EOF
 
 <a name="Linux"></a>
 ## Linux
+
+<a name="upgrading-a-debian-jessie-box-to-debian-stretch"></a>
 ### Upgrading a Debian Jessie box to Debian Stretch
 
 > Make sure all Jessie updates have been applied to the system first.
@@ -262,8 +293,7 @@ To purge / remove unneeded packages from the system
 apt-get remove purge
 ```
 
----
-
+<a href="cron"></a>
 ### cron
 * [crontab.guru - generate cron entries](https://crontab.guru/)
 
@@ -271,7 +301,9 @@ To mount a partition with an ext2 filesytem
 ```fish
 mount -t ext2 /dev/sda1 /opt
 ```
-### Working users and groups
+
+<a href="linux-working-with-users-and-groups"></a>
+### Working with users and groups
 To print user and groups values of a particular user
 ```fish
 id <user_name>
@@ -289,6 +321,7 @@ To list the locales on a system
 locale -a
 ```
 
+<a href="debian"></a>
 ### Debain
 To print the major & minor release version of a Debian system
 ```fish
@@ -319,6 +352,7 @@ To remove / purge old packages `.deb` files on a Debian system
 aptitude clean
 ```
 
+<a name="apt-get"></a>
 ## Debian - apt-get
 To remove a specific version of an old package, ie. Postgres
 ```fish
@@ -334,6 +368,22 @@ apt-get remove postgresql=9.6+181+deb9u1
 To list all packages related to particular string, ie. [postgres]
 ```fish
 dpkg --get-selections | grep postgres
+```
+
+### apt-get
+Adding a key signature to apt-get, see [🙈](https://github.com/yarnpkg/yarn/issues/4505)<br />
+<br />
+To remove artifacts from `apt-get` installed packages
+```fish
+rm -rf /var/lib/apt/lists/*
+```
+the rerun the below command.
+```fish
+apt-get update
+```
+To see what packages can be upgraded
+```fish
+apt-get upgrade --dry-run
 ```
 
 
@@ -397,22 +447,8 @@ To see if Google Analytics is installed within mediawiki
 ### SSH Notes
 To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
 
-### apt-get
-Adding a key signature to apt-get, see [🙈](https://github.com/yarnpkg/yarn/issues/4505)<br />
-<br />
-To remove artifacts from `apt-get` installed packages
-```fish
-rm -rf /var/lib/apt/lists/*
-```
-the rerun the below command.
-```fish
-apt-get update
-```
-To see what packages can be upgraded
-```fish
-apt-get upgrade --dry-run
-```
 
+<a name="systemd"></a>
 ## systemd
 To install libpam-systemd
 ```fish
@@ -429,6 +465,7 @@ To analyze system boot performance
 systemd-analyze
 ```
 
+<a name="working-with-man-pages">
 ## Working with man pages
 ### Useful Links
 * [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
@@ -436,15 +473,12 @@ systemd-analyze
 ### Working with ld
 To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
 
-<div id='useful-links' />
-
 <a name="all-useful-links"></a>
 ## Useful Links
 * [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
 * [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
 * [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
 
-<div id='todo' />
 
 <a name="todo"></a>
 ## TODO
