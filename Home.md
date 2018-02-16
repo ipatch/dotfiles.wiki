@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # News<br />
 26OCT14 The current build of KegCop appears to be working with the latest iOS 8.x.
 # How it works<br />
@@ -24,6 +25,8 @@ https://www.youtube.com/watch?v=1a6hxUb3zfU<br />
 * [Official Bluno site](https://www.dfrobot.com/product-1044.html#.Ur0Tj_Yu5US)
 * [Official Bluno wiki](https://www.dfrobot.com/wiki/index.php/Bluno_SKU:DFR0267#Get_start_with_the_BLUNO)
 =======
+=======
+>>>>>>> 913fbcfd074a91fdea914ad7d00377ffb8614e3b
 # Useful wikis
 For information pertaining to Ruby, rails, & friends 👫
 * [ruby_wiki](https://github.com/ipatch/ruby_bookmarks/wiki)
