@@ -1,0 +1,485 @@
+# Table of Contents
+- [macOS](#macOS)
+  - [Working with SSH](#working-with-ssh)
+  - [Working with homebrew sshd](#use-sshd-provided-by-homebrew)
+  - [Gotchas](#gotchas)
+  - [Setting Up X11 Forwarding through SSH](#-setting-up-x11-forwarding-through-ssh)
+  - [Working with users and groups](#working-with-users-and-groups)
+  - [macOS Useful Links](#macos-useful-links)
+  - [Working with files in Finder](#working-with-files-in-finder)
+  - [Building macOS install boot media](#building-macOS-install-boot-media)
+
+
+- [Linux](#Linux)
+  - [Upgrading a Debian Jessie box to Debian Stretch](#upgrading-a-debian-jessie-box-to-debian-stretch)
+  - [cron](#cron)
+  - [Linux - Working with Users and Groups](#linux-working-with-users-and-groups)
+  - [Debian](#debian)
+  - [apt-get](#apt-get)
+  - [Working with `man` pages](#working-with-man-pages)
+  - [systemd](#systemd)
+
+- [Useful Links](#all-useful-links)
+- [TODO](#todo)
+
+<a name="macOS"></a>
+## macOS
+### searching for files using `find`
+To `find` files from the current working directory
+```fish
+find . -name '.DS_Store'
+```
+### search for files using `locate`
+To `locate` a file with a particular extension
+```fish
+locate "*.csv"
+```
+> Make sure the locate database has been updated recently before running the `locate` command, ie. `/usr/libexec/locate.updatedb`
+
+<a name="ncurses"></a>
+### ncures
+To print / show the current version of ncures installed on a system, ie. macOS
+```fish
+cat /usr/include/ncurses.h | grep -i "version"
+```
+
+<a name="working-with-ssh"></a>
+### Working with SSH
+To set up password less login, ie. public key authentication
+```fish
+cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && echo "Key copied"'
+```
+> If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
+
+<a name="use-sshd-provided-by-homebrew"></a>
+### Use `sshd` provided by homebrew
+1. copy `cp -iv /System/Library/LaunchDaemons/ssh.plist /Library/LaunchDaemons/homebrew.mxcl.sshd.plist`
+
+2. edit the file to your liking.
+
+3. Then stop the Apple provided `sshd` service
+```
+launchctl stop com.openssh.sshd
+```
+4. Unload the service from starting in the future
+```
+launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
+```
+5. The launch newly created `sshd` service provided by homebrew
+```
+launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
+```
+<a name="gotchas"></a>
+#### Gotchas
+> Couldn't get password login in working, so setup public key auth
+> Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
+
+<a name="setting-up-x11-forwarding-through-ssh"></a>
+#### Setting Up X11 Forwarding through SSH
+> ⚠️ Native macOS apps won't run on a raspi or other *nix distros because their not _X11_ apps their Cocoa apps.
+
+To allow for X11 forwarding through SSH, edit `sshd_config`
+```
+X11Forwarding yes
+```
+
+#### Connecting to a X11 Server with X11 forwarding enabled
+```fish
+ssh -Y [user]@[host]
+```
+<a name="working-with-users-and-groups"></a>
+### Working with users and groups
+To list all users on a macOS 📦
+
+```fish
+dscl . list /users
+```
+
+To list all groups on a macOS 📦
+
+```fish
+dscl . list /groups
+```
+
+To add a user to a group, ie,
+
+```fish
+sudo dseditgroup -o edit -a ipatch -t user wheel
+```
+
+To add a user to the system
+
+```fish
+sysadminctl -addUser [ipatch]
+```
+<a name="macos-useful-links"></a>
+#### Useful Links
+* [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
+* [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
+
+### Image Processing
+#### Useful Links
+* [StackExchange - combine images](https://apple.stackexchange.com/a/52882/43460)
+
+To install Xcode Command Line Tools
+```fish
+xcode-select --install
+```
+>**Install Command Line Developer Tools.app** can be located within _/System/Library/CoreServices_
+
+<a name="working-with-files-in-finder"></a>
+### Working with files, ie. Finder
+To hide all icons on the desktop
+```fish
+defaults write com.apple.finder CreateDesktop -bool false
+killall Finder
+```
+To show all files & folders including hidden files and folders in macOS Finder
+```fish
+defualts wirte com.apple.finder AppleShowAllFiles TRUE
+killall Finder
+```
+> ⚠️ on MacOS >= Sierra `.DS_Store` files are still hidden from Finder when setting `AppleShowAllFiles` `TRUE`
+
+To show Finder command variables
+```fish
+defaults read com.apple.Finder
+```
+
+To show a specific setting for a Finder variable
+```fish
+defaults read com.apple.Finder AppleShowAllFiles
+```
+
+To show full path in Finder windows
+```fish
+defaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
+```
+### Working with files via CLI
+To delete all `.DS_Store` files in the current working directory & and all sub directories recurisvely
+```fish
+find . -name '.DS_Store' -delete
+```
+
+### macOS Automating CLI tasks
+The below directories run commands automatically
+```fish
+/etc/periodic/daily
+/etc/periodic/weekly
+/etc/periodic/monthly
+```
+To run the _periodic_ scripts in macOS
+```fish
+periodic daily weekly monthly
+```
+### macOS working with Audio
+To determine the value of `SystemAudioVolume`
+```fish
+nvram SystemAudioVolume
+```
+### Working with Disk Images
+To convert an ISO filesystem to a macOS image file
+```fish
+hdiutil convert /path/to/ISO -format UDRW -o /path/to/destination
+```
+To create an ISO to be burnt as a data DVD for PC and MAC
+```fish
+mkisofs -J -r -o myimage.iso data_dir
+```
+> `mkisofs` is not native on macOS 10.12.x
+
+To copy the contents of an ISO to a USB drive
+```fish
+dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
+```
+### Working with filesystems
+
+<a name="building-macOS-install-boot-media"></a>
+### Building macOS install / boot media
+* To create a bootable macOS Mavericks install media _USB_
+```fish
+sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
+```
+
+### Legacy communication \*nix and macOS
+To write a message to another user on the system
+```fish
+write <user>
+My friendly message 8)
+EOF
+```
+### Useful Links
+* [macOS - adding user / group via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
+* [objective-see.com](https://objective-see.com/index.html)
+* [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
+
+
+<a name="Linux"></a>
+## Linux
+
+<a name="upgrading-a-debian-jessie-box-to-debian-stretch"></a>
+### Upgrading a Debian Jessie box to Debian Stretch
+
+> Make sure all Jessie updates have been applied to the system first.
+To test to make sure no updates need to be applied
+
+```fish
+apt-get update upgrade --dry-run
+```
+
+Then run the two below commands to make sure there are no issues pending
+
+```fish
+dpkg --audit
+dpkg --get-selection | grep hold
+```
+
+Then edit `sources.list`
+
+```fish
+nvim /etc/apt/sources.list
+```
+
+Remove or comment out source entries related to jessie and add the below entries related for stretch
+<!-- NOTE: make sure to add a newline before and after fenced code blocks -->
+
+```
+deb http://mirrors.digitalocean.com/debian stretch main
+deb-src http://mirrors.digitalocean.com/debian stretch main
+
+deb http://security.debian.org/ stretch/updates main
+deb-src http://security.debian.org/ stretch/updates main
+
+deb http://mirrors.digitalocean.com/debian stretch-updates main
+deb-src http://mirrors.digitalocean.com/debian stretch-updates main
+```
+
+Then run the below commands again
+
+```fish
+apt-get update
+apt-get upgrade
+```
+
+Then run the below command
+
+```fish
+apt-get dist-upgrade
+```
+
+> Services such as postgres will need to be halted when performing a system upgrade because tools / libs ie, lib-c require them to be halted during the upgrade process.
+To stop the postgres service on Debian jessie
+
+```fish
+/etc/init.d/postgresql-[version] stop
+```
+
+To resume the upgrade process
+
+```fish
+apt-get -f dist-upgrade
+```
+
+After everything has been installed, and the system has been rebooted, the old kernels can be purged.
+
+```fish
+dpkg --list | grep linux-image
+aptitude purge ~ilinux-image-\[0-9\]\(\!`uname -r`\)
+```
+
+To purge / remove unneeded packages from the system
+
+```fish
+apt-get remove purge
+```
+
+<a href="cron"></a>
+### cron
+* [crontab.guru - generate cron entries](https://crontab.guru/)
+
+To mount a partition with an ext2 filesytem
+```fish
+mount -t ext2 /dev/sda1 /opt
+```
+
+<a href="linux-working-with-users-and-groups"></a>
+### Working with users and groups
+To print user and groups values of a particular user
+```fish
+id <user_name>
+```
+To add an existing Linux system user to a existing group
+```fish
+usermod -a -G <name_of_group> <name_of_user>
+```
+Example
+```fish
+usermod -a -G prettyladies diana
+```
+To list the locales on a system
+```fish
+locale -a
+```
+
+<a href="debian"></a>
+### Debain
+To print the major & minor release version of a Debian system
+```fish
+lsb_release -a
+```
+To upgrade a Debian system
+```fish
+apt-get update
+apt-get dist-upgrade
+```
+To test the various cron tasks on a Debian system
+```fish
+run-parts /etc/cron.daily
+run-parts /etc/cron.weekly
+run-parts /etc/cron.monthly
+```
+To change the hostname of the system
+```fish
+hostnamectl set-hostname mr-fancy-pants-hostname-here
+```
+To restart pam.d service
+```fish
+/usr/sbin/pam-auth-update
+```
+
+To remove / purge old packages `.deb` files on a Debian system
+```fish
+aptitude clean
+```
+
+<a name="apt-get"></a>
+## Debian - apt-get
+To remove a specific version of an old package, ie. Postgres
+```fish
+apt-cache show postgresql
+```
+will list the install versions of postgres on the box
+
+To remove a specific version from the list
+```fish
+apt-get remove postgresql=9.6+181+deb9u1
+```
+
+To list all packages related to particular string, ie. [postgres]
+```fish
+dpkg --get-selections | grep postgres
+```
+
+### apt-get
+Adding a key signature to apt-get, see [🙈](https://github.com/yarnpkg/yarn/issues/4505)<br />
+<br />
+To remove artifacts from `apt-get` installed packages
+```fish
+rm -rf /var/lib/apt/lists/*
+```
+the rerun the below command.
+```fish
+apt-get update
+```
+To see what packages can be upgraded
+```fish
+apt-get upgrade --dry-run
+```
+
+
+### PHP Related Info
+To restart the PHP service / process
+```fish
+/etc/init.d/php5-fpm restart
+```
+To find the the local user on the system associated with the PHP service / process
+> Create a php file with the following snippet
+```php
+<?php
+  phpinfo();
+?>
+```
+Then look for a heading of **Environment** in the rendered output from the snippet.
+
+### Nginx
+To restart nginx web server
+```fish
+service nginx restart
+```
+### MySQL
+To install MySQL on a Debian based distro
+```fish
+apt-get install mysql-server
+```
+To complete the MySQL installation
+```fish
+mysql_secure_installation
+```
+To access the MySQL shell as the root user
+```fish
+mysql -u root -p
+```
+To list local MySQL databases on the system
+```sql
+show databases;
+```
+To show local permissions a particular user has on a system 📦
+```sql
+show grants for 'database_user'@'localhost';
+```
+Sometimes the below command will need to be run after making permission changes
+```sql
+flush privileges;
+```
+### Useful links
+* [Official - MySQL - reset root password](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
+
+### MediaWiki
+> Make sure the proper user ie, the php user associated with the system has write permissions the `images` directory
+### Useful Links
+* [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
+* [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
+
+To see if Google Analytics is installed within mediawiki
+> Special:Version
+
+
+### SSH Notes
+To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
+
+
+<a name="systemd"></a>
+## systemd
+To install libpam-systemd
+```fish
+apt-get install libpam-systemd
+```
+> See, [🙈](https://unix.stackexchange.com/a/120086/33002) for more details
+
+To list all enabled services from systemctl
+```fish
+systemctl list-unit-files | grep enabled
+```
+To analyze system boot performance
+```fish
+systemd-analyze
+```
+
+<a name="working-with-man-pages">
+## Working with man pages
+### Useful Links
+* [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
+
+### Working with ld
+To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
+
+<a name="all-useful-links"></a>
+## Useful Links
+* [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
+* [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
+* [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
+
+
+<a name="todo"></a>
+## TODO
+- [x] ~~~Add Table of Contents to this document.~~~
