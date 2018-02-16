@@ -1,0 +1,84 @@
+## General Usage
+To create four new files using _**brace**_ expansion
+```fish
+touch {macOS,windows,linux,freebsd}
+```
+
+To display the know <kbd>tab</kbd> completions for a command within fish shell.
+```shell
+fish_update_completions
+```
+then to display a list of completions for a command, ie.<br />
+```shell
+<command> -
+```
+> the <kbd>tab</kbd> key must be pressed after inserting the <kbd>-</kbd> to display a list of completions.
+
+To reload the fish shell environment without closing the current shell session, ie. closing a tab / window in iTerm
+```fish
+exec fish
+```
+
+<details>
+<summary>Screenshot 📸 <a href="http://fishshell.com/assets/img/screenshots/man_completions.png">💳</a></summary>
+<img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/fish-tab-completions.png" alt="fish-shell-command-completions">
+</details>
+<br />
+
+---
+
+To display a list of PATHs on the system
+```shell
+pretty-path
+```
+To erase a path from the outputted list
+```
+set -e PATH[<the_number_of_the_path_entry_to_delete>]
+```
+Example
+```
+set -e PATH[3]
+```
+Credit [💳](https://github.com/fish-shell/fish-shell/issues/2639#issuecomment-301896209)
+
+---
+
+To print a list of aliases for the current fish session
+```fish
+alias
+```
+To remove an alias [💳](https://stackoverflow.com/a/22538401/708807)
+```fish
+functions -e <name_of_alias>
+```
+Example,
+```fish
+functions -e less
+```
+
+---
+
+To print the description for a custom function
+```fish
+functions --details -v <name_of_custom_function>
+```
+Example
+```fish
+╭─capin at rogue in /opt/Code/dotfiles (master ✔)
+╰─λ functions --details -v toggle_homebrew_python_path                                121 < 14:18:21
+/Users/capin/.config/fish/functions/toggle_homebrew_python_path.fish
+autoloaded
+1
+scope-shadowing
+toggle homebrew python 🐍
+```
+
+---
+
+## Useful Links 🔗
+* [Useful nuggets about fish shell from the Arch 🏹 wiki](https://wiki.archlinux.org/index.php/Fish)
+* [My personal journey to troubleshooting a busted `config.fish`](https://serverfault.com/questions/888936/)
+* [Great 👌 writeup for setting up fish shell on macOS](https://ellerbrock.github.io/fish-shell-setup-osx/)
+* [GitHub - fish-shell cookbook](https://github.com/JorgeBucaran/fish-shell-cookbook)
+* [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
+* [Great 👍 explanation of bracketed paste](https://cirw.in/blog/bracketed-paste)
