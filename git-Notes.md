@@ -66,6 +66,16 @@ To create a new branch and switch to it after creating it with one command _to r
 git checkout -b "mr-fancy-pants-branch"
 ```
 
+To delete a local git branch
+```fish
+git branch -d mr-fancy-pants
+```
+
+To delete a remote branch
+```fish
+git push origin --delete mr-fancy-pants
+```
+
 <a name="git-remote"></a>
 ## git remote
 To set the `origin` URL for a git repo
