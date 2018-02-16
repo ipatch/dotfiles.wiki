@@ -1,5 +1,3 @@
-# Yarn Notes
-
 ## Table of Contents
 
 To upgrade a yarn package
