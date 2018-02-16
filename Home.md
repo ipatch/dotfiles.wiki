@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # News<br />
 26OCT14 The current build of KegCop appears to be working with the latest iOS 8.x.
 # How it works<br />
@@ -35,5 +34,3 @@ For information pertaining to Elixir, phx, & friends 👫
 
 For information pertaining to Apple AirPort devices
 * [GitHub - theairportwiki](https://github.com/ipatch/theairportwiki/wiki)
-
->>>>>>> 871f9f41fa8d8abc19b1358093de9382e3f13a6b
