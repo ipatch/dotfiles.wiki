@@ -161,6 +161,41 @@ To delete all `.DS_Store` files in the current working directory & and all sub d
 find . -name '.DS_Store' -delete
 ```
 
+### tweaking macOS settings from the CLI
+To disable the macOS boot chime when starting the system
+```fish
+nvram SystemAudioVolume=" "
+```
+
+To always have the save dialog / panel expanded
+```fish
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
+defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
+```
+
+To automatically illuminate built-in MacBook keyboard in low light
+```fish
+defaults write com.apple.BezelServices kDim -bool true
+```
+To turn off keyboard illumination when computer is not used for 5 minutes
+```fish
+defaults write com.apple.BezelServices kDimTime -int 300
+```
+
+To disable shadow in screenshots
+```fish
+defaults write com.apple.screencapture disable-shadow -bool true
+
+#### Finder
+```
+To allow text selection in Quick Look
+```fish
+defaults write com.apple.finder QLEnableTextSelection -bool true
+```
+
+
+
+
 ### macOS Automating CLI tasks
 The below directories run commands automatically
 ```fish
