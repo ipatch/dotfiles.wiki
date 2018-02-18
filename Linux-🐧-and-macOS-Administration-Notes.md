@@ -186,7 +186,7 @@ To disable shadow in screenshots
 ```fish
 defaults write com.apple.screencapture disable-shadow -bool true
 
-#### Finder
+#### Finder 
 ```
 To allow text selection in Quick Look
 ```fish
