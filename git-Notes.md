@@ -4,6 +4,7 @@
 - [git Submodules](#git-submodules)
 - [git Clone](#git-clone)
 - [git branch](#git-branch)
+- [git tags](#git-tags)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
 - [git GPG](#git-setu)
@@ -74,6 +75,21 @@ git branch -d mr-fancy-pants
 To delete a remote branch
 ```fish
 git push origin --delete mr-fancy-pants
+```
+
+<a name="git-tags"></a>
+## git tags
+To create a git tag for a particular commit
+```fish
+git tag v0.1.0
+```
+To print / show all the tags for a git repo
+```fish
+git tags
+```
+To push git tags to a remote repo
+```
+git push origin master --tags
 ```
 
 <a name="git-remote"></a>
