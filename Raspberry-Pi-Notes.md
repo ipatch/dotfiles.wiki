@@ -50,7 +50,24 @@ sudo apt update && sudo apt install firefox
 - To install go [here](https://www.unifiedremote.com/tutorials/how-to-install-unified-remote-server-deb-via-terminal)
 - To start Unified Remote as a background service go here [👉](https://github.com/qbwaggle/vpnkillswitch/tree/master/urserver)
 
+## Troubleshooting
+### apt-get
+If `apt-get update` errors out
+```fish
+rm /var/lib/apt/lists/* -vf
+apt-get update
+```
 
+### X11 Forwarding
+To troubleshoot a `Gtk-WARNING **: cannot open display: localhost:10.0`
+```fish
+export DISPLAY='IP:0.0'
+```
+> may not fix the above issue, but [see](https://superuser.com/a/392263/148584)
+
+
+## VNC Server Setup
+To setup a VNC server [see](https://stackoverflow.com/a/32361133/708807)
 
 ## Gotchas
 If a physical USB keyboard is not present install
