@@ -3,6 +3,30 @@
 2. [Weechat installation Notes using linuxbrew](#weechat-installation-notes)
 3. [Useful Links 🔗](#useful-links)
 4. [TODO](#todo)
+5. [Toggle time stamps in chat window](#timestamp-toggle)
+
+## Toggle timestamps
+To toggle timestamps see 👉 [click me](https://github.com/weechat/weechat/wiki/Triggers#toggle-time-display-on-buffer-like-toggle_timepy)
+
+**TL;DR;DC**
+
+On Weechat >= 1.8
+
+```irc
+/trigger add cmd_toggle_time command toggle_time
+/trigger set cmd_toggle_time regex ""
+/trigger set cmd_toggle_time command /mute /set weechat.look.buffer_time_format "${if:${weechat.look.buffer_time_format}==?${tg_argv1}:}"
+```
+
+To hide the timestamps with the newly created trigger
+```irc
+/toggle_time
+```
+ 
+ To show the timestaps
+ ```irc
+/toggle_time %H:%M:%S
+ ```
 
 ## Scripts
 To get a list of the current loaded scripts within a weechat session
@@ -163,5 +187,6 @@ To toggle the buffer list in weechat with a sane key binding
 ---
 
 ### TODO <a name="todo"></a>
+- [ ] figure out a way to toggle timestamps using the meta key + t then + s
 - [ ] Review the following [link 🔗](https://zanshin.net/2015/01/10/a-guide-for-setting-up-weechat-and-bitlbee/) for setting up Bitlebee within weechat
 - [ ] Review the following [link 🔗](https://blog.bennycornelissen.nl/post/using-slack-in-your-terminal-with-weechat/) for setting up Slack chat within weechat
