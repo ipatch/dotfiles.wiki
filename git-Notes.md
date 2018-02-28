@@ -12,6 +12,12 @@
 - [Useful Links](#useful-links)
 - [TODO](#todo)
 
+To remove files from local & remote git repositories
+```fish
+git rm --cached /path/to/mr-fancy-pants
+```
+> Make sure to add /path/to/mr-fancy-pants to `.gitignore` after removing the cached files.
+
 
 <a name="github-notes"></a>
 ## GitHub Notes
