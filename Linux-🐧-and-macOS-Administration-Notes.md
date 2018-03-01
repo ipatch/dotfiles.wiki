@@ -8,7 +8,8 @@
   - [macOS Useful Links](#macos-useful-links)
   - [Working with files in Finder](#working-with-files-in-finder)
   - [Building macOS install boot media](#building-macOS-install-boot-media)
-
+  - [Disk Management](#disk-management)
+  - [Backing Up With `rsync`](#backing-up-with-rsync)
 
 - [Linux](#Linux)
   - [Upgrading a Debian Jessie box to Debian Stretch](#upgrading-a-debian-jessie-box-to-debian-stretch)
@@ -235,6 +236,54 @@ dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 ```fish
 sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
 ```
+
+### Disk Management
+
+<a name="disk-management"></a>
+To list the supported filesystems a disk can formatted with
+```fish
+diskutil listFilesystems
+```
+
+To list the available disks attached to the system
+```fish
+diskutil list
+```
+
+To erase a disk and format with a paritcular filesystem
+```fish
+diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
+```
+
+> diskutil eraseDisk [fileSystem] [label / name] [/path/to/disk]
+
+> 🚨 The above mentioned command will create a `ext2` formatted filesystem.  If you'd prefer to use an `ext4` filesystem.
+
+```fish
+/opt/gnu/sbin/mkfs.ext4 /dev/disk2s2
+```
+
+<a name="backing-up-with-rsync"></a>
+
+### Backing up with `rsync`
+
+To show the status of an `rsync` backup
+```fish
+--info=progress2
+```
+
+To scan completely before copying, ie. know how long the entire procedure will take.  Also known as **-no-inc-recursive** or **disable incremental recursion**
+
+```fish
+--no-i-r
+```
+
+#### Useful Links
+[wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
+
+
+
+
 
 ### Legacy communication \*nix and macOS
 To write a message to another user on the system

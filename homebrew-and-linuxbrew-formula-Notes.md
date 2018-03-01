@@ -1,5 +1,12 @@
 # TOC
 
+To show build time options for a homebrew formula
+```fish
+brew info [mr_fancy_pants_formula]
+```
+
+> brew info weechat
+
 ## working homebrew casks
 To install a brew formula from a cask, ie. `kodi`
 
