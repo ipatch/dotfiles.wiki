@@ -1,5 +1,34 @@
 # TOC
 
+## Working with Pythons - 2.x 3.x
+Homebrew can install concurrent Pythons on the local system.
+
+Homebrew seperates the pythons by creating seperate binaries, ie.
+python 2.x is located at
+```fish
+/usr/local/opt/python/libexec/bin/python
+```
+and python 3.x is located at
+```fish
+/usr/local/bin/python3
+```
+
+Both pythons use a seperate `pip` package to manage python dependencies, ie. python 2.x uses
+```fish
+/usr/local/opt/python/libexec/bin/pip
+```
+
+and python 3.x uses
+```fish
+/usr/local/bin/pip3
+```
+
+
+
+
+### Useful Links
+[Homebrew documentation - Python](https://docs.brew.sh/Homebrew-and-Python.html)
+
 To show build time options for a homebrew formula
 ```fish
 brew info [mr_fancy_pants_formula]
