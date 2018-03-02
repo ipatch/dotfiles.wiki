@@ -10,6 +10,7 @@
   - [Building macOS install boot media](#building-macOS-install-boot-media)
   - [Disk Management](#disk-management)
   - [Backing Up With `rsync`](#backing-up-with-rsync)
+  - [Working with files - CLI](#working-with-files-cli)
 
 - [Linux](#Linux)
   - [Upgrading a Debian Jessie box to Debian Stretch](#upgrading-a-debian-jessie-box-to-debian-stretch)
@@ -281,7 +282,23 @@ To scan completely before copying, ie. know how long the entire procedure will t
 #### Useful Links
 [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
 
+<a name="working-with-files-cli"></a>
 
+### Working with Files - CLI
+
+To delete all files within a particular folder / directory and preserve the folder / directory itself.
+
+```fish
+find . -path ['*/mr_fancy_pants_dir/*'] -delete
+```
+
+A pratical example
+> find . -path '*/node_modules/*' -delete
+
+will delete all files and directories within the `node_modules` directory.
+
+#### Useful Links
+[superuser.com - question](https://superuser.com/questions/1299649)
 
 
 
