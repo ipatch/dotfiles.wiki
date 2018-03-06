@@ -332,6 +332,12 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 - -X = update the destination with extended attributes to be the same as the source.
 
+#### Useful `rsync` commands
+
+```fish
+rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
+```
+
 #### Useful Links
 [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
 
