@@ -310,6 +310,8 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 > the `-a` flag implies `--recursive` and also implies `--links`.
 
+- -A = update the destination ACLs with the source ACLs.
+
 - --exclude = exclude the directories contained within the curly braces.
 
 - --info=progress2 = uses the new verbose output 👌, and the `-v` flag is not required if this flag is used.
