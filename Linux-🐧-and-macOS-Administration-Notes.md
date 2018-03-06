@@ -130,12 +130,16 @@ xcode-select --install
 >**Install Command Line Developer Tools.app** can be located within _/System/Library/CoreServices_
 
 <a name="working-with-files-in-finder"></a>
+
 ### Working with files, ie. Finder
+
 To hide all icons on the desktop
+
 ```fish
 defaults write com.apple.finder CreateDesktop -bool false
 killall Finder
 ```
+
 To show all files & folders including hidden files and folders in macOS Finder
 ```fish
 defualts wirte com.apple.finder AppleShowAllFiles TRUE
@@ -147,6 +151,14 @@ To show Finder command variables
 ```fish
 defaults read com.apple.Finder
 ```
+
+To prevent writing `.DS_Store` files to network shares
+
+```fish
+defaults write com.apple.desktopservices DSDontWriteNetworkStores TRUE
+```
+
+
 
 To show a specific setting for a Finder variable
 ```fish
