@@ -303,16 +303,32 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 ### Backing up with `rsync`
 
-To show the status of an `rsync` backup
-```fish
---info=progress2
-```
+> One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
 
-To scan completely before copying, ie. know how long the entire procedure will take.  Also known as **-no-inc-recursive** or **disable incremental recursion**
+#### Useful `rsync` flags
+- -a = files should be archived, meaning most characteristics are preserved
 
-```fish
---no-i-r
-```
+> the `-a` flag implies `--recursive` and also implies `--links`.
+
+- --exclude = exclude the directories contained within the curly braces.
+
+- --info=progress2 = uses the new verbose output 👌, and the `-v` flag is not required if this flag is used.
+
+- -h, --human-readable = print output in friendly human-readable format.
+
+- --links = symlinks are recreated on the destination.
+
+- --no-i-r = scan completely before copying, ie. know how long the entire procedure will take.  Also known as **-no-inc-recursive** or **disable incremental recursion**
+
+- -P, --partial --progress = keeps partially transferred files & show progress bar
+
+- -r, --recursive = to recurse into directories
+
+- -S, --sparse = handle sparse files efficiently, ie. this is useful when backing up files such as Docker images.
+
+- --status = record a verbose set of statistics of the file transfer.
+
+- -X = update the destination with extended attributes to be the same as the source.
 
 #### Useful Links
 [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
