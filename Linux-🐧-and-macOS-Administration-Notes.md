@@ -211,6 +211,7 @@ defaults write com.apple.finder QLEnableTextSelection -bool true
 
 
 ### macOS Automating CLI tasks
+
 The below directories run commands automatically
 ```fish
 /etc/periodic/daily
@@ -221,6 +222,30 @@ To run the _periodic_ scripts in macOS
 ```fish
 periodic daily weekly monthly
 ```
+
+#### macOS Automating tasks on macOS >= Sierra
+> macOS does not support automating tasking using `cron` anymore.  The preferred way is to use `launchd` to load a `.plist` file.
+
+1. Create a `com.chrisrjones.mr-fancy-task.plist` file within,
+
+```fish
+$HOME/Library/LaunchAgents/
+```
+
+2. Generate a `.plist` file via [this](http://launched.zerowidth.com)
+
+3. Load the `.plist` file via
+
+```fish
+launchctl load -w ~/Library/LaunchAgents/com.chrisrjones.mr-fancy-task.plist
+```
+
+
+
+##### Useful Links
+- [Web Interface for generating `.plist` launchd tasks](http://launched.zerowidth.com/)
+
+
 ### macOS working with Audio
 To determine the value of `SystemAudioVolume`
 ```fish
