@@ -240,8 +240,6 @@ $HOME/Library/LaunchAgents/
 launchctl load -w ~/Library/LaunchAgents/com.chrisrjones.mr-fancy-task.plist
 ```
 
-
-
 ##### Useful Links
 - [Web Interface for generating `.plist` launchd tasks](http://launched.zerowidth.com/)
 
