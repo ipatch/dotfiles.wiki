@@ -141,10 +141,12 @@ killall Finder
 ```
 
 To show all files & folders including hidden files and folders in macOS Finder
+
 ```fish
 defualts wirte com.apple.finder AppleShowAllFiles TRUE
 killall Finder
 ```
+
 > ⚠️ on MacOS >= Sierra `.DS_Store` files are still hidden from Finder when setting `AppleShowAllFiles` `TRUE`
 
 To show Finder command variables
@@ -157,8 +159,6 @@ To prevent writing `.DS_Store` files to network shares
 ```fish
 defaults write com.apple.desktopservices DSDontWriteNetworkStores TRUE
 ```
-
-
 
 To show a specific setting for a Finder variable
 ```fish
@@ -332,6 +332,8 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 - -X = update the destination with extended attributes to be the same as the source.
 
+- -x = prohibits `rsync` from going beyond the local filesystem.
+
 #### Useful `rsync` commands
 
 ```fish
@@ -339,7 +341,9 @@ rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modu
 ```
 
 #### Useful Links
-[wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
+- [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
+- [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
+
 
 <a name="working-with-files-cli"></a>
 

@@ -1,3 +1,11 @@
+# Table of Contents
+- [General Usage](#general-usage)
+- [BASH Notes](#bash-notes)
+- [Useful Links](#useful-links)
+
+
+<a href="general-usage"></a>
+
 ## General Usage
 To create four new files using _**brace**_ expansion
 ```fish
@@ -72,8 +80,19 @@ autoloaded
 scope-shadowing
 toggle homebrew python 🐍
 ```
+<a href="bash-notes"></a>
 
----
+## BASH Notes
+
+Executing a programs through BASH as a fish shell function, use
+
+```fish
+bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
+```
+
+[see](https://stackoverflow.com/questions/27847300)
+
+<a href="useful-links"></a>
 
 ## Useful Links 🔗
 * [Useful nuggets about fish shell from the Arch 🏹 wiki](https://wiki.archlinux.org/index.php/Fish)
@@ -82,3 +101,6 @@ toggle homebrew python 🐍
 * [GitHub - fish-shell cookbook](https://github.com/JorgeBucaran/fish-shell-cookbook)
 * [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
 * [Great 👍 explanation of bracketed paste](https://cirw.in/blog/bracketed-paste)
+
+## TODO
+
