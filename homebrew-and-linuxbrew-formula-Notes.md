@@ -1,4 +1,11 @@
 # TOC
+- [Working with Python _2.x / 3.x_](#working-with-python-2-3)
+  - [Python Useful Links](#python-useful-links)
+- [Build time options / parameters](#build-time-options)
+- [Useful Links](#useful-links)
+- [TODOs](#todos)
+
+<a href="working-with-python-2-3"></a>
 
 ## Working with Pythons - 2.x 3.x
 Homebrew can install concurrent Pythons on the local system.
@@ -24,19 +31,26 @@ and python 3.x uses
 ```
 
 
+<a href="python-useful-links"></a>
 
-
-### Useful Links
+### Python Useful Links
 [Homebrew documentation - Python](https://docs.brew.sh/Homebrew-and-Python.html)
 
+<a href="build-time-options"></a>
+
+## Build time options / parameters
+
 To show build time options for a homebrew formula
+
 ```fish
 brew info [mr_fancy_pants_formula]
 ```
 
 > brew info weechat
 
-## working homebrew casks
+<a href="working-with-homebrew-casks"></a>
+
+## Working with homebrew casks
 To install a brew formula from a cask, ie. `kodi`
 
 ```fish
@@ -94,13 +108,18 @@ To get the SHA 256 hash of a file
 ```fish
 shasum -a 256 <name_of_file> | awk '{printf $1}' | pbcopy
 ```
----
-### Useful Links 🔗
+
+<a href="useful-links"></a>
+
+## Useful Links 🔗
 * [Official - search for formula](http://formulae.brew.sh/)
 * [How to Create and Maintain a Tap](https://github.com/Homebrew/brew/blob/master/docs/How-to-Create-and-Maintain-a-Tap.md)<br />
 * [Formula Cookbook for developers](https://github.com/Homebrew/brew/blob/master/docs/Formula-Cookbook.md)<br />
 * [Python for Formula Authors](https://github.com/Homebrew/brew/blob/master/docs/Python-for-Formula-Authors.md)<br />
 * [A deep dive 🏊 into homebrew dependencies](http://blog.jpalardy.com/posts/untangling-your-homebrew-dependencies/)
 
-## TODO
-- [ ] add entries to table of contents for this .md file
+<a href="todos"></a>
+
+## TODOs
+- [x] add entries to table of contents for this .md file
+- [ ] figure out which binaries belong to which packages, ie. which package installed `locate`

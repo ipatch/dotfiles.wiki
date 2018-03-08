@@ -1,28 +1,39 @@
 # Table of Contents
 - [General Usage](#general-usage)
+- [Working with Functions](#working-with-functions)
 - [BASH Notes](#bash-notes)
 - [Useful Links](#useful-links)
+- [TODOs](#todos)
 
 
 <a href="general-usage"></a>
 
 ## General Usage
+
 To create four new files using _**brace**_ expansion
+
+
 ```fish
 touch {macOS,windows,linux,freebsd}
 ```
 
 To display the know <kbd>tab</kbd> completions for a command within fish shell.
+
 ```shell
 fish_update_completions
 ```
+
 then to display a list of completions for a command, ie.<br />
+
 ```shell
 <command> -
 ```
 > the <kbd>tab</kbd> key must be pressed after inserting the <kbd>-</kbd> to display a list of completions.
 
-To reload the fish shell environment without closing the current shell session, ie. closing a tab / window in iTerm
+To reload the fish shell environment without closing the current shell session, ie. closing a tab / window in iTerm.
+
+> The below command is useful when editing files such as `config.fish` and want to see the changes applied in the current session.
+
 ```fish
 exec fish
 ```
@@ -36,13 +47,17 @@ exec fish
 ---
 
 To display a list of PATHs on the system
+
 ```shell
 pretty-path
 ```
+
 To erase a path from the outputted list
+
 ```
 set -e PATH[<the_number_of_the_path_entry_to_delete>]
 ```
+
 Example
 ```
 set -e PATH[3]
@@ -66,7 +81,12 @@ functions -e less
 
 ---
 
+<a href="working-with-functions"></a>
+
+## Working with Functions
+
 To print the description for a custom function
+
 ```fish
 functions --details -v <name_of_custom_function>
 ```
@@ -102,5 +122,9 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 * [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
 * [Great 👍 explanation of bracketed paste](https://cirw.in/blog/bracketed-paste)
 
-## TODO
+
+<a href="todos"></a>
+
+## TODOs
+
 
