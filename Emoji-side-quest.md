@@ -30,8 +30,9 @@ Outputs
 
 <a href="useful-links"></a>
 
-## Useful Links
+## Useful Links _in no particular order_
 
+- [getemoji.com](https://getemoji.com/)
 - [unix.stackexchange.com - print ASCII char by point codes](https://unix.stackexchange.com/questions/311904)
 - [smashingmagazine.com - everything about emojis](https://www.smashingmagazine.com/2016/11/character-sets-encoding-emoji/)
 - [wikipedia.org - code point](https://en.wikipedia.org/wiki/Code_point)
