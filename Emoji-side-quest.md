@@ -3,7 +3,7 @@
 - [TODOs](#todos)
 
 ## Going on an emoji side quest
-**TL;DR**
+**TL;DR**<br />
 Install `uni2ascii` using your favorite package manager
 
 To get the unicode for an emoji, ie. 💩
