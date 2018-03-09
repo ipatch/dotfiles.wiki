@@ -4,6 +4,7 @@
 - [git Submodules](#git-submodules)
 - [git Clone](#git-clone)
 - [git branch](#git-branch)
+- [git stash](#gitstash)
 - [git tags](#git-tags)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
@@ -83,7 +84,24 @@ To delete a remote branch
 git push origin --delete mr-fancy-pants
 ```
 
+<a name="git-stash"></a>
+
+## git stash
+
+To blow up local changes and overwrite with the remote counterparts
+
+```fish
+git stash --include-untracked
+git pull
+```
+
+```fish
+git stash clear
+git stash list
+```
+
 <a name="git-tags"></a>
+
 ## git tags
 To create a git tag for a particular commit
 ```fish
