@@ -1,6 +1,7 @@
 # Table of Contents
 - [General Usage](#general-usage)
 - [Working with Functions](#working-with-functions)
+- [fzf](#fzf)
 - [BASH Notes](#bash-notes)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
@@ -100,6 +101,23 @@ autoloaded
 scope-shadowing
 toggle homebrew python 🐍
 ```
+
+<a href="fzf"></a>
+
+## [fzf](https://github.com/junegunn/fzf)
+- **fzf** - is command line fuzzy finder that be used from the CLI or from within a text editor such as `vim` to quickly find files, a la spotlight search.
+
+> _fzf_ is written in **go** and is asynchronous out of the box.
+
+To search through the command history
+<kbd>control</kbd> + <kbd>r</kbd>
+
+To search from files from within the current directory
+<kbd>control</kbd> + <kbd>t</kbd>
+ 
+
+
+
 <a href="bash-notes"></a>
 
 ## BASH Notes
