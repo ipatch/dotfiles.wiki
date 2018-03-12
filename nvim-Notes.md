@@ -93,6 +93,7 @@ To repeat the previous command<br />
 
 ### Plugins _Definitions_
 - **vim-projectionist** - a handy plugin for opening a source file's counterpart.
+- **vim-multiple-cursors** - the name kind of says it all.
 
 
 ### Plugins _Useful Links_

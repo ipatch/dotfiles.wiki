@@ -1,3 +1,11 @@
+# Contents
+- [General tmux Notes](#general-tmux-nots)
+- [General tmux Usage](#general-tmux-usage)
+- [Useful Links](#useful-links)
+- [TODOs](#todos)
+
+<a href="general-tmux-notes"></a>
+
 ## General tmux Notes
 
 > tmux is short for terminal multiplexer
@@ -6,11 +14,23 @@
 
 * tmux can be used for a 👩‍💻 paired programming 👨🏽‍💻 session, ie two people can login to the same tmux session and edit the same files.
 
+<a href="general-tmux-usage"></a>
+
 ## General tmux Usage
 To start a new tmux session with a particular name
 ```fish
-tmux new-session -s <session_name>
+tmux new-session -s [session_name]
 ```
+or
+```fish
+tmux new -s [session-name]
+```
+
+To create a new tmux session in a _detached_
+```fish
+tmux new -s [session-name] -d
+```
+
 To list all the tmux commands
 ```fish
 tmux list-commands
@@ -24,17 +44,46 @@ To list available tmux sessions
 ```fish
 tmux list-sessions
 ```
+or
+```fish
+tmux ls
+```
+
+To attach to a tmux session using its name
+
+```fish
+tmux attach -t [session-name]
+```
+
+To kill a tmux session using its name
+
+```fish
+tmux kill-session -t [session-name]
+```
+
+To cycle through various pane layouts in tmux
+
+> _prefix_ refers to pressing **control** + _whatever key you have assigned_ ie. in my situation it would be <kbd>s</kbd>
+
+<kbd>prefix</kbd> then <kbd>spacebar</kbd>
+
+
 To detach from a tmux session<br />
 <kbd>control</kbd>+<kbd>prefix</kbd> then <kbd>d</kbd>
+
+To get a list of all keybindings and associated commands that trigger these bindings
+<kbd>prefix</kbd> then <kbd>?</kbd>
 
 
 To get scroll back history when using tmux with iTerm2, see [💳](https://stackoverflow.com/a/37879399/708807)
 
----
+<a href="useful-links"></a>
 
-### Useful Links 🔗
+## Useful Links 🔗
 [How to fix mouse breakage in tmux](https://gist.github.com/subfuzion/814b3360e9f0b2d89c08)
 
-### TODO
+<a href="todos"></a>
+
+## TODOs
 
 - [ ] Read the following [article](https://medium.freecodecamp.org/tmux-in-practice-integration-with-system-clipboard-bcd72c62ff7b) about using shared clipboard to solve issues with cross system copy / paste.
