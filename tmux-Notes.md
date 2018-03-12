@@ -74,6 +74,8 @@ To detach from a tmux session<br />
 To get a list of all keybindings and associated commands that trigger these bindings
 <kbd>prefix</kbd> then <kbd>?</kbd>
 
+> When using the `-r` flag in conjunction with the `bind` keyword in the `.tmux.conf` file it allows one to repeat a command without having to repeatedly input the <kbd>prefix</kbd>
+
 
 To get scroll back history when using tmux with iTerm2, see [💳](https://stackoverflow.com/a/37879399/708807)
 

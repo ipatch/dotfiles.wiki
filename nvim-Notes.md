@@ -20,6 +20,11 @@ To reload the current buffer
 :edit
 ```
 
+To reload the `$VIMRC` after a change has been made
+```vim
+:source $VIMRC
+```
+
 <a href="code-folding"></a>
 
 ## Code Folding
@@ -94,10 +99,12 @@ To repeat the previous command<br />
 ### Plugins _Definitions_
 - **vim-projectionist** - a handy plugin for opening a source file's counterpart.
 - **vim-multiple-cursors** - the name kind of says it all.
+- **limelight.vim** - grey out code blocks that don't have focus
 
 
 ### Plugins _Useful Links_
 - [vim-projectionist](https://github.com/tpope/vim-projectionist)
+- [limelight.vim](https://github.com/junegunn/limelight.vim)
 
 <a href="useful-links"></a>
 

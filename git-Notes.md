@@ -68,10 +68,17 @@ To clone a repository with a specified history use the `--depth` flag, ie. 50 sp
 git clone --depth 50 git@github.com:ipatch/dotfiles.git
 ```
 <a name="git-branch"></a>
+
 ## git branch
 To create a new branch and switch to it after creating it with one command _to rule them all_
 ```fish
 git checkout -b "mr-fancy-pants-branch"
+```
+
+To get a list of _remote_ branches for the current _git_ repo / project
+
+```fish
+git branch -r
 ```
 
 To delete a local git branch
