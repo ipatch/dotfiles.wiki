@@ -1,4 +1,5 @@
 # Contents
+- [General](#general)
 - [Code Folding](#code-folding)
   - [Useful Links _Code Folding_](#useful-links)
 - [Working with tabs](#working-with-tabs)
@@ -9,6 +10,15 @@
   
 - [Useful Links]()
 - [TODOs](#todos)
+
+<a href="general"></a>
+
+## General
+
+To reload the current buffer
+```vim
+:edit
+```
 
 <a href="code-folding"></a>
 
@@ -22,6 +32,7 @@ To collopase all _code folds_
 <a href="useful-links-code-folding"></a>
 
 ### Useful Links _Code Folding_
+- [vimcasts.org - setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
 - [YouTube - wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
 - [stackexchange.com - code folding](https://unix.stackexchange.com/a/336537/33002)
 
