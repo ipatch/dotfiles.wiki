@@ -6,6 +6,10 @@
 * Native screen resolution - 2880 x 1800
 
 ## macOS
+
+To determine wether macOS is using the _discrete GPU_ or the _integrated GPU_
+- [apple.com - determine what apps are using _discrete_ vs _integrated_](https://support.apple.com/en-us/HT202053)
+
 ### Useful Links 🔗
   * [Driver Porting Basics for macOS](https://developer.apple.com/library/content/documentation/Porting/Conceptual/PortingDrivers/unix-model/unix-model.html)
   * [GitHub - AppleHardwareTest](https://github.com/upekkha/AppleHardwareTest)

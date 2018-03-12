@@ -1,3 +1,31 @@
+# Contents
+- [Code Folding](#code-folding)
+  - [Useful Links _Code Folding_](#useful-links)
+- [Working with tabs](#working-with-tabs)
+
+- [Plugins](#plugins)
+  - [Airline](#airline)
+    - [Useful Links _airline_](#useful-links-airline)
+  
+- [Useful Links]()
+- [TODOs](#todos)
+
+<a href="code-folding"></a>
+
+## Code Folding
+To expand all _code folds_
+<kbd>z</kbd>+<kbd>shift</kbd> then <kbd>o</kbd>
+
+To collopase all _code folds_
+<kbd>z</kbd>+<kbd>shift</kbd> then <kbd>m</kbd>
+
+<a href="useful-links-code-folding"></a>
+
+### Useful Links _Code Folding_
+- [YouTube - wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
+- [stackexchange.com - code folding](https://unix.stackexchange.com/a/336537/33002)
+
+
 To write to / save a file opened in nvim without having proper permissions
 ```vim
 :w !sudo tee %
@@ -14,7 +42,13 @@ To paste code from the clipboard with indentation
 ```vim
 :set paste
 ```
+
+<a href="working-with-tabs"></a>
+
 ## Working with tabs
+
+> Each vim tab contains it's own unique splits.
+
 To create a new tab within a session 
 ```vim
 :tabnew
@@ -26,18 +60,40 @@ To go backwards a tab<br />
 
 
 To launch the help system within nvim
-```
+```vim
 :help
 ```
 
 To repeat the previous command<br />
 <kbd>.</kbd>
 
+<a href="plugins"></a>
+
 ## Plugins
+
+<a href="airline"></a>
+
 ### Airline
-#### Useful Links
-* [StackExchange - fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
+
+<a href="useful-links-airline"></a>
+
+#### Useful Links _airline_
+- [StackExchange - fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
+
+### Plugins _Definitions_
+- **vim-projectionist** - a handy plugin for opening a source file's counterpart.
+
+
+### Plugins _Useful Links_
+- [vim-projectionist](https://github.com/tpope/vim-projectionist)
+
+<a href="useful-links"></a>
 
 ## Useful Links
-* [nice 👍 little write up about your 👩‍⚕️ brain on vim](http://kevinw.github.io/2010/12/15/this-is-your-brain-on-vim/)
-* [Viemo - Vim Videos](http://derekwyatt.org/vim/tutorials/)
+- [nice 👍 little write up about your 👩‍⚕️ brain on vim](http://kevinw.github.io/2010/12/15/this-is-your-brain-on-vim/)
+- [Viemo - Vim Videos](http://derekwyatt.org/vim/tutorials/)
+
+<a href="todos"></a>
+
+## TODOs
+- [ ] do some research on `vim-projectionist`
