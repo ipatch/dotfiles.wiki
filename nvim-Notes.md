@@ -25,6 +25,18 @@ To reload the `$VIMRC` after a change has been made
 :source $VIMRC
 ```
 
+To reload the `.vimrc` if it is loaded in the current buffer in nvim
+```vim
+:source %
+```
+
+
+To check and see if python 3 support is working with Neovim
+```vim
+:echo has('python3')
+```
+
+
 <a href="code-folding"></a>
 
 ## Code Folding
