@@ -3,6 +3,7 @@
 - [Code Folding](#code-folding)
   - [Useful Links _Code Folding_](#useful-links)
 - [Working with tabs](#working-with-tabs)
+- [Profiling]()
 
 - [Plugins](#plugins)
   - [Airline](#airline)
@@ -34,6 +35,11 @@ To reload the `.vimrc` if it is loaded in the current buffer in nvim
 To check and see if python 3 support is working with Neovim
 ```vim
 :echo has('python3')
+```
+
+To exit `PASTE` mode
+```vim
+:set nopaste
 ```
 
 
