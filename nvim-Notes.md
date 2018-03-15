@@ -76,6 +76,14 @@ To paste code from the clipboard with indentation
 ```vim
 :set paste
 ```
+<a href="nvim-profiling"></a>
+
+## Neovim profiling
+
+To record the startup time of vim / nvim and load the startup time in a file
+```fish
+nvim --startuptime /tmp/nvim.log /tmp/nvim.log
+```
 
 <a href="working-with-tabs"></a>
 
