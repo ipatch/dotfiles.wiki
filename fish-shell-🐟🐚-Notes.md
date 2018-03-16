@@ -115,8 +115,19 @@ To search through the command history
 To search from files from within the current directory
 <kbd>control</kbd> + <kbd>t</kbd>
  
+> 🚨 The below is a hacky solution to get fzf working with different brew prefixes
 
+To get the brew prefix
+```fish
+echo (brew --prefix)
+```
 
+- Create the below directory structure with a symlink on *nix to mimic that of macOS
+```
+/usr/local/opt/fzf/shell/key-bindings.fish
+```
+- Then symlink `/usr/local/opt/fzf/shell/key-bindings.fish` to
+    `~/.config/fish/functions/key-bindings.fish`
 
 <a href="bash-notes"></a>
 
