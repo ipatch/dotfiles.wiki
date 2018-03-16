@@ -16,6 +16,11 @@
 
 ## General
 
+To show the current running version of vim or Neovim
+```vim
+:version
+```
+
 To reload the current buffer
 ```vim
 :edit
@@ -41,6 +46,11 @@ To exit `PASTE` mode
 ```vim
 :set nopaste
 ```
+
+To switch between an open and closing parentheses `(` or curly brace `{` press
+`%` in `NORMAL` mode.
+
+
 
 
 <a href="code-folding"></a>
