@@ -17,6 +17,8 @@
 <a href="general-tmux-usage"></a>
 
 ## General tmux Usage
+
+
 To start a new tmux session with a particular name
 ```fish
 tmux new-session -s [session_name]
@@ -49,6 +51,11 @@ or
 tmux ls
 ```
 
+To display a list of sessions known to the local box
+```fish
+<kbd>prefix</kbd> then <kbd>s</kbd>
+```
+
 To attach to a tmux session using its name
 
 ```fish
@@ -79,8 +86,29 @@ To get a list of all keybindings and associated commands that trigger these bind
 
 To get scroll back history when using tmux with iTerm2, see [💳](https://stackoverflow.com/a/37879399/708807)
 
+<a href="working-with-panes"></a>
 
+### Working with Panes
 
+To maximize a pane within a tmux window
+<kbd>prefix</kbd> then <kbd>z</kbd>
+
+To restore the pane to the previous size
+<kbd>prefix</kbd> then <kbd>z</kbd>
+
+<a href="pair-programming-with-tmux"></a>
+
+## Pair Programmming with tmux
+
+1. The first user on the system can start a tmux session
+```fish
+tmux new-session -s apples-and-oranges
+```
+
+2. The second user on the system can connect to the existing session
+```fish
+tmux new-session -t apples-and-oranges -s user2session
+```
 
 <a href="useful-links"></a>
 
