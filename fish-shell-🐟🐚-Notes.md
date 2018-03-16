@@ -45,8 +45,9 @@ exec fish
 </details>
 <br />
 
----
+<a href="working-with-paths"></a>
 
+### Working with PATHs
 To display a list of PATHs on the system
 
 ```shell
@@ -65,8 +66,9 @@ set -e PATH[3]
 ```
 Credit [💳](https://github.com/fish-shell/fish-shell/issues/2639#issuecomment-301896209)
 
----
+<a href="working-with-aliases"></a>
 
+### Working with aliases
 To print a list of aliases for the current fish session
 ```fish
 alias
@@ -80,7 +82,12 @@ Example,
 functions -e less
 ```
 
----
+### Random hacky shit
+Created the below alias on both *nix and macOS to allow tmux to find fish stored
+in a centeral location.
+```fish
+ln -sf (which fish) /bin/fish
+```
 
 <a href="working-with-functions"></a>
 
