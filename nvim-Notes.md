@@ -75,6 +75,24 @@ To move to the previous tab
 <a href="code-folding"></a>
 
 ## Code Folding
+
+To get the current fold method being used in a vim buffer
+```vim
+:set foldmethod?
+```
+
+If the fold method is set to `expr` `:set foldexpr?` will print the current `expr`
+
+To print the current fold expression for a particular file / buffer
+```vim
+:set foldexpr?
+```
+
+To get native vim help for fold expressions
+```vim
+:help fold-expr
+```
+
 To expand all _code folds_
 <kbd>z</kbd>+<kbd>shift</kbd> then <kbd>o</kbd>
 
