@@ -41,6 +41,13 @@ To check and see if python 3 support is working with Neovim
 ```vim
 :echo has('python3')
 ```
+To insert `PASTE` mode from `NORMAL` mode
+<kbd>v</kbd>
+
+To toggle invisible characters
+```vim
+:set list!
+```
 
 To exit `PASTE` mode
 ```vim
