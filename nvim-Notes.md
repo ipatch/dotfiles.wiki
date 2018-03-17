@@ -70,7 +70,26 @@ To move to the next tab
 To move to the previous tab
 <kbd>g</kbd> then <kbd>T</kbd>
 
+<a href="working-with-netrw"></a>
 
+## Working with `netrw` ie. file explorer
+
+To toggle a vertical file explorer, ie. `netrw` to left of the current buffer
+
+```vim
+:Vex
+```
+
+To create a new file within the current working directory
+
+```vim
+:%
+```
+then input filename.
+
+To create a new directory using `netrw` <kbd>d</kbd>
+
+To rename the current highlighted directory using `netrw` <kbd>R</kbd>
 
 <a href="code-folding"></a>
 
