@@ -60,6 +60,15 @@ To exit `PASTE` mode
 To switch between an open and closing parentheses `(` or curly brace `{` press
 `%` in `NORMAL` mode.
 
+<a href="working-with-tabs"></a>
+
+## Working with Tabs
+
+To move to the next tab
+<kbd>g</kbd> then <kbd>t</kbd>
+
+To move to the previous tab
+<kbd>g</kbd> then <kbd>T</kbd>
 
 
 
