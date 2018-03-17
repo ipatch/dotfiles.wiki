@@ -91,6 +91,20 @@ To create a new directory using `netrw` <kbd>d</kbd>
 
 To rename the current highlighted directory using `netrw` <kbd>R</kbd>
 
+<a href="spell-checking"></a>
+
+To enable spell checking in vim
+```vim
+set spell
+```
+> A dictionary file may need to be downloaded before spell checking can be enabled.
+
+To add a "misspelled" word to a local dictionary file
+<kbd>z</kbd> then <kbd>g</kbd>
+
+To remove a "misspelled" word from a local dictionary file
+<kbd>z</kbd> then <kbd>w</kbd>
+
 <a href="code-folding"></a>
 
 ## Code Folding
