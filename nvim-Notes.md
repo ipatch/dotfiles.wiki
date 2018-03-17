@@ -26,6 +26,9 @@ To reload the current buffer
 :edit
 ```
 
+To run the previous edit, ie. an indentation with <kbd>></kbd>
+<kbd>.</kbd>
+
 To reload the `$VIMRC` after a change has been made
 ```vim
 :source $VIMRC
