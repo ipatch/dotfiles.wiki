@@ -60,6 +60,30 @@ To exit `PASTE` mode
 To switch between an open and closing parentheses `(` or curly brace `{` press
 `%` in `NORMAL` mode.
 
+To inspect the runtimepath
+```vim
+:set rtp?
+```
+
+<a href="python-support"></a>
+
+## Python Support
+
+To check and see if vim is compiled with python2 or python3 support
+```vim
+:version
+```
+> Vim only supports python 2 or python 3, but not both at the same time.
+
+Neovim can support both Python 2 and Python 3 at the same time.
+
+To check and see if Neovim supports Python 3
+
+```vim
+:py3 print('hello')
+```
+
+
 <a href="working-with-tabs"></a>
 
 ## Working with Tabs
@@ -154,6 +178,15 @@ To collopase all _code folds_
 - [vimcasts.org - setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
 - [YouTube - wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
 - [stackexchange.com - code folding](https://unix.stackexchange.com/a/336537/33002)
+
+<a href="documentation"></a>
+
+## Documentation
+
+To generate documentation for installed plugins
+```vim
+:helptags ALL
+```
 
 
 To write to / save a file opened in nvim without having proper permissions
