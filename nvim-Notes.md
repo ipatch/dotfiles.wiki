@@ -287,6 +287,7 @@ call minpac#clean()
 - **vim-projectionist** - a handy plugin for opening a source file's counterpart.
 - **vim-multiple-cursors** - the name kind of says it all.
 - **limelight.vim** - grey out code blocks that don't have focus
+- **ALE** - a useful plugin for linting JSON files 
 
 
 ### Plugins _Useful Links_
