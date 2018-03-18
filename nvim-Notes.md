@@ -105,6 +105,22 @@ To add a "misspelled" word to a local dictionary file
 To remove a "misspelled" word from a local dictionary file
 <kbd>z</kbd> then <kbd>w</kbd>
 
+<a href="visual-block-mode"></a>
+
+## Visual Block Mode
+
+To insert into `visual block mode`
+<kbd>ctrl</kbd>+<kbd>v</kbd>
+
+Then select which lines you would like the repeated text to appear on.
+
+Then go into `visual insert mode` with <kbd>shift<kbd>+<kbd>i</kbd>
+
+Then type out what you want repeated and it will appear in the buffer after exiting insert mode.
+
+When working in `visual block mode` to toggle between opposing corners when drawing a rectangular region.
+<kbd>o</kbd>
+
 <a href="code-folding"></a>
 
 ## Code Folding
