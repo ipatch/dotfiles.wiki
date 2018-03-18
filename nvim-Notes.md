@@ -242,6 +242,38 @@ To repeat the previous command<br />
 
 ## Plugins
 
+<a href="working-with-plugins"></a>
+
+### Working with Plugins
+
+To print all loaded vim scripts on a seperate line
+```vim
+:scriptnames
+```
+
+<a href="working-with-minpac"></a>
+
+#### Working with minpac
+
+> Minpac builds on top vim's job-control features introduced in Vim 8.
+
+To print a log of messages from running `PackUpdate`
+```vim
+:messages
+```
+
+To remove a plugin installed with minpac
+1. Remove the `call minpac#add('author/plugin-name',)` from your `.vimrc`
+2. Save the `.vimrc`
+3. 
+```vim
+source %
+```
+4. Then invoke the `clean` function from minpac
+```vim
+call minpac#clean()
+```
+
 <a href="airline"></a>
 
 ### Airline
