@@ -39,7 +39,6 @@ To reload the `.vimrc` if it is loaded in the current buffer in nvim
 :source %
 ```
 
-
 To check and see if python 3 support is working with Neovim
 ```vim
 :echo has('python3')
@@ -63,6 +62,16 @@ To switch between an open and closing parentheses `(` or curly brace `{` press
 To inspect the runtimepath
 ```vim
 :set rtp?
+```
+
+To print the current working directory
+```vim
+:pwd
+```
+
+To change the local working directory
+```vim
+:lcd
 ```
 
 <a href="python-support"></a>
