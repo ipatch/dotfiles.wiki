@@ -92,7 +92,6 @@ To check and see if Neovim supports Python 3
 :py3 print('hello')
 ```
 
-
 <a href="working-with-tabs"></a>
 
 ## Working with Tabs
