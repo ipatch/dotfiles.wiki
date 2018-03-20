@@ -45,6 +45,22 @@ exec fish
 </details>
 <br />
 
+<a href="working-with-jobs"></a>
+
+## Working with jobs
+
+<a href="moving-jobs-fg-bg"></a>
+
+### Moving a job / process from foreground and running it in the background
+1. If a job is running the foreground of an interactive shell, thus not allowing
+the user to interact with the shell, the process can be suspended with
+<kbd>control</kbd>+<kbd>z</kbd>
+2. Then the process can be moved to the _background_ with `bg` command.
+> The above `bg` command will unsuspend the process and resume its operation.
+3. To keep the process running after the interactive shell session has been
+   exited from, run `disown`
+> If the process is running the background and needs to be moved to the foreground of an interactive shell session use the `fg` command.
+
 <a href="working-with-paths"></a>
 
 ### Working with PATHs
