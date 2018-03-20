@@ -39,6 +39,11 @@ To reload the `.vimrc` if it is loaded in the current buffer in nvim
 :source %
 ```
 
+To start Vim / Neovim without loading a `.vimrc` file
+```fish
+vim -u NONE
+```
+
 To check and see if python 3 support is working with Neovim
 ```vim
 :echo has('python3')
