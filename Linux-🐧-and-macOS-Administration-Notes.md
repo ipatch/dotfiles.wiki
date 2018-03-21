@@ -567,7 +567,30 @@ apt-get install --reinstall postgresql
 
 ### working with locales
 
+The [following](https://askubuntu.com/a/144448/134740) link appears to have resolved the locale / perl warnings
+
 To fix a broken locale system on a Debian box, [see](https://unix.stackexchange.com/questions/110757)
+To remove unused / extra locales on a Debian box
+```fish
+sudo apt-get install localepurge
+```
+Unselect all the locales that aren't being used.
+
+<a href="useful-commands-for-working-with-locales"></a>
+
+#### useful commands for working with locales
+
+```fish
+apt-get install localepurge
+```
+
+```fish
+bass . /etc/default/locale
+```
+
+```fish
+dpkg-reconfigure localepurge
+```
 
 <a href="postgresql"></a>
 
