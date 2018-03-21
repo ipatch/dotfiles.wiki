@@ -382,6 +382,7 @@ EOF
 ## Linux
 
 <a name="upgrading-a-debian-jessie-box-to-debian-stretch"></a>
+
 ### Upgrading a Debian Jessie box to Debian Stretch
 
 > Make sure all Jessie updates have been applied to the system first.
@@ -553,6 +554,9 @@ To see what packages can be upgraded
 ```fish
 apt-get upgrade --dry-run
 ```
+
+> Running `apt-get update` on Debian 9.x was giving an expired an key error.
+See the following [issue](https://github.com/fish-shell/fish-shell/issues/4753) about getting the updated key in order to resolve the expired key issue for OpenSuse server, ie. it is related to fish shell.
 
 
 ### PHP Related Info
