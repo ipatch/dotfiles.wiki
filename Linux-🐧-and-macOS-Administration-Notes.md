@@ -458,6 +458,7 @@ apt-get remove purge
 ```
 
 <a href="cron"></a>
+
 ### cron
 * [crontab.guru - generate cron entries](https://crontab.guru/)
 
@@ -467,6 +468,7 @@ mount -t ext2 /dev/sda1 /opt
 ```
 
 <a href="linux-working-with-users-and-groups"></a>
+
 ### Working with users and groups
 To print user and groups values of a particular user
 ```fish
@@ -486,6 +488,7 @@ locale -a
 ```
 
 <a href="debian"></a>
+
 ### Debain
 To print the major & minor release version of a Debian system
 ```fish
@@ -517,6 +520,7 @@ aptitude clean
 ```
 
 <a name="apt-get"></a>
+
 ## Debian - apt-get
 To remove a specific version of an old package, ie. Postgres
 ```fish
@@ -552,6 +556,7 @@ apt-get upgrade --dry-run
 
 
 ### PHP Related Info
+
 To restart the PHP service / process
 ```fish
 /etc/init.d/php5-fpm restart
@@ -566,11 +571,13 @@ To find the the local user on the system associated with the PHP service / proce
 Then look for a heading of **Environment** in the rendered output from the snippet.
 
 ### Nginx
+
 To restart nginx web server
 ```fish
 service nginx restart
 ```
 ### MySQL
+
 To install MySQL on a Debian based distro
 ```fish
 apt-get install mysql-server
@@ -596,11 +603,16 @@ Sometimes the below command will need to be run after making permission changes
 flush privileges;
 ```
 ### Useful links
+
 * [Official - MySQL - reset root password](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
 
+
 ### MediaWiki
+
 > Make sure the proper user ie, the php user associated with the system has write permissions the `images` directory
+
 ### Useful Links
+
 * [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
 * [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
 
@@ -609,11 +621,14 @@ To see if Google Analytics is installed within mediawiki
 
 
 ### SSH Notes
+
 To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
 
 
 <a name="systemd"></a>
+
 ## systemd
+
 To install libpam-systemd
 ```fish
 apt-get install libpam-systemd
@@ -630,20 +645,28 @@ systemd-analyze
 ```
 
 <a name="working-with-man-pages">
+
 ## Working with man pages
+
 ### Useful Links
+
 * [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
 
 ### Working with ld
+
 To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
 
 <a name="all-useful-links"></a>
+
 ## Useful Links
+
 * [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
 * [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
 * [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
 
 
 <a name="todo"></a>
+
 ## TODO
+
 - [x] ~~~Add Table of Contents to this document.~~~
