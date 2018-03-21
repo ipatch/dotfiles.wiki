@@ -86,10 +86,22 @@ X11Forwarding yes
 ```
 
 #### Connecting to a X11 Server with X11 forwarding enabled
+
 ```fish
 ssh -Y [user]@[host]
 ```
+
+<a name="working-with-locales-on-macOS"></a>
+
+### Working with Locales on macOS
+
+To print the currently running locales on macOS
+```fish
+locale
+```
+
 <a name="working-with-users-and-groups"></a>
+
 ### Working with users and groups
 To list all users on a macOS 📦
 
@@ -377,7 +389,6 @@ EOF
 * [objective-see.com](https://objective-see.com/index.html)
 * [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
 
-
 <a name="Linux"></a>
 
 ## Linux
@@ -567,6 +578,10 @@ apt-get install --reinstall postgresql
 
 ### working with locales
 
+🚨 When generating locales using `locale-gen` run as root do not use `sudo` i you value your sanity 👩‍⚕️
+
+To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales.  👍 
+
 The [following](https://askubuntu.com/a/144448/134740) link appears to have resolved the locale / perl warnings
 
 To fix a broken locale system on a Debian box, [see](https://unix.stackexchange.com/questions/110757)
@@ -595,6 +610,50 @@ dpkg-reconfigure localepurge
 <a href="postgresql"></a>
 
 ### Postgresql
+
+To check and see if postgresql server is running on the system
+```fish
+ps -ef | grep postgre
+```
+
+To reload postgresql
+```fish
+/etc/init.d/postgresql reload
+```
+
+#### Postgresql - _Debian GNU/Linux_
+
+> `pg_ctlcluster` supersedes `pg_ctl` and in practice `pg_ctlcluster should be used in favor of using `pg_ctl` when possible.  That said, `pg_ctl` can be found at the below location
+```fish
+/usr/lib/postgresql/[MAJOR.MINOR]/bin/pg_ctl
+```
+
+As of March 21, 2018, all database records / data are stored in the below location
+```fish
+/var/lib/postgresql/10_3_1
+```
+
+#### Postgresql - _psql_
+
+To connect to a particular database using `psql`
+```sql
+postgres=# \connect database_name
+```
+
+To list all the databases
+```sql
+postgres=# \list
+```
+
+To list all tables for a particular database
+```sql
+postgres=# \dt
+```
+
+To change the owner of a particular database
+```sql
+postgres=# ALTER DATABASE [mr_fancy_database] OWNER TO [mr_fancy_owner_name];
+```
 
 <a href="postgresql-backing-up-a-db"></a>
 

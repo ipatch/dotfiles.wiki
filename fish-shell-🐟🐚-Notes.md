@@ -1,5 +1,10 @@
 # Table of Contents
 - [General Usage](#general-usage)
+- [Working with jobs](#working-with-jobs)
+    - [Moving a jobs to and from foreground to background](#moving-jobs-fg-bg)
+- [Working with PATHs](#working-with-paths)
+- [Working with aliases](#working-with-aliases)
+- [Random Hacky shit](#random-hacky-shit)
 - [Working with Functions](#working-with-functions)
 - [fzf](#fzf)
 - [BASH Notes](#bash-notes)
@@ -12,7 +17,6 @@
 ## General Usage
 
 To create four new files using _**brace**_ expansion
-
 
 ```fish
 touch {macOS,windows,linux,freebsd}
@@ -64,6 +68,7 @@ the user to interact with the shell, the process can be suspended with
 <a href="working-with-paths"></a>
 
 ### Working with PATHs
+
 To display a list of PATHs on the system
 
 ```shell
@@ -97,6 +102,8 @@ Example,
 ```fish
 functions -e less
 ```
+
+<a href="random-hacky-shit"></a>
 
 ### Random hacky shit
 Created the below alias on both *nix and macOS to allow tmux to find fish stored
@@ -156,6 +163,13 @@ echo (brew --prefix)
 
 ## BASH Notes
 
+### bass
+If bass is installed using a fish plugin manager, simple BASH scripts be run from within fish, ie.
+```fish
+bash export X=3
+```
+will properly set env var using fish grammar. 👍
+
 Executing a programs through BASH as a fish shell function, use
 
 ```fish
@@ -179,5 +193,4 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 <a href="todos"></a>
 
 ## TODOs
-
 
