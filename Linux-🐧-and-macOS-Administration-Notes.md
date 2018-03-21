@@ -379,6 +379,7 @@ EOF
 
 
 <a name="Linux"></a>
+
 ## Linux
 
 <a name="upgrading-a-debian-jessie-box-to-debian-stretch"></a>
@@ -557,6 +558,32 @@ apt-get upgrade --dry-run
 
 > Running `apt-get update` on Debian 9.x was giving an expired an key error.
 See the following [issue](https://github.com/fish-shell/fish-shell/issues/4753) about getting the updated key in order to resolve the expired key issue for OpenSuse server, ie. it is related to fish shell.
+
+To reinstall an _app_ on Debian using `apt-get`
+```fish
+apt-get install --reinstall postgresql
+```
+<a href="working-with-locales"></a>
+
+### working with locales
+
+To fix a broken locale system on a Debian box, [see](https://unix.stackexchange.com/questions/110757)
+
+<a href="postgresql"></a>
+
+### Postgresql
+
+<a href="postgresql-backing-up-a-db"></a>
+
+#### Postgresql _backing up a DB_
+
+To back a Postgresql database, [see](https://www.digitalocean.com/community/tutorials/how-to-backup-postgresql-databases-on-an-ubuntu-vps) for more details.
+
+```fish
+pg_dump [name_of_database] > name_of_backup_file.sql
+```
+
+
 
 
 ### PHP Related Info
