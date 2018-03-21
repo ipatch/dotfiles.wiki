@@ -127,6 +127,7 @@ To add a user to the system
 sysadminctl -addUser [ipatch]
 ```
 <a name="macos-useful-links"></a>
+
 #### Useful Links
 * [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 * [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
@@ -552,8 +553,9 @@ dpkg --get-selections | grep postgres
 ```
 
 ### apt-get
-Adding a key signature to apt-get, see [🙈](https://github.com/yarnpkg/yarn/issues/4505)<br />
-<br />
+
+Adding a key signature to apt-get, [see](https://github.com/yarnpkg/yarn/issues/4505)
+
 To remove artifacts from `apt-get` installed packages
 ```fish
 rm -rf /var/lib/apt/lists/*
@@ -567,10 +569,17 @@ To see what packages can be upgraded
 apt-get upgrade --dry-run
 ```
 
+To search for a particular package from the `apt-get` sources
+```fish
+apt-cache search [mr-fancy-apt-package]
+```
+
 > Running `apt-get update` on Debian 9.x was giving an expired an key error.
+
 See the following [issue](https://github.com/fish-shell/fish-shell/issues/4753) about getting the updated key in order to resolve the expired key issue for OpenSuse server, ie. it is related to fish shell.
 
 To reinstall an _app_ on Debian using `apt-get`
+
 ```fish
 apt-get install --reinstall postgresql
 ```
