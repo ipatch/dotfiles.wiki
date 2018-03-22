@@ -583,6 +583,30 @@ To reinstall an _app_ on Debian using `apt-get`
 ```fish
 apt-get install --reinstall postgresql
 ```
+
+<a href="working-with-cron"></a>
+
+### Working with cron
+
+> When running a cron job / shell script make sure the script does not contain any commands being run with sudo. Long story short, a password will have to be stored in plain text somewhere on the system.  😬
+
+> When using env vars in a shell script run by cron make sure the env vars are set within the script itself.
+
+See [this](https://askubuntu.com/questions/173924) for more details.
+
+To arbitrarily run a cron job with the _bare metal_ cron setup see
+[this](https://unix.stackexchange.com/a/213302/33002)
+
+To display the particular cron jobs for a user on a Debian box.
+```fish
+crontab -l
+```
+
+> The file printed from the above command is stored in the following in the following location on the system.
+```fish
+/var/spool/cron/cron/crontabs/
+```
+
 <a href="working-with-locales"></a>
 
 ### working with locales
@@ -621,11 +645,13 @@ dpkg-reconfigure localepurge
 ### Postgresql
 
 To check and see if postgresql server is running on the system
+
 ```fish
 ps -ef | grep postgre
 ```
 
 To reload postgresql
+
 ```fish
 /etc/init.d/postgresql reload
 ```
@@ -749,7 +775,7 @@ flush privileges;
 
 > Make sure the proper user ie, the php user associated with the system has write permissions the `images` directory
 
-### Useful Links
+#### MediaWiki _Useful Links_
 
 * [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
 * [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
@@ -761,7 +787,6 @@ To see if Google Analytics is installed within mediawiki
 ### SSH Notes
 
 To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
-
 
 <a name="systemd"></a>
 
@@ -788,7 +813,7 @@ systemd-analyze
 
 ### Useful Links
 
-* [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
+- [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
 
 ### Working with ld
 
