@@ -630,6 +630,22 @@ To reload postgresql
 /etc/init.d/postgresql reload
 ```
 
+<a href="postgres-backing-up-databases"></a>
+
+#### Postgres - _Backing up databases_
+
+To implement a backup solution for postgres, [see](https://wiki.postgresql.org/wiki/Automated_Backup_on_Linux)
+
+To setup a `cron` job to run the backup scripts daily copy or symlink `pg_back*` in the `Linux` dir within the `jobs` dir.
+
+To test a daily cron job on Debain Linux
+
+```fish
+run-parts -v /etc/cron.daily -v
+```
+
+<a href="postgres-debian"></a>
+
 #### Postgresql - _Debian GNU/Linux_
 
 > `pg_ctlcluster` supersedes `pg_ctl` and in practice `pg_ctlcluster should be used in favor of using `pg_ctl` when possible.  That said, `pg_ctl` can be found at the below location
