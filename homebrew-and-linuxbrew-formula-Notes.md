@@ -5,6 +5,36 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
+<a href="homebrew-cask"></a>
+
+## homebrew cask
+
+> ⚠️ [Homebrew cask](https://caskroom.github.io/) is not the SAME thing as [emacs cask](https://cask.readthedocs.io/en/latest/index.html)
+
+<a href="homebrew-cask-installation"></a>
+
+### Homebrew-Cask _Installation_
+
+To install Homebrew-Cask via [Homebrew](http://brew.sh)
+
+```fish
+brew tap caskroom/cask
+```
+
+### [Homebrew-Cask Versions(https://github.com/caskroom/homebrew-versions] _Installation_
+
+To install the above mentioned repo
+
+```fish
+brew tap caskroom/versions
+```
+
+To install a cask from caskroom/versions/hyper-canary
+
+```fish
+brew cask install hyper-canary
+```
+
 <a href="working-with-python-2-3"></a>
 
 ## Working with Pythons - 2.x 3.x
