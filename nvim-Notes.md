@@ -296,11 +296,26 @@ call minpac#clean()
 #### Useful Links _airline_
 - [StackExchange - fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
 
+<a href="deoplete"></a>
+
+### Deoplete
+
+<a href="deoplete-troubleshooting"></a>
+
+#### Deoplete _troubleshooting_
+
+If Deoplete whines about missing `neovim` python module / plugin, run the below command
+
+```fish
+pip3 install --upgrade neovim
+```
+
 ### Plugins _Definitions_
 - **vim-projectionist** - a handy plugin for opening a source file's counterpart.
 - **vim-multiple-cursors** - the name kind of says it all.
 - **limelight.vim** - grey out code blocks that don't have focus
 - **ALE** - a useful plugin for linting JSON files 
+- **Deoplete** - inline completion for Neovim.
 
 
 ### Plugins _Useful Links_
