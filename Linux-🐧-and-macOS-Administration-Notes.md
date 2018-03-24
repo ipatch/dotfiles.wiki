@@ -11,6 +11,7 @@
   - [Disk Management](#disk-management)
   - [Backing Up With `rsync`](#backing-up-with-rsync)
   - [Working with files - CLI](#working-with-files-cli)
+  - [Working with Java]()
 
 - [Linux](#Linux)
   - [Upgrading a Debian Jessie box to Debian Stretch](#upgrading-a-debian-jessie-box-to-debian-stretch)
@@ -46,6 +47,7 @@ cat /usr/include/ncurses.h | grep -i "version"
 ```
 
 <a name="working-with-ssh"></a>
+
 ### Working with SSH
 To set up password less login, ie. public key authentication
 ```fish
@@ -54,6 +56,7 @@ cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && ec
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
 
 <a name="use-sshd-provided-by-homebrew"></a>
+
 ### Use `sshd` provided by homebrew
 1. copy `cp -iv /System/Library/LaunchDaemons/ssh.plist /Library/LaunchDaemons/homebrew.mxcl.sshd.plist`
 
@@ -72,11 +75,13 @@ launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
 launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 ```
 <a name="gotchas"></a>
+
 #### Gotchas
 > Couldn't get password login in working, so setup public key auth
 > Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
 
 <a name="setting-up-x11-forwarding-through-ssh"></a>
+
 #### Setting Up X11 Forwarding through SSH
 > ⚠️ Native macOS apps won't run on a raspi or other *nix distros because their not _X11_ apps their Cocoa apps.
 
@@ -84,6 +89,7 @@ To allow for X11 forwarding through SSH, edit `sshd_config`
 ```
 X11Forwarding yes
 ```
+<a name="connecting-to-x11-server"></a>
 
 #### Connecting to a X11 Server with X11 forwarding enabled
 
@@ -128,11 +134,16 @@ sysadminctl -addUser [ipatch]
 ```
 <a name="macos-useful-links"></a>
 
-#### Useful Links
+#### macOS _Useful Links_
 * [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 * [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
 
+<a href="image-processing"></a>
+
 ### Image Processing
+
+<a href="image-processing-useful-links"></a>
+
 #### Useful Links
 * [StackExchange - combine images](https://apple.stackexchange.com/a/52882/43460)
 
@@ -163,6 +174,7 @@ killall Finder
 > ⚠️ on MacOS >= Sierra `.DS_Store` files are still hidden from Finder when setting `AppleShowAllFiles` `TRUE`
 
 To show Finder command variables
+
 ```fish
 defaults read com.apple.Finder
 ```
@@ -174,69 +186,94 @@ defaults write com.apple.desktopservices DSDontWriteNetworkStores TRUE
 ```
 
 To show a specific setting for a Finder variable
+
 ```fish
 defaults read com.apple.Finder AppleShowAllFiles
 ```
 
 To show full path in Finder windows
+
 ```fish
 defaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
 ```
+
+<a href="working-with-files-via-cli"></a>
+
 ### Working with files via CLI
+
 To delete all `.DS_Store` files in the current working directory & and all sub directories recurisvely
+
 ```fish
 find . -name '.DS_Store' -delete
 ```
 
+<a href="tweaking-macos-settings-from-the-cli"></a>
+
 ### tweaking macOS settings from the CLI
+
 To disable the macOS boot chime when starting the system
+
 ```fish
 nvram SystemAudioVolume=" "
 ```
 
 To always have the save dialog / panel expanded
+
 ```fish
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
 ```
 
 To automatically illuminate built-in MacBook keyboard in low light
+
 ```fish
 defaults write com.apple.BezelServices kDim -bool true
 ```
+
 To turn off keyboard illumination when computer is not used for 5 minutes
+
 ```fish
 defaults write com.apple.BezelServices kDimTime -int 300
 ```
 
 To disable shadow in screenshots
+
 ```fish
 defaults write com.apple.screencapture disable-shadow -bool true
+```
+
+<a href="finder"></a>
 
 #### Finder 
-```
+
 To allow text selection in Quick Look
+
 ```fish
 defaults write com.apple.finder QLEnableTextSelection -bool true
 ```
 
-
-
+<a href="macos-automating-cli-tasks"></a>
 
 ### macOS Automating CLI tasks
 
 The below directories run commands automatically
+
 ```fish
 /etc/periodic/daily
 /etc/periodic/weekly
 /etc/periodic/monthly
 ```
+
 To run the _periodic_ scripts in macOS
+
 ```fish
 periodic daily weekly monthly
 ```
 
+<a href="macos-automating-tasks-on-sierra"></a>
+
 #### macOS Automating tasks on macOS >= Sierra
+
 > macOS does not support automating tasking using `cron` anymore.  The preferred way is to use `launchd` to load a `.plist` file.
 
 1. Create a `com.chrisrjones.mr-fancy-task.plist` file within,
@@ -253,53 +290,78 @@ $HOME/Library/LaunchAgents/
 launchctl load -w ~/Library/LaunchAgents/com.chrisrjones.mr-fancy-task.plist
 ```
 
+<a href="useful-links"></a>
+
 ##### Useful Links
 - [Web Interface for generating `.plist` launchd tasks](http://launched.zerowidth.com/)
 
 
+<a href="macos-working-with-audio"></a>
+
 ### macOS working with Audio
+
 To determine the value of `SystemAudioVolume`
+
 ```fish
 nvram SystemAudioVolume
 ```
+
+<a href="working-with-disk-images"></a>
+
 ### Working with Disk Images
+
 To convert an ISO filesystem to a macOS image file
+
 ```fish
 hdiutil convert /path/to/ISO -format UDRW -o /path/to/destination
 ```
+
 To create an ISO to be burnt as a data DVD for PC and MAC
+
 ```fish
 mkisofs -J -r -o myimage.iso data_dir
 ```
+
 > `mkisofs` is not native on macOS 10.12.x
 
 To copy the contents of an ISO to a USB drive
+
 ```fish
 dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 ```
+
+<a href="working-with-filesystems"></a>
+
 ### Working with filesystems
 
 <a name="building-macOS-install-boot-media"></a>
+
 ### Building macOS install / boot media
+
 * To create a bootable macOS Mavericks install media _USB_
+
 ```fish
 sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
 ```
 
+<a href="disk-management"></a>
+
 ### Disk Management
 
-<a name="disk-management"></a>
 To list the supported filesystems a disk can formatted with
+
 ```fish
 diskutil listFilesystems
 ```
 
 To list the available disks attached to the system
+
 ```fish
 diskutil list
 ```
 
 To erase a disk and format with a paritcular filesystem
+
 ```fish
 diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 ```
@@ -318,7 +380,10 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 > One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
 
+<a href="useful-rsync-flags"></a>
+
 #### Useful `rsync` flags
+
 - -a = files should be archived, meaning most characteristics are preserved
 
 > the `-a` flag implies `--recursive` and also implies `--links`.
@@ -347,11 +412,15 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 - -x = prohibits `rsync` from going beyond the local filesystem.
 
+<a href="useful-rsync-commands"></a>
+
 #### Useful `rsync` commands
 
 ```fish
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
 ```
+
+<a href="useful-links"></a>
 
 #### Useful Links
 - [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
@@ -373,19 +442,46 @@ A pratical example
 
 will delete all files and directories within the `node_modules` directory.
 
+<a href="useful-links"></a>
+
 #### Useful Links
+
 [superuser.com - question](https://superuser.com/questions/1299649)
 
 
+<a href="legacy-communcation-nix-and-macos"></a>
 
 ### Legacy communication \*nix and macOS
+
 To write a message to another user on the system
+
 ```fish
 write <user>
 My friendly message 8)
 EOF
 ```
+
+<a href="macos-working-with-java"></a>
+
+### macOS _Working with Java_
+
+To completely remove / uninstall Java JRE and JDK
+
+```fish
+rm -rf /Library/Java/JavaVirtualMachines/jdk<version>.jdk
+
+rm -rf /Library/PreferencePanes/JavaControlPanel.prefPane
+rm -rf /Library/Internet\ Plug-Ins/JavaAppletPlugin.plugin
+rm -rf /Library/LaunchAgents/com.oracle.java.Java-Updater.plist
+rm -rf /Library/LaunchDaemons/com.oracle.java.Helper-Tool.plist
+rm -rf /Library/Preferences/com.oracle.java.Helper-Tool.plist
+```
+
+
+<a href="useful-links"></a>
+
 ### Useful Links
+
 * [macOS - adding user / group via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 * [objective-see.com](https://objective-see.com/index.html)
 * [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
