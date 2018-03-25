@@ -13,15 +13,25 @@
 - [Useful Links](#useful-links)
 - [TODO](#todo)
 
+<a href="gotchas"></a>
+
+## Gotchas 😬
+
+When creating folders / directories within a git repo remember there must be a file placed within the directory ie. a `.gitkeep` file in order for git to start tracking the directory.
+
 To remove files from local & remote git repositories
+
 ```fish
 git rm --cached /path/to/mr-fancy-pants
 ```
+
 > Make sure to add /path/to/mr-fancy-pants to `.gitignore` after removing the cached files.
 
 
 <a name="github-notes"></a>
+
 ## GitHub Notes
+
 To search for a particular file on GitHub.com
 
 ```
@@ -29,13 +39,17 @@ To search for a particular file on GitHub.com
 ```
 
 <a name="github-useful-links"></a>
+
 ### GitHub Useful Links
-* [performing searches on GitHub.com](https://help.github.com/articles/searching-code/)
-* [hub](https://hub.github.com/)
-* [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
+
+- [performing searches on GitHub.com](https://help.github.com/articles/searching-code/)
+- [hub](https://hub.github.com/)
+- [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
 
 <a name="git-submodules"></a>
+
 ## git Submodules
+
 To add a `.wiki` GitHub repo as submodule to the parent repo
 
 ```fish
@@ -51,6 +65,7 @@ git ls-files --stage | grep 160000
 Output will look something similar to,
 > 160000 e2b695b0432a600ff6d023ed4c9b9f3516673c7f 0	config/base16-shell
 > 160000 911459645f76c7fb977520beddec2d552117e7b2 0	config/config/base16-shell
+
 ```shell
 git rm --cached config/config/base16-shell
 ```
@@ -62,15 +77,20 @@ git push --recurse-submodules=on-demand
 ```
 
 <a name="git-clone"></a>
+
 ## git clone
+
 To clone a repository with a specified history use the `--depth` flag, ie. 50 specifies the last number of commits to be cloned into the local git repo.
+
 ```fish
 git clone --depth 50 git@github.com:ipatch/dotfiles.git
 ```
 <a name="git-branch"></a>
 
 ## git branch
+
 To create a new branch and switch to it after creating it with one command _to rule them all_
+
 ```fish
 git checkout -b "mr-fancy-pants-branch"
 ```
@@ -82,11 +102,13 @@ git branch -r
 ```
 
 To delete a local git branch
+
 ```fish
 git branch -d mr-fancy-pants
 ```
 
 To delete a remote branch
+
 ```fish
 git push origin --delete mr-fancy-pants
 ```
@@ -110,26 +132,32 @@ git stash list
 <a name="git-tags"></a>
 
 ## git tags
+
 To create a git tag for a particular commit
 ```fish
 git tag v0.1.0
 ```
 To print / show all the tags for a git repo
+
 ```fish
 git tags
 ```
 To push git tags to a remote repo
+
 ```
 git push origin master --tags
 ```
 
 <a name="git-remote"></a>
+
 ## git remote
+
 To set the `origin` URL for a git repo
 
 ```fish
 git remote set-url origin git@github.com:<user_name>/<repo_name>.git
 ```
+
 Example
 
 ```fish
@@ -137,13 +165,18 @@ git remote set-url origin git@github.com:ipatch/neomutt.git
 ```
 
 <a name="gitignore"></a>
+
 ## .gitignore
+
 ### macOS
+
 To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line to your `.gitignore`, [💳](https://stackoverflow.com/a/26454988/708807)
 > \**/.DS_Store
 
 <a name="diff-patch"></a>
+
 ## Working with `diff` and `patch`
+
 [A great 👌 write up for working with `diff` and `patch`](https://code.tutsplus.com/articles/10-terminal-commands-that-will-boost-your-productivity--net-14105)
 The diff command can be used to update an old file against a new file.
 
@@ -158,7 +191,9 @@ patch originalFile changes.patch
 ```
 
 <a name="git-gpg"></a>
+
 ## git GPG
+
 To get GPG to play nice with git
 
 ```fish
@@ -185,8 +220,10 @@ Edit `config.fish`
  > iTerm2 may need to be restarted for gpg to pick up on new passphrase settings, and the passphrase may need to be entered at least once for the gpg-agent to capture the passphrase permanently.
 
 <a name="git-troubleshooting"></a>
+
 ## git Troubleshooting
 git fatal The current branch master has multiple upstream branches, refusing to push
+
 ```fish
 git config remote.origin.push HEAD
 ```
@@ -220,13 +257,16 @@ git reset
 <!-- END troubleshooting -->
 
 <a name="useful-links"></a>
-## Useful Links 🔗
-* [git-scm.com - working with submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
-* [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
-* [StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
-* [DigitalOcean - Setting Up a `git` server](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-git-server-on-a-vps)
 
-<a name="todo"></a>
-## TODO
+## Useful Links 🔗
+
+- [git-scm.com - working with submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
+- [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
+- [StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
+- [DigitalOcean - Setting Up a `git` server](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-git-server-on-a-vps)
+
+<a name="todos"></a>
+
+## TODOs
 - [x] ~~add a Table on Contents to this document.~~
-- [ ] figure out how to work with submodules, ie. `add`, `commit`, `push`
+- [x] ~~figure out how to work with submodules, ie. `add`, `commit`, `push`~~
