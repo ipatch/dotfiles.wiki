@@ -477,6 +477,7 @@ rm -rf /Library/LaunchDaemons/com.oracle.java.Helper-Tool.plist
 rm -rf /Library/Preferences/com.oracle.java.Helper-Tool.plist
 ```
 
+To completely remove Android Studio, see [this](https://stackoverflow.com/a/18458893/708807)
 
 <a href="useful-links"></a>
 

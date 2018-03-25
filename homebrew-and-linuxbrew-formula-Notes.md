@@ -21,7 +21,7 @@ To install Homebrew-Cask via [Homebrew](http://brew.sh)
 brew tap caskroom/cask
 ```
 
-### [Homebrew-Cask Versions(https://github.com/caskroom/homebrew-versions] _Installation_
+### [Homebrew-Cask Versions](https://github.com/caskroom/homebrew-versions) _Installation_
 
 To install the above mentioned repo
 
@@ -81,12 +81,15 @@ brew info [mr_fancy_pants_formula]
 <a href="working-with-homebrew-casks"></a>
 
 ## Working with homebrew casks
-To install a brew formula from a cask, ie. `kodi`
+
+To search for a brew formula from a cask, ie. `kodi`
 
 ```fish
 brew search kodi
 ```
+
 Output:
+
 ```fish
 brew search kodi                                                                    0 < 14:24:28
 ==> Searching local taps...
