@@ -50,6 +50,8 @@ To search for a particular file on GitHub.com
 
 ## git Submodules
 
+> When cloning a git repo that contains submodules, the submodule git repos will always clone with `detached HEAD`.  see [this](https://stackoverflow.com/a/20797186/708807)
+
 To add a `.wiki` GitHub repo as submodule to the parent repo
 
 ```fish
