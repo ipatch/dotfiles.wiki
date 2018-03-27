@@ -1,7 +1,13 @@
 # Contents
 - [General](#general)
+- [Python Support](#python-support)
+- [Working with Tabs](#working-with-tab)
+- [Working with `netrw`](#working-with-netrw)
+- [Spell Checking](#spell-checking)
+- [Visual Block mode](#visual-block-mode)
 - [Code Folding](#code-folding)
   - [Useful Links _Code Folding_](#useful-links)
+- [Documentation](#documentation)
 - [Working with tabs](#working-with-tabs)
 - [Profiling]()
 
@@ -130,6 +136,8 @@ To rename the current highlighted directory using `netrw` <kbd>R</kbd>
 
 <a href="spell-checking"></a>
 
+## Spell Checking
+
 To enable spell checking in vim
 ```vim
 set spell
@@ -151,7 +159,7 @@ To insert into `visual block mode`
 
 Then select which lines you would like the repeated text to appear on.
 
-Then go into `visual insert mode` with <kbd>shift<kbd>+<kbd>i</kbd>
+Then go into `visual insert mode` with <kbd>shift</kbd>+<kbd>i</kbd>
 
 Then type out what you want repeated and it will appear in the buffer after exiting insert mode.
 
@@ -188,6 +196,7 @@ To collopase all _code folds_
 <a href="useful-links-code-folding"></a>
 
 ### Useful Links _Code Folding_
+
 - [vimcasts.org - setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
 - [YouTube - wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
 - [stackexchange.com - code folding](https://unix.stackexchange.com/a/336537/33002)
@@ -197,6 +206,7 @@ To collopase all _code folds_
 ## Documentation
 
 To generate documentation for installed plugins
+
 ```vim
 :helptags ALL
 ```
@@ -208,21 +218,26 @@ To write to / save a file opened in nvim without having proper permissions
 ```
 > see [🙈](https://superuser.com/a/785016/148584) for more info.<br />
 
-To adjust the indentation of a particular line within a file<br />
+To adjust the indentation of a particular line within a file
+
 <kbd>></kbd><kbd>></kbd>
 
-To auto indent a line in vim<br />
+To auto indent a line in vim
+
 <kbd>=</kbd><kbd>=</kbd>
 
 To paste code from the clipboard with indentation
+
 ```vim
 :set paste
 ```
+
 <a href="nvim-profiling"></a>
 
 ## Neovim profiling
 
 To record the startup time of vim / nvim and load the startup time in a file
+
 ```fish
 nvim --startuptime /tmp/nvim.log /tmp/nvim.log
 ```
@@ -260,6 +275,7 @@ To repeat the previous command<br />
 ### Working with Plugins
 
 To print all loaded vim scripts on a seperate line
+
 ```vim
 :scriptnames
 ```
@@ -271,20 +287,33 @@ To print all loaded vim scripts on a seperate line
 > Minpac builds on top vim's job-control features introduced in Vim 8.
 
 To print a log of messages from running `PackUpdate`
+
 ```vim
 :messages
 ```
 
 To remove a plugin installed with minpac
-1. Remove the `call minpac#add('author/plugin-name',)` from your `.vimrc`
+1. Remove the `call minpac#add('author/plugin-name')` from your `.vimrc`
 2. Save the `.vimrc`
 3. 
 ```vim
 source %
 ```
 4. Then invoke the `clean` function from minpac
+
 ```vim
 call minpac#clean()
+```
+
+Minpac stores plugins in the following directories
+
+```fish
+$dots/editors/vim/vim/pack/minpac/start
+```
+or
+
+```fish
+$HOME/.vim/pack/minpac/start/
 ```
 
 <a href="airline"></a>
@@ -294,6 +323,7 @@ call minpac#clean()
 <a href="useful-links-airline"></a>
 
 #### Useful Links _airline_
+
 - [StackExchange - fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
 
 <a href="deoplete"></a>
@@ -311,20 +341,24 @@ pip3 install --upgrade neovim
 ```
 
 ### Plugins _Definitions_
+
 - **vim-projectionist** - a handy plugin for opening a source file's counterpart.
 - **vim-multiple-cursors** - the name kind of says it all.
 - **limelight.vim** - grey out code blocks that don't have focus
 - **ALE** - a useful plugin for linting JSON files 
 - **Deoplete** - inline completion for Neovim.
+- **vim-markdown-composer** - preview the current `.md` document in the default browser.
 
 
 ### Plugins _Useful Links_
+
 - [vim-projectionist](https://github.com/tpope/vim-projectionist)
 - [limelight.vim](https://github.com/junegunn/limelight.vim)
 
 <a href="useful-links"></a>
 
 ## Useful Links
+
 - [nice 👍 little write up about your 👩‍⚕️ brain on vim](http://kevinw.github.io/2010/12/15/this-is-your-brain-on-vim/)
 - [Viemo - Vim Videos](http://derekwyatt.org/vim/tutorials/)
 

@@ -1,61 +1,70 @@
 # Contents
-- [General tmux Notes](#general-tmux-nots)
-- [General tmux Usage](#general-tmux-usage)
+- [Gotchas](#gotchas)
+- [General Notes](#general-nots)
+- [General tmux Usage](#general-usage)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a href="tmux-gotchas"></a>
+<a href="gotchas"></a>
 
-## tmux gotchas
+## gotchas
 
-<a href="general-tmux-notes"></a>
+<a href="general-notes"></a>
 
-## General tmux Notes
+## General Notes
 
 > tmux is short for terminal multiplexer
 
-* By default all tmux key bindings will require a **_prefix_** key sequence before they are active.<br /> The **_prefix_** is initially defined as <kbd>control</kbd>+<kbd>b</kbd>
+* By default all tmux key bindings will require a **_prefix_** key sequence before they are active.  The **_prefix_** is initially set as <kbd>control</kbd>+<kbd>b</kbd>
 
-* tmux can be used for a 👩‍💻 paired programming 👨🏽‍💻 session, ie two people can login to the same tmux session and edit the same files.
+* tmux can be used for a  paired programming session, ie. two people can login to the same tmux session and edit the same files.
 
-<a href="general-tmux-usage"></a>
+<a href="general-usage"></a>
 
 ## General tmux Usage
 
-
 To start a new tmux session with a particular name
+
 ```fish
 tmux new-session -s [session_name]
 ```
 or
+
 ```fish
 tmux new -s [session-name]
 ```
 
 To create a new tmux session in a _detached_
+
 ```fish
 tmux new -s [session-name] -d
 ```
 
 To list all the tmux commands
+
 ```fish
 tmux list-commands
 ```
+
 To list all the current key-bindings
+
 ```fish
 tmux list-keys
 ```
 
 To list available tmux sessions
+
 ```fish
 tmux list-sessions
 ```
 or
+
 ```fish
 tmux ls
 ```
 
 To display a list of sessions known to the local box
+
 ```fish
 <kbd>prefix</kbd> then <kbd>s</kbd>
 ```
@@ -74,16 +83,16 @@ tmux kill-session -t [session-name]
 
 To cycle through various pane layouts in tmux
 
-> _prefix_ refers to pressing **control** + _whatever key you have assigned_ ie. in my situation it would be <kbd>s</kbd>
+> _prefix_ refers to pressing **control** + _whatever key you have assigned_ ie. in my situation it would be <kbd>control</kbd> + <kbd>s</kbd>
 
 <kbd>prefix</kbd> then <kbd>spacebar</kbd>
 
 
 To detach from a tmux session<br />
-<kbd>control</kbd>+<kbd>prefix</kbd> then <kbd>d</kbd>
+<kbd>prefix</kbd> + <kbd>d</kbd>
 
 To get a list of all keybindings and associated commands that trigger these bindings
-<kbd>prefix</kbd> then <kbd>?</kbd>
+<kbd>prefix</kbd> + <kbd>?</kbd>
 
 > When using the `-r` flag in conjunction with the `bind` keyword in the `.tmux.conf` file it allows one to repeat a command without having to repeatedly input the <kbd>prefix</kbd>
 
@@ -103,10 +112,10 @@ To rename a tmux window
 ### Working with Panes
 
 To maximize a pane within a tmux window
-<kbd>prefix</kbd> then <kbd>z</kbd>
+<kbd>prefix</kbd> + <kbd>z</kbd>
 
 To restore the pane to the previous size
-<kbd>prefix</kbd> then <kbd>z</kbd>
+<kbd>prefix</kbd> + <kbd>z</kbd>
 
 <a href="pair-programming-with-tmux"></a>
 
