@@ -132,4 +132,4 @@ tmux new-session -t apples-and-oranges -s user2session
 ## TODOs
 
 - [ ] Read the following [article](https://medium.freecodecamp.org/tmux-in-practice-integration-with-system-clipboard-bcd72c62ff7b) about using shared clipboard to solve issues with cross system copy / paste.
-- [ ] figure out starting a interactive fish shell session within tmux, the `$fish_users_paths` are duplicating.
+- [x] ~~figure out starting a interactive fish shell session within tmux, the `$fish_users_paths` are duplicating.~~
