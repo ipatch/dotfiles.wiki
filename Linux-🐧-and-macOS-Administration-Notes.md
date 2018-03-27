@@ -26,6 +26,7 @@
 - [TODO](#todo)
 
 <a name="macOS"></a>
+
 ## macOS
 ### searching for files using `find`
 To `find` files from the current working directory
@@ -77,18 +78,22 @@ launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 <a name="gotchas"></a>
 
 #### Gotchas
+
 > Couldn't get password login in working, so setup public key auth
 > Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
 
 <a name="setting-up-x11-forwarding-through-ssh"></a>
 
 #### Setting Up X11 Forwarding through SSH
-> ⚠️ Native macOS apps won't run on a raspi or other *nix distros because their not _X11_ apps their Cocoa apps.
+
+> Native macOS apps won't run \*nix because their not X11 apps, but rahter cocoa apps.
 
 To allow for X11 forwarding through SSH, edit `sshd_config`
+
 ```
 X11Forwarding yes
 ```
+
 <a name="connecting-to-x11-server"></a>
 
 #### Connecting to a X11 Server with X11 forwarding enabled
@@ -102,6 +107,7 @@ ssh -Y [user]@[host]
 ### Working with Locales on macOS
 
 To print the currently running locales on macOS
+
 ```fish
 locale
 ```
@@ -109,6 +115,7 @@ locale
 <a name="working-with-users-and-groups"></a>
 
 ### Working with users and groups
+
 To list all users on a macOS 📦
 
 ```fish
@@ -135,8 +142,9 @@ sysadminctl -addUser [ipatch]
 <a name="macos-useful-links"></a>
 
 #### macOS _Useful Links_
-* [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
-* [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
+
+- [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
+- [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
 
 <a href="image-processing"></a>
 
@@ -148,9 +156,11 @@ sysadminctl -addUser [ipatch]
 * [StackExchange - combine images](https://apple.stackexchange.com/a/52882/43460)
 
 To install Xcode Command Line Tools
+
 ```fish
 xcode-select --install
 ```
+
 >**Install Command Line Developer Tools.app** can be located within _/System/Library/CoreServices_
 
 <a name="working-with-files-in-finder"></a>
@@ -293,6 +303,7 @@ launchctl load -w ~/Library/LaunchAgents/com.chrisrjones.mr-fancy-task.plist
 <a href="useful-links"></a>
 
 ##### Useful Links
+
 - [Web Interface for generating `.plist` launchd tasks](http://launched.zerowidth.com/)
 
 
@@ -423,6 +434,7 @@ rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modu
 <a href="useful-links"></a>
 
 #### Useful Links
+
 - [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
 
@@ -447,7 +459,6 @@ will delete all files and directories within the `node_modules` directory.
 #### Useful Links
 
 [superuser.com - question](https://superuser.com/questions/1299649)
-
 
 <a href="legacy-communcation-nix-and-macos"></a>
 
