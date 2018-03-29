@@ -1,4 +1,4 @@
-# Contents
+# Vim / Neovim TOC
 - [General](#general)
 - [Python Support](#python-support)
 - [Working with Tabs](#working-with-tab)
@@ -159,6 +159,10 @@ then input filename.
 To create a new directory using `netrw` <kbd>d</kbd>
 
 To rename the current highlighted directory using `netrw` <kbd>R</kbd>
+
+To close a `netrw` buffer,
+1. find the buffer number with `:ls`
+2. close the buffer with `:bd[#]`, ie. `:bd42`
 
 <a href="spell-checking"></a>
 
