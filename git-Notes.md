@@ -166,6 +166,12 @@ Example
 git remote set-url origin git@github.com:ipatch/neomutt.git
 ```
 
+<a name="configuring-a-remote-fork"></a>
+
+### configuring a remote fork
+
+- [GitHub - Configuring a remote fork](https://help.github.com/articles/configuring-a-remote-for-a-fork/)
+
 <a name="gitignore"></a>
 
 ## .gitignore
@@ -224,6 +230,7 @@ Edit `config.fish`
 <a name="git-troubleshooting"></a>
 
 ## git Troubleshooting
+
 git fatal The current branch master has multiple upstream branches, refusing to push
 
 ```fish

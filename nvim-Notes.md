@@ -3,6 +3,7 @@
 - [Python Support](#python-support)
 - [Working with Tabs](#working-with-tab)
 - [Working with `netrw`](#working-with-netrw)
+- [Working with wildmenu](#working-with-wildmenu)
 - [Spell Checking](#spell-checking)
 - [Visual Block mode](#visual-block-mode)
 - [Code Folding](#code-folding)
@@ -23,46 +24,55 @@
 ## General
 
 To show the current running version of vim or Neovim
+
 ```vim
 :version
 ```
 
 To reload the current buffer
+
 ```vim
 :edit
 ```
 
-To run the previous edit, ie. an indentation with <kbd>></kbd>
-<kbd>.</kbd>
+<kbd>.</kbd> will repeat the last operation in Vim / Neovim
 
 To reload the `$VIMRC` after a change has been made
+
 ```vim
 :source $VIMRC
 ```
 
 To reload the `.vimrc` if it is loaded in the current buffer in nvim
+
 ```vim
 :source %
 ```
 
 To start Vim / Neovim without loading a `.vimrc` file
+
 ```fish
 vim -u NONE
 ```
 
 To check and see if python 3 support is working with Neovim
+
 ```vim
 :echo has('python3')
 ```
-To insert `PASTE` mode from `NORMAL` mode
+
+To toggle `VISUAL` mode
+
 <kbd>v</kbd>
 
 To toggle invisible characters
+
 ```vim
 :set list!
 ```
 
 To exit `PASTE` mode
+
 ```vim
 :set nopaste
 ```
@@ -71,18 +81,27 @@ To switch between an open and closing parentheses `(` or curly brace `{` press
 `%` in `NORMAL` mode.
 
 To inspect the runtimepath
+
 ```vim
 :set rtp?
 ```
 
 To print the current working directory
+
 ```vim
 :pwd
 ```
 
 To change the local working directory
+
 ```vim
 :lcd
+```
+
+To print the `$VIMRUNTIME` path
+
+```vim
+echo $VIMRUNTIME
 ```
 
 <a href="python-support"></a>
@@ -90,6 +109,7 @@ To change the local working directory
 ## Python Support
 
 To check and see if vim is compiled with python2 or python3 support
+
 ```vim
 :version
 ```
@@ -112,6 +132,12 @@ To move to the next tab
 
 To move to the previous tab
 <kbd>g</kbd> then <kbd>T</kbd>
+
+<a href="working-with-wildmenu"></a>
+
+## Working with wildmenu
+
+When the wildmenu is present for navigating between files and one wants to `cd` into a directory use the <kbd>↓</kbd> _down arrow_ on the keypad to go into the selected directory.
 
 <a href="working-with-netrw"></a>
 
