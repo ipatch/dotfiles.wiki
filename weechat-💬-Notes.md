@@ -53,6 +53,25 @@ To hide the timestamps with the newly created trigger
 /toggle_time %H:%M:%S
  ```
 
+To extend on the above **toggle timestamp** solution
+
+```irc
+/alias add toggle_time_2 /alias add tt /toggle_time\;/toggle_time_1
+/alias add toggle_time_1 /alias add tt /toggle_time %H:%M:%S\;/toggle_time_2
+```
+
+Once the above aliases have been created, run
+
+```irc
+/toggle_time_2
+```
+
+Then bind <kbd>alt</kbd> + <kbd>t</kbd> to toggle timestamps.
+
+```irc
+key bind meta-t /tt
+```
+
 <a href="scripts"></a>
 
 ## Scripts
