@@ -235,6 +235,6 @@ To toggle the buffer list in weechat with a sane key binding
 
 ### TODOs
 - [ ] move PHP notes to a different document
-- [ ] figure out a way to toggle timestamps using the meta key + t then + s
+- [x] ~~figure out a way to toggle timestamps using the meta key + t then + s~~
 - [ ] Review the following [link 🔗](https://zanshin.net/2015/01/10/a-guide-for-setting-up-weechat-and-bitlbee/) for setting up Bitlebee within weechat
 - [ ] Review the following [link 🔗](https://blog.bennycornelissen.nl/post/using-slack-in-your-terminal-with-weechat/) for setting up Slack chat within weechat
