@@ -70,10 +70,12 @@ To permanently remove a script from starting up in future weechat sessions
 ```
 
 To unload / remove a script from weechat
+
 ```irc
 /script unload <name_of_script>
 ```
 Example
+
 ```
 /script unload shortenurl
 ```
