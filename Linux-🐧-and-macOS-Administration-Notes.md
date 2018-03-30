@@ -389,6 +389,12 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 ### Backing up with `rsync`
 
+To display a progress meter when transferring a file to a remote box, use `rsync` and not `scp`
+
+```fish
+rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
+```
+
 > One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
 
 <a href="useful-rsync-flags"></a>
