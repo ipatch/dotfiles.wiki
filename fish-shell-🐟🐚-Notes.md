@@ -1,5 +1,7 @@
 # Table of Contents
+
 - [General Usage](#general-usage)
+- [Working with lambda theme](#working-with-lambda-there)
 - [Working with jobs](#working-with-jobs)
     - [Moving a jobs to and from foreground to background](#moving-jobs-fg-bg)
 - [Working with PATHs](#working-with-paths)
@@ -49,7 +51,34 @@ exec fish
 <summary>Screenshot 📸 <a href="http://fishshell.com/assets/img/screenshots/man_completions.png">💳</a></summary>
 <img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/fish-tab-completions.png" alt="fish-shell-command-completions">
 </details>
-<br />
+
+<a href="working-with-lambda-theme"></a>
+
+## working with [lambda theme](https://github.com/hasanozgan/theme-lambda)
+
+### lambda theme - sub shells
+
+> The idea 💡  display a "number in exponential notation" when a subshell is invoked, ie. provide some form / sort of feedback to let the user know if their within a nested shell.
+
+#### Going back down the character encoding 🐇🕳
+
+How to display a number to a power, ie. 2 to the 2^2 power?
+
+Numbers represented as exponents on a computer screen are referred to as _superscript_.
+
+#### Character Encoding _Useful Links_
+
+- [Mapping codepoints to Unicode encoding form](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=iws-appendixa) 
+- [Unicode.org _Unicode Subscripts & Superscripts_](https://unicode.org/charts/PDF/U2070.pdf)
+
+#### Character Encoding _macOS_
+
+To input a specific Unicode character by its four digit sequence using the `Emoji & Symbols` contextual menu in macOS
+
+1. Bring up the **Emoji & Symbols** macOS native contextual menu, and to input a-_superscript 2_ input <kbd>u+00b2</kbd> into the menu, and a superscript ² should become selectable within the context menu.
+
+
+
 
 <a href="working-with-jobs"></a>
 
