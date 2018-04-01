@@ -385,6 +385,14 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 /opt/gnu/sbin/mkfs.ext4 /dev/disk2s2
 ```
 
+<a href="disk-management-useful-links"></a>
+
+#### Disk Management _Useful Links_
+
+- [Using the Mac OS X automounter](https://useyourloaf.com/blog/using-the-mac-os-x-automounter/)
+- [superuser.com - _automount **ext** fs_](https://superuser.com/questions/1299736/how-to-automount-an-ext-filesystem-in-macos)
+- [Linux - automounting a drive](https://linuxconfig.org/automatically-mount-usb-external-drive-with-autofs)
+
 <a name="backing-up-with-rsync"></a>
 
 ### Backing up with `rsync`
@@ -495,6 +503,16 @@ rm -rf /Library/Preferences/com.oracle.java.Helper-Tool.plist
 ```
 
 To completely remove Android Studio, see [this](https://stackoverflow.com/a/18458893/708807)
+
+<a href="working-with-applescript"></a>
+
+### Working with AppleScript
+
+#### Useful Links _AppleScript_
+
+- [The language of automation](https://macosxautomation.com/applescript/firsttutorial/11.html)
+
+
 
 <a href="useful-links"></a>
 
@@ -899,6 +917,10 @@ To see if Google Analytics is installed within mediawiki
 
 
 ### SSH Notes
+
+#### Useful Links _SSH_
+
+- [setting per user `Xauthority`](https://stackoverflow.com/questions/22168626)
 
 To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
 

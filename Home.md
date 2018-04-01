@@ -1,12 +1,47 @@
 # Useful wikis
 For information pertaining to Ruby, rails, & friends 👫
-- [ruby_wiki](https://github.com/ipatch/ruby_bookmarks/wiki)
+- [GitHub - ruby_wiki](https://github.com/ipatch/ruby_bookmarks/wiki)
 - [GitHub - crj.com wiki](https://github.com/ipatch/crj.com/wiki)
 
 For information pertaining to Elixir, phx, & friends 👫
-- [elixir_wiki](https://github.com/ipatch/elixir_bookmarks/wiki)
+- [GitHub - elixir_wiki](https://github.com/ipatch/elixir_bookmarks/wiki)
 
 For information pertaining to Apple AirPort devices
 - [GitHub - theairportwiki](https://github.com/ipatch/theairportwiki/wiki)
 
-<!-- foobar -->
+
+<a href="useful-links"></a>
+
+## Useful Links
+
+- [zeef.com - _Find info through people_](zeef.com)
+
+### Randoms
+
+- [Hammerspoon and iTerm](https://blog.theodo.fr/2018/03/making-runtime-funtime-hammerspoon/)
+
+- [devhints.io](https://devhints.io/)
+
+<a href="machine-learning"></a>
+
+### Machine Learning
+
+- [medium - Google and Uber’s Best Practices for Deep Learning](https://medium.com/intuitionmachine/google-and-ubers-best-practices-for-deep-learning-58488a8899b6)
+- [medium.com - Building a 3 layer nerual network](https://medium.freecodecamp.org/building-a-3-layer-neural-network-from-scratch-99239c4af5d3)
+
+<a href="computer-science"></a>
+
+### Computer Science
+
+- [medium.com - learn all data structures in a week](https://codeburst.io/i-learned-all-data-structures-in-a-week-this-is-what-it-did-to-my-brain-547194ed5047)
+- [Desktop compare _2002_ to _2015_](https://anders.unix.se/2015/12/10/screenshots-from-developers--2002-vs.-2015/)
+
+<a href="shells"></a>
+
+### Shells
+
+- [Rosetta Stone of shells, hyperployglot.org](http://hyperpolyglot.org/unix-shells)
+
+### HTML
+
+- [HTML: The Living Standard](https://html.spec.whatwg.org/dev/)

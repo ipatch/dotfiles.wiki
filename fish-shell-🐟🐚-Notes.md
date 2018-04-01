@@ -70,6 +70,7 @@ Numbers represented as exponents on a computer screen are referred to as _supers
 
 - [Mapping codepoints to Unicode encoding form](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=iws-appendixa) 
 - [Unicode.org _Unicode Subscripts & Superscripts_](https://unicode.org/charts/PDF/U2070.pdf)
+- [console codes](http://man7.org/linux/man-pages/man4/console_codes.4.html)
 
 #### Character Encoding _macOS_
 

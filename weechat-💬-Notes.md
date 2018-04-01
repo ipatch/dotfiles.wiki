@@ -216,6 +216,8 @@ To toggle the buffer list in weechat with a sane key binding
 
 ### Useful Links 🔗
 
+- [Obtaining a cloak on freenode](https://freenode-feminism.github.io/cloak/)
+
 - [Gist - Setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
 - [How to make multi line links clickable within weechat](https://weechat.org/blog/post/2014/02/16/Bare-display)<br />
 - [How to find channels on freenode](https://freenode.net/kb/answer/findingchannels)<br />
@@ -227,13 +229,14 @@ To toggle the buffer list in weechat with a sane key binding
 
 #### Useful Links - Notifications
 
-* [GitHub - weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
-* [GitHub - weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
-* [Gist - setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
+- [GitHub - weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
+- [GitHub - weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
+- [Gist - setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
 
 <a name="todo"></a>
 
 ### TODOs
+
 - [ ] move PHP notes to a different document
 - [x] ~~figure out a way to toggle timestamps using the meta key + t then + s~~
 - [ ] Review the following [link 🔗](https://zanshin.net/2015/01/10/a-guide-for-setting-up-weechat-and-bitlbee/) for setting up Bitlebee within weechat
