@@ -18,6 +18,8 @@
 
 ## Gotchas 😬
 
+`git` can not expand SHELL environment variables stored in the `.gitconfig`, ie. `$HOME` will not be expanded in `.gitconfig`.
+
 When creating folders / directories within a git repo remember there must be a file placed within the directory ie. a `.gitkeep` file in order for git to start tracking the directory.
 
 To remove files from local & remote git repositories
