@@ -1,4 +1,5 @@
 # Table of Contents
+
 - [GitHub Notes](#github-notes)
   - [GitHub Useful Links](#github-useful-links)
 - [git Submodules](#git-submodules)
@@ -136,6 +137,7 @@ git stash list
 ## git tags
 
 To create a git tag for a particular commit
+
 ```fish
 git tag v0.1.0
 ```
@@ -175,6 +177,20 @@ git remote set-url origin git@github.com:ipatch/neomutt.git
 <a name="gitignore"></a>
 
 ## .gitignore
+
+To see the value, ie. the file for handling `USER` specific ignores
+
+```fish
+git config --list --show-origin
+```
+
+To set a **global** ignore file for a particular user
+
+```fish
+git config --global core.excludesfile "$XDG_CONFIG_HOME/git/ignore"
+```
+
+> To get the above command to work properly on both a macOS environment and a Linux box, link the `/home` dir on macOS to the `/Users` dir, and put `/home/[username]/.config/git/ignore` in the `gitconfig` file, and everything should be kosher ✡️
 
 ### macOS
 
