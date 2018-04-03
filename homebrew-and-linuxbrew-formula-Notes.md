@@ -52,24 +52,46 @@ brew cask install hyper-canary
 <a href="working-with-python-2-3"></a>
 
 ## Working with Pythons - 2.x 3.x
+
+### Initial Setup
+
+> After installing python via homebrew and is properly configured in the `PATH`
+
+```fish
+python -m pip install --upgrade setuptools
+```
+
+```fish
+python -m pip install --upgrade pip
+```
+
+> ⚠️   When using the `--user` flag with `pip` on macOS packages, ie. `virtualenv` will be placed in `$HOME/Library/Python/[major.minor]/bin/
+
+
+
+
 Homebrew can install concurrent Pythons on the local system.
 
 Homebrew seperates the pythons by creating seperate binaries, ie.
 python 2.x is located at
+
 ```fish
 /usr/local/opt/python/libexec/bin/python
 ```
 and python 3.x is located at
+
 ```fish
 /usr/local/bin/python3
 ```
 
 Both pythons use a seperate `pip` package to manage python dependencies, ie. python 2.x uses
+
 ```fish
 /usr/local/opt/python/libexec/bin/pip
 ```
 
 and python 3.x uses
+
 ```fish
 /usr/local/bin/pip3
 ```
