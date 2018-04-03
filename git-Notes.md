@@ -55,6 +55,34 @@ To search for a particular file on GitHub.com
 
 ## git rebse
 
+`git rebase` is useful for working on a forked project from GitHub, and one wants to condence all their local / remote commits to one **substantial** commit for easy PR's to the maintainers of the main repo of the locally forked project.
+
+### Use case
+
+You have forked a project on GitHub, and your project is ~ 35 commits ahead of it's forked counterpart.  You want to **squash** all local 35 commits into one.
+
+To start an interactive rebase session.
+
+```fish
+git rebase -i
+```
+
+The above command will open up the `$EDITOR` and each commit can be marked with a one letter value described in the editor session, ie. `s` for squash commit.
+
+If the ~ 35 commits have been pushed to GitHub one can push the rebase to a remote repo **if no one else is working with the remote repo**.
+
+To **force** push a rebase to GitHub
+
+```fish
+git push origin +master
+```
+
+If the **interactive** rebase encouters issues, one will have to handle merge conflicts, usually by running `git add --all` and then running `git rebase --continue` to continue with the rebase.
+
+To change the commit message after rebasing
+
+```fish
+git commit --amend
 
 
 <a name="git-submodules"></a>
