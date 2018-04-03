@@ -82,8 +82,8 @@ If the **interactive** rebase encouters issues, one will have to handle merge co
 To change the commit message after rebasing
 
 ```fish
-git commit --amend
-
+git commit --amend -m "my fancy ammended commit"
+```
 
 <a name="git-submodules"></a>
 
