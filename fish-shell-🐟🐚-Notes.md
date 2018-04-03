@@ -3,11 +3,13 @@
 - [General Usage](#general-usage)
 - [Working with lambda theme](#working-with-lambda-there)
 - [Working with jobs](#working-with-jobs)
-    - [Moving a jobs to and from foreground to background](#moving-jobs-fg-bg)
+  - [Moving a jobs to and from foreground to background](#moving-jobs-fg-bg)
 - [Working with PATHs](#working-with-paths)
 - [Working with aliases](#working-with-aliases)
 - [Random Hacky shit](#random-hacky-shit)
 - [Working with Functions](#working-with-functions)
+- [Frameworks](#frameworks)
+  - [omf](#omf)
 - [fzf](#fzf)
 - [BASH Notes](#bash-notes)
 - [Useful Links](#useful-links)
@@ -78,9 +80,6 @@ To input a specific Unicode character by its four digit sequence using the `Emoj
 
 1. Bring up the **Emoji & Symbols** macOS native contextual menu, and to input a-_superscript 2_ input <kbd>u+00b2</kbd> into the menu, and a superscript ² should become selectable within the context menu.
 
-
-
-
 <a href="working-with-jobs"></a>
 
 ## Working with jobs
@@ -114,6 +113,7 @@ set -e PATH[<the_number_of_the_path_entry_to_delete>]
 ```
 
 Example
+
 ```
 set -e PATH[3]
 ```
@@ -122,15 +122,21 @@ Credit [💳](https://github.com/fish-shell/fish-shell/issues/2639#issuecomment-
 <a href="working-with-aliases"></a>
 
 ### Working with aliases
+
 To print a list of aliases for the current fish session
+
 ```fish
 alias
 ```
+
 To remove an alias [💳](https://stackoverflow.com/a/22538401/708807)
+
 ```fish
 functions -e <name_of_alias>
 ```
+
 Example,
+
 ```fish
 functions -e less
 ```
@@ -138,8 +144,10 @@ functions -e less
 <a href="random-hacky-shit"></a>
 
 ### Random hacky shit
+
 Created the below alias on both *nix and macOS to allow tmux to find fish stored
 in a centeral location.
+
 ```fish
 ln -sf (which fish) /bin/fish
 ```
@@ -153,7 +161,9 @@ To print the description for a custom function
 ```fish
 functions --details -v <name_of_custom_function>
 ```
+
 Example
+
 ```fish
 ╭─capin at rogue in /opt/Code/dotfiles (master ✔)
 ╰─λ functions --details -v toggle_homebrew_python_path                                121 < 14:18:21
@@ -163,6 +173,27 @@ autoloaded
 scope-shadowing
 toggle homebrew python 🐍
 ```
+
+<a href="frameworks"></a>
+
+## Frameworks
+
+<a href="omf"></a>
+
+### OMF
+
+To list installed packages / themes
+
+```fish
+omf list
+```
+
+OMF _oh-my-fish_ stores the contents of a plugin / package in
+
+```fish
+$HOME/.local/share/omf/pkg
+```
+
 
 <a href="fzf"></a>
 
