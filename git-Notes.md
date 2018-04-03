@@ -1,7 +1,9 @@
 # Table of Contents
 
+- [Gotchas](#gotchas)
 - [GitHub Notes](#github-notes)
   - [GitHub Useful Links](#github-useful-links)
+- [git rebase](#git-rebase)
 - [git Submodules](#git-submodules)
 - [git Clone](#git-clone)
 - [git branch](#git-branch)
@@ -48,6 +50,12 @@ To search for a particular file on GitHub.com
 - [performing searches on GitHub.com](https://help.github.com/articles/searching-code/)
 - [hub](https://hub.github.com/)
 - [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
+
+<a name="git-rebase"></a>
+
+## git rebse
+
+
 
 <a name="git-submodules"></a>
 
