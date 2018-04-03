@@ -23,6 +23,12 @@
 
 ## General
 
+To copy all lines of an open buffer
+
+```vim
+:%y+
+```
+
 To show the current running version of vim or Neovim
 
 ```vim
