@@ -1,5 +1,6 @@
 # Vim / Neovim TOC
 - [General](#general)
+- [Getting Italic font working](#getting-italic-font-working)
 - [Python Support](#python-support)
 - [Working with Tabs](#working-with-tab)
 - [Working with `netrw`](#working-with-netrw)
@@ -10,13 +11,13 @@
   - [Useful Links _Code Folding_](#useful-links)
 - [Documentation](#documentation)
 - [Working with tabs](#working-with-tabs)
-- [Profiling]()
+- [Profiling](#profiling)
 
 - [Plugins](#plugins)
   - [Airline](#airline)
     - [Useful Links _airline_](#useful-links-airline)
   
-- [Useful Links]()
+- [Useful Links](#useful-links)
 - [TODOs](#todos)
 
 <a href="general"></a>
@@ -109,6 +110,25 @@ To print the `$VIMRUNTIME` path
 ```vim
 echo $VIMRUNTIME
 ```
+
+<a href="getting-italic-font-working"></a>
+
+## Getting Italic font working
+
+- First, make sure the terminal can support _italics_
+
+```fish
+echo -e "\e[3m foo \e[23m"
+```
+
+To get italic support working with Neovim the below line was required 🎖
+
+```vim
+highlight Comment gui=italic
+```
+
+- Credit: [StackOverflow - see _Franey's_ comment](https://stackoverflow.com/a/21077380/708807)
+
 
 <a href="python-support"></a>
 
