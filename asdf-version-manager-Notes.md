@@ -3,7 +3,7 @@
 ## asdf TOC
 
 - [gotchas](#gotchas)
-- [my-man-page-journey](#my-man-page-journey)
+- [my man page journey](#my-man-page-journey)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -41,6 +41,10 @@ On macOS `manpath` will output all the the `PATH`s `man` looks for man pages on 
 
 On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the system.
 
+🚨 Setting `MANPATH` on either macOS or Debian is problematic because both OSes look for `MANPATH` entries from a supplied system file.  For that reason, I am going to try and avoid setting `MANPATH` on both systems, but rather symlink the man pages to a directory that is writable for the current user running asdf.
+
+
+
 ## `man` page directory layout
 
 | Directory | Section | Name |
@@ -70,4 +74,4 @@ On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the
 
 ## TODOs
 
-- [] figure out a sane way to get man pages working with languages installed via asdf
+- [ ] figure out a sane way to get man pages working with languages installed via asdf

@@ -7,6 +7,12 @@
 
 ## Working with NPM
 
+To update NPM to latest stable release
+
+```fish
+npm install npm@latest -g
+```
+
 To uninstall a npm package / module from a project.
 
 ```fish
@@ -14,6 +20,7 @@ npm uninstall [module] --save
 ```
 
 To list all globally installed packages for a node instance
+
 ```fish
 npm -g ls --depth=0
 ```

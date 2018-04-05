@@ -11,7 +11,10 @@
   - [Disk Management](#disk-management)
   - [Backing Up With `rsync`](#backing-up-with-rsync)
   - [Working with files - CLI](#working-with-files-cli)
-  - [Working with Java]()
+  - [Working with Java](#working-with-java)
+  - [Working with launchd](#working-with-launchd)
+    - [launchd _Gotchas_](#launchd-gotchas)
+    - [launchd _Useful Links_](#launchd-useful-links)
 
 - [Linux](#Linux)
   - [Upgrading a Debian Jessie box to Debian Stretch](#upgrading-a-debian-jessie-box-to-debian-stretch)
@@ -503,6 +506,33 @@ rm -rf /Library/Preferences/com.oracle.java.Helper-Tool.plist
 ```
 
 To completely remove Android Studio, see [this](https://stackoverflow.com/a/18458893/708807)
+
+<a href="working-with-launchd"></a>
+
+### Working with launchd
+
+<a href="launchd-gotchas"></a>
+
+#### launchd _Gotchas_
+
+When working with launchd services, **MAKE** sure to `remove` the service if it is no longer required to use it, ie.
+
+```fish
+launchctl remove com.github.asdf-vm.plist
+```
+
+...otherwise the service will remain to load even if the env var is manually removed, and the service is `stopped` or `unloaded` 😡
+
+<a href="launchd-useful-links"></a>
+
+#### launchd _Useful Links_
+
+- [osxdaily _remove launchd service_](http://osxdaily.com/2011/03/08/remove-an-agent-from-launchd/)
+- [launchd.plist _env vars_](http://www.dowdandassociates.com/blog/content/howto-set-an-environment-variable-in-mac-os-x-launchd-plist/)
+
+
+
+
 
 <a href="working-with-applescript"></a>
 
