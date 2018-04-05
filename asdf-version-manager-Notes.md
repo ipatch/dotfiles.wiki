@@ -70,6 +70,8 @@ On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the
 - [asdf plugins repository](https://github.com/asdf-vm/asdf-plugins)
 - [asdf plugin list](https://github.com/asdf-vm/asdf-plugins/tree/master/plugins)
 
+<!-- foobar -->
+
 <a href="todos"></a>
 
 ## TODOs
