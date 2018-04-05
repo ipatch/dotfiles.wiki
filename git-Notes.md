@@ -32,6 +32,20 @@ git rm --cached /path/to/mr-fancy-pants
 
 > Make sure to add /path/to/mr-fancy-pants to `.gitignore` after removing the cached files.
 
+<a href="gotchas-working-with-remote-branches"></a>
+
+### Gotchas _working with remote branches_
+
+🚨 make sure there is a **tracking information** setup for the branch if trying to fetch remote counterparts without merging them, ie. `git remote update` will not print any warnings or errors when run on a local branch without a remote counterpart. _true story_
+
+To setup a remote tracking branch for the local working branch for a git project
+
+```fish
+git branch --set-upstream-to=origin/[mr-fancy-branch] [mr-fancy-local-branch]
+```
+
+> local branches generally have the same name as their remote counterparts.
+
 
 <a name="github-notes"></a>
 
