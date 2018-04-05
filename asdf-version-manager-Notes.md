@@ -1,12 +1,73 @@
+<a href="asdf-toc"></a>
+
+## asdf TOC
+
+- [gotchas](#gotchas)
+- [my-man-page-journey](#my-man-page-journey)
+- [Useful Links](#useful-links)
+- [TODOs](#todos)
+
+<a href="gotchas"></a>
+
+## gotchas
+
 When installing a specific version of ruby ie, 2.3.6 make sure to run the below command
+
 ```fish
 asdf reshim ruby
 ```
+
 After the above command is run, the shell environment should find specific gems related to that version of Ruby.
+
 ```fish
 which rails
 ```
+
 should output,
-> /$HOME/$USER/.asdf/shims/rails
+
+> /$HOME/.asdf/shims/rails
 
 To fix nodejs with the current release `0.4.1` of `asdf` delete `node` and `npm` located in `$HOME/.asdf/shims` see [🙈](https://github.com/asdf-vm/asdf/issues/239#issuecomment-339296677)
+
+<a href="my-man-page-journey"></a>
+
+## My man page journey
+
+**Q** Where are `man` pages located on macOS?
+
+**A** `man` pages are stored in various locations on the system.
+
+On macOS `manpath` will output all the the `PATH`s `man` looks for man pages on the system.
+
+On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the system.
+
+- `man` pages are divided into the following sections.
+
+| Directory | Section | Name |
+| --------- | ------- | ---- |
+| man1      | (1)     | User Commands |
+| man2      | (2)     | System Calls |
+| man3      | (3)     | Subroutines |
+| man4      | (4)     | Devices |
+| man5      | (5)     | File Formats |
+| man6      | (6)     | Games |
+| man7      | (7)     | Miscellaneous |
+| man8      | (8)     | Sys. Administration |
+| manl      | (l)     | Local |
+| mann      | (n)     | New |
+| mano      | (o)     | Old |
+
+
+<a href="useful-links"></a>
+
+## Useful Links
+
+- [Creating plugins](https://github.com/asdf-vm/asdf/blob/master/docs/creating-plugins.md)
+- [asdf plugins repository](https://github.com/asdf-vm/asdf-plugins)
+- [asdf plugin list](https://github.com/asdf-vm/asdf-plugins/tree/master/plugins)
+
+<a href="todos"></a>
+
+## TODOs
+
+- [] figure out a sane way to get man pages working with languages installed via asdf

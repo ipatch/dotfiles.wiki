@@ -1,6 +1,7 @@
 # Table of Contents
 
 - [General Usage](#general-usage)
+- [Working with find](#working-with-find)
 - [Working with lambda theme](#working-with-lambda-there)
 - [Working with jobs](#working-with-jobs)
   - [Moving a jobs to and from foreground to background](#moving-jobs-fg-bg)
@@ -53,6 +54,16 @@ exec fish
 <summary>Screenshot 📸 <a href="http://fishshell.com/assets/img/screenshots/man_completions.png">💳</a></summary>
 <img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/fish-tab-completions.png" alt="fish-shell-command-completions">
 </details>
+
+<a href="working-with-find"></a>
+
+## Working with find
+
+To remove the executable bits from files with various extensions
+
+```fish
+find . \( -iname '*.png' -o -iname '*.jpg' \) -exec chmod 644 '{}' \;
+```
 
 <a href="working-with-lambda-theme"></a>
 
@@ -244,13 +255,13 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 <a href="useful-links"></a>
 
 ## Useful Links 🔗 _in no particular order_
-* [Hyperpolyglot - comparing shell syntax](http://hyperpolyglot.org/unix-shells)
-* [Useful nuggets about fish shell from the Arch 🏹 wiki](https://wiki.archlinux.org/index.php/Fish)
-* [My personal journey to troubleshooting a busted `config.fish`](https://serverfault.com/questions/888936/)
-* [Great 👌 writeup for setting up fish shell on macOS](https://ellerbrock.github.io/fish-shell-setup-osx/)
-* [GitHub - fish-shell cookbook](https://github.com/JorgeBucaran/fish-shell-cookbook)
-* [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
-* [Great 👍 explanation of bracketed paste](https://cirw.in/blog/bracketed-paste)
+- [Hyperpolyglot - comparing shell syntax](http://hyperpolyglot.org/unix-shells)
+- [Useful nuggets about fish shell from the Arch 🏹 wiki](https://wiki.archlinux.org/index.php/Fish)
+- [My personal journey to troubleshooting a busted `config.fish`](https://serverfault.com/questions/888936/)
+- [Great 👌 writeup for setting up fish shell on macOS](https://ellerbrock.github.io/fish-shell-setup-osx/)
+- [GitHub - fish-shell cookbook](https://github.com/JorgeBucaran/fish-shell-cookbook)
+- [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
+- [Great 👍 explanation of bracketed paste](https://cirw.in/blog/bracketed-paste)
 
 
 <a href="todos"></a>
