@@ -41,7 +41,7 @@ On macOS `manpath` will output all the the `PATH`s `man` looks for man pages on 
 
 On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the system.
 
-- `man` pages are divided into the following sections.
+## `man` page directory layout
 
 | Directory | Section | Name |
 | --------- | ------- | ---- |
