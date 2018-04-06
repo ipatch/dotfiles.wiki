@@ -7,7 +7,7 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a href="gotchas"></a>
+    <a href="gotchas"></a>
 
 ## gotchas
 
@@ -62,6 +62,38 @@ On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the
 | mano      | (o)     | Old |
 
 
+<a href="my-man-page-journey-hacking-away-at-asdf"></a>
+
+### My man page journey _hacking away at asdf_
+
+The main asdf script located in `$HOME/.asdf/bin/` and respectively called `asdf` relies on `bash` pulling it in from the current `env`.
+
+Updated `help.txt` to reflect the coming changes, ie.
+
+```fish
+asdf install <name> <version> --with-docs
+```
+
+install flag.
+
+Most if not all asdf commands are shell script **functions**
+
+
+
+<a href="my-man-page-journey-working-with-bash"></a>
+
+### My man page journey _working with bash_
+
+To check a bash script for syntax errors, but not run the script
+
+```bash
+bash -n mr_fancy_script
+```
+
+
+
+
+
 <a href="useful-links"></a>
 
 ## Useful Links
@@ -70,9 +102,9 @@ On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the
 - [asdf plugins repository](https://github.com/asdf-vm/asdf-plugins)
 - [asdf plugin list](https://github.com/asdf-vm/asdf-plugins/tree/master/plugins)
 
-<!-- foobar -->
+    <!-- foobar -->
 
-<a href="todos"></a>
+    <a href="todos"></a>
 
 ## TODOs
 
