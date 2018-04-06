@@ -80,6 +80,8 @@ Most if not all asdf commands are shell script **functions**
 
 
 
+
+
 <a href="my-man-page-journey-working-with-bash"></a>
 
 ### My man page journey _working with bash_
