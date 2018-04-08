@@ -11,7 +11,7 @@
   - [Useful Links _Code Folding_](#useful-links)
 - [Documentation](#documentation)
 - [Working with tabs](#working-with-tabs)
-- [Profiling](#profiling)
+- [Profiling](#nvim-profiling)
 
 - [Plugins](#plugins)
   - [Airline](#airline)
@@ -50,7 +50,7 @@ To reload the `$VIMRC` after a change has been made
 :source $VIMRC
 ```
 
-To reload the `.vimrc` if it is loaded in the current buffer in nvim
+To reload the current buffer in nvim
 
 ```vim
 :source %
@@ -328,7 +328,7 @@ To paste code from the clipboard with indentation
 To record the startup time of vim / nvim and load the startup time in a file
 
 ```fish
-nvim --startuptime /tmp/nvim.log /tmp/nvim.log
+nvim --startuptime /tmp/nvim.log 
 ```
 
 <a href="working-with-tabs"></a>
