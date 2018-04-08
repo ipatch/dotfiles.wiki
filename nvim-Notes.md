@@ -84,8 +84,7 @@ To exit `PASTE` mode
 :set nopaste
 ```
 
-To switch between an open and closing parentheses `(` or curly brace `{` press
-`%` in `NORMAL` mode.
+To switch between an open and closing parentheses `(` or curly brace `{` press <kbd>%</kbd> in `NORMAL` mode.
 
 To inspect the runtimepath
 
@@ -111,6 +110,40 @@ To print the `$VIMRUNTIME` path
 echo $VIMRUNTIME
 ```
 
+To redraw the UI elements, ie. User Interface
+
+<kbd>control</kbd> + <kbd>l</kbd>
+
+To print / return the value of a setting
+
+```vim
+:set option?
+```
+
+ie.
+
+```
+:set autoindent?
+```
+
+To see where a particular setting is being set ie. which file and line is issuing the setting.
+
+```
+:verbose set option?
+```
+
+ie.
+
+```vim
+:verbose set termguicolors?
+```
+
+<a href="working-with-cursor-color-and-shape"></a>
+
+## Working with Cursor Color and Shape
+
+
+
 <a href="getting-italic-font-working"></a>
 
 ## Getting Italic font working
@@ -121,7 +154,7 @@ echo $VIMRUNTIME
 echo -e "\e[3m foo \e[23m"
 ```
 
-To get italic support working with Neovim the below line was required 🎖
+To get italic support working with Neovim the below line is required 🎖
 
 ```vim
 highlight Comment gui=italic
