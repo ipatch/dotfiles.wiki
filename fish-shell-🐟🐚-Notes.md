@@ -2,7 +2,7 @@
 
 - [General Usage](#general-usage)
 - [Working with find](#working-with-find)
-- [Working with lambda theme](#working-with-lambda-there)
+- [Working with lambda theme](#working-with-lambda-theme)
 - [Working with jobs](#working-with-jobs)
   - [Moving a jobs to and from foreground to background](#moving-jobs-fg-bg)
 - [Working with PATHs](#working-with-paths)
@@ -205,6 +205,11 @@ OMF _oh-my-fish_ stores the contents of a plugin / package in
 $HOME/.local/share/omf/pkg
 ```
 
+<a href="omf-creating-packages"></a>
+
+### OMF _Creating Packages_
+
+A guide for creating a theme / plugin for omf can be found [here](https://github.com/oh-my-fish/oh-my-fish/blob/master/docs/en-US/Packages.md)
 
 <a href="fzf"></a>
 

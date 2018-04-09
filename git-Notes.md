@@ -6,6 +6,7 @@
 - [git rebase](#git-rebase)
 - [git Submodules](#git-submodules)
 - [git Clone](#git-clone)
+- [git merge](#git-merge)
 - [git branch](#git-branch)
 - [git stash](#gitstash)
 - [git tags](#git-tags)
@@ -140,6 +141,17 @@ To clone a repository with a specified history use the `--depth` flag, ie. 50 sp
 ```fish
 git clone --depth 50 git@github.com:ipatch/dotfiles.git
 ```
+
+<a name="git-merge"></a>
+
+## git merge
+
+To merge two git repos with unrelated histories
+
+```fish
+git merge --allow-unrelated-histories
+```
+
 <a name="git-branch"></a>
 
 ## git branch
