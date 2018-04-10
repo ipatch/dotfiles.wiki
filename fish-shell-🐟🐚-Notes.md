@@ -12,6 +12,7 @@
 - [Frameworks](#frameworks)
   - [omf](#omf)
 - [fzf](#fzf)
+- [Profiling](#prfiling)
 - [BASH Notes](#bash-notes)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
@@ -237,6 +238,44 @@ echo (brew --prefix)
 ```
 - Then symlink `/usr/local/opt/fzf/shell/key-bindings.fish` to
     `~/.config/fish/functions/key-bindings.fish`
+
+<a href="profiling"></a>
+
+## Profiling
+
+> Unlike other shells fish does not have a **builtin** `time` command, so rely on using the systems `time` command; usually located at `/usr/bin/time`
+
+To get a ballpark figure of how long a process takes to launch on a *nix system
+
+```fish
+/usr/bin/time -v fish exit
+```
+
+on macOS
+
+```fish
+/usr/bin/time -l fish -c exit
+```
+
+> As of April 10, 2018 fish v2.7.1 with my current dotfiles is taking ~ 0.88 seconds to launch an interactive shell session. 🙄
+
+Fish also has a builtin command flag of `-p` or `--profile` that writes profiling information to `PROFILE_FILE` environment variable.
+
+A useful command for profiling fish
+
+```fish
+fish --profile /tmp/fish.prof -c 'true'; sort -nk1 /tmp/fish.prof | tail -n 20
+```
+
+A more verbose profiling solution for measure launch time of fish
+
+```fish
+fish -p /path/to/mr-fancy-profile.txt -c exit
+```
+
+> The unit of measurement in mr-fancy-profile.txt are microseconds.
+
+
 
 <a href="bash-notes"></a>
 
