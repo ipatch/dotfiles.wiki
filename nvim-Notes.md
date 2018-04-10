@@ -167,6 +167,70 @@ highlight Comment gui=italic
 
 ## Python Support
 
+### Python Support _Setting Up Python 2/3_
+
+To setup different versions of Python for a particular user, use [pyenv](https://github.com/pyenv/pyenv)
+
+To install pyenv on macOS
+
+```fish
+brew install pyenv
+```
+
+To get virtualenv support with python install [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv)
+
+```fish
+brew install pyenv-virtualenv
+```
+
+Once those two packages have been installed, one can begin installing different versions of python.
+
+```fish
+pyenv install 2.7.14
+pyenv install 3.6.4
+```
+
+To setup a **virtualenv** for neovim2 & neovim3
+
+```fish
+pyenv virtualenv 2.7.14 neovim2
+pyenv virtualenv 3.6.4 neovim3
+```
+
+To activate the **neovim2** virtual environment
+
+```fish
+pyenv activate neovim2
+```
+
+To install the **neovim** python module for Neovim within the **neovim2** env
+
+```fish
+pip install neovim
+```
+
+To print the path for the python executable for the **neovim2** env
+
+```fish
+pyenv which python
+```
+
+Add the above **python** path to **init.vim**
+
+To activate either the **neovim2** or **neovim3** virtualenv
+
+```fish
+pyenv activate neovim{2,3}
+```
+
+To exit out of either virtualenv
+
+```fish
+pyenv deactivate
+```
+
+
+
 To check and see if vim is compiled with python2 or python3 support
 
 ```vim
