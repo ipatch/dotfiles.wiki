@@ -56,6 +56,14 @@ exec fish
 <img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/fish-tab-completions.png" alt="fish-shell-command-completions">
 </details>
 
+To see if the current shell / terminal combination can support _italics_
+
+```fish
+echo -e "\e[3m foo \e[23m"
+```
+
+The above command should print _foo_
+
 <a href="working-with-find"></a>
 
 ## Working with find

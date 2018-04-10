@@ -25,11 +25,65 @@ set -g default-terminal "xterm-256color"
 set-option -ga terminal-overrides ",xterm-256color:Tc"
 ```
 
+> Neovim will whine 😭 about the terminal being explicitly set to **xterm-256color**
+
 > `screen256-color` handles italic font a little better within tmux as opposed to using `xterm-256color` but truecolor support is lost when setting tmux `TERM` to `screen256-color` within tmux.
 
 ### Gotchas _italic font support_
 
+To get _italic_ font working within tmux, [click here](https://medium.com/@dubistkomisch/how-to-actually-get-italics-and-true-colour-to-work-in-iterm-tmux-vim-9ebe55ebc2be)
 
+> The terminal emulator _iTerm_ _etc_ must be able to support italic font.
+
+To add an italic terminfo entry for a particular user
+
+```fish
+mkdir ~/.terminfo
+```
+
+```fish
+xterm-256color-italic|xterm with 256 colors and italic,
+  sitm=\E[3m, ritm=\E[23m,
+  use=xterm-256color,
+```
+
+```fish
+pbpaste > $dots/terms/tmux/xterm-256color-italic.terminfo
+```
+
+```fish
+tmux-256color|tmux with 256 colors,
+  ritm=\E[23m, rmso=\E[27m, sitm=\E[3m, smso=\E[7m, Ms@,
+  khome=\E[1~, kend=\E[4~,
+  use=xterm-256color, use=screen-256color,
+```
+
+```fish
+pbpaste > $dots/terms/tmux/tmux-256color.terminfo
+```
+
+```fish
+tic -x -o ~/.terminfo $dots/terms/tmux/xterm-256color.terminfo
+tic -x -o ~/.terminfo $dots/terms/tmux/tmux-256color.terminfo
+```
+
+**tmux.conf**
+
+```
+set -g default-terminal 'tmux-256color'
+set -as terminal-overrides ',xterm*:Tc'
+```
+
+And finally for the icing on the 🎂
+
+**.vimrc**
+
+```
+highlight Comment gui=italic
+let &t_8f="\<Esc>[38;2;%lu;%lu;%lum"
+let &t_8b="\<Esc>[48;2;%lu;%lu;%lum"
+set termguicolors
+```
 
 <a href="general-notes"></a>
 
