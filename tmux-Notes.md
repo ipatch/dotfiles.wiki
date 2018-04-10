@@ -1,5 +1,6 @@
 # Contents
 - [Gotchas](#gotchas)
+    - [truecolor support](#truecolor-support)
 - [General Notes](#general-nots)
 - [General tmux Usage](#general-usage)
 - [Useful Links](#useful-links)
@@ -7,7 +8,28 @@
 
 <a href="gotchas"></a>
 
-## gotchas
+## Gotchas
+
+<a href="truecolor-support"></a>
+
+### Gotchas _truecolor support_
+
+> 🚨  Getting truecolor _24 bit_ color support working in tmux is a total pain the ass.
+
+> ⚠️  The tmux server **MUST** be restarted when adjusting the below settings.  Reloading the configuration is not enough!
+
+Add the below lines to the `tmux.conf` file to get truecolor working. 🤞
+
+```conf
+set -g default-terminal "xterm-256color"
+set-option -ga terminal-overrides ",xterm-256color:Tc"
+```
+
+> `screen256-color` handles italic font a little better within tmux as opposed to using `xterm-256color` but truecolor support is lost when setting tmux `TERM` to `screen256-color` within tmux.
+
+### Gotchas _italic font support_
+
+
 
 <a href="general-notes"></a>
 
