@@ -511,9 +511,49 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 
 ### Working with launchd
 
+**TL;DR**
+- working with launchd / launchctl is a total pain the ass, that said, tip 💵 your dev ops engineers next time you see them.
+- when loading or unloading a launchd service, ie. a `.plist` file within `$HOME/Library/LaunchAgents` refer to the `.plist` file, ie.
+```fish
+launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
+```
+- when testing a launchd service refer to the value in `<string>` defined below the `<key>Label</key>` within the `.plist`, ie.
+```fish
+launchctl com.example.mr-fancy.sh
+```
+- if `StandardErrorPath` & `StandardOutPath` or defined in the `.plist` file / service, launchd should create the files if not created yet, _NOTE_ double check permissions of directory where files will be written.
+- launchd should append to the files defined by `StandardErrorPath` & `StandardOutPath` and not overwrite them each time the service is started. 👌
+
+> If a launchd service / `.plist` file calls / runs a shell script one can verify the the shell script contains no errors by passing the `-n` flag as an arugument to the shell script, ie.
+
+```
+sh -n mr_fancy_shell_script.sh
+```
+
+If the above command does not print any output the terimnal then their aren't any syntax errors using that particular shell interperter.
+
+To test / lint a `.plist` file for syntax errors
+
+```fish
+plutil $HOME/Library/LaunchAgents/com.mr-fancy-plist.plist
+```
+
+To manually / arbitraily start a launchd service / .plist
+
+```fish
+launchd start $HOME/Library/LaunchAgents/com.mr-fancy-plist.plist
+```
+
+
 <a href="launchd-gotchas"></a>
 
 #### launchd _Gotchas_
+
+> launchd `.plist` files can contain **spaces** in `<string>` values, ie.
+
+```fish
+<string>/Mr Super/fancy/path/to/special.plist</string>
+```
 
 When working with launchd services, **MAKE** sure to `remove` the service if it is no longer required to use it, ie.
 
@@ -523,14 +563,24 @@ launchctl remove com.github.asdf-vm.plist
 
 ...otherwise the service will remain to load even if the env var is manually removed, and the service is `stopped` or `unloaded` 😡
 
+To get a human readable explanation of a launchd error code, ie. `127`
+
+```fish
+launchctl error 127
+```
+
 <a href="launchd-useful-links"></a>
 
 #### launchd _Useful Links_
 
+- [launchd.info](http://www.launchd.info)
+- [developer.apple.com _Daemons and Services Programming Guide_](https://developer.apple.com/library/content/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-SW7-BCIEDDBJ)
 - [osxdaily _remove launchd service_](http://osxdaily.com/2011/03/08/remove-an-agent-from-launchd/)
 - [launchd.plist _env vars_](http://www.dowdandassociates.com/blog/content/howto-set-an-environment-variable-in-mac-os-x-launchd-plist/)
 
-
+#### launchd _TODOs_
+- [ ] see if environment variables can be used in `.sh` asociated with launchd.
+- [ ] see if environment variables can be used in `.plist` files asociated with launchd.
 
 
 
