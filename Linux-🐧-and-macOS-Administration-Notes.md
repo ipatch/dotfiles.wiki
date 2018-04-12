@@ -524,6 +524,10 @@ launchctl com.example.mr-fancy.sh
 - if `StandardErrorPath` & `StandardOutPath` or defined in the `.plist` file / service, launchd should create the files if not created yet, _NOTE_ double check permissions of directory where files will be written.
 - launchd should append to the files defined by `StandardErrorPath` & `StandardOutPath` and not overwrite them each time the service is started. 👌
 
+<a link="launchd-general-nots"></a>
+
+#### launchd _General Notes_
+
 > If a launchd service / `.plist` file calls / runs a shell script one can verify the the shell script contains no errors by passing the `-n` flag as an arugument to the shell script, ie.
 
 ```
