@@ -41,6 +41,12 @@ then to display a list of completions for a command, ie.
 ```shell
 <command> -
 ```
+
+<details>
+<summary>Screenshot 📸 <a href="http://fishshell.com/assets/img/screenshots/man_completions.png">💳</a></summary>
+<img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/fish-tab-completions.png" alt="fish-shell-command-completions">
+</details>
+
 > the <kbd>tab</kbd> key must be pressed after inserting the <kbd>-</kbd> to display a list of completions.
 
 To reload the fish shell environment without closing the current shell session, ie. closing a tab / window in iTerm.
@@ -50,11 +56,6 @@ To reload the fish shell environment without closing the current shell session, 
 ```fish
 exec fish
 ```
-
-<details>
-<summary>Screenshot 📸 <a href="http://fishshell.com/assets/img/screenshots/man_completions.png">💳</a></summary>
-<img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/fish-tab-completions.png" alt="fish-shell-command-completions">
-</details>
 
 To see if the current shell / terminal combination can support _italics_
 
