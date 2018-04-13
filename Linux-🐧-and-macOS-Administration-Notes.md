@@ -1,4 +1,6 @@
 # Table of Contents
+- [*nix BSD or macOS](#nix-bsd-macos)
+  - [Universal tooling](#universal-tooling)
 - [macOS](#macOS)
   - [Working with SSH](#working-with-ssh)
   - [Working with homebrew sshd](#use-sshd-provided-by-homebrew)
@@ -27,6 +29,31 @@
 
 - [Useful Links](#all-useful-links)
 - [TODO](#todo)
+
+<a name="nix-bsd-macos"></a>
+
+## *nix BSD macOS
+
+> The concepts outlined in this section should be aplicable to most if not all modern OS's derived from a UNIX platform.
+
+<a name="universal-tooling"></a>
+
+### Universal Tooling
+
+To find / search for particular information on a topic, ie. `editor`
+
+```fish
+apropos editor
+```
+
+To search for expression from STDOUT, ie. searching for **nerd** and **plex** from the output of `fc-list` on macOS
+
+```fish
+grep -iP '^(?=.*nerd)(?=.*plex)'
+```
+
+> `apropos` searches man pages reading the description for a particular program and then printing it to STDOUT within the terminal.
+
 
 <a name="macOS"></a>
 
