@@ -46,13 +46,32 @@ To find / search for particular information on a topic, ie. `editor`
 apropos editor
 ```
 
+> `apropos` searches man pages reading the description for a particular program and then printing it to STDOUT within the terminal.
+
 To search for expression from STDOUT, ie. searching for **nerd** and **plex** from the output of `fc-list` on macOS
 
 ```fish
 grep -iP '^(?=.*nerd)(?=.*plex)'
 ```
 
-> `apropos` searches man pages reading the description for a particular program and then printing it to STDOUT within the terminal.
+To search for a pattern within all text files through a directory and sub directories.
+
+```fish
+grep -r [mr-fancy-search-patter] .
+```
+
+To search and print all markdown documents recursively for the word **linux**
+
+```fish
+find . -name "*.md" | xargs grep -i "linux"
+```
+
+<a href="universal-tooling-grep-gotchas"></a>
+
+#### Universal Tooling _grep Gotchas_
+
+When searching for the phrase **set showmode** grep will not return any results because the search string will explicity search for **set showmode** even though the config line within the `.vimrc` is **set noshowmode**
+
 
 
 <a name="macOS"></a>
@@ -1059,6 +1078,8 @@ systemd-analyze
 <a name="working-with-man-pages">
 
 ## Working with man pages
+
+When working with man pages on macOS user added CLI commands can store their man page in `/usr/local/share/man/man1`.  The `man1` directory is reserved for user added CLI commands, but share sure the man page has a `.1` or a `.1.gz` unless you don't want to read 📖 the man page ಠ_ಠ
 
 ### Useful Links
 
