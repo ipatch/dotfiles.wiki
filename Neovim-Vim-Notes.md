@@ -24,7 +24,7 @@
 
 ## General
 
-To copy all lines of an open buffer
+To copy all lines of an open buffer to the system clipboard
 
 ```vim
 :%y+
@@ -60,6 +60,18 @@ To start Vim / Neovim without loading a `.vimrc` file
 
 ```fish
 vim -u NONE
+```
+
+To get a high level overview of settings in Vim & Neovim
+
+```
+browse options
+```
+
+To print out all the options / settings enbabled for the active buffer
+
+```vim
+browse set
 ```
 
 To check and see if python 3 support is working with Neovim
