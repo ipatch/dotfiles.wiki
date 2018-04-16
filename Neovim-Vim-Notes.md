@@ -24,6 +24,12 @@
 
 ## General
 
+To print all the values of all the global or local variables, ie. `python_host_prog` assigned within Vim or Neovim
+
+```vim
+:let
+```
+
 To copy all lines of an open buffer to the system clipboard
 
 ```vim
