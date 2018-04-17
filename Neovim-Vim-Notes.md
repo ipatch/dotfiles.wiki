@@ -1,4 +1,4 @@
-# Vim / Neovim TOC
+# Contents
 - [General](#general)
 - [Getting Italic font working](#getting-italic-font-working)
 - [Python Support](#python-support)
@@ -160,8 +160,6 @@ ie.
 
 ## Working with Cursor Color and Shape
 
-
-
 <a href="getting-italic-font-working"></a>
 
 ## Getting Italic font working
@@ -185,35 +183,49 @@ highlight Comment gui=italic
 
 ## Python Support
 
+### Python Support _Uninstalling anaconda_
+
+To uninstall anaconda on macOS follow the instructions provided by the below link.
+[Official _anaconda uninstall_](https://docs.anaconda.com/anaconda/install/uninstall)
+
 ### Python Support _Setting Up Python 2/3_
 
 To setup different versions of Python for a particular user, use [pyenv](https://github.com/pyenv/pyenv)
 
+> pyenv can be installed via homebrew or cloning the github repo `pyenv/pyenv`  I chose the latter because I was running into issues using the homebrew version of pyenv.
+
 To install pyenv on macOS
 
 ```fish
-brew install pyenv
+git clone https://github.com/pyenv/pyenv $code/python/pyenv
+```
+
+To update the list of available pythons to install
+
+```fish
+cd $PYENV_ROOT; git pull
 ```
 
 To get virtualenv support with python install [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv)
 
 ```fish
-brew install pyenv-virtualenv
+git clone https://github.com/pyenv/pyenv-virtualenv $PYENV_ROOT/plugins/
 ```
 
 Once those two packages have been installed, one can begin installing different versions of python.
 
 ```fish
 pyenv install 2.7.14
-pyenv install 3.6.4
 ```
 
-To setup a **virtualenv** for neovim2 & neovim3
+To setup a **virtualenv** named _neovim2_ for the `python-neovim` provider packages
+
 
 ```fish
 pyenv virtualenv 2.7.14 neovim2
-pyenv virtualenv 3.6.4 neovim3
 ```
+
+> pyenv-virtualenv appears to not play well with python > 3.3.x see [this](https://docs.python.org/3/library/venv.html)
 
 To activate the **neovim2** virtual environment
 
@@ -221,7 +233,7 @@ To activate the **neovim2** virtual environment
 pyenv activate neovim2
 ```
 
-To install the **neovim** python module for Neovim within the **neovim2** env
+To install the **neovim** python module for Neovim within the **neovim2** virtualenv
 
 ```fish
 pip install neovim
@@ -233,12 +245,14 @@ To print the path for the python executable for the **neovim2** env
 pyenv which python
 ```
 
+> 🚨  when providing the path for the python executable in `init.vim` **MAKE CERTAIN** to use the full path, ie. **DON'T** use the `$HOME` env var or else `:checkhealth` will fail.
+
 Add the above **python** path to **init.vim**
 
-To activate either the **neovim2** or **neovim3** virtualenv
+To activate the **neovim2** virtualenv
 
 ```fish
-pyenv activate neovim{2,3}
+pyenv activate neovim2
 ```
 
 To exit out of either virtualenv
@@ -247,13 +261,24 @@ To exit out of either virtualenv
 pyenv deactivate
 ```
 
+To remove a virtualenv created with `pyenv` and `pyenv-virtualenv`
 
+```fish
+pyenv uninstall [name-of-virtualenv]
+```
 
-To check and see if vim is compiled with python2 or python3 support
+To check and see if vim is compiled with either python2 or python3 support
 
 ```vim
 :version
 ```
+
+To get detailed help information about the python providers for Neovim
+
+```vim
+:help provider-python
+```
+
 > Vim only supports python 2 or python 3, but not both at the same time.
 
 Neovim can support both Python 2 and Python 3 at the same time.

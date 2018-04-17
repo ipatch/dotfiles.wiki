@@ -14,10 +14,22 @@
 
 To remove soure tarballs and downloaded `.DMGs` for homebrew and cask
 
+TODO: add PATH where homebrew stores source tarballs and `.DMGs`.
+
+To show outdated formula for homebrew
+
 ```fish
 brew outdated
 brew cask outdated
 ```
+
+To print a list of sources tapped for homebrew usage
+
+```fish
+brew tap
+```
+
+[More information](https://docs.brew.sh/Taps) for working with taps
 
 <a href="homebrew-cask"></a>
 
