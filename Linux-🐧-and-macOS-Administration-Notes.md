@@ -1,23 +1,50 @@
-# Table of Contents
-- [*nix BSD or macOS](#nix-bsd-macos)
-  - [Universal tooling](#universal-tooling)
+# Contents
+- [*nix, BSD, or macOS _Universal Tooling_](#nix-bsd-macos-universal-tooling)
+  - [Working with `find`](#working-with-find)
+    - [Useful Links _find_](#useful-links-find)
+  - [Working with `grep`](#working-with-grep)
+    - [`grep` Gotchas](#grep-gotchas)
+  - [Legacy Communication](#legacy-communication)
 - [macOS](#macOS)
+  - [searching for files using `find`](#searching-for-files-using-find)
+  - [searching for files using `locate`](#searching-for-files-using-locate)
+  - [ncurses](#ncurses)
   - [Working with SSH](#working-with-ssh)
-  - [Working with homebrew sshd](#use-sshd-provided-by-homebrew)
-  - [Gotchas](#gotchas)
-  - [Setting Up X11 Forwarding through SSH](#-setting-up-x11-forwarding-through-ssh)
+    - [Working with homebrew sshd](#working-with-homebrew-sshd)
+      - [Gotchas _homebrew sshd_](#homebrew-sshd-gotchas)
+    - [Setting Up X11 Forwarding through SSH](#setting-up-x11-forwarding-through-ssh)
+      - [Connecting to X11 Server](#connecting-to-X11-server)
+  - [Working-with-locales](#working-with-locales-on-macOS)
   - [Working with users and groups](#working-with-users-and-groups)
-  - [macOS Useful Links](#macos-useful-links)
+    - [Useful Links _Working with users and groups_](#useful-links-working-with-users-and-groups)
+  - [Image Processing](#image-processing)
+    - [Useful Links _Image Processing_](#useful-links-image-processing)
+  - [Xcode](#xcode)
   - [Working with files in Finder](#working-with-files-in-finder)
+  - [Working with files via CLI](#working-with-files-via-cli)
+  - [tweaking macOS settings from the CLI](#tweaking-macOS-settings-from-the-cli)
+  - [macOS Automating CLI tasks](#macOS-automating-cli-tasks)
+    - [macOS Automating tasks on Sierra](#macOS-automating-tasks-on-sierra)
+      - [Useful Links _macOS Automating tasks_](#useful-links-automating-tasks)
+  - [Working with Audio on macOS](#working-with-audio-on-macOS)
+  - [Working with Disk Images](#working-with-disk-images)
+  - [Working with filesystems](#working-with-filesystems)
   - [Building macOS install boot media](#building-macOS-install-boot-media)
   - [Disk Management](#disk-management)
+    - [Useful Links _Disk Management_](#useful-links-disk-management)
   - [Backing Up With `rsync`](#backing-up-with-rsync)
+    - [Useful `rsync` flags](#useful-rsync-flags)
+    - [Useful `rsync` commands](#useful-rsync-commands)
+    - [Useful Links `rsync`](#useful-links-rsync)
   - [Working with files - CLI](#working-with-files-cli)
   - [Working with Java](#working-with-java)
   - [Working with launchd](#working-with-launchd)
+    - [launchd _General Notes_](#launchd-general-notes)
     - [launchd _Gotchas_](#launchd-gotchas)
-    - [launchd _Useful Links_](#launchd-useful-links)
-
+    - [Useful Links _launchd_](#useful-links-launchd)
+    - [TODOs _launchd_](#todos-launchd)
+  - [Working with AppleScript](#working-with-applescript)
+    - [Useful Links _AppleScript_](#useful-links-applescript)
 - [Linux](#Linux)
   - [Upgrading a Debian Jessie box to Debian Stretch](#upgrading-a-debian-jessie-box-to-debian-stretch)
   - [cron](#cron)
@@ -26,19 +53,18 @@
   - [apt-get](#apt-get)
   - [Working with `man` pages](#working-with-man-pages)
   - [systemd](#systemd)
-
 - [Useful Links](#all-useful-links)
 - [TODO](#todo)
 
-<a name="nix-bsd-macos"></a>
+<a name="nix-bsd-macos-universal-tooling"></a>
 
-## *nix BSD macOS
+## *nix, BSD, or macOS _Universal Tooling_
 
 > The concepts outlined in this section should be aplicable to most if not all modern OS's derived from a UNIX platform.
 
-<a name="universal-tooling"></a>
+<a name="working-with-find"></a>
 
-### Universal Tooling
+### Working with find
 
 To find / search for particular information on a topic, ie. `editor`
 
@@ -47,6 +73,30 @@ apropos editor
 ```
 
 > `apropos` searches man pages reading the description for a particular program and then printing it to STDOUT within the terminal.
+
+To delete all files within a particular folder / directory and preserve the folder / directory itself.
+
+```fish
+find . -path ['*/mr_fancy_pants_dir/*'] -delete
+```
+
+A pratical example
+
+```fish
+find . -path '*/node_modules/*' -delete
+```
+
+will delete all files and directories within the `node_modules` directory.
+
+<a href="useful-links-find"></a>
+
+#### Useful Links _find_
+
+- [superuser.com - question](https://superuser.com/questions/1299649)
+
+<a href="working-with-grep"></a>
+
+### Working with `grep`
 
 To search for expression from STDOUT, ie. searching for **nerd** and **plex** from the output of `fc-list` on macOS
 
@@ -57,7 +107,7 @@ grep -iP '^(?=.*nerd)(?=.*plex)'
 To search for a pattern within all text files through a directory and sub directories.
 
 ```fish
-grep -r [mr-fancy-search-patter] .
+grep -r [mr-fancy-search-pattern] .
 ```
 
 To search and print all markdown documents recursively for the word **linux**
@@ -66,32 +116,56 @@ To search and print all markdown documents recursively for the word **linux**
 find . -name "*.md" | xargs grep -i "linux"
 ```
 
-<a href="universal-tooling-grep-gotchas"></a>
+<a href="grep-gotchas"></a>
 
-#### Universal Tooling _grep Gotchas_
+#### `grep` Gotchas
 
 When searching for the phrase **set showmode** grep will not return any results because the search string will explicity search for **set showmode** even though the config line within the `.vimrc` is **set noshowmode**
 
+<a href="legacy-communcation"></a>
 
+### Legacy communication
+
+To write a message to another user on the system
+
+```fish
+write <user>
+My friendly message 8)
+EOF
+```
 
 <a name="macOS"></a>
 
 ## macOS
+
+<a name="searching-for-files-using-find"></a>
+
 ### searching for files using `find`
+
 To `find` files from the current working directory
+
 ```fish
 find . -name '.DS_Store'
 ```
-### search for files using `locate`
+
+<a name="searching-for-files-using-locate"></a>
+
+### searching for files using `locate`
+
 To `locate` a file with a particular extension
+
 ```fish
 locate "*.csv"
 ```
+
 > Make sure the locate database has been updated recently before running the `locate` command, ie. `/usr/libexec/locate.updatedb`
 
 <a name="ncurses"></a>
+
 ### ncures
+
 To print / show the current version of ncures installed on a system, ie. macOS
+
 ```fish
 cat /usr/include/ncurses.h | grep -i "version"
 ```
@@ -99,15 +173,18 @@ cat /usr/include/ncurses.h | grep -i "version"
 <a name="working-with-ssh"></a>
 
 ### Working with SSH
+
 To set up password less login, ie. public key authentication
+
 ```fish
 cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && echo "Key copied"'
 ```
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
 
-<a name="use-sshd-provided-by-homebrew"></a>
+<a name="working-with-homebrew-sshd"></a>
 
-### Use `sshd` provided by homebrew
+#### Working with homebrew sshd
+
 1. copy `cp -iv /System/Library/LaunchDaemons/ssh.plist /Library/LaunchDaemons/homebrew.mxcl.sshd.plist`
 
 2. edit the file to your liking.
@@ -120,13 +197,14 @@ launchctl stop com.openssh.sshd
 ```
 launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
 ```
-5. The launch newly created `sshd` service provided by homebrew
+5. Then launch newly created `sshd` service provided by homebrew
 ```
 launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 ```
-<a name="gotchas"></a>
 
-#### Gotchas
+<a name="homebrew-sshd-gotchas"></a>
+
+##### Gotchas _homebrew sshd_
 
 > Couldn't get password login in working, so setup public key auth
 > Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
@@ -135,7 +213,7 @@ launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 
 #### Setting Up X11 Forwarding through SSH
 
-> Native macOS apps won't run \*nix because their not X11 apps, but rahter cocoa apps.
+> Native macOS apps won't run on \*nix because their not X11 apps, but rather their cocoa apps.
 
 To allow for X11 forwarding through SSH, edit `sshd_config`
 
@@ -145,7 +223,7 @@ X11Forwarding yes
 
 <a name="connecting-to-x11-server"></a>
 
-#### Connecting to a X11 Server with X11 forwarding enabled
+##### Connecting to a X11 Server with X11 forwarding enabled
 
 ```fish
 ssh -Y [user]@[host]
@@ -155,7 +233,7 @@ ssh -Y [user]@[host]
 
 ### Working with Locales on macOS
 
-To print the currently running locales on macOS
+To print the set locales on macOS
 
 ```fish
 locale
@@ -168,7 +246,7 @@ locale
 To list all users on a macOS 📦
 
 ```fish
-dscl . list /users
+dscl . list /Users
 ```
 
 To list all groups on a macOS 📦
@@ -188,9 +266,10 @@ To add a user to the system
 ```fish
 sysadminctl -addUser [ipatch]
 ```
-<a name="macos-useful-links"></a>
 
-#### macOS _Useful Links_
+<a name="useful-links-working-with-users-and-groups"></a>
+
+#### Useful Links _working with users and groups_
 
 - [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 - [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
@@ -199,10 +278,15 @@ sysadminctl -addUser [ipatch]
 
 ### Image Processing
 
-<a href="image-processing-useful-links"></a>
+<a href="useful-links-image-processing"></a>
 
-#### Useful Links
-* [StackExchange - combine images](https://apple.stackexchange.com/a/52882/43460)
+#### Useful Links _Image Processing_
+
+- [StackExchange - combine images](https://apple.stackexchange.com/a/52882/43460)
+
+<a href="xcode"></a>
+
+### Xcode
 
 To install Xcode Command Line Tools
 
@@ -214,7 +298,7 @@ xcode-select --install
 
 <a name="working-with-files-in-finder"></a>
 
-### Working with files, ie. Finder
+### Working with files in Finder
 
 To hide all icons on the desktop
 
@@ -256,6 +340,12 @@ To show full path in Finder windows
 defaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
 ```
 
+To allow text selection in Quick Look
+
+```fish
+defaults write com.apple.finder QLEnableTextSelection -bool true
+```
+
 <a href="working-with-files-via-cli"></a>
 
 ### Working with files via CLI
@@ -270,7 +360,7 @@ find . -name '.DS_Store' -delete
 
 ### tweaking macOS settings from the CLI
 
-To disable the macOS boot chime when starting the system
+To disable the macOS boot chime
 
 ```fish
 nvram SystemAudioVolume=" "
@@ -299,16 +389,6 @@ To disable shadow in screenshots
 
 ```fish
 defaults write com.apple.screencapture disable-shadow -bool true
-```
-
-<a href="finder"></a>
-
-#### Finder 
-
-To allow text selection in Quick Look
-
-```fish
-defaults write com.apple.finder QLEnableTextSelection -bool true
 ```
 
 <a href="macos-automating-cli-tasks"></a>
@@ -349,16 +429,16 @@ $HOME/Library/LaunchAgents/
 launchctl load -w ~/Library/LaunchAgents/com.chrisrjones.mr-fancy-task.plist
 ```
 
-<a href="useful-links"></a>
+<a href="useful-links-macOS-automating-tasks"></a>
 
-##### Useful Links
+##### Useful Links _macOS Automating tasks_
 
 - [Web Interface for generating `.plist` launchd tasks](http://launched.zerowidth.com/)
 
 
-<a href="macos-working-with-audio"></a>
+<a href="working-with-audio-on-macOS"></a>
 
-### macOS working with Audio
+### Working with Audio on macOS
 
 To determine the value of `SystemAudioVolume`
 
@@ -398,7 +478,7 @@ dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 
 ### Building macOS install / boot media
 
-* To create a bootable macOS Mavericks install media _USB_
+- To create a bootable macOS Mavericks install media _USB_
 
 ```fish
 sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
@@ -434,9 +514,9 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 /opt/gnu/sbin/mkfs.ext4 /dev/disk2s2
 ```
 
-<a href="disk-management-useful-links"></a>
+<a href="useful-links-disk-management"></a>
 
-#### Disk Management _Useful Links_
+#### Useful Links _Disk Management_
 
 - [Using the Mac OS X automounter](https://useyourloaf.com/blog/using-the-mac-os-x-automounter/)
 - [superuser.com - _automount **ext** fs_](https://superuser.com/questions/1299736/how-to-automount-an-ext-filesystem-in-macos)
@@ -460,11 +540,11 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 
 - -a = files should be archived, meaning most characteristics are preserved
 
-> the `-a` flag implies `--recursive` and also implies `--links`.
+    > the `-a` flag implies `--recursive` and also implies `--links`.
 
 - -A = update the destination ACLs with the source ACLs.
 
-- --exclude = exclude the directories contained within the curly braces.
+- --exclude = exclude the directories contained within curly braces.
 
 - --info=progress2 = uses the new verbose output 👌, and the `-v` flag is not required if this flag is used.
 
@@ -494,50 +574,16 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
 ```
 
-<a href="useful-links"></a>
+<a href="useful-links-rsync"></a>
 
-#### Useful Links
+#### Useful Links _rsync_
 
 - [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
 
+<a href="working-with-java"></a>
 
-<a name="working-with-files-cli"></a>
-
-### Working with Files - CLI
-
-To delete all files within a particular folder / directory and preserve the folder / directory itself.
-
-```fish
-find . -path ['*/mr_fancy_pants_dir/*'] -delete
-```
-
-A pratical example
-> find . -path '*/node_modules/*' -delete
-
-will delete all files and directories within the `node_modules` directory.
-
-<a href="useful-links"></a>
-
-#### Useful Links
-
-[superuser.com - question](https://superuser.com/questions/1299649)
-
-<a href="legacy-communcation-nix-and-macos"></a>
-
-### Legacy communication \*nix and macOS
-
-To write a message to another user on the system
-
-```fish
-write <user>
-My friendly message 8)
-EOF
-```
-
-<a href="macos-working-with-java"></a>
-
-### macOS _Working with Java_
+### Working with Java
 
 To completely remove / uninstall Java JRE and JDK
 
@@ -560,19 +606,20 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 ### Working with launchd
 
 **TL;DR**
+
 - working with launchd / launchctl is a total pain the ass, that said, tip 💵 your dev ops engineers next time you see them.
 - when loading or unloading a launchd service, ie. a `.plist` file within `$HOME/Library/LaunchAgents` refer to the `.plist` file, ie.
-```fish
-launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
-```
+    ```fish
+    launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
+    ```
 - when testing a launchd service refer to the value in `<string>` defined below the `<key>Label</key>` within the `.plist`, ie.
-```fish
-launchctl com.example.mr-fancy.sh
-```
+    ```fish
+    launchctl com.example.mr-fancy.sh
+    ```
 - if `StandardErrorPath` & `StandardOutPath` or defined in the `.plist` file / service, launchd should create the files if not created yet, _NOTE_ double check permissions of directory where files will be written.
 - launchd should append to the files defined by `StandardErrorPath` & `StandardOutPath` and not overwrite them each time the service is started. 👌
 
-<a link="launchd-general-nots"></a>
+<a href="launchd-general-notes"></a>
 
 #### launchd _General Notes_
 
@@ -582,20 +629,19 @@ launchctl com.example.mr-fancy.sh
 sh -n mr_fancy_shell_script.sh
 ```
 
-If the above command does not print any output the terimnal then their aren't any syntax errors using that particular shell interperter.
+If the above command does not print any output in the terimnal then their aren't any syntax errors using that particular shell interperter.
 
 To test / lint a `.plist` file for syntax errors
 
 ```fish
-plutil $HOME/Library/LaunchAgents/com.mr-fancy-plist.plist
+plutil $HOME/Library/LaunchAgents/com.mr-fancy.plist
 ```
 
 To manually / arbitraily start a launchd service / .plist
 
 ```fish
-launchd start $HOME/Library/LaunchAgents/com.mr-fancy-plist.plist
+launchd start $HOME/Library/LaunchAgents/com.mr-fancy.plist
 ```
-
 
 <a href="launchd-gotchas"></a>
 
@@ -613,7 +659,7 @@ When working with launchd services, **MAKE** sure to `remove` the service if it 
 launchctl remove com.github.asdf-vm.plist
 ```
 
-...otherwise the service will remain to load even if the env var is manually removed, and the service is `stopped` or `unloaded` 😡
+...otherwise the service will remain loaded even if the env var is manually removed, and the service is `stopped` or `unloaded` 😡
 
 To get a human readable explanation of a launchd error code, ie. `127`
 
@@ -621,38 +667,31 @@ To get a human readable explanation of a launchd error code, ie. `127`
 launchctl error 127
 ```
 
-<a href="launchd-useful-links"></a>
+<a href="useful-links-launchd"></a>
 
-#### launchd _Useful Links_
+#### Useful Links _launchd_
 
 - [launchd.info](http://www.launchd.info)
 - [developer.apple.com _Daemons and Services Programming Guide_](https://developer.apple.com/library/content/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-SW7-BCIEDDBJ)
 - [osxdaily _remove launchd service_](http://osxdaily.com/2011/03/08/remove-an-agent-from-launchd/)
 - [launchd.plist _env vars_](http://www.dowdandassociates.com/blog/content/howto-set-an-environment-variable-in-mac-os-x-launchd-plist/)
 
-#### launchd _TODOs_
+#### TODOs _launchd_ 
 - [ ] see if environment variables can be used in `.sh` asociated with launchd.
 - [ ] see if environment variables can be used in `.plist` files asociated with launchd.
-
-
 
 <a href="working-with-applescript"></a>
 
 ### Working with AppleScript
+
+<a href="useful-links-applescript"></a>
 
 #### Useful Links _AppleScript_
 
 - [The language of automation](https://macosxautomation.com/applescript/firsttutorial/11.html)
 
 
-
-<a href="useful-links"></a>
-
-### Useful Links
-
-* [macOS - adding user / group via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
-* [objective-see.com](https://objective-see.com/index.html)
-* [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
+- [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
 
 <a name="Linux"></a>
 
@@ -740,12 +779,12 @@ apt-get remove purge
 ### cron
 * [crontab.guru - generate cron entries](https://crontab.guru/)
 
-To mount a partition with an ext2 filesytem
-```fish
-mount -t ext2 /dev/sda1 /opt
-```
+    To mount a partition with an ext2 filesytem
+    ```fish
+    mount -t ext2 /dev/sda1 /opt
+    ```
 
-<a href="linux-working-with-users-and-groups"></a>
+    <a href="linux-working-with-users-and-groups"></a>
 
 ### Working with users and groups
 To print user and groups values of a particular user
@@ -993,7 +1032,7 @@ To find the the local user on the system associated with the PHP service / proce
 > Create a php file with the following snippet
 ```php
 <?php
-  phpinfo();
+phpinfo();
 ?>
 ```
 Then look for a heading of **Environment** in the rendered output from the snippet.
@@ -1044,8 +1083,8 @@ flush privileges;
 * [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
 * [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
 
-To see if Google Analytics is installed within mediawiki
-> Special:Version
+    To see if Google Analytics is installed within mediawiki
+    > Special:Version
 
 
 ### SSH Notes
@@ -1054,9 +1093,9 @@ To see if Google Analytics is installed within mediawiki
 
 - [setting per user `Xauthority`](https://stackoverflow.com/questions/22168626)
 
-To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
+    To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
 
-<a name="systemd"></a>
+    <a name="systemd"></a>
 
 ## systemd
 
