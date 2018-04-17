@@ -1,3 +1,5 @@
+<!-- Adding a newline / <CR> in a list, ie. the `#Contents` will double space ALL items in the list. -->
+
 # Contents
 - [General](#general)
 - [Getting Italic font working](#getting-italic-font-working)
