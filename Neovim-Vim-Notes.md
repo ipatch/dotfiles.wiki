@@ -12,11 +12,9 @@
 - [Documentation](#documentation)
 - [Working with tabs](#working-with-tabs)
 - [Profiling](#nvim-profiling)
-
 - [Plugins](#plugins)
   - [Airline](#airline)
     - [Useful Links _airline_](#useful-links-airline)
-  
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
