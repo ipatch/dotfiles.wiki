@@ -9,7 +9,7 @@
 
 When messing around with locale settings make sure,
 
-[x] Set locale variables automatically
+- [x] Set locale variables automatically
 
 is set, within the `Terminal` under the `Profiles` tab.
 
