@@ -1,5 +1,7 @@
 # Contents
 
+- [Working with Alacritty](#working-with-alacritty)
+    - [Alacritty _Gotchas_](#alacritty-gotchas)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -10,6 +12,8 @@
 Alacritty does not provide any scrollback support out of the box, a useful work around is to use tmux.
 
 Alacritty does not provide a way to create a new window.
+
+<a href="alacritty-gotchas"></a>
 
 ### Alacritty _Gotchas_
 
@@ -34,7 +38,13 @@ fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 - [alacritty](https://github.com/jwilm/alacritty)
 - [alacritty _install & setup_](https://arslan.io/2018/02/05/gpu-accelerated-terminal-alacritty/)
 
+<a href="useful-links-dotfiles-wiki"></a>
 
+### Useful Links _dotfiles wiki_
+
+- [Hyper Notes](Hyper-term-Notes)
+- [iTerm2 Notes](iTerm2-Notes)
+- [tmux Notes](tmux-Notes)
 
 <a href="todos"></a>
 

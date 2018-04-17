@@ -201,12 +201,24 @@ toggle homebrew python 🐍
 
 <a href="omf"></a>
 
-### OMF
+### OMF [_oh-my-fish_](https://github.com/oh-my-fish/oh-my-fish)
 
 To list installed packages / themes
 
 ```fish
 omf list
+```
+
+To update a package or theme, ie. [neolambda](https://github.com/ipatch/theme-neolambda)
+
+```fish
+omf update neolambda
+```
+
+To update the oh-my-fish framework itself
+
+```fish
+omf update omf
 ```
 
 OMF _oh-my-fish_ stores the contents of a plugin / package in
