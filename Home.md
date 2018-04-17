@@ -1,10 +1,10 @@
 # Useful wikis
 For information pertaining to Ruby, rails, & friends 👫
-- [GitHub - ruby_wiki](https://github.com/ipatch/ruby_bookmarks/wiki)
+- [GitHub - ruby_bookmarks](https://github.com/ipatch/ruby_bookmarks/wiki)
 - [GitHub - crj.com wiki](https://github.com/ipatch/crj.com/wiki)
 
 For information pertaining to Elixir, phx, & friends 👫
-- [GitHub - elixir_wiki](https://github.com/ipatch/elixir_bookmarks/wiki)
+- [GitHub - elixir_bookmarks](https://github.com/ipatch/elixir_bookmarks/wiki)
 
 For information pertaining to Apple AirPort devices
 - [GitHub - theairportwiki](https://github.com/ipatch/theairportwiki/wiki)
