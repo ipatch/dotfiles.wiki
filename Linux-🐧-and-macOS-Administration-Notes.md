@@ -693,8 +693,6 @@ launchctl error 127
 #### Useful Links _AppleScript_
 
 - [The language of automation](https://macosxautomation.com/applescript/firsttutorial/11.html)
-
-
 - [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
 
 <a name="Linux"></a>
@@ -735,15 +733,13 @@ aptitude clean
 
 <a name="working-with-apt"></a>
 
-## Working with `apt`
+#### Working with `apt`
 
-To show a specific version of an old package, ie. Postgres
+To show package records for a particular package 
 
 ```fish
 apt-cache show postgresql
 ```
-
-...will list the installed versions of postgres on the box.
 
 <a name="upgrading-from-jessie-to-stretch"></a>
 
