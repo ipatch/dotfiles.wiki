@@ -14,7 +14,7 @@
       - [Gotchas _homebrew sshd_](#homebrew-sshd-gotchas)
     - [Setting Up X11 Forwarding through SSH](#setting-up-x11-forwarding-through-ssh)
       - [Connecting to X11 Server](#connecting-to-X11-server)
-  - [Working-with-locales](#working-with-locales-on-macOS)
+  - [Working with locales](#working-with-locales-on-macOS)
   - [Working with users and groups](#working-with-users-and-groups)
     - [Useful Links _Working with users and groups_](#useful-links-working-with-users-and-groups)
   - [Image Processing](#image-processing)
@@ -36,7 +36,6 @@
     - [Useful `rsync` flags](#useful-rsync-flags)
     - [Useful `rsync` commands](#useful-rsync-commands)
     - [Useful Links `rsync`](#useful-links-rsync)
-  - [Working with files - CLI](#working-with-files-cli)
   - [Working with Java](#working-with-java)
   - [Working with launchd](#working-with-launchd)
     - [launchd _General Notes_](#launchd-general-notes)
@@ -46,9 +45,14 @@
   - [Working with AppleScript](#working-with-applescript)
     - [Useful Links _AppleScript_](#useful-links-applescript)
 - [Linux](#Linux)
-  - [Upgrading a Debian Jessie box to Debian Stretch](#upgrading-a-debian-jessie-box-to-debian-stretch)
-  - [cron](#cron)
-  - [Linux - Working with Users and Groups](#linux-working-with-users-and-groups)
+  - [Debian](#debian)
+    - [General Commands](#general-commands)
+    - [Working with `apt`](#working-with-apt)
+    - [Upgrading from Jessie to Strech](#upgrading-from-jessie-to-stretch)
+  - [Working with `cron`](#working-with-cron)
+  - [Working with Users and Groups](#linux-working-with-users-and-groups)
+  - [Working with locales](#working-with-locales)
+  - [Working with pam.d](#working-with-pamd)
   - [Debian](#debian)
   - [apt-get](#apt-get)
   - [Working with `man` pages](#working-with-man-pages)
@@ -697,12 +701,55 @@ launchctl error 127
 
 ## Linux
 
-<a name="upgrading-a-debian-jessie-box-to-debian-stretch"></a>
+<a name="debian"></a>
 
-### Upgrading a Debian Jessie box to Debian Stretch
+### Debian
 
-> Make sure all Jessie updates have been applied to the system first.
-To test to make sure no updates need to be applied
+<a href="general-commands"></a>
+
+#### General Commands 
+
+To print the major & minor release version of a Debian system
+
+```fish
+lsb_release -a
+```
+
+To mount a partition with an ext2 filesytem
+
+```fish
+mount -t ext2 /dev/sda1 /opt
+```
+
+To change the hostname of the system
+
+```fish
+hostnamectl set-hostname mr-fancy-pants-hostname-here
+```
+
+To remove / purge old packages `.deb` files on a Debian system
+
+```fish
+aptitude clean
+```
+
+<a name="working-with-apt"></a>
+
+## Working with `apt`
+
+To show a specific version of an old package, ie. Postgres
+
+```fish
+apt-cache show postgresql
+```
+
+...will list the installed versions of postgres on the box.
+
+<a name="upgrading-from-jessie-to-stretch"></a>
+
+#### Upgrading from Jessie to Stretch
+
+> Make sure all Jessie updates have been applied to the system first.  To make sure no updates need to be applied
 
 ```fish
 apt-get update upgrade --dry-run
@@ -713,6 +760,20 @@ Then run the two below commands to make sure there are no issues pending
 ```fish
 dpkg --audit
 dpkg --get-selection | grep hold
+```
+
+> Services such as postgres will need to be halted when performing a system upgrade because tools / libs ie, lib-c require them to be halted during the upgrade process.
+
+To stop the postgres service on Debian jessie
+
+```fish
+/etc/init.d/postgresql-[version] stop
+```
+
+If postgres has been setup to work with systemd then the postgres server can be halted with the below command.
+
+```fish
+systemctl stop postgres
 ```
 
 Then edit `sources.list`
@@ -748,14 +809,7 @@ Then run the below command
 apt-get dist-upgrade
 ```
 
-> Services such as postgres will need to be halted when performing a system upgrade because tools / libs ie, lib-c require them to be halted during the upgrade process.
-To stop the postgres service on Debian jessie
-
-```fish
-/etc/init.d/postgresql-[version] stop
-```
-
-To resume the upgrade process
+If the upgrade process halts for whatever reason it can be resumed using the below command
 
 ```fish
 apt-get -f dist-upgrade
@@ -774,76 +828,62 @@ To purge / remove unneeded packages from the system
 apt-get remove purge
 ```
 
-<a href="cron"></a>
+<a href="working-with-cron"></a>
 
-### cron
-* [crontab.guru - generate cron entries](https://crontab.guru/)
+### Working with `cron`
 
-    To mount a partition with an ext2 filesytem
-    ```fish
-    mount -t ext2 /dev/sda1 /opt
-    ```
+- [crontab.guru - generate cron entries](https://crontab.guru/)
 
-    <a href="linux-working-with-users-and-groups"></a>
-
-### Working with users and groups
-To print user and groups values of a particular user
-```fish
-id <user_name>
-```
-To add an existing Linux system user to a existing group
-```fish
-usermod -a -G <name_of_group> <name_of_user>
-```
-Example
-```fish
-usermod -a -G prettyladies diana
-```
-To list the locales on a system
-```fish
-locale -a
-```
-
-<a href="debian"></a>
-
-### Debain
-To print the major & minor release version of a Debian system
-```fish
-lsb_release -a
-```
-To upgrade a Debian system
-```fish
-apt-get update
-apt-get dist-upgrade
-```
 To test the various cron tasks on a Debian system
+
 ```fish
 run-parts /etc/cron.daily
 run-parts /etc/cron.weekly
 run-parts /etc/cron.monthly
 ```
-To change the hostname of the system
+
+<a href="linux-working-with-users-and-groups"></a>
+
+### Working with users and groups
+
+To print user and groups values of a particular user
+
 ```fish
-hostnamectl set-hostname mr-fancy-pants-hostname-here
+id [user_name]
 ```
+
+To add an existing Linux system user to a existing group
+
+```fish
+usermod -a -G [name_of_group] [name_of_user]
+```
+
+Example
+
+```fish
+usermod -a -G prettyladies diana
+```
+
+<a href="working-with-locales"></a>
+
+### Working wih locales
+
+To list the locales on a system
+
+```fish
+locale -a
+```
+
+<a href="working-with-pamd"></a>
+
+### Working with pam.d
+
 To restart pam.d service
+
 ```fish
 /usr/sbin/pam-auth-update
 ```
 
-To remove / purge old packages `.deb` files on a Debian system
-```fish
-aptitude clean
-```
-
-<a name="apt-get"></a>
-
-## Debian - apt-get
-To remove a specific version of an old package, ie. Postgres
-```fish
-apt-cache show postgresql
-```
-will list the install versions of postgres on the box
 
 To remove a specific version from the list
 ```fish
