@@ -51,14 +51,25 @@
     - [Upgrading from Jessie to Strech](#upgrading-from-jessie-to-stretch)
   - [Working with `cron`](#working-with-cron)
   - [Working with Users and Groups](#linux-working-with-users-and-groups)
-  - [Working with locales](#working-with-locales)
   - [Working with pam.d](#working-with-pamd)
-  - [Debian](#debian)
-  - [apt-get](#apt-get)
+  - [Working with locales](#working-with-locales)
+    - [Useful Commands for Working with locales](#useful-commands-for-working-with-locales)
+  - [Postgresql](#postgresql)
+    - [Postgres _Backing up databases_](#postgres-backing-up-databases)
+    - [Working with postgres on Debian](#working-with-postgres-on-debian)
+    - [Working with `psql`](#working-with-psql)
+  - [Working with PHP](#working-with-php)
+  - [Working with Nginx](#working-with-nginx)
+  - [Working with MySQL](#working-with-mysql)
+    - [Useful Links _MySQL_](#useful-links-mysql)
+  - [MediaWiki](#mediawiki)
+    - [Useful Links _MediaWiki_](#useful-links-mediawiki)
+  - [Working with systemd](#working-with-systemd)
   - [Working with `man` pages](#working-with-man-pages)
-  - [systemd](#systemd)
+    - [Useful Links _man pages_](#useful-links-man-pages)
+  - [Working with `ld`](#working-with-ld)
 - [Useful Links](#all-useful-links)
-- [TODO](#todo)
+- [TODO](#todos)
 
 <a name="nix-bsd-macos-universal-tooling"></a>
 
@@ -741,6 +752,53 @@ To show package records for a particular package
 apt-cache show postgresql
 ```
 
+To remove a specific version from the list
+
+```fish
+apt-get remove postgresql=9.6+181+deb9u1
+```
+
+To list all packages related to particular string, ie. [postgres]
+
+```fish
+dpkg --get-selections | grep postgres
+```
+
+Adding a key signature to apt-get, [see](https://github.com/yarnpkg/yarn/issues/4505)
+
+To remove artifacts from `apt-get` installed packages
+
+```fish
+rm -rf /var/lib/apt/lists/*
+```
+the rerun the below command.
+
+```fish
+apt-get update
+```
+
+To see what packages can be upgraded
+
+```fish
+apt-get upgrade --dry-run
+```
+
+To search for a particular package from the `apt-get` sources
+
+```fish
+apt-cache search [mr-fancy-apt-package]
+```
+
+> Running `apt-get update` on Debian 9.x was giving an expired an key error.
+
+See the following [issue](https://github.com/fish-shell/fish-shell/issues/4753) about getting the updated key in order to resolve the expired key issue for OpenSuse server, ie. it is related to fish shell.
+
+To reinstall an _app_ on Debian using `apt-get`
+
+```fish
+apt-get install --reinstall postgresql
+```
+
 <a name="upgrading-from-jessie-to-stretch"></a>
 
 #### Upgrading from Jessie to Stretch
@@ -838,9 +896,30 @@ run-parts /etc/cron.weekly
 run-parts /etc/cron.monthly
 ```
 
+To arbitrarily run a cron job with the _bare metal_ cron setup see
+[this](https://unix.stackexchange.com/a/213302/33002)
+
+To display the particular cron jobs for a user on a Debian box.
+
+```fish
+crontab -l
+```
+
+> The file printed from the above command is stored in the following in the following location on the system.
+
+```fish
+/var/spool/cron/cron/crontabs/
+```
+
+> When running a cron job / shell script make sure the script does not contain any commands being run with `sudo`. Long story short, a password will have to be stored in plain text somewhere on the system.  üò¨
+
+> When using env vars in a shell script run by cron make sure the env vars are set within the script itself.
+
+See [this](https://askubuntu.com/questions/173924) for more details.
+
 <a href="linux-working-with-users-and-groups"></a>
 
-### Working with users and groups
+### Working with Users and Groups
 
 To print user and groups values of a particular user
 
@@ -860,16 +939,6 @@ Example
 usermod -a -G prettyladies diana
 ```
 
-<a href="working-with-locales"></a>
-
-### Working wih locales
-
-To list the locales on a system
-
-```fish
-locale -a
-```
-
 <a href="working-with-pamd"></a>
 
 ### Working with pam.d
@@ -880,92 +949,35 @@ To restart pam.d service
 /usr/sbin/pam-auth-update
 ```
 
-
-To remove a specific version from the list
-```fish
-apt-get remove postgresql=9.6+181+deb9u1
-```
-
-To list all packages related to particular string, ie. [postgres]
-```fish
-dpkg --get-selections | grep postgres
-```
-
-### apt-get
-
-Adding a key signature to apt-get, [see](https://github.com/yarnpkg/yarn/issues/4505)
-
-To remove artifacts from `apt-get` installed packages
-```fish
-rm -rf /var/lib/apt/lists/*
-```
-the rerun the below command.
-```fish
-apt-get update
-```
-To see what packages can be upgraded
-```fish
-apt-get upgrade --dry-run
-```
-
-To search for a particular package from the `apt-get` sources
-```fish
-apt-cache search [mr-fancy-apt-package]
-```
-
-> Running `apt-get update` on Debian 9.x was giving an expired an key error.
-
-See the following [issue](https://github.com/fish-shell/fish-shell/issues/4753) about getting the updated key in order to resolve the expired key issue for OpenSuse server, ie. it is related to fish shell.
-
-To reinstall an _app_ on Debian using `apt-get`
-
-```fish
-apt-get install --reinstall postgresql
-```
-
-<a href="working-with-cron"></a>
-
-### Working with cron
-
-> When running a cron job / shell script make sure the script does not contain any commands being run with sudo. Long story short, a password will have to be stored in plain text somewhere on the system.  😬
-
-> When using env vars in a shell script run by cron make sure the env vars are set within the script itself.
-
-See [this](https://askubuntu.com/questions/173924) for more details.
-
-To arbitrarily run a cron job with the _bare metal_ cron setup see
-[this](https://unix.stackexchange.com/a/213302/33002)
-
-To display the particular cron jobs for a user on a Debian box.
-```fish
-crontab -l
-```
-
-> The file printed from the above command is stored in the following in the following location on the system.
-```fish
-/var/spool/cron/cron/crontabs/
-```
-
 <a href="working-with-locales"></a>
 
-### working with locales
+### Working with locales
 
-🚨 When generating locales using `locale-gen` run as root do not use `sudo` i you value your sanity 👩‍⚕️
+To list the locales on a system
 
-To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales.  👍 
+```fish
+locale -a
+```
+
+🚨  When generating locales using `locale-gen` run as root do not use `sudo` i you value your sanity 👩‍⚕️
+
+To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales.  üëç 
 
 The [following](https://askubuntu.com/a/144448/134740) link appears to have resolved the locale / perl warnings
 
 To fix a broken locale system on a Debian box, [see](https://unix.stackexchange.com/questions/110757)
+
 To remove unused / extra locales on a Debian box
+
 ```fish
 sudo apt-get install localepurge
 ```
+
 Unselect all the locales that aren't being used.
 
 <a href="useful-commands-for-working-with-locales"></a>
 
-#### useful commands for working with locales
+#### Useful Commands for Working with locales
 
 ```fish
 apt-get install localepurge
@@ -997,7 +1009,7 @@ To reload postgresql
 
 <a href="postgres-backing-up-databases"></a>
 
-#### Postgres - _Backing up databases_
+#### Postgres _Backing up databases_
 
 To implement a backup solution for postgres, [see](https://wiki.postgresql.org/wiki/Automated_Backup_on_Linux)
 
@@ -1009,158 +1021,199 @@ To test a daily cron job on Debain Linux
 run-parts -v /etc/cron.daily -v
 ```
 
-<a href="postgres-debian"></a>
-
-#### Postgresql - _Debian GNU/Linux_
-
-> `pg_ctlcluster` supersedes `pg_ctl` and in practice `pg_ctlcluster should be used in favor of using `pg_ctl` when possible.  That said, `pg_ctl` can be found at the below location
-```fish
-/usr/lib/postgresql/[MAJOR.MINOR]/bin/pg_ctl
-```
-
-As of March 21, 2018, all database records / data are stored in the below location
-```fish
-/var/lib/postgresql/10_3_1
-```
-
-#### Postgresql - _psql_
-
-To connect to a particular database using `psql`
-```sql
-postgres=# \connect database_name
-```
-
-To list all the databases
-```sql
-postgres=# \list
-```
-
-To list all tables for a particular database
-```sql
-postgres=# \dt
-```
-
-To change the owner of a particular database
-```sql
-postgres=# ALTER DATABASE [mr_fancy_database] OWNER TO [mr_fancy_owner_name];
-```
-
-<a href="postgresql-backing-up-a-db"></a>
-
-#### Postgresql _backing up a DB_
-
 To back a Postgresql database, [see](https://www.digitalocean.com/community/tutorials/how-to-backup-postgresql-databases-on-an-ubuntu-vps) for more details.
 
 ```fish
 pg_dump [name_of_database] > name_of_backup_file.sql
 ```
 
+<a href="working-with-postgres-on-debian"></a>
 
+#### Working with Postgres on Debian
 
+> `pg_ctlcluster` supersedes `pg_ctl` and in practice `pg_ctlcluster should be used in favor of using `pg_ctl` when possible.  That said, `pg_ctl` can be found at the below location
 
-### PHP Related Info
+```fish
+/usr/lib/postgresql/[MAJOR.MINOR]/bin/pg_ctl
+```
+
+As of March 21, 2018, all database records / data are stored in the below location
+
+```fish
+/var/lib/postgresql/10_3_1
+```
+
+<a href="working-with-psql"></a>
+
+#### Working with `psql`
+
+To connect to a particular database using `psql`
+
+```sql
+postgres=# \connect database_name
+```
+
+To list all the databases
+
+```sql
+postgres=# \list
+```
+
+To list all tables for a particular database
+
+```sql
+postgres=# \dt
+```
+
+To change the owner of a particular database
+
+```sql
+postgres=# ALTER DATABASE [mr_fancy_database] OWNER TO [mr_fancy_owner_name];
+```
+
+<a href="working-with-php"></a>
+
+### Working with PHP
 
 To restart the PHP service / process
+
 ```fish
 /etc/init.d/php5-fpm restart
 ```
+
 To find the the local user on the system associated with the PHP service / process
+
 > Create a php file with the following snippet
+
 ```php
 <?php
 phpinfo();
 ?>
 ```
+
 Then look for a heading of **Environment** in the rendered output from the snippet.
+
+<a href="working-with-nginx"></a>
 
 ### Nginx
 
 To restart nginx web server
+
 ```fish
 service nginx restart
 ```
-### MySQL
+
+> The above command won't work on Debian 9.4 out of the box because it does not contain the `service` binary, instead use `systemd`, ie. `systemctl`
+
+<a href="working-with-mysql"></a>
+
+### Working with MySQL
 
 To install MySQL on a Debian based distro
+
 ```fish
 apt-get install mysql-server
 ```
+
 To complete the MySQL installation
+
 ```fish
 mysql_secure_installation
 ```
+
 To access the MySQL shell as the root user
+
 ```fish
 mysql -u root -p
 ```
+
 To list local MySQL databases on the system
+
 ```sql
 show databases;
 ```
+
 To show local permissions a particular user has on a system 📦
+
 ```sql
 show grants for 'database_user'@'localhost';
 ```
+
 Sometimes the below command will need to be run after making permission changes
+
 ```sql
 flush privileges;
 ```
-### Useful links
 
-* [Official - MySQL - reset root password](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
+<a href="useful-links-mysql"></a>
 
+#### Useful Links _MySQL_
+
+- [Official _MySQL_ reset root password](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
+
+<a href="mediawiki"></a>
 
 ### MediaWiki
 
-> Make sure the proper user ie, the php user associated with the system has write permissions the `images` directory
+> Make sure the proper user ie, the php user associated with the system has write permissions to the `images` directory
 
-#### MediaWiki _Useful Links_
+To see if Google Analytics is installed within mediawiki
+> Special:Version
 
-* [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
-* [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
+<a href="useful-links-mediawiki"></a>
 
-    To see if Google Analytics is installed within mediawiki
-    > Special:Version
+#### Useful Links _MediaWiki_
 
-
-### SSH Notes
-
-#### Useful Links _SSH_
+- [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
+- [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
 
 - [setting per user `Xauthority`](https://stackoverflow.com/questions/22168626)
 
-    To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
+<a href="working-with-ssh"></a>
 
-    <a name="systemd"></a>
+### Working with SSH
 
-## systemd
+To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
+
+<a name="working-with-systemd"></a>
+
+### Working with systemd
 
 To install libpam-systemd
+
 ```fish
 apt-get install libpam-systemd
 ```
+
 > See, [🙈](https://unix.stackexchange.com/a/120086/33002) for more details
 
 To list all enabled services from systemctl
+
 ```fish
 systemctl list-unit-files | grep enabled
 ```
+
 To analyze system boot performance
+
 ```fish
 systemd-analyze
 ```
 
 <a name="working-with-man-pages">
 
-## Working with man pages
+### Working with man pages
 
-When working with man pages on macOS user added CLI commands can store their man page in `/usr/local/share/man/man1`.  The `man1` directory is reserved for user added CLI commands, but share sure the man page has a `.1` or a `.1.gz` unless you don't want to read 📖 the man page ಠ_ಠ
+When working with man pages on macOS user added CLI commands can store their man page in `/usr/local/share/man/man1`.  The `man1` directory is reserved for user added CLI commands, but **make certain** the man page has a `.1` or a `.1.gz` unless you don't want to read 📖 the man page ಠ_ಠ
 
-### Useful Links
+<a href="useful-links-man-pages"></a>
+
+#### Useful Links _man pages_
 
 - [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
 
-### Working with ld
+<a href="working-with-ld"></a>
+
+### Working with `ld`
 
 To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
 
@@ -1168,13 +1221,12 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 
 ## Useful Links
 
-* [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
-* [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
-* [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
+- [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
+- [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
+- [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
 
+<a name="todos"></a>
 
-<a name="todo"></a>
-
-## TODO
+## TODOs
 
 - [x] ~~~Add Table of Contents to this document.~~~
