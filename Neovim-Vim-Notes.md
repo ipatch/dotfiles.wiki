@@ -1,4 +1,4 @@
-<!-- Adding a newline / <CR> in a list, ie. the `#Contents` will double space ALL items in the list. -->
+<!-- Adding a newline or <CR> in a list, ie. the `#Contents` will double space ALL items in the list. -->
 
 # Contents
 - [General](#general)
@@ -183,6 +183,8 @@ highlight Comment gui=italic
 
 ## Python Support
 
+<a href="python-support-remove-anaconda"></a>
+
 ### Python Support _Uninstalling anaconda_
 
 To uninstall anaconda on macOS follow the instructions provided by the below link.
@@ -224,8 +226,6 @@ To setup a **virtualenv** named _neovim2_ for the `python-neovim` provider packa
 ```fish
 pyenv virtualenv 2.7.14 neovim2
 ```
-
-> pyenv-virtualenv appears to not play well with python > 3.3.x see [this](https://docs.python.org/3/library/venv.html)
 
 To activate the **neovim2** virtual environment
 
@@ -288,6 +288,11 @@ To check and see if Neovim supports Python 3
 ```vim
 :py3 print('hello')
 ```
+
+<a href="useful-links-python-support"></a>
+
+### Useful Links _Python Support_
+- [blog _getting Neovim setup to work with python {2,3}_](https://sk1u.com/blog/2018/04/16/pyenv-neovim)
 
 <a href="working-with-tabs"></a>
 
