@@ -292,6 +292,7 @@ To check and see if Neovim supports Python 3
 <a href="useful-links-python-support"></a>
 
 ### Useful Links _Python Support_
+
 - [blog _getting Neovim setup to work with python {2,3}_](https://sk1u.com/blog/2018/04/16/pyenv-neovim)
 
 <a href="working-with-tabs"></a>
