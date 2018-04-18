@@ -27,7 +27,6 @@
     - [macOS Automating tasks on Sierra](#macOS-automating-tasks-on-sierra)
       - [Useful Links _macOS Automating tasks_](#useful-links-automating-tasks)
   - [Working with Audio on macOS](#working-with-audio-on-macOS)
-  - [Working with Disk Images](#working-with-disk-images)
   - [Working with filesystems](#working-with-filesystems)
   - [Building macOS install boot media](#building-macOS-install-boot-media)
   - [Disk Management](#disk-management)
@@ -961,7 +960,7 @@ locale -a
 
 🚨  When generating locales using `locale-gen` run as root do not use `sudo` i you value your sanity 👩‍⚕️
 
-To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales.  üëç 
+To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales. 
 
 The [following](https://askubuntu.com/a/144448/134740) link appears to have resolved the locale / perl warnings
 
