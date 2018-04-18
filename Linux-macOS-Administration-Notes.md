@@ -56,6 +56,7 @@
   - [Postgresql](#postgresql)
     - [Postgres _Backing up databases_](#postgres-backing-up-databases)
     - [Working with postgres on Debian](#working-with-postgres-on-debian)
+    - [Getting postgres to work with systemd](#getting-postgres-to-work-with-systemd)
     - [Working with `psql`](#working-with-psql)
   - [Working with PHP](#working-with-php)
   - [Working with Nginx](#working-with-nginx)
@@ -1030,11 +1031,38 @@ pg_dump [name_of_database] > name_of_backup_file.sql
 
 #### Working with Postgres on Debian
 
-> `pg_ctlcluster` supersedes `pg_ctl` and in practice `pg_ctlcluster should be used in favor of using `pg_ctl` when possible.  That said, `pg_ctl` can be found at the below location
+> `pg_ctlcluster` supersedes `pg_ctl` and in practice `pg_ctlcluster` should be used in favor of using `pg_ctl` when possible.  That said, `pg_ctl` can be found at the below location
 
 ```fish
 /usr/lib/postgresql/[MAJOR.MINOR]/bin/pg_ctl
 ```
+
+The PostgreSQL configuration files, ie. `pg_hba.con` are located in the below location
+
+```fish
+/var/lib/postgresql/10_3_1/
+```
+
+The postgres binaries, ie. commands are located in the below location
+
+```fish
+/usr/lib/postgresql/10/bin
+```
+
+> `psql` is located in both `/usr/bin/psql` and `/usr/lib/postgresql/10/bin`
+
+<a href="getting-postgres-to-work-with-systemd"></a>
+
+##### Getting postgres to work with systemd
+
+> `postgresql@.service` acts a template for setting up postgres to work with systemd.
+
+The units file that interacts with Postgres server is,
+
+```fish
+/lib/systemd/system/postgresql.service
+```
+
 
 As of March 21, 2018, all database records / data are stored in the below location
 
@@ -1196,6 +1224,12 @@ To analyze system boot performance
 
 ```fish
 systemd-analyze
+```
+
+> When modifying a systemd `.service` file, the below command will need to be executed in order for systemd to pick up on the changes.
+
+```fish
+systemctl daemon-reload
 ```
 
 <a name="working-with-man-pages">
