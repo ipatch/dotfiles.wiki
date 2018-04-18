@@ -1,7 +1,8 @@
-# Table of Contents
-
+# Contents
 - [Gotchas](#gotchas)
+  - [Working with remote branches](#gotchas-working-with-remote-branches)
 - [GitHub Notes](#github-notes)
+  - [Working with other repos](#working-with-other-repos)
   - [GitHub Useful Links](#github-useful-links)
 - [git rebase](#git-rebase)
 - [git Submodules](#git-submodules)
@@ -58,6 +59,30 @@ To search for a particular file on GitHub.com
 “tmux.conf” in:path
 ```
 
+<a href="working-with-other-repos"></a>
+
+### Working with other repos
+
+If local fork of a project, ie. my fork of `asdf` is several commits behind the upstream counterpart, upstream commits can be merged into the master branch of the local fork.
+
+1. Fetch the upstream changes
+
+```fish
+git fetch upstream
+```
+
+2. Switch to local fork's master branch
+
+```fish
+git checkout master
+```
+
+3. Merge upstream changes into local fork's master branch
+
+```fish
+git merge upstream/master
+```
+
 <a name="github-useful-links"></a>
 
 ### GitHub Useful Links
@@ -65,6 +90,7 @@ To search for a particular file on GitHub.com
 - [performing searches on GitHub.com](https://help.github.com/articles/searching-code/)
 - [hub](https://hub.github.com/)
 - [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
+- [GitHub _Syncing a fork_](https://help.github.com/articles/syncing-a-fork/)
 
 <a name="git-rebase"></a>
 
