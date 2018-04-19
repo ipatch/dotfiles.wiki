@@ -1,7 +1,7 @@
-# TOC
+# Contents
 - [General homebrew usage](#general-homebrew-usage)
 - [Homebrew Cask](#homebrew-cask)
-  - [Homebrew-Cask _Installation_](#homebrew-cask-installation)
+  - [Homebrew Cask _Installation_](#homebrew-cask-installation)
 - [Working with Python _2.x / 3.x_](#working-with-python-2-3)
   - [Python Useful Links](#python-useful-links)
 - [Build time options / parameters](#build-time-options)
@@ -38,6 +38,12 @@ To print a list of sources tapped for homebrew usage
 
 ```fish
 brew tap
+```
+
+To print a pretty 💋 list of installed Homebrew formula and their dependencies in a graphical format
+
+```fish
+brew deps --tree --installed
 ```
 
 [More information](https://docs.brew.sh/Taps) for working with taps
