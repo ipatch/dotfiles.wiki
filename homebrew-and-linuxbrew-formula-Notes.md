@@ -14,7 +14,18 @@
 
 To remove soure tarballs and downloaded `.DMGs` for homebrew and cask
 
-TODO: add PATH where homebrew stores source tarballs and `.DMGs`.
+~~~TODO: add PATH where homebrew stores source tarballs and `.DMGs`.~~~
+
+```fish
+brew cleanup
+brew cask cleanup
+```
+
+...will remove downloaded tarballs and image files stored within the below directory
+
+```fish
+$HOME/Library/Caches/Homebrew
+```
 
 To show outdated formula for homebrew
 
