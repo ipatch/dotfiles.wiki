@@ -68,7 +68,15 @@ If local fork of a project, ie. my fork of `asdf` is several commits behind the 
 1. Fetch the upstream changes
 
 ```fish
-git fetch upstream
+git fetch upstream master
+```
+
+> The above git command will not merge remote changes into local fork.
+
+To merge remote changes into local fork's master branch
+
+```fish
+git pull upstream master
 ```
 
 2. Switch to local fork's master branch
@@ -83,6 +91,12 @@ git checkout master
 git merge upstream/master
 ```
 
+To push remote changes merged into local fork from running prior `git` commands
+
+```fish
+git push origin master
+```
+
 <a name="github-useful-links"></a>
 
 ### GitHub Useful Links
@@ -91,6 +105,7 @@ git merge upstream/master
 - [hub](https://hub.github.com/)
 - [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
 - [GitHub _Syncing a fork_](https://help.github.com/articles/syncing-a-fork/)
+- [StackOverflow _push remote changes to local fork_](https://stackoverflow.com/questions/17200158)
 
 <a name="git-rebase"></a>
 
