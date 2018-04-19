@@ -189,6 +189,8 @@ cat /usr/include/ncurses.h | grep -i "version"
 
 ### Working with SSH
 
+For a incompetent guide comparing LibreSSL to OpenSSL, see [this](https://github.com/ipatch/re/wiki/ssl-battle)
+
 To set up password less login, ie. public key authentication
 
 ```fish
