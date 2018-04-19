@@ -103,11 +103,18 @@ find . -path '*/node_modules/*' -delete
 
 will delete all files and directories within the `node_modules` directory.
 
+To find all directories on a file system with a particular name
+
+```fish
+find / -type d -name "mr-fancy-dir" -ls
+```
+
 <a href="useful-links-find"></a>
 
 #### Useful Links _find_
 
-- [superuser.com - question](https://superuser.com/questions/1299649)
+- [superuser.com _question_](https://superuser.com/questions/1299649)
+- [cyberciti.biz _using find_](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
 
 <a href="working-with-grep"></a>
 
