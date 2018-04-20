@@ -251,14 +251,74 @@ lsof -i | grep "sshd"
 
 ...and shouldn't 🙈 see anything printed to STDOUT if `sshd` isn't running.
 
-3. Copy my provided `sshd_config` from [this repo]() and my ``
+3. Copy or download my provided `sshd_config` along with my `homebrew.mxcl.sshd.plist` from [this repo](https://github.com/ipatch/dotfiles/)
 
+> Personally I keep those two files in my dofiles repo, and symlink them to their respected locations, so I can preserve a copy of the files, and not have to modify / keep track of seperate two files. 👍
 
+```fish
+curl https://raw.githubusercontent.com/ipatch/dotfiles/master/config/brew/macOS/Sierra/etc/ssh/sshd_config --output /usr/local/etc/ssh/sshd_config
+```
 
+```fish
+curl https://raw.githubusercontent.com/ipatch/dotfiles/master/config/brew/macOS/Sierra/Library/LaunchDaemons/homebrew.mxcl.sshd.plist --output /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
+```
 
+4. Create the respected log files and the PID for the OpenSSH service.
 
+```fish
+touch /usr/local/var/log/{sshd-error.log,sshd-out.log,sshd.log}
+touch /usr/local/var/run/ssh/sshd.pid
+```
 
+5. Next load the newly created `homebrew.mxcl.sshd.plist` into launchd
 
+```fish
+launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
+```
+
+6. _Cross fingers 🤞_ and everything goes well you should be able to start the newly provided OpenSSH server compiled with LibreSSL with
+
+```fish
+launchctl start homebrew.mxcl.sshd
+```
+
+> The above command can be verified that the newly provided SSH server is running by viewing the `sshd.log`
+
+```fish
+cat /usr/local/var/log/sshd.log
+```
+
+> ...and you should something like,
+
+```fish
+Server listening on 0.0.0.0 port 4321.
+```
+
+> ...if the server is up and running.
+
+**Pat yourself on the back 🙆‍♂️ if you made this farand your server is up and running, and make sure to tip 👩‍💻your dev ops enginee**
+
+> because developers need heros too. 
+
+<a href="gotchas-working-with-brewed-openssh"></a>
+
+##### Gotchas _Working with brewed OpenSSH_
+
+When launching the service with `launchctl start homebrew.mxcl.sshd` and trying to verify if the process is running with `launchctl list` the process ID won't be listed 🤦‍♂️ with `launchctl list` however the process ID can be retrieved 🐕 by running, 
+
+```fish
+cat /usr/local/var/run/ssh/sshd.pid
+```
+
+...and the output should be the process ID of the OpenSSH server.
+
+##### Troubleshooting _Working with brewed OpenSSH_
+
+> I am avaible for children's birthday parties and bar mitzvahs.
+
+If launchd runs into any errors with the provided plist file, it should dump the error messages into `/usr/local/var/log/sshd-error.log` and output into `/usr/local/var/log/sshd-error.log`
+
+If there is an issue with the OpenSSH server itself, ie. a bad configuration setting with the `sshd_config` the server should put the error message into `/usr/local/var/log/sshd.log`
 
 <a name="working-with-homebrew-sshd"></a>
 
