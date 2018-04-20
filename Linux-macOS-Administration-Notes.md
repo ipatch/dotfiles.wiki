@@ -10,6 +10,10 @@
   - [searching for files using `locate`](#searching-for-files-using-locate)
   - [ncurses](#ncurses)
   - [Working with SSH](#working-with-ssh)
+    - [Working with brewed OpenSSH](#working-with-brewed-OpenSSH)
+      - [Gotchas _Working with brewed OpenSSH_](#gotchas-working-with-brewed-openssh)
+      - [Troubleshooting _Working with brewed OpenSSH_](#troubleshooting-working-with-brewed-openssh)
+      - [TODOs _Working with brewed OpenSSH_](#todos-working-with-brewed-openssh)
     - [Working with homebrew sshd](#working-with-homebrew-sshd)
       - [Gotchas _homebrew sshd_](#homebrew-sshd-gotchas)
     - [Setting Up X11 Forwarding through SSH](#setting-up-x11-forwarding-through-ssh)
@@ -312,6 +316,8 @@ cat /usr/local/var/run/ssh/sshd.pid
 
 ...and the output should be the process ID of the OpenSSH server.
 
+<a href="troubleshooting-working-with-brewed-openssh"></a>
+
 ##### Troubleshooting _Working with brewed OpenSSH_
 
 > I am [avaible](https://www.patreon.com/ipatch/) for children's birthday parties and bar mitzvahs.
@@ -319,6 +325,8 @@ cat /usr/local/var/run/ssh/sshd.pid
 If launchd runs into any errors with the provided plist file, it should dump the error messages into `/usr/local/var/log/sshd-error.log` and output into `/usr/local/var/log/sshd-error.log`
 
 If there is an issue with the OpenSSH server itself, ie. a bad configuration setting with the `sshd_config` the server should put the error message into `/usr/local/var/log/sshd.log`
+
+<a href="todos-working-with-brewed-openssh"></a>
 
 ##### TODOs _Working with brewed OpenSSH_
 
