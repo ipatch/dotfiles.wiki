@@ -205,6 +205,61 @@ cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && ec
 ```
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
 
+<a name="working-with-brewed-OpenSSH"></a>
+
+### Working with brewed OpenSSH
+
+> ⚠️  First off, grab a cup of joe ☕️ or tea 🍵 if that's time of the time for you because this isn't something that your gunna why to skim 🍼  throug, that said, you have your cup of **covfefe** 🙄  and you're ready to roll 🚗
+
+1. Download and install OpenSSH using homebrew
+
+```fish
+brew install openssh
+```
+
+> If you prefer to use **LibreSSL** over OpenSSL 🙋 then you're gunna wanna check out _no pun intended there_ the version of OpenSSH [I rolled](https://github.com/ipatch/homebrew-core/blob/master/Formula/openssh.rb) 🚬  for homebrew.
+
+1. _1.1_ **optional**
+
+```fish
+brew install openssh --with-libressl
+```
+
+> If using the Apple provided service of OpenSSH _which happens to be compiled with LibreSSL as well ...hmmm 🤔 wonder why that is_ then your first gunna wanna stop that launchd service, and unload it from launchd.
+
+> ⚠️  Recent version of macOS provide a nice little feature known as **[SIP]**(https://en.wikipedia.org/wiki/System_Integrity_Protection) that supposedly prevents third parties 🙋  from modify certain files and services. _thanks Obama_
+
+> Personally, I disabled SIP on my local box a while ago because I like to pretend that I know what I'm doing when using "apps" such as DTrace.
+
+2. To stop the Apple provided OpenSSH daemon if it is currently running, and prevent it from launching in the [future](https://www.youtube.com/watch?v=Vm8S331kUPQ)
+
+```fish
+launchctl stop com.openssh.sshd
+```
+
+  * To unload the service from launchd
+
+```fish
+launchctl unload /System/Library/LaunchDaemons/ssh.plist
+```
+
+  * To verify the service is stopped
+
+```fish
+lsof -i | grep "sshd"
+```
+
+...and shouldn't 🙈 see anything printed to STDOUT if `sshd` isn't running.
+
+3. Copy my provided `sshd_config` from [this repo]() and my ``
+
+
+
+
+
+
+
+
 <a name="working-with-homebrew-sshd"></a>
 
 #### Working with homebrew sshd
