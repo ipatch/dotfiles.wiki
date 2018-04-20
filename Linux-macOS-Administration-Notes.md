@@ -257,7 +257,7 @@ lsof -i | grep "sshd"
 
 3. Copy or download my provided `sshd_config` along with my `homebrew.mxcl.sshd.plist` from [this repo](https://github.com/ipatch/dotfiles/)
 
-> Personally I keep those two files in my dofiles repo, and symlink them to their respected locations, so I can preserve a copy of the files, and not have to modify / keep track of seperate two files. 👍
+> Personally I keep those two files in my dofiles repo, and symlink them to their respected locations, so I can preserve a copy of the files, and not have to modify / keep track of two seperate files. 👍
 
 ```fish
 curl https://raw.githubusercontent.com/ipatch/dotfiles/master/config/brew/macOS/Sierra/etc/ssh/sshd_config --output /usr/local/etc/ssh/sshd_config
