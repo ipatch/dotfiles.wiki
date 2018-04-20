@@ -253,7 +253,7 @@ launchctl unload /System/Library/LaunchDaemons/ssh.plist
 lsof -i | grep "sshd"
 ```
 
-...and shouldn't 🙈 see anything printed to STDOUT if `sshd` isn't running.
+...and you shouldn't 🙈 see anything printed to STDOUT if `sshd` isn't running.
 
 3. Copy or download my provided `sshd_config` along with my `homebrew.mxcl.sshd.plist` from [this repo](https://github.com/ipatch/dotfiles/)
 
