@@ -253,6 +253,12 @@ X11Forwarding yes
 ssh -Y [user]@[host]
 ```
 
+<a href="useful-links-openssh"></a>
+
+#### Useful Links _OpenSSH_
+- [coderwall.com _using SSH provided by homebrew_](https://coderwall.com/p/qdwcpg/using-the-latest-ssh-from-homebrew-on-osx)
+
+
 <a name="working-with-locales-on-macOS"></a>
 
 ### Working with Locales on macOS
