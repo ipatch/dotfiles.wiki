@@ -231,7 +231,7 @@ brew install openssh --with-libressl
 
 > If using the Apple provided service of OpenSSH _which happens to be compiled with LibreSSL as well ...hmmm 🤔 wonder why that is_ then your first gunna wanna stop that launchd service, and unload it from launchd.
 
-> ⚠️  Recent version of macOS provide a nice little feature known as **[SIP]**(https://en.wikipedia.org/wiki/System_Integrity_Protection) that supposedly prevents third parties 🙋  from modify certain files and services. _thanks Obama_
+> ⚠️  Recent version of macOS provide a nice little feature known as [SIP](https://en.wikipedia.org/wiki/System_Integrity_Protection) that supposedly prevents third parties 🙋  from modify certain files and services. _thanks Obama_
 
 > Personally, I disabled SIP on my local box a while ago because I like to pretend that I know what I'm doing when using "apps" such as DTrace.
 
