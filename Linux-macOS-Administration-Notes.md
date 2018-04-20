@@ -213,7 +213,7 @@ cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && ec
 
 ### Working with brewed OpenSSH
 
-> ⚠️  First off, grab a cup of joe ☕️ ortaae 🍵  if it is that time of the time for you because this isn't something that your gunna why to skim 🍼  throug, that said, you have your cup of **covfefe** 🙄  and you're ready to roll 🚗
+> ⚠️  First off, grab a cup of joe ☕️ or tea 🍵 if it is that time of the time for you because this isn't something that your gunna why to skim 🍼  throug, that said, you have your cup of **covfefe** 🙄  and you're ready to roll 🚗
 
 1. Download and install OpenSSH using homebrew
 
