@@ -314,11 +314,18 @@ cat /usr/local/var/run/ssh/sshd.pid
 
 ##### Troubleshooting _Working with brewed OpenSSH_
 
-> I am avaible for children's birthday parties and bar mitzvahs.
+> I am [avaible](https://www.patreon.com/ipatch/) for children's birthday parties and bar mitzvahs.
 
 If launchd runs into any errors with the provided plist file, it should dump the error messages into `/usr/local/var/log/sshd-error.log` and output into `/usr/local/var/log/sshd-error.log`
 
 If there is an issue with the OpenSSH server itself, ie. a bad configuration setting with the `sshd_config` the server should put the error message into `/usr/local/var/log/sshd.log`
+
+##### TODOs _Working with brewed OpenSSH_
+
+> With your newly aquired knowledge you should be able to setup `ssh-agent`.
+
+- [x] ~~~Setup ssh-agent to work with newly built OpenSSH server~~~
+- [ ] See if it's possible if the homebrewed version of OpenSSH server can play nice 👨‍👧‍👦with macOS System Prefrences. 🤔
 
 <a name="working-with-homebrew-sshd"></a>
 
