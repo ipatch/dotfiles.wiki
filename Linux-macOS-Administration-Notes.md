@@ -306,7 +306,7 @@ Server listening on 0.0.0.0 port 4321.
 
 <a href="gotchas-working-with-brewed-openssh"></a>
 
-##### Gotchas _Working with brewed OpenSSH_
+#### Gotchas _Working with brewed OpenSSH_
 
 When launching the service with `launchctl start homebrew.mxcl.sshd` and trying to verify if the process is running with `launchctl list` the process ID won't be listed 🤦‍♂️ with `launchctl list` however the process ID can be retrieved 🐕 by running, 
 
@@ -318,7 +318,7 @@ cat /usr/local/var/run/ssh/sshd.pid
 
 <a href="troubleshooting-working-with-brewed-openssh"></a>
 
-##### Troubleshooting _Working with brewed OpenSSH_
+#### Troubleshooting _Working with brewed OpenSSH_
 
 > I am [avaible](https://www.patreon.com/ipatch/) for children's birthday parties and bar mitzvahs.
 
@@ -328,7 +328,7 @@ If there is an issue with the OpenSSH server itself, ie. a bad configuration set
 
 <a href="todos-working-with-brewed-openssh"></a>
 
-##### TODOs _Working with brewed OpenSSH_
+#### TODOs _Working with brewed OpenSSH_
 
 > With your newly aquired knowledge you should be able to setup `ssh-agent`.
 
