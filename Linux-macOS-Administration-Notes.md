@@ -280,7 +280,7 @@ touch /usr/local/var/run/ssh/sshd.pid
 launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 ```
 
-6. _Cross fingers 🤞_ and everything goes well you should be able to start the newly provided OpenSSH server compiled with LibreSSL with
+6. _Cross fingers_ 🤞 and if everything goes well you should be able to start the newly provided OpenSSH server compiled with LibreSSL with
 
 ```fish
 launchctl start homebrew.mxcl.sshd
