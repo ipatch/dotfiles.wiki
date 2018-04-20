@@ -300,7 +300,7 @@ Server listening on 0.0.0.0 port 4321.
 
 > ...if the server is up and running.
 
-**Pat yourself on the back 🙆‍♂️ if you made this farand your server is up and running, and make sure to tip 👩‍💻your dev ops enginee**
+**Pat yourself on the back 🙆‍♂️ if you made this fa rand your server is up and running, and make sure to tip 👩‍💻your dev ops enginree**
 
 > because developers need heros too. 
 
