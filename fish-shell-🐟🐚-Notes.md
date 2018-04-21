@@ -302,6 +302,12 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 ## BASH Notes
 
+To lint, ie. check a bash script for syntax errors
+
+```sh
+bash -n mr-fancy-bash-script.sh
+```
+
 ### bass
 If bass is installed using a fish plugin manager, simple BASH scripts be run from within fish, ie.
 ```fish
@@ -332,4 +338,4 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 <a href="todos"></a>
 
 ## TODOs
-
+- [ ] better organize the notes about using `bass` with fish shell, ie. don't put them in with `BASH Notes`
