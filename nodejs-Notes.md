@@ -1,6 +1,14 @@
-# Table of Contents
+# Contents
 - [Working with NPM](#working-with-npm)
+- [package.json](#package-json)
+- [yarn](#yarn)
 - [Useful Links](#useful-links)
+  - [react](#react)
+- [Tutorials](#tutorials)
+  - [Web Scrapping](#web-scrapping)
+  - [real-time](#real-time)
+  - [v8](#v8)
+  - [GraphQL](#graphql)
 - [TODOs](#todos)
 
 <a href="working-with-npm"></a>
@@ -11,6 +19,20 @@ To update NPM to latest stable release
 
 ```fish
 npm install npm@latest -g
+```
+
+To install a NPM package / module globally for a user on the system that should be accessible via the `$PATH`
+
+> If the NPM prefix is not set, the homebrew version of Nodejs / NPM will put global packages with in `/usr/local/bin`
+
+```fish
+npm install -g [name-of-package]
+```
+
+ie.
+
+```fish
+npm install -g create-react-app
 ```
 
 To uninstall a npm package / module from a project.
@@ -25,10 +47,52 @@ To list all globally installed packages for a node instance
 npm -g ls --depth=0
 ```
 
+<a href="package-json"></a>
+
 ## package.json
 What are the differences between **devDependencies** and **dependencies** in _package.json_<br />
 **dependencies** are installed for both _production_ and _development_.
 > see [🙈](https://stackoverflow.com/a/22004559/708807) for a more detailed explanation.
+
+<a href="yarn"></a>
+
+## [Yarn](https://yarnpkg.com/en/)
+
+> ⚠️  Before installing a global package with yarn installed via homebrew, make sure the `global bin` and `global prefix` have been set, ie.
+
+```fish
+yarn config set prefix ~/.config/yarn
+```
+
+```fish
+yarn config set bin -g ~/.config/yarn/bin
+```
+
+The above settings can be verified / checked with
+
+```fish
+yarn global dir
+```
+
+```fish
+yarn global bin
+```
+
+To install a package / module globally using yarn
+
+```fish
+yarn global add [mr-fancy-node-module]
+```
+
+ie.
+
+```fish
+yarn global add create-react-app
+```
+
+The above installation command should place the `create-react-app` binary within `~/.config/yarn/bin/`
+
+The dependencies, ie. `node_modules` for `create-react-app` should be within `~/.config/yarn/global/node_modules`
 
 <a href="useful-links"></a>
 
@@ -44,7 +108,7 @@ What are the differences between **devDependencies** and **dependencies** in _pa
 
 <a href="tutorials"></a>
 
-### Tutorials
+## Tutorials
 
 - [medium.com - building a CLI app using node.js](https://tech.cars.com/developing-command-line-tools-in-node-js-14eeb1ac877e)
 - [codeburst.io - 25 Useful Node.js Tutorials _March 13, 2018_](https://codeburst.io/25-node-js-tutorials-1db3b1da0260)
@@ -53,26 +117,26 @@ What are the differences between **devDependencies** and **dependencies** in _pa
 
 <a href="web-scrapping"></a>
 
-#### Web Scrapping
+### Web Scrapping
 
 - [A Guide to Automating & Scraping the Web with JavaScript](https://codeburst.io/a-guide-to-automating-scraping-the-web-with-javascript-chrome-puppeteer-node-js-b18efb9e9921)
 
 <a href="real-time"></a>
 
-#### real time
+### real-time
 
 - [Going real time with Socket.IO](https://codeburst.io/going-real-time-with-socket-io-node-js-and-react-3e0f02d3d447)
 - [medium - Building a Node.js WebSocket Chat App with Socket.io and React](https://itnext.io/building-a-node-js-websocket-chat-app-with-socket-io-and-react-473a0686d1e1)
 
 <a href="v8"></a>
 
-#### V8
+### V8
 
 - [Node.js V8 internals](https://codeburst.io/node-js-v8-internals-an-illustrative-primer-83766e983bf6)
 
----
+<a href="graphql"></a>
 
-#### GraphQL
+### GraphQL
 
 - [How GraphQL Replaces Redux](https://hackernoon.com/how-graphql-replaces-redux-3fff8289221d)
 
@@ -81,5 +145,4 @@ What are the differences between **devDependencies** and **dependencies** in _pa
 <a href="todos"></a>
 
 ## TODOs
-
 - [ ] Review all links recently added.
