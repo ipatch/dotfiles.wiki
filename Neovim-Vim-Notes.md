@@ -102,6 +102,10 @@ To exit `PASTE` mode
 :set nopaste
 ```
 
+To change the mode to **visual-block** or **v-block**
+
+<kbd>control</kbd>+<kbd>v</kbd>
+
 To switch between an open and closing parentheses `(` or curly brace `{` press <kbd>%</kbd> in `NORMAL` mode.
 
 To inspect the runtimepath
