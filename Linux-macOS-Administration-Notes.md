@@ -459,6 +459,10 @@ xcode-select --install
 
 ### Working with files in Finder
 
+To toggle the visibility 🙈 of hidden files in macOS >= Sierra
+
+<kbd>⌘</kbd>+<kbd>shift</kbd>+<kbd>.</kbd>
+
 To hide all icons on the desktop
 
 ```fish
