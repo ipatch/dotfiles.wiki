@@ -86,6 +86,26 @@ To check and see if python 3 support is working with Neovim
 :echo has('python3')
 ```
 
+To check to see if Vim or Neovim was compiled with a specific setting
+
+```vim
+:echo has('[mr-fancy-setting]')
+```
+
+ie.
+
+```vim
+:echo has('clipboard')
+```
+
+For more information see:
+
+```vim
+:h version
+:h has(
+:h feature-list
+```
+
 To toggle `VISUAL` mode
 
 <kbd>v</kbd>
