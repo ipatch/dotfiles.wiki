@@ -4,7 +4,7 @@
 - [General](#general)
 - [Getting Italic font working](#getting-italic-font-working)
 - [Python Support](#python-support)
-- [Working with Tabs](#working-with-tab)
+- [Working with Cursor ___color & shape___](#working-with-cursor-color-and-shape)
 - [Working with `netrw`](#working-with-netrw)
 - [Working with wildmenu](#working-with-wildmenu)
 - [Spell Checking](#spell-checking)
@@ -201,6 +201,25 @@ highlight Comment gui=italic
 ```
 
 - Credit: [StackOverflow - see _Franey's_ comment](https://stackoverflow.com/a/21077380/708807)
+
+
+<a href="working-with-sessions-and-views"></a>
+
+## Working with Sessions and Views
+
+___TL;DR___
+- session files can store the state of all open buffers and much more.
+- views can store the state of code folds and cursor position within a buffer. 
+
+```vim
+:h sessionoptions
+```
+
+```vim
+:h viewoptions
+```
+
+
 
 
 <a href="python-support"></a>
