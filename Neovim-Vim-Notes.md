@@ -17,6 +17,7 @@
 - [Plugins](#plugins)
   - [Airline](#airline)
     - [Useful Links _airline_](#useful-links-airline)
+- [Working with Vimscript](#working-with-vimscript)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -599,6 +600,18 @@ pip3 install --upgrade neovim
 
 - [vim-projectionist](https://github.com/tpope/vim-projectionist)
 - [limelight.vim](https://github.com/junegunn/limelight.vim)
+
+<a href="working-with-vimscript"></a>
+
+## Working with Vimscript
+
+When writing a function in Vimscript make sure the function name begins with a captial letter.
+
+```vim
+function MrFancyFucntion()
+  echo "Hey, There"
+endfunction
+```
 
 <a href="useful-links"></a>
 
