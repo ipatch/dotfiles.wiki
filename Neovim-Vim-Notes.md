@@ -37,6 +37,9 @@ To copy all lines of an open buffer to the system clipboard
 :%y+
 ```
 
+To repeat the previous command<br />
+<kbd>.</kbd>
+
 To show the current running version of vim or Neovim
 
 ```vim
@@ -63,7 +66,7 @@ To reload the current buffer in nvim
 :source %
 ```
 
-To start Vim / Neovim without loading a `.vimrc` file
+To start Vim / Neovim without loading a `.vimrc` configuration file
 
 ```fish
 vim -u NONE
@@ -71,14 +74,14 @@ vim -u NONE
 
 To get a high level overview of settings in Vim & Neovim
 
-```
-browse options
+```vim
+:browse options
 ```
 
 To print out all the options / settings enbabled for the active buffer
 
 ```vim
-browse set
+:browse set
 ```
 
 To check and see if python 3 support is working with Neovim
@@ -97,6 +100,12 @@ ie.
 
 ```vim
 :echo has('clipboard')
+```
+
+To check and see which particular clipboard is being used, ie. `unnamed` or `unnamedplus`
+
+```vim
+:set clipboard?
 ```
 
 For more information see:
@@ -366,11 +375,24 @@ To check and see if Neovim supports Python 3
 
 ## Working with Tabs
 
+> Each vim tab contains it's own unique splits.
+
+To create a new tab within a session 
+
+```vim
+:tabnew
+```
+
+To focus on the next tab<br />
+<kbd>g</kbd>+<kbd>t</kbd><br />
+To focus on the previous tab<br />
+<kbd>g</kbd>+<kbd>T</kbd>
+
 To move to the next tab
-<kbd>g</kbd> then <kbd>t</kbd>
+<kbd>g</kbd> + <kbd>t</kbd>
 
 To move to the previous tab
-<kbd>g</kbd> then <kbd>T</kbd>
+<kbd>g</kbd> + <kbd>T</kbd>
 
 <a href="working-with-wildmenu"></a>
 
@@ -439,6 +461,11 @@ When working in `visual block mode` to toggle between opposing corners when draw
 
 ## Documentation
 
+To launch the help system within nvim
+```vim
+:help
+```
+
 To generate documentation for installed plugins
 
 ```vim
@@ -476,29 +503,14 @@ To record the startup time of vim / nvim and load the startup time in a file
 nvim --startuptime /tmp/nvim.log 
 ```
 
-<a href="working-with-tabs"></a>
-
-## Working with tabs
-
-> Each vim tab contains it's own unique splits.
-
-To create a new tab within a session 
-```vim
-:tabnew
-```
-To go forward a tab<br />
-<kbd>g</kbd><kbd>t</kbd><br />
-To go backwards a tab<br />
-<kbd>g</kbd><kbd>T</kbd>
 
 
-To launch the help system within nvim
-```vim
-:help
-```
 
-To repeat the previous command<br />
-<kbd>.</kbd>
+
+
+
+
+
 
 <a href="plugins"></a>
 
