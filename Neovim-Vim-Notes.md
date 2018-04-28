@@ -609,6 +609,36 @@ function MrFancyFucntion()
 endfunction
 ```
 
+<a href="find-and-replace"></a>
+
+### Find and Replace
+
+To replace a `mr-fancy` with `mr-fancy-pants`
+
+```vim
+:s/mr-fancy/mr-fancy-pants
+```
+
+To replace ___all occurances___ of `mr-fancy` with `mr-fancy-pants`
+
+```vim
+:s/mr-fancy/mr-fancy-pants/g
+```
+
+<a href="useful-links-vimscript"></a>
+
+### Useful Links _Vimscript_
+
+To get some help writing Vimscripts
+
+```vim
+:help usr_41.txt
+```
+
+```vim
+:help function-list
+```
+
 <a href="writing-custom-code-folds"></a>
 
 ### Writing Custom Code Folds
