@@ -1,4 +1,4 @@
-<!-- Adding a newline or <CR> in a list, ie. the `#Contents` will double space ALL items in the list. -->
+<!-- Adding a newline or <CR> in a markdown list, ie. the `#Contents` will double space ALL items in the list. -->
 
 # Contents
 - [General](#general)
@@ -9,8 +9,6 @@
 - [Working with wildmenu](#working-with-wildmenu)
 - [Spell Checking](#spell-checking)
 - [Visual Block mode](#visual-block-mode)
-- [Code Folding](#code-folding)
-  - [Useful Links _Code Folding_](#useful-links)
 - [Documentation](#documentation)
 - [Working with tabs](#working-with-tabs)
 - [Profiling](#nvim-profiling)
@@ -18,6 +16,8 @@
   - [Airline](#airline)
     - [Useful Links _airline_](#useful-links-airline)
 - [Working with Vimscript](#working-with-vimscript)
+  - [Writing custom code folds](#writing-custom-code-folds)
+    - [Useful Links _Code Folds_](#useful-links-code-folds) 
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -220,8 +220,31 @@ ___TL;DR___
 :h viewoptions
 ```
 
+<a href="working-with-sessions-and-views-manually-invoking"></a>
 
+### Working with Sessions and Views _Manually Invoking_
 
+To manually create a session file for the current Vim session
+
+```vim
+:mks ~/.vim/tmp/sessions/[mr-fancy-session.vim]
+```
+
+To manually create a view file that preserves code fold for the current session
+
+```vim
+:mkview ~/.vim/tmp/views/[mr-fancy-view.vim]
+```
+
+> If an existing `session.vim` or `view.vim` file exists the `!` option can be specified when running `mks` or `mkview`
+
+ie.
+
+To update a session file
+
+```vim
+:mks! ~/.vim/tmp/sessions/[mr-fancy-session.vim]
+```
 
 <a href="python-support"></a>
 
@@ -412,41 +435,6 @@ Then type out what you want repeated and it will appear in the buffer after exit
 When working in `visual block mode` to toggle between opposing corners when drawing a rectangular region.
 <kbd>o</kbd>
 
-<a href="code-folding"></a>
-
-## Code Folding
-
-To get the current fold method being used in a vim buffer
-```vim
-:set foldmethod?
-```
-
-If the fold method is set to `expr` `:set foldexpr?` will print the current `expr`
-
-To print the current fold expression for a particular file / buffer
-```vim
-:set foldexpr?
-```
-
-To get native vim help for fold expressions
-```vim
-:help fold-expr
-```
-
-To expand all _code folds_
-<kbd>z</kbd>+<kbd>shift</kbd> then <kbd>o</kbd>
-
-To collopase all _code folds_
-<kbd>z</kbd>+<kbd>shift</kbd> then <kbd>m</kbd>
-
-<a href="useful-links-code-folding"></a>
-
-### Useful Links _Code Folding_
-
-- [vimcasts.org - setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
-- [YouTube - wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
-- [stackexchange.com - code folding](https://unix.stackexchange.com/a/336537/33002)
-
 <a href="documentation"></a>
 
 ## Documentation
@@ -551,6 +539,12 @@ source %
 call minpac#clean()
 ```
 
+> I wrote a custom minpac binding to invoke the `clean` function with the below command.
+
+```vim
+:PackClean
+```
+
 Minpac stores plugins in the following directories
 
 ```fish
@@ -580,6 +574,8 @@ $HOME/.vim/pack/minpac/start/
 
 #### Deoplete _troubleshooting_
 
+> The below no longer applies to my setup because I switched to `pyenv` to manage pythons.
+
 If Deoplete whines about missing `neovim` python module / plugin, run the below command
 
 ```fish
@@ -591,7 +587,7 @@ pip3 install --upgrade neovim
 - **vim-projectionist** - a handy plugin for opening a source file's counterpart.
 - **vim-multiple-cursors** - the name kind of says it all.
 - **limelight.vim** - grey out code blocks that don't have focus
-- **ALE** - a useful plugin for linting JSON files 
+- **ALE** - a useful plugin for linting various source code files 
 - **Deoplete** - inline completion for Neovim.
 - **vim-markdown-composer** - preview the current `.md` document in the default browser.
 
@@ -613,6 +609,45 @@ function MrFancyFucntion()
 endfunction
 ```
 
+<a href="writing-custom-code-folds"></a>
+
+### Writing Custom Code Folds
+
+To get the current fold method being used in a vim buffer
+
+```vim
+:set foldmethod?
+```
+
+If the fold method is set to `expr` `:set foldexpr?` will print the current `expr`
+
+To print the current fold expression for a particular file / buffer
+
+```vim
+:set foldexpr?
+```
+
+To get native vim help for fold expressions
+
+```vim
+:help fold-expr
+```
+
+To expand all _code folds_
+<kbd>z</kbd>+<kbd>shift</kbd> then <kbd>o</kbd>
+
+To collopase all _code folds_
+<kbd>z</kbd>+<kbd>shift</kbd> then <kbd>m</kbd>
+
+<a href="useful-links-code-folding"></a>
+
+#### Useful Links _Code Folding_
+
+- [vimcasts.org - setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
+- [YouTube - wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
+- [stackexchange.com - code folding](https://unix.stackexchange.com/a/336537/33002)
+- [learnvimscriptthehardway _Advanced Folding_](http://learnvimscriptthehardway.stevelosh.com/chapters/49.html)
+
 <a href="useful-links"></a>
 
 ## Useful Links
@@ -623,4 +658,4 @@ endfunction
 <a href="todos"></a>
 
 ## TODOs
-- [ ] do some research on `vim-projectionist`
+- [x] ~~~do some research on `vim-projectionist`~~~
