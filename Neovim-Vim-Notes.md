@@ -192,6 +192,33 @@ ie.
 
 <a href="working-with-cursor-color-and-shape"></a>
 
+
+<a href="working-with-splits"></a>
+
+## Working with Splits
+
+Splits within Vim can be launched horizontally & vertically within a Vim session.
+
+To a create vertical split within Vim
+
+```vim
+:vsplit
+```
+
+To close all splits other than the active split / _window_
+
+```vim
+:on
+```
+
+> Buffers can be accessed across multiple splits. 🤘
+
+To learn more about using splits within Vim
+
+```vim
+:h opening-window
+```
+
 ## Working with Cursor Color and Shape
 
 <a href="getting-italic-font-working"></a>
@@ -462,6 +489,7 @@ When working in `visual block mode` to toggle between opposing corners when draw
 ## Documentation
 
 To launch the help system within nvim
+
 ```vim
 :help
 ```
@@ -471,7 +499,6 @@ To generate documentation for installed plugins
 ```vim
 :helptags ALL
 ```
-
 
 To write to / save a file opened in nvim without having proper permissions
 ```vim
@@ -502,15 +529,6 @@ To record the startup time of vim / nvim and load the startup time in a file
 ```fish
 nvim --startuptime /tmp/nvim.log 
 ```
-
-
-
-
-
-
-
-
-
 
 <a href="plugins"></a>
 
