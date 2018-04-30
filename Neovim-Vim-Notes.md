@@ -14,6 +14,7 @@
 - [Profiling](#nvim-profiling)
 - [Plugins](#plugins)
   - [Working with Plugins](#working-with-plugins)
+  - [Working with `fzf` in Vim & Neovim](#working-with-fzf-in-vim-and-neovim)
   - [Working with minpac](#working-with-minpac)
   - [Airline](#airline)
     - [Useful Links _airline_](#useful-links-airline)
@@ -559,6 +560,11 @@ To print all loaded vim scripts on a seperate line
 ```vim
 :scriptnames
 ```
+
+<a href="working-with-fzf-in-vim-and-neovim"></a>
+
+#### Working with `fzf` within Vim & Neovim
+
 
 <a href="working-with-minpac"></a>
 
