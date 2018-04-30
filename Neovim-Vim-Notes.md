@@ -1,6 +1,6 @@
 <!-- Adding a newline or <CR> in a markdown list, ie. the `#Contents` will double space ALL items in the list. -->
 
-# Contents
+## Contents
 - [General](#general)
 - [Getting Italic font working](#getting-italic-font-working)
 - [Python Support](#python-support)
@@ -13,9 +13,17 @@
 - [Working with tabs](#working-with-tabs)
 - [Profiling](#nvim-profiling)
 - [Plugins](#plugins)
+  - [Working with Plugins](#working-with-plugins)
+  - [Working with minpac](#working-with-minpac)
   - [Airline](#airline)
     - [Useful Links _airline_](#useful-links-airline)
+  - [Deoplete](#deoplete)
+    - [Deoplete](#deoplete-troubleshooting)
+  - [Plugin Definitions](#plugin-definitions)
+  - [Plugin **Useful Links**](#plugin-useful-links)
 - [Working with Vimscript](#working-with-vimscript)
+  - [Find and Replace](#find-and-replace)
+- [Vimscript **Useful Links**](#vimscript-useful-links)
   - [Writing custom code folds](#writing-custom-code-folds)
     - [Useful Links _Code Folds_](#useful-links-code-folds) 
 - [Useful Links](#useful-links)
@@ -596,21 +604,21 @@ $HOME/.vim/pack/minpac/start/
 
 <a href="airline"></a>
 
-### Airline
+#### Airline
 
 <a href="useful-links-airline"></a>
 
-#### Useful Links _airline_
+##### Useful Links _airline_
 
 - [StackExchange - fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
 
 <a href="deoplete"></a>
 
-### Deoplete
+#### Deoplete
 
 <a href="deoplete-troubleshooting"></a>
 
-#### Deoplete _troubleshooting_
+##### Deoplete _troubleshooting_
 
 > The below no longer applies to my setup because I switched to `pyenv` to manage pythons.
 
@@ -620,7 +628,9 @@ If Deoplete whines about missing `neovim` python module / plugin, run the below 
 pip3 install --upgrade neovim
 ```
 
-### Plugins _Definitions_
+<a href="plugin-definitions"></a>
+
+### Plugin _Definitions_
 
 - **vim-projectionist** - a handy plugin for opening a source file's counterpart.
 - **vim-multiple-cursors** - the name kind of says it all.
