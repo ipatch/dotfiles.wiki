@@ -1,4 +1,5 @@
 # Contents
+- [Working with Node.js](#working-with-nodejs)
 - [Working with NPM](#working-with-npm)
 - [package.json](#package-json)
 - [yarn](#yarn)
@@ -10,6 +11,16 @@
   - [v8](#v8)
   - [GraphQL](#graphql)
 - [TODOs](#todos)
+
+<a href="working-with-nodejs"></a>
+
+## Working with Node.js
+
+> In the past certain NPM modules / packages can create a `.v8flags.{version}.{md5-hash-of-username}.json within the users home directory.  These files can safely be deleted. see [this](https://stackoverflow.com/questions/34612415) for more information.
+
+
+
+
 
 <a href="working-with-npm"></a>
 
