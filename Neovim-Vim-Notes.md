@@ -565,6 +565,17 @@ To print all loaded vim scripts on a seperate line
 
 #### Working with `fzf` within Vim & Neovim
 
+___TODO___ flesh commands that can be used with `fzf` and Vim to search for specific contents within a project, ie. the source files that comprise a project.
+
+In the meantime, use [the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher) to search for specific terms within source files, ie.
+
+To search for a miss spelling of `ProTypes` within a React project
+
+```fish
+pt ProTypes
+```
+
+The above command will search through the entire project for the syntax error and print the offending file along with the line the error occurs on to STDOUT.
 
 <a href="working-with-minpac"></a>
 
