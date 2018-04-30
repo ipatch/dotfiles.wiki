@@ -25,6 +25,14 @@
 
 ## General
 
+Vim / Neovim allows one to create a new file / buffer within a directory that does not yet exist, so it can become problematic to save the newly created buffer to disk if the directory doesn't exist within the file system. ¯\_(ツ)_/¯ 
+
+To work around the above mentioned scenario use the command within the `vimrc` file within the dotfiles repo.
+
+```vim
+:,md
+```
+
 To print all the values of all the global or local variables, ie. `python_host_prog` assigned within Vim or Neovim
 
 ```vim
