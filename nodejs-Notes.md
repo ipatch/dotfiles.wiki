@@ -16,6 +16,16 @@
 
 ## Working with Node.js
 
+To update a vulnerable package contained within a `package.json` file
+
+```fish
+npm install mr-fancy-package@42.0 --save
+```
+
+The above command will explicity define the package within the `package.json` file.
+
+> Node.js v10.0.0 ships with NPM v5.6.0 if downloading the `.pkg` install.
+
 > In the past certain NPM modules / packages can create a `.v8flags.{version}.{md5-hash-of-username}.json within the users home directory.  These files can safely be deleted. see [this](https://stackoverflow.com/questions/34612415) for more information.
 
 
