@@ -1,18 +1,51 @@
+## Contents
+- [My daily driver](#my-daily-driver)
+  - [Hardware](#hardware)
+- [macOS](#macOS)
+  - [Useful Links](#useful-links)
+- [Linux](#linux)
+  - [Working with Grub2](#working-with-grub2)
+    - [Useful Links for working with Grub2](#useful-links-for-working-with-grub2)
+  - [Working with Storage](#working-with-storage)
+    - [Useful Links](#useful-links)
+  - [Working with the Kernel](#working-with-the-kernel)
+    - [the three types of modules](#the-three-types-of-modules)
+  - [Printing useful info about the system](#printing-useful-info-about-system-hardware)
+  - [Working with processes](#working-with-processes)
+    - [A simple Hello Kernel module](#simple-hello-kernel-module)
+  - [Troubleshooting-audio](#troubleshooting-audio)
+    - [Useful Links](#useful-links)
+- [Working with QEMU and GDB](#working-with-QEMU-and-GDB)
+
+
+
+
+<a href="my-daily-driver"></a>
+
 ## My daily [🚗er](https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.3-15-iris-only-late-2013-retina-display-specs.html)
 > the early 2013 MBPr model # is A1398 _Ivy Bridge_<br />
 > the late 2013 MBPr model # is A1398 _Haswell_
+
+<a href="hardware"></a>
+
 ### Hardware
 *  Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
 * Native screen resolution - 2880 x 1800
+
+<a href="macos"></a>
 
 ## macOS
 
 To determine wether macOS is using the _discrete GPU_ or the _integrated GPU_
 - [apple.com - determine what apps are using _discrete_ vs _integrated_](https://support.apple.com/en-us/HT202053)
 
+<a href="useful-links"></a>
+
 ### Useful Links 🔗
   * [Driver Porting Basics for macOS](https://developer.apple.com/library/content/documentation/Porting/Conceptual/PortingDrivers/unix-model/unix-model.html)
   * [GitHub - AppleHardwareTest](https://github.com/upekkha/AppleHardwareTest)
+
+<a href="linux"></a>
   
 ## Linux
 > [Great 👌 explanation for contributing to the Linux kernel](https://github.com/torvalds/linux/pull/499#issuecomment-349078363)<br />
@@ -21,6 +54,8 @@ To find the model # of MBPr in Linux
 ```fish
 dmidecode -s system-product-name
 ```
+
+<a href="working-with-grub2"></a>
 
 ### Working with GRUB2
 To install grub2 to a removable USB drive from a Live Linux USB
@@ -31,42 +66,67 @@ grub-install --target=x86_64-efi --efi-directory=/mnt/usb --boot-directory=/mnt/
 ```fish
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
+
+<a href="useful-links-for-working-with-grub2"></a>
+
 #### Useful Links for working with GRUB2
   * [MultiBoot USB with Grub2 - boot directly from iso files](http://www.panticz.de/MultiBootUSB)
   * [GRUB 2 bootloader - Full tutorial](https://www.dedoimedo.com/computers/grub-2.html)
   * [GRUB ISO boot Examples - Ubuntu](https://help.ubuntu.com/community/Grub2/ISOBoot/Examples)
 
+
+<a href="working-with-storage"></a>
+
 ### Working with storage
+
 To see a partition layout of a disk
+
 ```fish
 lsblk
 ```
+
 To format a filesystem to a disk
+
 ```fish
 mkfs.ext4 /dev/partition
 ```
+
 To convert a `.dmg` to an `.iso` follow the below steps
+
 > Debian based distro
+
 ```fish
 apt-get install dmg2img
 ```
+
 ```fish
 dmg2img my-fancy-pants.dmg
 ```
+
 > After the process completes, rename **my-fancy-pants.img** to **my-fancy-pants.iso**
+
 ```fish
 mv my-fancy-pants.img my-fancy-pants.iso
 ```
 
+<a href="useful-links"></a>
+
 #### Useful Links 🔗
+
 * [Arch wiki - badblocks](https://wiki.archlinux.org/index.php/Badblocks)
 
+<a href="working-with-the-kernel"></a>
+
 ### Working with the kernel
+
 > a kernel module can be inserted into a running kernel with `insmod`
 > a kernel module can be removed from a running kernel with `rmmod`<br />
 > a kernel module is code that is inserted into and unloaded out of the static kernel image at run time.
 
+<a href="the-three-types-of-modules"></a>
+
 #### The three types of modules
+
 1. **char module** - is a device that can be accessed like a file, stream of bytes.
 2. **block module** - block drivers have a completely different interface than char drivers.
 3. **network module**
@@ -88,24 +148,39 @@ To load the **vfio** kernel module
 ```fish
 sudo modprobe vfio
 ```
+
+<a href="printing-useful-info-about-system-hardware"></a>
+
 ### Printing useful info about system hardware
+
 To get megahertz of CPU
+
 ```fish
 lscpu
 ```
+
 To print a list of devices attached to the PCI bus
+
 ```fish
 lspci -nn
 ```
 
+
+<a href="working-with-processes"></a>
+
 ### Working with processes
+
 In UNIX / Linux a process is created using _**fork()**_ and is composed of
   * address space
   * one thread upon creation 
   * a process contains one thread
 > user space programs talk to the kernel via system calls, and the kernel talks to the hardware via interrupts.
 
+
+<a href="simple-hello-world-module"></a>
+
 #### A simple **Hello Kernel** program
+
 <details>
 <summary> <strong>hello.c</strong> </summary>
 <pre>
@@ -126,9 +201,14 @@ module_exit(hello_exit);
 </pre>
 </details>
 
+<a href="troubleshooting-audio"></a>
+
 ### Troubleshooting Audio
+
 > ALSA replaced OSS as the audio engine in Linux
+
 To get the current version of ASLA
+
 ```fish
 cat /proc/asound/version
 ```
@@ -167,11 +247,19 @@ How to fix the distorted audio / sound playback?
 ```fish
 --audio-drv-list=alsa
 ```
+
+<a href="useful-links"></a>
+
 #### Useful Links
+
 * [StackExchange - Full duplex audio](https://unix.stackexchange.com/questions/189322/how-to-troubleshoot-audio-problems-issues-in-arch)
 
+<a href="working-with-qemu-and-gdb"></a>
+
 ## Working with QEMU and GDB
+
 To start qemu with gdb
+
 ```
 qemu [-s/-gdb]
 ```
