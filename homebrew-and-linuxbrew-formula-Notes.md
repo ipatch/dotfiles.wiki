@@ -1,4 +1,4 @@
-# Contents
+## Contents
 - [General homebrew usage](#general-homebrew-usage)
 - [Homebrew Cask](#homebrew-cask)
   - [Homebrew Cask _Installation_](#homebrew-cask-installation)
@@ -47,6 +47,19 @@ brew deps --tree --installed
 ```
 
 [More information](https://docs.brew.sh/Taps) for working with taps
+
+## Generating a list of installed packages, ie. formula and casks
+
+```fish
+brew bundle
+```
+
+To overwrite an existing `Brewfile`
+
+```fish
+brew bundle --force dump
+```
+
 
 <a href="homebrew-cask"></a>
 
