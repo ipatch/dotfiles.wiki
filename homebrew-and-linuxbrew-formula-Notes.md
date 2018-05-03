@@ -60,7 +60,6 @@ To overwrite an existing `Brewfile`
 brew bundle --force dump
 ```
 
-
 <a href="homebrew-cask"></a>
 
 ## homebrew cask
