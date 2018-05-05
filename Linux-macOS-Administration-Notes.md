@@ -1,4 +1,4 @@
-# Contents
+## Contents
 - [*nix, BSD, or macOS _Universal Tooling_](#nix-bsd-macos-universal-tooling)
   - [Working with `find`](#working-with-find)
     - [Useful Links _find_](#useful-links-find)
@@ -315,6 +315,8 @@ cat /usr/local/var/run/ssh/sshd.pid
 ```
 
 ...and the output should be the process ID of the OpenSSH server.
+
+The access list for allowing users who can login remotely using SSH is still maintained via **System Preferences...** > **Sharing** > **Remote Login** and toggling the users adding their name to the **Only theses users:** list.
 
 <a href="troubleshooting-working-with-brewed-openssh"></a>
 

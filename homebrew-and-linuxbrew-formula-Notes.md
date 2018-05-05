@@ -10,7 +10,7 @@
 
 <a href="general-homebrew-usage"></a>
 
-## General homebrew usage
+## General homebrew `brew` & `cask` usage
 
 To remove soure tarballs and downloaded `.DMGs` for homebrew and cask
 
@@ -32,6 +32,12 @@ To show outdated formula for homebrew
 ```fish
 brew outdated
 brew cask outdated
+```
+
+> A lot of formula installed with `cask` update themeselves, but can also be updated with the `--greedy` flag.
+
+```fish
+brew cask upgrade --greedy
 ```
 
 To print a list of sources tapped for homebrew usage
