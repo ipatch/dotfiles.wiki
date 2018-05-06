@@ -1145,6 +1145,30 @@ dpkg-reconfigure localepurge
 
 ### Postgresql
 
+**TL;DR**
+
+To restart PostgreSQL on Debian 8.x & 9.x
+
+```fish
+/usr/lib/postgresql/10/bin/pg_ctl -D /path/to/where/DBs/are/located -l /path/to/server/log/file.log start
+```
+
+> `pg_ctl` can be located in different locations depending on how PostgreSQL was installed.
+
+For my particular Digtal Ocean droplet the below command works 👍
+
+```fish
+/usr/lib/postgresql/10/bin/pg_ctl -D /var/lib/postgresql/10_3_1 -l /usr/local/var/postgres/server.log start
+```
+
+> The above command should be run as the `postgres` user on the system, DO NOT USE `sudo` or `root` to start the daemon unless you like headaches 🤕
+
+> If the [postgresql.service](https://github.com/ipatch/dotfiles/blob/master/jobs/Linux/systemd/postgresql.service) is being used in conjuction with PostgreSQL then the postgres can be controlled via Systemd
+
+```fish
+systemctl start postgresql.service
+```
+
 To check and see if postgresql server is running on the system
 
 ```fish
