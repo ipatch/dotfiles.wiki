@@ -34,9 +34,19 @@
 
 ## General
 
+<a href="file-structure-general"></a>
+
+### **File Structure** General
+
+To override default settings for specific filetypes use the `after` directory located within `$HOME/.vim`, ie. for specific settings related to python
+
+```
+$HOME/.vim/after/ftplugin/python.vim
+```
+
 Vim / Neovim allows one to create a new file / buffer within a directory that does not yet exist, so it can become problematic to save the newly created buffer to disk if the directory doesn't exist within the file system. ¯\_(ツ)_/¯ 
 
-To work around the above mentioned scenario use the command within the `vimrc` file within the dotfiles repo.
+To work around the above mentioned scenario use the command within the `vimrc` file present in the dotfiles repo.
 
 ```vim
 :,md
