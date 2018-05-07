@@ -1,4 +1,7 @@
 ## Contents
+- [SD Card Setup](#sd-card-setup)
+  - [SD Card Setup **SSH**](#sd-card-setup-ssh)
+- [First Login](#first-login)
 - [Using Raspberry Pi as a DVR](#using-raspi-as-a-dvr)
 - [Working with ext filesystems on macOS](#working-with-ext-filesystems-on-macos)
   - [Enable read & write support for ext filesystems in macOS](#enable-read-write-ext-macos)
@@ -16,12 +19,33 @@
 - [Kodi **Articles**](#kodi-articles)
 - [TODOs](#todos)
 
+<a href="SD card setup"></a>
+
+## SD card Setup
+
+1. Download the Raspbian distro from the [downloads page](https://www.raspberrypi.org/downloads/raspbian/).
+2. Use [Etcher](https://etcher.io/) to burn the `.img` to the SD card.
+
+<a href="sd-card-setup-ssh"></a>
+
+### SD card Setup **SSH**
+
+1. Place a file named `ssh` on the smaller **boot** partition after using **Etcher** to write the OS to the SD card. [see](https://www.raspberrypi.org/documentation/remote-access/ssh/) for more info. 
+
+<a href="first-login"></a>
+
+## First Login
+
+The default user for Raspbian is `pi` and the password is `raspberry`.
+
+> If there is no keyboard ⌨️  present, the pi can be directly connected to the router via ethernet, and a virtual keyboard can be installed if SSH has been enabled.
+
 <a href="using-raspi-as-a-dvr"></a>
 
 ## Using Raspberry Pi as a DVR
 
 **Software**
-- [tvheadin](https://github.com/tvheadend/tvheadend)
+- [tvheadend](https://github.com/tvheadend/tvheadend)
 
 
 <a href="working-with-ext-filesystems-on-macos"></a>

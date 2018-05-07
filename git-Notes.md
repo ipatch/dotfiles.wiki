@@ -257,6 +257,18 @@ To push git tags to a remote repo
 git push origin master --tags
 ```
 
+To checkout and work with a specific tag release of a git repository
+
+```fish
+git checkout tags/[mr-fancy-tag-name] -b [mr-fancy-branch]
+```
+
+**Example**
+
+```fish
+git checkout tags/v0.0.8 -b master
+```
+
 <a name="git-remote"></a>
 
 ## git remote

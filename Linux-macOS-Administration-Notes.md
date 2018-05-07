@@ -1061,7 +1061,7 @@ crontab -l
 /var/spool/cron/cron/crontabs/
 ```
 
-> When running a cron job / shell script make sure the script does not contain any commands being run with `sudo`. Long story short, a password will have to be stored in plain text somewhere on the system.  üò¨
+> When running a cron job / shell script make sure the script does not contain any commands being run with `sudo`. Long story short, a password will have to be stored in plain text somewhere on the system. 😬
 
 > When using env vars in a shell script run by cron make sure the env vars are set within the script itself.
 
