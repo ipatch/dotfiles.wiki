@@ -266,8 +266,11 @@ git checkout tags/[mr-fancy-tag-name] -b [mr-fancy-branch]
 **Example**
 
 ```fish
-git checkout tags/v0.0.8 -b master
+git checkout tags/v0.0.8
 ```
+
+> The above command will checkout the release v0.0.8 in a detached head state.
+
 
 <a name="git-remote"></a>
 
