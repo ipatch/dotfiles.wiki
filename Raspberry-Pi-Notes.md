@@ -2,6 +2,8 @@
 - [SD Card Setup](#sd-card-setup)
   - [SD Card Setup **SSH**](#sd-card-setup-ssh)
 - [First Login](#first-login)
+- [Build a Cross-Compile Toolchain for Raspi using docker](#cross-compile-using-docker)
+- [Setup an additional `apt` source](#setup-an-additional-apt-source)
 - [Using Raspberry Pi as a DVR](#using-raspi-as-a-dvr)
 - [Working with ext filesystems on macOS](#working-with-ext-filesystems-on-macos)
   - [Enable read & write support for ext filesystems in macOS](#enable-read-write-ext-macos)
@@ -38,7 +40,18 @@
 
 The default user for Raspbian is `pi` and the password is `raspberry`.
 
-> If there is no keyboard ⌨️  present, the pi can be directly connected to the router via ethernet, and a virtual keyboard can be installed if SSH has been enabled.
+> If there is no keyboard  present, the pi can be directly connected to the router via ethernet, and a virtual keyboard can be installed if SSH has been enabled.
+
+<a href="cross-compile-using-docker"></a>
+
+## Build a Cross-Compile Toolchain for Raspi using docker
+
+
+### **Useful Links** for building a Cross-Compile toolchain
+- [raspberrypi.org **kernel building**](https://www.raspberrypi.org/documentation/linux/kernel/building.md)
+
+
+<a href="setting-up-an-additional-apt-source"></a>
 
 ## Setting up an additional `apt` source
 
@@ -172,7 +185,7 @@ sudo apt update && sudo apt install firefox
 
 <a href="unified-remote"></a>
 
-## Unified Remote
+## 👎 Unified Remote 👎
 
 <a href="ur-installation-on-raspi"></a>
 
