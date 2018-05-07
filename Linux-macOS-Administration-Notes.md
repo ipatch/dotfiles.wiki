@@ -1,83 +1,132 @@
-## Contents
-- [*nix, BSD, or macOS _Universal Tooling_](#nix-bsd-macos-universal-tooling)
-  - [Working with `find`](#working-with-find)
-    - [Useful Links _find_](#useful-links-find)
-  - [Working with `grep`](#working-with-grep)
-    - [`grep` Gotchas](#grep-gotchas)
-  - [Legacy Communication](#legacy-communication)
-- [macOS](#macOS)
-  - [searching for files using `find`](#searching-for-files-using-find)
-  - [searching for files using `locate`](#searching-for-files-using-locate)
-  - [ncurses](#ncurses)
-  - [Working with SSH](#working-with-ssh)
-    - [Working with brewed OpenSSH](#working-with-brewed-OpenSSH)
-      - [Gotchas _Working with brewed OpenSSH_](#gotchas-working-with-brewed-openssh)
-      - [Troubleshooting _Working with brewed OpenSSH_](#troubleshooting-working-with-brewed-openssh)
-      - [TODOs _Working with brewed OpenSSH_](#todos-working-with-brewed-openssh)
-    - [Working with homebrew sshd](#working-with-homebrew-sshd)
-      - [Gotchas _homebrew sshd_](#homebrew-sshd-gotchas)
-    - [Setting Up X11 Forwarding through SSH](#setting-up-x11-forwarding-through-ssh)
-      - [Connecting to X11 Server](#connecting-to-X11-server)
-  - [Working with locales](#working-with-locales-on-macOS)
-  - [Working with users and groups](#working-with-users-and-groups)
-    - [Useful Links _Working with users and groups_](#useful-links-working-with-users-and-groups)
-  - [Image Processing](#image-processing)
-    - [Useful Links _Image Processing_](#useful-links-image-processing)
-  - [Xcode](#xcode)
-  - [Working with files in Finder](#working-with-files-in-finder)
-  - [Working with files via CLI](#working-with-files-via-cli)
-  - [tweaking macOS settings from the CLI](#tweaking-macOS-settings-from-the-cli)
-  - [macOS Automating CLI tasks](#macOS-automating-cli-tasks)
-    - [macOS Automating tasks on Sierra](#macOS-automating-tasks-on-sierra)
-      - [Useful Links _macOS Automating tasks_](#useful-links-automating-tasks)
-  - [Working with Audio on macOS](#working-with-audio-on-macOS)
-  - [Working with filesystems](#working-with-filesystems)
-  - [Building macOS install boot media](#building-macOS-install-boot-media)
-  - [Disk Management](#disk-management)
-    - [Useful Links _Disk Management_](#useful-links-disk-management)
-  - [Backing Up With `rsync`](#backing-up-with-rsync)
-    - [Useful `rsync` flags](#useful-rsync-flags)
-    - [Useful `rsync` commands](#useful-rsync-commands)
-    - [Useful Links `rsync`](#useful-links-rsync)
-  - [Working with Java](#working-with-java)
-  - [Working with launchd](#working-with-launchd)
-    - [launchd _General Notes_](#launchd-general-notes)
-    - [launchd _Gotchas_](#launchd-gotchas)
-    - [Useful Links _launchd_](#useful-links-launchd)
-    - [TODOs _launchd_](#todos-launchd)
-  - [Working with AppleScript](#working-with-applescript)
-    - [Useful Links _AppleScript_](#useful-links-applescript)
-- [Linux](#Linux)
-  - [Debian](#debian)
-    - [General Commands](#general-commands)
-    - [Working with `apt`](#working-with-apt)
-    - [Upgrading from Jessie to Strech](#upgrading-from-jessie-to-stretch)
-  - [Working with `cron`](#working-with-cron)
-  - [Working with Users and Groups](#linux-working-with-users-and-groups)
-  - [Working with pam.d](#working-with-pamd)
-  - [Working with locales](#working-with-locales)
-    - [Useful Commands for Working with locales](#useful-commands-for-working-with-locales)
-  - [Postgresql](#postgresql)
-    - [Postgres _Backing up databases_](#postgres-backing-up-databases)
-    - [Working with postgres on Debian](#working-with-postgres-on-debian)
-    - [Getting postgres to work with systemd](#getting-postgres-to-work-with-systemd)
-    - [Working with `psql`](#working-with-psql)
-  - [Working with PHP](#working-with-php)
-  - [Working with Nginx](#working-with-nginx)
-  - [Working with MySQL](#working-with-mysql)
-    - [Useful Links _MySQL_](#useful-links-mysql)
-  - [MediaWiki](#mediawiki)
-    - [Useful Links _MediaWiki_](#useful-links-mediawiki)
-  - [Working with systemd](#working-with-systemd)
-  - [Working with `man` pages](#working-with-man-pages)
-    - [Useful Links _man pages_](#useful-links-man-pages)
-  - [Working with `ld`](#working-with-ld)
-- [Useful Links](#all-useful-links)
-- [TODO](#todos)
+<details open>
+<summary><strong>Contents for Linux & macOS Administration Notes</strong></summary>
+  <details>
+    <summary><a href="#nix-bsd-macos-universal-tooling">*nix, BSD, or macOS <strong>Universal Tooling</strong></a></summary>
+    <ul>
+      <li><a href="#working-with-find">Working with <code>find</code></a></li>
+      <li><a href="#useful-links-find">Useful Links <code>find</code></a></li>
+      <li><a href="#working-with-grep">Working with <code>grep</code></a></li>
+      <li><a href="#grep-gotchas"><code>grep</code> Gotchas</a></li>
+      <li><a href="#legacy-communication">Legacy Communication</a></li>
+    </ul>
+  </details>
+  <details>
+    <summary><a href="#macos">macOS</a></summary>
+    <ul>
+      <li><a href="#">searching for files using <code>find</code></a></li>
+      <li><a href="#">searching for files using <code>locate</code></a></li>
+      <li><a href="#">ncurses</a></li>
+      <li><a href="#">Working with SSH</a></li>
+      <ul>
+        <li><a href="#">Working with brewed OpenSSH</a></li>
+          <ul>
+            <li><a href="#"><strong>Gotchas</strong> Working with brewed OpenSSH</a></li>
+            <li><a href="#"><strong>Troubleshooting</strong> Working with brewed OpenSSH</strong></a></li>
+            <li><a href="#"><strong>TODOs</strong> Working with brewed OpenSSH</a></li>
+          </ul>
+        <li><a href="#">Working with homebrew sshd</a></li>
+          <ul>
+            <li><a href="#"><strong>Gotchas</strong> homebrew sshd</a></li>
+          </ul>
+        <li><a href="#">Setting Up X11 Forwarding through SSH</a></li>
+          <ul>
+            <li><a href="#">Connecting to an X11 Server</a></li>
+          </ul>
+        </ul>
+      <li><a href="#">Working with locales</a></li>
+      <li><a href="#">Working with users and groups</a></li>
+        <ul>
+          <li><a href="#"><strong>Useful Links</strong>Working with users and groups</a></li>
+        </ul>
+      <li><a href="#">Image Processing</a></li>
+        <ul>
+          <li><a href="#"><strong>Useful Links</strong> Image Processing</a></li>
+        </ul>
+      <li><a href="#">Xcode</a></li>
+      <li><a href="#">Working with files in Finder</a></li>
+      <li><a href="#">Working with files via CLI</a></li>
+      <li><a href="#">tweaking macOS settings from the CLI</a></li>
+      <li><a href="#">macOS Automating CLI tasks</a></li>
+        <ul>
+        <li><a href="#">macOS Automating tasks on Sierra</a></li>
+          <ul>
+          <li><a href="#"><strong>Useful Links</strong> macOS Automating tasks</a></li>
+          </ul>
+        </ul>
+      <li><a href="#">Working with Audio on macOS</a></li>
+      <li><a href="#">Working with filesystems</a></li>
+      <li><a href="#">Building macOS install boot media</a></li>
+      <li><a href="#">Disk Management</a></li>
+        <ul>
+        <li><a href="#"><strong>Useful Links</strong> Disk Management</a></li>
+        </ul>
+      <li><a href="#">Backing up with <code>rsync</code></a></li>
+        <ul>
+        <li><a href="#">Useful <code>rsync</code> flags</a></li>
+        <li><a href="#">Useful <code>rsync</code> commands</a></li>
+        <li><a href="#"><strong>Useful Links</strong> <code>rsync</code></a></li>
+        </ul>
+      <li><a href="#">Working with Java</a></li>
+      <li><a href="#">Working with launchd</a></li>
+        <ul>
+        <li><a href="#">launchd <strong>General Notes</strong></a></li>
+        <li><a href="#">launchd <strong>Gotchas</strong></a></li>
+        <li><a href="#"><strong>Useful Links</strong> launchd</a></li>
+        <li><a href="#"><strong>TODOs</strong> launchd</a></li>
+        </ul>
+      <li><a href="#">Working with AppleScript</a></li>
+        <ul>
+        <li><a href="#"><strong>Useful Links</strong> AppleScript</a></li>
+        </ul>
+      </ul>
+  </details>
+<details>
+  <summary><a href="#linux">Linux</a></summary>
+  <ul>
+    <li><a href="#debian">Debian</a></li>
+    <ul>
+      <li><a href="#general-commands">General Commands</a></li>
+      <li><a href="#working-with-apt">Working with <code>apt</code></a></li>
+      <li><a href="#">Upgrading from Jessie to Stretch</a></li>
+    </ul>
+    <li><a href="#">Working with <code>cron</code></a></li>
+    <li><a href="#">Working with Users and Groups</a></li>
+    <li><a href="#">Working with pam.d</a></li>
+    <li><a href="#">Working with locales</a></li>
+      <ul>
+      <li><a href="#">Useful Commands for Working with locales</a></li>
+      </ul>
+    <li><a href="#">PostgreSQL</a></li>
+      <ul>
+      <li><a href="#">PostgreSQL <strong>Backing Up databases</strong></a></li>
+      <li><a href="#">Working with  postgres on Debian</a></li>
+      <li><a href="#">Getting postgres to work with systemd</a></li>
+      <li><a href="#">Working with <code>psql</code></a></li>
+      </ul>
+    <li><a href="#">Working with PHP</a></li>
+    <li><a href="#">Working with Nginx</a></li>
+    <li><a href="#">Working with MySQL</a></li>
+    <li><a href="#"><strong>Useful Links</strong> MySQL</a></li>
+    <li><a href="#">MediaWiki</a></li>
+    <li><a href="#">Working with systemd</a></li>
+    <li><a href="#">Working with <code>man</code> pages</a></li>
+      <ul>
+      <li><a href="#"><strong>Useful Links</strong> man pages</a></li>
+      </ul>
+    <li><a href="#">Working with <code>ld</code></a></li>
+  </ul>
+</details>
+<details open>
+<summary><a href="#useful-links">Useful Links</a></summary>
+</details>
+<details open>
+<summary><a href="#todos">TODOs</a></summary>
+</details>
+</details>
 
 <a name="nix-bsd-macos-universal-tooling"></a>
 
-## *nix, BSD, or macOS _Universal Tooling_
+## *nix, BSD, or macOS **Universal Tooling**
 
 > The concepts outlined in this section should be aplicable to most if not all modern OS's derived from a UNIX platform.
 
@@ -115,7 +164,7 @@ find / -type d -name "mr-fancy-dir" -ls
 
 <a href="useful-links-find"></a>
 
-#### Useful Links _find_
+#### Useful Links **find**
 
 - [superuser.com _question_](https://superuser.com/questions/1299649)
 - [cyberciti.biz _using find_](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
@@ -856,7 +905,7 @@ launchctl error 127
 - [The language of automation](https://macosxautomation.com/applescript/firsttutorial/11.html)
 - [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
 
-<a name="Linux"></a>
+<a name="linux"></a>
 
 ## Linux
 

@@ -271,7 +271,6 @@ git checkout tags/v0.0.8
 
 > The above command will checkout the release v0.0.8 in a detached head state.
 
-
 <a name="git-remote"></a>
 
 ## git remote

@@ -40,12 +40,69 @@ The default user for Raspbian is `pi` and the password is `raspberry`.
 
 > If there is no keyboard ⌨️  present, the pi can be directly connected to the router via ethernet, and a virtual keyboard can be installed if SSH has been enabled.
 
+## Setting up an additional `apt` source
+
+> `dirmngr` will need to be installed first before `apt-key` can add a new key to the keyring.
+
+```fish
+sudo apt-get install dirmngr
+```
+
+To install an additional key from a server
+
+```fish
+sudo apt-key adv --keyserver hkp://keyserver.mr-fancy.com:80 --recv-keys 4242424242424242
+```
+
+**Example**
+
+```fish
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 379CE192D401AB61
+```
+
 <a href="using-raspi-as-a-dvr"></a>
 
 ## Using Raspberry Pi as a DVR
 
 **Software**
 - [tvheadend](https://github.com/tvheadend/tvheadend)
+
+### Tvheadend **Installation**
+
+To install the bintray version Tvheadend on Raspbian **stretch** running on a Raspberry Pi
+
+```fish
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 379CE192D401AB61
+```
+
+```fish
+sudo apt-get install dirmngr
+```
+
+```fish
+echo "deb https://dl.bintray.com/tvheadend/deb DISTRO REPO-COMPONENT" | sudo tee /etc/apt/sources.list.d/tvheadend.list
+```
+
+```fish
+sudo apt-get update
+sudo apt-get install tvheadend
+```
+
+For more info on installing a binary version of Tvheadend [see](https://tvheadend.org/projects/tvheadend/wiki/AptRepository)
+
+### Tvheadend **Post Installation**
+
+To access the *tvheadend* server and configure the app
+
+```fish
+http://localhost:9981
+```
+
+or
+
+```fish
+http://hostname-of-raspi.local:9981
+```
 
 
 <a href="working-with-ext-filesystems-on-macos"></a>
