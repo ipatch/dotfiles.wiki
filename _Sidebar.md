@@ -1,5 +1,5 @@
 ## ❤️ ~/.🛠🐈
-- [Home](Home.md)
+- [Home](Home)
 - [asdf version manager Notes](asdf-version-manager-Notes.md)
 - [Bind9 Notes](bind9-Notes.md)
 - [Creating a custom motd on Debian Jessie](creating-a-custom-motd-on-Debian-Jessie.md)
