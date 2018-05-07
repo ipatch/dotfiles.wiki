@@ -106,7 +106,9 @@
     <li><a href="#">Working with PHP</a></li>
     <li><a href="#">Working with Nginx</a></li>
     <li><a href="#">Working with MySQL</a></li>
-    <li><a href="#"><strong>Useful Links</strong> MySQL</a></li>
+    <ul>
+      <li><a href="#"><strong>Useful Links</strong> MySQL</a></li>
+    </ul>
     <li><a href="#">MediaWiki</a></li>
     <li><a href="#">Working with systemd</a></li>
     <li><a href="#">Working with <code>man</code> pages</a></li>
