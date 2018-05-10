@@ -13,6 +13,7 @@
   <details>
     <summary><a href="#macos">macOS</a></summary>
     <ul>
+      <li><a href="macos-useful-links"><strong>Useful Links</strong> macOS</a></li>
       <li><a href="#">searching for files using <code>find</code></a></li>
       <li><a href="#">searching for files using <code>locate</code></a></li>
       <li><a href="#">ncurses</a></li>
@@ -214,6 +215,13 @@ EOF
 <a name="macOS"></a>
 
 ## macOS
+
+<a href="useful-links-macos"></a>
+
+### **Useful Links** macOS
+
+For a comprohensive list of changes of macOS between releases [see](https://developer.apple.com/library/content/releasenotes/MacOSX/WhatsNewInOSX/WhatsNewInOSX.html)
+
 
 <a name="searching-for-files-using-find"></a>
 

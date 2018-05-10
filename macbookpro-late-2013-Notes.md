@@ -58,8 +58,9 @@ To determine wether macOS is using the _discrete GPU_ or the _integrated GPU_
 
 ### Useful Links 🔗 **macOS**
 
-* [Driver Porting Basics for macOS](https://developer.apple.com/library/content/documentation/Porting/Conceptual/PortingDrivers/unix-model/unix-model.html)
-* [GitHub - AppleHardwareTest](https://github.com/upekkha/AppleHardwareTest)
+- [Driver Porting Basics for macOS](https://developer.apple.com/library/content/documentation/Porting/Conceptual/PortingDrivers/unix-model/unix-model.html)
+- [GitHub - AppleHardwareTest](https://github.com/upekkha/AppleHardwareTest)
+- [**Wikipedia** HFS+ criticisms](https://en.wikipedia.org/wiki/HFS_Plus#Criticisms)
 
 <a href="linux"></a>
   
