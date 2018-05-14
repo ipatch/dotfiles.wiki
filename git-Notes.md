@@ -263,6 +263,12 @@ To checkout and work with a specific tag release of a git repository
 git checkout tags/[mr-fancy-tag-name] -b [mr-fancy-branch]
 ```
 
+To check out all tags for a particular repo
+
+```fish
+git fetch --all --tags
+```
+
 **Example**
 
 ```fish
