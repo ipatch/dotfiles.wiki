@@ -992,7 +992,7 @@ To see what packages can be upgraded
 apt-get upgrade --dry-run
 ```
 
-To search for a particular package from the `apt-get` sources
+To **search** for a particular package from the `apt-get` sources
 
 ```fish
 apt-cache search [mr-fancy-apt-package]
@@ -1007,6 +1007,10 @@ To reinstall an _app_ on Debian using `apt-get`
 ```fish
 apt-get install --reinstall postgresql
 ```
+
+#### **Troubleshooting** apt
+
+If `apt-get` is having difficulty finding scripts to run, ie. `/usr/sbin/update-info-dir` make certain that `/usr/sbin` is in the current `$USER`'s `$PATH`
 
 <a name="upgrading-from-jessie-to-stretch"></a>
 
