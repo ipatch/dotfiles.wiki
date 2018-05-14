@@ -346,6 +346,15 @@ git clone https://github.com/pyenv/pyenv-virtualenv $PYENV_ROOT/plugins/
 
 Once those two packages have been installed, one can begin installing different versions of python.
 
+> On Debian some additional packages will need to be installed in order for python 2.7.14 to be installed, ie. `libbz2-dev` and 
+
+To get verbose output when building python using pyenv
+
+```fish
+pyenv install -v 2.7.14
+```
+
+
 ```fish
 pyenv install 2.7.14
 ```
