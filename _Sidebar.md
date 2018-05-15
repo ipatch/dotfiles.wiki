@@ -20,6 +20,7 @@
 - [Neovim Vim Notes](neovim-vim-Notes)
 - [nodejs Notes](nodejs-Notes)
 - [Open-Source screen recording](open-source-screen-recording)
+- [Python Notes](python-Notes)
 - [radare Notes](radare-Notes)
 - [Raspberry Pi Notes](raspberry-pi-Notes)
 - [terminal emulators](terminal-emulators)
