@@ -341,7 +341,7 @@ cd $PYENV_ROOT; git pull
 To get virtualenv support with python install [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv)
 
 ```fish
-git clone https://github.com/pyenv/pyenv-virtualenv $PYENV_ROOT/plugins/
+git clone https://github.com/pyenv/pyenv-virtualenv $PYENV_ROOT/plugins/pyenv-virtualenv
 ```
 
 Once those two packages have been installed, one can begin installing different versions of python.
