@@ -222,6 +222,9 @@ EOF
 
 For a comprohensive list of changes of macOS between releases [see](https://developer.apple.com/library/content/releasenotes/MacOSX/WhatsNewInOSX/WhatsNewInOSX.html)
 
+To download old versions of Apple Software, ie. iMovie
+
+[https://support.apple.com/downloads](https://support.apple.com/downloads)
 
 <a name="searching-for-files-using-find"></a>
 
