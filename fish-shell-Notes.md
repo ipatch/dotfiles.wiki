@@ -34,6 +34,8 @@ To display the know <kbd>tab</kbd> completions for a command within fish shell.
 fish_update_completions
 ```
 
+> The above command, `fish_update_completions` requires Python >= 3.x
+
 > `fish_update_completions` should be run periodically ie. with a cron job to stay current with completions.
 
 then to display a list of completions for a command, ie.

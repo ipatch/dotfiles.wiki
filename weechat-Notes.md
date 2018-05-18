@@ -2,7 +2,7 @@
 - [Universal IRC command](#universal-irc-commands)
 - [Toggle time stamps in chat window](#timestamp-toggle)
 - [Scripts](#scripts)
-- [Save weechat session to disk](#save-weechat-session)
+- [Save weechat session to disk](#save-restore-weechat-servers-channels-to-disk)
 - [Weechat installation Notes using linuxbrew](#weechat-installation-notes)
 - [Useful Links 🔗](#useful-links)
 - [TODO](#todo)
@@ -107,9 +107,9 @@ To toggle the buffer list, ie. the list of channels within weechat.
 
 >useful for when trying to read a description of a plugin for weechat.
 
-<a name="save-weechat-session"></a>
+<a name="save-restore-weechat-servers-channels-to-disk"></a>
 
-## Save weechat session to disk
+## Save & restore weechat servers & channels to disk
 
 To auto-join a channel on the freenode server when starting weechat.
 
