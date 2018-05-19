@@ -926,6 +926,8 @@ launchctl error 127
 
 ### Debian
 
+To add a **path** for every user on the system edit `/etc/login.defs` and the respected **path** entries for normal users, and root user.
+
 <a href="general-commands"></a>
 
 #### General Commands 
@@ -1136,6 +1138,26 @@ See [this](https://askubuntu.com/questions/173924) for more details.
 <a href="linux-working-with-users-and-groups"></a>
 
 ### Working with Users and Groups
+
+To list the default options that will be applied to a new user to the system
+
+```fish
+useradd -D
+```
+
+To delete a user from the system, for more info [see](https://www.cyberciti.biz/faq/linux-remove-user-command/)
+
+```fish
+userdel mr_fancy_user
+```
+
+To create a new user with a specified shell, home directory, and user name
+
+> [see](https://www.thegeekstuff.com/2009/06/useradd-adduser-newuser-how-to-create-linux-users/)
+
+```fish
+useradd -s /bin/bash -m -d /home/vanilla vanilla
+```
 
 To print user and groups values of a particular user
 
