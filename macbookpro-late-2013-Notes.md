@@ -1,6 +1,7 @@
 ## Contents
 - [My daily driver](#my-daily-driver)
   - [Hardware](#hardware)
+    - [Upgrading the SSD to an OWC Aura Pro](#upgrade-ssd-to-owc-aura-pro)
 - [macOS](#macOS)
   - [Useful Links](#useful-links-macos)
 - [Linux](#linux)
@@ -37,6 +38,19 @@
 ### Hardware
 *  Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
 * Native screen resolution - 2880 x 1800
+
+<a href="upgrade-ssd-to-owc-aura-pro"></a>
+
+#### Upgrading the SSD to an OWC Aura Pro
+
+> To upgrade a MBP 2013 _late model_ to an OWC Aura Pro 2TB drive, macOS 10.13 will be required because apparently 10.12 will not recognize the drive because there is a Boot ROM Version upgrade when installing macOS High Sierra upgrade.
+
+- macOS Sierra 10.12
+  - **Boot ROM Version** MBP112.0142.B00
+  - **SMC Version (system)** 2.19f12
+
+> macOS 10.13 can not be installed on a external disk running macOS 10.12 because when an internal disk is mounted externally the **Recovery** partition is not mounted, and macOS High Sierra can not be installed because it can't access the firmware partition. [see](https://communities.vmware.com/thread/586127) for more info.
+
 
 <a href="macos"></a>
 
