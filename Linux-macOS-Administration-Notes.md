@@ -701,6 +701,45 @@ dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 
 ### Working with filesystems
 
+<a href="benchmarking-hdd-performance"></a>
+
+#### Benchmarking HDD performance
+
+To test HDD performance on a macOS / Linux system, [see](https://www.cyberciti.biz/faq/howto-linux-unix-test-disk-performance-with-dd-command/)
+
+A general universal command to test read / write peformance to a storage media
+
+```fish
+# Run command 2-3 times to get good results ###
+time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
+```
+
+> Results running macOS 10.12.6 with a HFS+ filesystem on a 1TB Samsung SSD
+
+```fish
+╭─capin at rogue in /opt/Code/dotfiles (master ✔)
+╰─λ time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
+1024+0 records in
+1024+0 records out
+104857600 bytes transferred in 0.212054 secs (494485334 bytes/sec)
+        0.34 real         0.00 user         0.16 sys
+╭─capin at rogue in /opt/Code/dotfiles (master ✔)
+╰─λ ls -lah /tmp/testfile                                fuck-python-2 | 0 < 20:24:59
+-rw-r--r--  1 capin  wheel   100M May 19 20:24 /tmp/testfile
+╭─capin at rogue in /opt/Code/dotfiles (master ✔)
+╰─λ time sh -c "dd if=/dev/zero of=/tmp/testfile2 bs=100k count=1k && sync"
+1024+0 records in
+1024+0 records out
+104857600 bytes transferred in 0.086153 secs (1217108667 bytes/sec)
+        0.20 real         0.00 user         0.12 sys
+╭─capin at rogue in /opt/Code/dotfiles (master ✔)
+╰─λ time sh -c "dd if=/dev/zero of=/tmp/testfile3 bs=100k count=1k && sync"
+1024+0 records in
+1024+0 records out
+104857600 bytes transferred in 0.299482 secs (350129766 bytes/sec)
+        0.49 real         0.00 user         0.18 sys
+```
+
 <a name="building-macOS-install-boot-media"></a>
 
 ### Building macOS install / boot media
