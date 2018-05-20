@@ -14,24 +14,23 @@
     <summary><a href="#macos">macOS</a></summary>
     <ul>
       <li><a href="macos-useful-links"><strong>Useful Links</strong> macOS</a></li>
-      <li><a href="#">searching for files using <code>find</code></a></li>
-      <li><a href="#">searching for files using <code>locate</code></a></li>
-      <li><a href="#">ncurses</a></li>
-      <li><a href="#">Working with SSH</a></li>
-      <ul>
-        <li><a href="#">Working with brewed OpenSSH</a></li>
+      <li><a href="searching-for-files-using-find">searching for files using <code>find</code></a></li>
+      <li><a href="searching-for-files-using-locate">searching for files using <code>locate</code></a></li>
+      <li><a href="ncurses">ncurses</a></li>
+      <details>
+        <summary><a href="#working-with-ssh">Working with SSH</a></summary>
+        <ul>
+          <li><a href="working-with-brewed-openssh">Working with brewed OpenSSH</a></li>
+          <li><a href="gotchas-working-with-brewed-openssh"><strong>Gotchas</strong> Working with brewed OpenSSH</a></li>
+          <li><a href="tshooting-working-with-brewed-openssh"><strong>Troubleshooting</strong> Working with brewed OpenSSH</strong></a></li>
+          <li><a href="todos-working-with-brewed-openssh"><strong>TODOs</strong> Working with brewed OpenSSH</a></li>
+          <li><a href="working-with-homebrew-sshd">Working with homebrew sshd</a></li>
+          <li><a href="homebrew-sshd"><strong>Gotchas</strong> homebrew sshd</a></li>
+        </ul>
+      </details>
+        <li><a href="setup-x11-forwarding-through-ssh">Setting Up X11 Forwarding through SSH</a></li>
           <ul>
-            <li><a href="#"><strong>Gotchas</strong> Working with brewed OpenSSH</a></li>
-            <li><a href="#"><strong>Troubleshooting</strong> Working with brewed OpenSSH</strong></a></li>
-            <li><a href="#"><strong>TODOs</strong> Working with brewed OpenSSH</a></li>
-          </ul>
-        <li><a href="#">Working with homebrew sshd</a></li>
-          <ul>
-            <li><a href="#"><strong>Gotchas</strong> homebrew sshd</a></li>
-          </ul>
-        <li><a href="#">Setting Up X11 Forwarding through SSH</a></li>
-          <ul>
-            <li><a href="#">Connecting to an X11 Server</a></li>
+            <li><a href="connecting-to-x11-server">Connecting to an X11 Server</a></li>
           </ul>
         </ul>
       <li><a href="#">Working with locales</a></li>
@@ -271,7 +270,7 @@ cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && ec
 ```
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
 
-<a name="working-with-brewed-OpenSSH"></a>
+<a name="working-with-brewed-openssh"></a>
 
 ### Working with brewed OpenSSH
 
@@ -380,7 +379,7 @@ cat /usr/local/var/run/ssh/sshd.pid
 
 The access list for allowing users who can login remotely using SSH is still maintained via **System Preferences...** > **Sharing** > **Remote Login** and toggling the users adding their name to the **Only theses users:** list.
 
-<a href="troubleshooting-working-with-brewed-openssh"></a>
+<a href="tshooting-working-with-brewed-openssh"></a>
 
 #### Troubleshooting _Working with brewed OpenSSH_
 
@@ -427,7 +426,7 @@ launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 > Couldn't get password login in working, so setup public key auth
 > Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
 
-<a name="setting-up-x11-forwarding-through-ssh"></a>
+<a name="setup-x11-forwarding-through-ssh"></a>
 
 #### Setting Up X11 Forwarding through SSH
 
