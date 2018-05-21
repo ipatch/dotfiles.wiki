@@ -743,7 +743,15 @@ time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
 
 ### Building macOS install / boot media
 
-- To create a bootable macOS Mavericks install media _USB_
+To create a bootable macOS High Sierra install media on a removable USB disk drive.
+
+> Make sure `Install macOS High Sierra.app` has been downloaded from the App Store.
+
+```fish
+sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstall --volume /Volumes/Install-macOS-High-Sierra --applicationpath /Application/Install\ macOS\ High\ Sierra.pp
+```
+
+To create a bootable macOS Mavericks install media _USB_
 
 ```fish
 sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
