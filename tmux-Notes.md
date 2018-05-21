@@ -14,7 +14,7 @@
 
 ### Gotchas _truecolor support_
 
-> 🚨  Getting truecolor _24 bit_ color support working in tmux is a total pain the ass.
+> 🚨  Getting truecolor _24 bit_ color support working in tmux is a total pain in the ass.
 
 > ⚠️  The tmux server **MUST** be restarted when adjusting the below settings.  Reloading the configuration is not enough!
 
@@ -41,15 +41,21 @@ To add an italic terminfo entry for a particular user
 mkdir ~/.terminfo
 ```
 
-```fish
+Create `xterm-256color-italic.terminfo` and put the below contents within it or paste the contents from the system clipboard into the file.
+
+```conf
 xterm-256color-italic|xterm with 256 colors and italic,
   sitm=\E[3m, ritm=\E[23m,
   use=xterm-256color,
 ```
 
+or
+
 ```fish
-pbpaste > $dots/terms/tmux/xterm-256color-italic.terminfo
+pbpaste > /path/to/xterm-256color-italic.terminfo
 ```
+
+Then create a `xterm-256color-italic.terminfo` file and put the below contents within it or paste the contents from the system clipboard into the file.
 
 ```fish
 tmux-256color|tmux with 256 colors,
@@ -61,6 +67,8 @@ tmux-256color|tmux with 256 colors,
 ```fish
 pbpaste > $dots/terms/tmux/tmux-256color.terminfo
 ```
+
+To install the newly created **terminfo** entries for this particular user.
 
 ```fish
 tic -x -o ~/.terminfo $dots/terms/tmux/xterm-256color.terminfo

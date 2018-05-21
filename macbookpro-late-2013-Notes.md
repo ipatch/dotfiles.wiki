@@ -56,6 +56,12 @@
 
 ## macOS
 
+To print the **microcode** version of Intel CPU, ie. an i7 running within macOS
+
+```fish
+sysctl machdep.cpu.microcode_version
+```
+
 To check and see if a MacBook supports an IR remove
 
 1. Select  > `System Preferences...`
