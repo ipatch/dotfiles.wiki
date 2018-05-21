@@ -709,7 +709,6 @@ To test HDD performance on a macOS / Linux system, [see](https://www.cyberciti.b
 A general universal command to test read / write peformance to a storage media
 
 ```fish
-# Run command 2-3 times to get good results ###
 time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
 ```
 
@@ -748,7 +747,7 @@ To create a bootable macOS High Sierra install media on a removable USB disk dri
 > Make sure `Install macOS High Sierra.app` has been downloaded from the App Store.
 
 ```fish
-sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstall --volume /Volumes/Install-macOS-High-Sierra --applicationpath /Application/Install\ macOS\ High\ Sierra.pp
+sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstall --volume /Volumes/Install-macOS-High-Sierra --applicationpath /Application/Install\ macOS\ High\ Sierra.app
 ```
 
 To create a bootable macOS Mavericks install media _USB_
@@ -789,7 +788,7 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 <a href="useful-links-disk-management"></a>
 
-#### Useful Links _Disk Management_
+#### **Useful Links** Disk Management
 
 - [Using the Mac OS X automounter](https://useyourloaf.com/blog/using-the-mac-os-x-automounter/)
 - [superuser.com - _automount **ext** fs_](https://superuser.com/questions/1299736/how-to-automount-an-ext-filesystem-in-macos)
@@ -849,10 +848,26 @@ rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modu
 
 <a href="useful-links-rsync"></a>
 
-#### Useful Links _rsync_
+#### **Useful Links** _rsync_
 
 - [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
+
+<a href="working-with-time-machine"></a>
+
+### Working with Time Machine
+
+To print / list time machine backups on a particular volume, ie. the **root** partition.
+
+```fish
+sudo tmutil listlocalsnapshots /
+```
+
+To delete a local time machine snapshot / backup
+
+```fish
+tmutil deletelocalsnapshot [YEAR-MONTH-DAY-TIME]
+```
 
 <a href="working-with-java"></a>
 
