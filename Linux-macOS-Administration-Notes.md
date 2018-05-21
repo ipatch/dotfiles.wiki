@@ -760,6 +760,14 @@ sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstal
 
 ### Disk Management
 
+To enable **Debug** mode for **Disk Utility.app**
+
+```fish
+defaults write com.apple.DiskUtility DUDebugMenuEnabled 1
+```
+
+> The above command may not be applicable for macOS High Sierra as **Disk Utility** by default can show all partitions.
+
 To list the supported filesystems a disk can formatted with
 
 ```fish
@@ -771,6 +779,16 @@ To list the available disks attached to the system
 ```fish
 diskutil list
 ```
+
+To erase a **Volume** using `diskutil` and not allocate the _free space_ with a partition.
+
+```fish
+diskutil eraseVolume free %noformat% [IDENTIFIER]
+```
+
+> [IDENTIFIER] can be printed using `diskutil list`
+
+
 
 To erase a disk and format with a paritcular filesystem
 
@@ -788,7 +806,7 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 <a href="useful-links-disk-management"></a>
 
-#### **Useful Links** Disk Management
+#### Useful Links _Disk Management_
 
 - [Using the Mac OS X automounter](https://useyourloaf.com/blog/using-the-mac-os-x-automounter/)
 - [superuser.com - _automount **ext** fs_](https://superuser.com/questions/1299736/how-to-automount-an-ext-filesystem-in-macos)
@@ -848,26 +866,10 @@ rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modu
 
 <a href="useful-links-rsync"></a>
 
-#### **Useful Links** _rsync_
+#### Useful Links _rsync_
 
 - [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
-
-<a href="working-with-time-machine"></a>
-
-### Working with Time Machine
-
-To print / list time machine backups on a particular volume, ie. the **root** partition.
-
-```fish
-sudo tmutil listlocalsnapshots /
-```
-
-To delete a local time machine snapshot / backup
-
-```fish
-tmutil deletelocalsnapshot [YEAR-MONTH-DAY-TIME]
-```
 
 <a href="working-with-java"></a>
 
