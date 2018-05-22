@@ -800,8 +800,6 @@ diskutil eraseVolume free %noformat% [IDENTIFIER]
 
 > [IDENTIFIER] can be printed using `diskutil list`
 
-
-
 To erase a disk and format with a paritcular filesystem
 
 ```fish
@@ -1250,7 +1248,13 @@ To print user and groups values of a particular user
 id [user_name]
 ```
 
-To add an existing Linux system user to a existing group
+To print the group memberships for a particular user
+
+```fish
+groups [mr_fancy_user_name]
+```
+
+To add an existing Linux system user to an existing group
 
 ```fish
 usermod -a -G [name_of_group] [name_of_user]
