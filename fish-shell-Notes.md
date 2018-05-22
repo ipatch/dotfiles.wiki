@@ -304,6 +304,8 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 ## BASH Notes
 
+To add an alias to BASH place the custom shell alias within the `~/.bashrc` file.
+
 To lint, ie. check a bash script for syntax errors
 
 ```sh

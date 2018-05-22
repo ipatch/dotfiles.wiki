@@ -700,6 +700,18 @@ dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 
 ### Working with filesystems
 
+A quick way to list the filesystem, ie. _HFS+_ for a particular mount point
+
+```fish
+diskutil info -all
+```
+
+or
+
+```fish
+diskutil list
+```
+
 <a href="benchmarking-hdd-performance"></a>
 
 #### Benchmarking HDD performance
@@ -994,6 +1006,16 @@ To add a **path** for every user on the system edit `/etc/login.defs` and the re
 <a href="general-commands"></a>
 
 #### General Commands 
+
+To find the `/dev` node asosciated with a removable storage device, ie. a USB flash drive.
+
+```fish
+dmesg
+```
+
+Run the above mentioned command after attaching a USB disk to see what the `/dev` node, ie. `/dev/sdd` is asosciated with the device.
+
+> Partitions for a particular USB drive are listed as `/dev/sdd1`, `/dev/sdd2`, etc. etc.
 
 To print the major & minor release version of a Debian system
 
@@ -1334,7 +1356,7 @@ To reload postgresql
 
 <a href="postgres-backing-up-databases"></a>
 
-#### Postgres _Backing up databases_
+#### Postgres **Backing up databases**
 
 To implement a backup solution for postgres, [see](https://wiki.postgresql.org/wiki/Automated_Backup_on_Linux)
 
@@ -1499,7 +1521,7 @@ flush privileges;
 
 <a href="useful-links-mysql"></a>
 
-#### Useful Links _MySQL_
+#### **Useful Links** MySQL
 
 - [Official _MySQL_ reset root password](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
 
@@ -1514,7 +1536,7 @@ To see if Google Analytics is installed within mediawiki
 
 <a href="useful-links-mediawiki"></a>
 
-#### Useful Links _MediaWiki_
+#### **Useful Links** MediaWiki
 
 - [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
 - [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
@@ -1565,7 +1587,7 @@ When working with man pages on macOS user added CLI commands can store their man
 
 <a href="useful-links-man-pages"></a>
 
-#### Useful Links _man pages_
+#### **Useful Links** man pages
 
 - [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
 
