@@ -12,7 +12,7 @@
 
 <a href="truecolor-support"></a>
 
-### Gotchas _truecolor support_
+### **Gotchas** truecolor support
 
 > 🚨  Getting truecolor _24 bit_ color support working in tmux is a total pain in the ass.
 
@@ -29,7 +29,7 @@ set-option -ga terminal-overrides ",xterm-256color:Tc"
 
 > `screen256-color` handles italic font a little better within tmux as opposed to using `xterm-256color` but truecolor support is lost when setting tmux `TERM` to `screen256-color` within tmux.
 
-### Gotchas _italic font support_
+### **Gotchas** italic font support
 
 To get _italic_ font working within tmux, [click here](https://medium.com/@dubistkomisch/how-to-actually-get-italics-and-true-colour-to-work-in-iterm-tmux-vim-9ebe55ebc2be)
 
@@ -95,7 +95,20 @@ set termguicolors
 
 <a href="general-notes"></a>
 
-## General Notes
+
+<a href="troubleshooting-custom-term-entries"></a>
+
+### **Troubleshooting** Custom term entries
+
+When using `tic` to install custom term entries to get 24 bit **truecolor** support along with italics working a Linux box, and within tmux the below settings may need to be set.
+
+> When opening a `ncurses` based application, ie. `mutt` on a Linux box the below error will more than likely be presented when trying to launch mutt.
+
+```fish
+Error opening terminal: xterm-256color-italic
+```
+
+To resolve the above error message, make sure `ncurses-term` has been installed along with `xterm`, and then set `TERM` to `xterm` in a shell configuration file, ie. `config.fish`.  For reasons I don't understand setting `TERM` to `xterm` allows `mutt` to properly launch within iTerm.app through an ssh session to a Debian box. ¯\\_(ツ)_/¯
 
 > tmux is short for terminal multiplexer
 
