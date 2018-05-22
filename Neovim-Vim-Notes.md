@@ -378,6 +378,8 @@ To install the **neovim** python module for Neovim within the **neovim2** virtua
 pip install neovim
 ```
 
+> The above command `pip install neovim` works for both neovim2 and neovim3 virtual environments.
+
 To print the path for the python executable for the **neovim2** env
 
 ```fish
