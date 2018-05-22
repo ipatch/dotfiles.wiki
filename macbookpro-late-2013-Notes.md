@@ -63,8 +63,7 @@ system_profiler SPHardwareDataType
 
 > macOS 10.13 can not be installed on a external disk running macOS 10.12 because when an internal disk is mounted externally the **Recovery** partition is not mounted, and macOS High Sierra can not be installed because it can't access the firmware partition. [see](https://communities.vmware.com/thread/586127) for more info.
 
-
-
+For complete write-up of how I upgraded my 1TB SSD to a 2TB OWC Aura SSD, click [here](https://medium.com/@ipatch/macbook-pro-2tb-ssd-upgrade-793d2a1be596)  
 
 <a href="macos"></a>
 
