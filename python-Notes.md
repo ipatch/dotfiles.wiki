@@ -31,7 +31,7 @@ pyenv install -kv
 
 > The source for a particular Python is downloaded in `$PYENV_ROOT/sources/[MAJOR.MINOR.PATCH]/Python-[MAJOR.MINOR.PATCH]
 
-To install Python 2.7.15 on Debian Stretch 9.4 **make certain that linuxbrew pythons ARE NOT** in the users `$PATH` when using pyenv to install a particular version of python.
+To install Python 2.7.15 on Debian Stretch 9.4 using **pyenv** make certain that linuxbrew pythons **ARE NOT** in the users `$PATH` when using pyenv to install a particular version of python.
 
 <a href="useful-links"></a>
 
