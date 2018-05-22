@@ -43,13 +43,27 @@
 
 #### Upgrading the SSD to an OWC Aura Pro
 
-> To upgrade a MBP 2013 _late model_ to an OWC Aura Pro 2TB drive, macOS 10.13 will be required because apparently 10.12 will not recognize the drive because there is a Boot ROM Version upgrade when installing macOS High Sierra upgrade.
+> To upgrade a MBP 2013 _late model_ to an OWC Aura Pro 2TB drive, macOS 10.13 will be required because apparently 10.12 will not recognize the drive because there is a Boot ROM Version upgrade when installing the macOS High Sierra upgrade.
 
 - macOS Sierra 10.12
   - **Boot ROM Version** MBP112.0142.B00
   - **SMC Version (system)** 2.19f12
 
+- macOS High Sierra 10.13
+  - **Boot ROM Version** MBP112.O145.B00
+  - **SMC Version (system)** 2.19f12
+
+To print the above mentioned **Boot ROM Version** using CLI
+
+```fish
+system_profiler SPHardwareDataType
+```
+
+> After installing macOS High Sierra, ie. macOS 10.13.4 on my box, the microcode version of the Intel i7 processor went from **version 15** to **version 25**.
+
 > macOS 10.13 can not be installed on a external disk running macOS 10.12 because when an internal disk is mounted externally the **Recovery** partition is not mounted, and macOS High Sierra can not be installed because it can't access the firmware partition. [see](https://communities.vmware.com/thread/586127) for more info.
+
+
 
 
 <a href="macos"></a>
