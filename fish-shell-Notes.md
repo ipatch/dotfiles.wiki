@@ -1,7 +1,7 @@
-# Table of Contents
-
+## Table of Contents
 - [General Usage](#general-usage)
 - [Working with find](#working-with-find)
+- [Searching For Patterns **the_platinum_searcher**](#the-platinum-searcher)
 - [Working with lambda theme](#working-with-lambda-theme)
 - [Working with jobs](#working-with-jobs)
   - [Moving a jobs to and from foreground to background](#moving-jobs-fg-bg)
@@ -76,6 +76,18 @@ To remove the executable bits from files with various extensions
 ```fish
 find . \( -iname '*.png' -o -iname '*.jpg' \) -exec chmod 644 '{}' \;
 ```
+
+<a href="the-platinum-searcher"></a>
+
+## Searching For Patterns **[the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher)**
+
+To search for a pattern within all text / source code files within the current working directory
+
+```fish
+pt [mr-fancy-expression-to-search-for]
+```
+
+The above command is quite useful for finding syntax errors that are scattered through a directory structure, and the specific file / line is not specified within standard error output.
 
 <a href="working-with-lambda-theme"></a>
 

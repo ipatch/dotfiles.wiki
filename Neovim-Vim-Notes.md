@@ -2,6 +2,7 @@
 
 ## Contents
 - [General](#general)
+- [Searching for Patterns](#searching-for-patterns)
 - [Getting Italic font working](#getting-italic-font-working)
 - [Python Support](#python-support)
 - [Working with Cursor ___color & shape___](#working-with-cursor-color-and-shape)
@@ -216,6 +217,18 @@ ie.
 ```vim
 :verbose set termguicolors?
 ```
+
+<a href="searching-for-patterns"></a>
+
+## Searching For Patterns **[the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher)**
+
+To search for a pattern within all text / source code files within the current working directory
+
+```fish
+pt [mr-fancy-expression-to-search-for]
+```
+
+The above command is quite useful for finding syntax errors that are scattered through a directory structure, and the specific file / line is not specified within standard error output.
 
 <a href="working-with-cursor-color-and-shape"></a>
 
