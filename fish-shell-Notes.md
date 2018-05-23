@@ -1,4 +1,4 @@
-## Table of Contents
+## fish shell Notes **Contents**
 - [General Usage](#general-usage)
 - [Working with find](#working-with-find)
 - [Searching For Patterns **the_platinum_searcher**](#the-platinum-searcher)
