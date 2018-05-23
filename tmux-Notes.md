@@ -71,7 +71,7 @@ pbpaste > $dots/terms/tmux/tmux-256color.terminfo
 To install the newly created **terminfo** entries for this particular user.
 
 ```fish
-tic -x -o ~/.terminfo $dots/terms/tmux/xterm-256color.terminfo
+tic -x -o ~/.terminfo $dots/terms/tmux/xterm-256color-italic.terminfo
 tic -x -o ~/.terminfo $dots/terms/tmux/tmux-256color.terminfo
 ```
 
