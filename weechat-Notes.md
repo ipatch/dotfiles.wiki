@@ -1,5 +1,6 @@
 # Table of Contents
 - [Universal IRC command](#universal-irc-commands)
+- [Working with colors 🌈 in weechat](#working-with-colors-in-weechat)
 - [Toggle time stamps in chat window](#timestamp-toggle)
 - [Scripts](#scripts)
 - [Save weechat session to disk](#save-restore-weechat-servers-channels-to-disk)
@@ -24,6 +25,18 @@ To set IRC _realname_ setting
 ```
 
 > When changing the _realname_ setting you will have to disconnect / reconnect to the server for the change to percolate. 
+
+<a href="working-with-colors-in-weechat"></a>
+
+## Working with Colors 🌈 in WeeChat
+
+To see what colors are supported within a weechat session
+
+```irc
+/color
+```
+
+A [good template](https://weechat.org/blog/tag/colors) for setting colors within weechat.
 
 <a href="timestamp-toggle"></a>
 
