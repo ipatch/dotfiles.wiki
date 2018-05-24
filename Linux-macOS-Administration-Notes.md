@@ -1625,6 +1625,5 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 
 <a name="todos"></a>
 
-## TODOs [🔝](#contents)
-
+## TODOs <a href="#contents">🔝</a>
 - [x] ~~~Add Table of Contents to this document.~~~
