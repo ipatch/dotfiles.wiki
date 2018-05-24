@@ -201,7 +201,7 @@ When searching for the phrase **set showmode** grep will not return any results 
 
 <a href="legacy-communcation"></a>
 
-### Legacy communication
+### Legacy communication [🔝](#contents)
 
 To write a message to another user on the system
 
@@ -213,7 +213,7 @@ EOF
 
 <a name="macOS"></a>
 
-## macOS
+## macOS [🔝](#contents)
 
 <a href="useful-links-macos"></a>
 
@@ -290,6 +290,19 @@ brew install openssh
 ```fish
 brew install openssh --with-libressl
 ```
+
+> **OpenSSH** does not need to be recompiled when upgrading **LibreSSL**, ie. I tested this when upgrading LibreSSL from 2.7.2 to 2.7.3 and running,
+> `ssh -V`
+>
+> The output from the above command is
+>
+> `OpenSSH_7.7p1, LibreSSL 2.7.3`
+
+> However, the `sshd` service will need to be stopped and started because launchd doesn't a "restart" feature per se on macOS in order for OpenSSH to load the new version of LibreSSL.
+> ```
+> launchctl stop homebrew.mxcl.sshd
+> launchctl start homebrew.mxcl.sshd
+> ```
 
 > If using the Apple provided service of OpenSSH _which happens to be compiled with LibreSSL as well ...hmmm 🤔 wonder why that is_ then your first gunna wanna stop that launchd service, and unload it from launchd.
 
