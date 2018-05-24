@@ -45,7 +45,7 @@ To override default settings for specific filetypes use the `after` directory lo
 $HOME/.vim/after/ftplugin/python.vim
 ```
 
-Vim / Neovim allows one to create a new file / buffer within a directory that does not yet exist, so it can become problematic to save the newly created buffer to disk if the directory doesn't exist within the file system. ¯\_(ツ)_/¯ 
+Vim / Neovim allows one to create a new file / buffer within a directory that does not yet exist, so it can become problematic to save the newly created buffer to disk if the directory doesn't exist within the file system. ¯\\_(ツ)_/¯ 
 
 To work around the above mentioned scenario use the command within the `vimrc` file present in the dotfiles repo.
 
@@ -65,7 +65,8 @@ To copy all lines of an open buffer to the system clipboard
 :%y+
 ```
 
-To repeat the previous command<br />
+To repeat the previous command or last operation
+
 <kbd>.</kbd>
 
 To show the current running version of vim or Neovim
@@ -80,15 +81,7 @@ To reload the current buffer
 :edit
 ```
 
-<kbd>.</kbd> will repeat the last operation in Vim / Neovim
-
-To reload the `$VIMRC` after a change has been made
-
-```vim
-:source $VIMRC
-```
-
-To reload the current buffer in nvim
+or
 
 ```vim
 :source %
