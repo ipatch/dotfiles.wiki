@@ -134,9 +134,9 @@
 
 <a name="working-with-find"></a>
 
-### Working with find
+### Working with find [🔝](#contents)
 
-To find / search for particular information on a topic, ie. `editor`
+To find / search for particular information on a topic through the system man pages, ie. `editor`
 
 ```fish
 apropos editor
@@ -166,12 +166,12 @@ find / -type d -name "mr-fancy-dir" -ls
 
 <a href="useful-links-find"></a>
 
-#### Useful Links **find**
+#### Useful Links **find** [🔝](#contents)
 
 - [superuser.com **question**](https://superuser.com/questions/1299649)
 - [cyberciti.biz **using find**](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
 
-<a href="working-with-grep"></a>
+<a href="working-with-grep"></a> [🔝](#contents)
 
 ### Working with `grep`
 
@@ -273,7 +273,7 @@ cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && ec
 
 <a name="working-with-brewed-openssh"></a>
 
-### Working with brewed OpenSSH
+### Working with brewed OpenSSH [🔝](#contents)
 
 > ⚠️  First off, grab a cup of joe ☕️ or tea 🍵 if it is that time of the day for you because this isn't something that your gunna why to skim 🍼  through, that said, you have your cup of **covfefe** 🙄  and you're ready to roll 🚗
 
@@ -599,6 +599,12 @@ find . -name '.DS_Store' -delete
 <a href="tweaking-macos-settings-from-the-cli"></a>
 
 ### tweaking macOS settings from the CLI
+
+To check and verify if **[SIP](https://en.wikipedia.org/wiki/System_Integrity_Protection)** is enabled
+
+```fish
+csrutil status
+```
 
 To disable the macOS boot chime
 
