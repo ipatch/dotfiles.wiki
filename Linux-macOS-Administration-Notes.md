@@ -261,6 +261,10 @@ cat /usr/include/ncurses.h | grep -i "version"
 
 ### Working with SSH
 
+When troubleshooting OpenSSH, and making changes to `~/.ssh/config` for particular host entries, neither the OpenSSH server or the current shell need to be restarted.
+
+
+
 For an incompetent guide comparing LibreSSL to OpenSSL, see [this](https://github.com/ipatch/re/wiki/ssl-battle)
 
 To set up password less login, ie. public key authentication
