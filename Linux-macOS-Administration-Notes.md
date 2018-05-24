@@ -1,5 +1,5 @@
 <details open>
-<summary><strong>Contents for Linux & macOS Administration Notes</strong></summary><a href="contents"></a>
+<summary><strong>Contents for Linux & macOS Administration Notes</strong></summary><a name="contents"></a>
   <details>
     <summary><a href="#nix-bsd-macos-universal-tooling">*nix, BSD, or macOS <strong>Universal Tooling</strong></a></summary>
     <ul>
@@ -1625,5 +1625,5 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 
 <a name="todos"></a>
 
-## TODOs <a href="#contents">🔝</a>
+## TODOs [🔝](#contents)
 - [x] ~~~Add Table of Contents to this document.~~~
