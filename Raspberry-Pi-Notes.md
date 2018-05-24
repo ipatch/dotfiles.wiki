@@ -21,7 +21,7 @@
 - [Kodi **Articles**](#kodi-articles)
 - [TODOs](#todos)
 
-<a href="SD card setup"></a>
+<a href="sd-card-setup"></a>
 
 ## SD card Setup
 
