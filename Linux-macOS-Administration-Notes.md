@@ -1,5 +1,5 @@
 <details open>
-<summary><strong>Contents for Linux & macOS Administration Notes</strong></summary>
+<summary><strong>Contents for Linux & macOS Administration Notes</strong></summary><a href="contents"></a>
   <details>
     <summary><a href="#nix-bsd-macos-universal-tooling">*nix, BSD, or macOS <strong>Universal Tooling</strong></a></summary>
     <ul>
@@ -128,7 +128,7 @@
 
 <a name="nix-bsd-macos-universal-tooling"></a>
 
-## *nix, BSD, or macOS **Universal Tooling**
+## *nix, BSD, or macOS **Universal Tooling** [🔝](#contents)
 
 > The concepts outlined in this section should be aplicable to most if not all modern OS's derived from a UNIX platform.
 
@@ -168,8 +168,8 @@ find / -type d -name "mr-fancy-dir" -ls
 
 #### Useful Links **find**
 
-- [superuser.com _question_](https://superuser.com/questions/1299649)
-- [cyberciti.biz _using find_](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
+- [superuser.com **question**](https://superuser.com/questions/1299649)
+- [cyberciti.biz **using find**](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
 
 <a href="working-with-grep"></a>
 
@@ -261,13 +261,14 @@ cat /usr/include/ncurses.h | grep -i "version"
 
 ### Working with SSH
 
-For a incompetent guide comparing LibreSSL to OpenSSL, see [this](https://github.com/ipatch/re/wiki/ssl-battle)
+For an incompetent guide comparing LibreSSL to OpenSSL, see [this](https://github.com/ipatch/re/wiki/ssl-battle)
 
 To set up password less login, ie. public key authentication
 
 ```fish
 cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && echo "Key copied"'
 ```
+
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
 
 <a name="working-with-brewed-openssh"></a>
@@ -367,7 +368,7 @@ Server listening on 0.0.0.0 port 4321.
 
 <a href="gotchas-working-with-brewed-openssh"></a>
 
-#### Gotchas _Working with brewed OpenSSH_
+#### **Gotchas** Working with brewed OpenSSH
 
 When launching the service with `launchctl start homebrew.mxcl.sshd` and trying to verify if the process is running with `launchctl list` the process ID won't be listed 🤦‍♂️ with `launchctl list` however the process ID can be retrieved 🐕 by running, 
 
@@ -381,7 +382,7 @@ The access list for allowing users who can login remotely using SSH is still mai
 
 <a href="tshooting-working-with-brewed-openssh"></a>
 
-#### Troubleshooting _Working with brewed OpenSSH_
+#### **Troubleshooting** Working with brewed OpenSSH
 
 > I am [avaible](https://www.patreon.com/ipatch/) for children's birthday parties and bar mitzvahs.
 
@@ -391,7 +392,7 @@ If there is an issue with the OpenSSH server itself, ie. a bad configuration set
 
 <a href="todos-working-with-brewed-openssh"></a>
 
-#### TODOs _Working with brewed OpenSSH_
+#### **TODOs** Working with brewed OpenSSH
 
 > With your newly aquired knowledge you should be able to setup `ssh-agent`.
 
@@ -421,7 +422,7 @@ launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 
 <a name="homebrew-sshd-gotchas"></a>
 
-##### Gotchas _homebrew sshd_
+##### **Gotchas** homebrew sshd
 
 > Couldn't get password login in working, so setup public key auth
 > Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
@@ -448,7 +449,7 @@ ssh -Y [user]@[host]
 
 <a href="useful-links-openssh"></a>
 
-#### Useful Links _OpenSSH_
+#### **Useful Links** OpenSSH
 - [coderwall.com _using SSH provided by homebrew_](https://coderwall.com/p/qdwcpg/using-the-latest-ssh-from-homebrew-on-osx)
 
 <a name="working-with-locales-on-macOS"></a>
@@ -491,7 +492,7 @@ sysadminctl -addUser [ipatch]
 
 <a name="useful-links-working-with-users-and-groups"></a>
 
-#### Useful Links _working with users and groups_
+#### **Useful Links** working with users and groups
 
 - [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 - [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
@@ -502,7 +503,7 @@ sysadminctl -addUser [ipatch]
 
 <a href="useful-links-image-processing"></a>
 
-#### Useful Links _Image Processing_
+#### **Useful Links** Image Processing
 
 - [StackExchange - combine images](https://apple.stackexchange.com/a/52882/43460)
 
@@ -657,7 +658,7 @@ launchctl load -w ~/Library/LaunchAgents/com.chrisrjones.mr-fancy-task.plist
 
 <a href="useful-links-macOS-automating-tasks"></a>
 
-##### Useful Links _macOS Automating tasks_
+##### **Useful Links** macOS Automating tasks
 
 - [Web Interface for generating `.plist` launchd tasks](http://launched.zerowidth.com/)
 
@@ -816,7 +817,7 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 <a href="useful-links-disk-management"></a>
 
-#### Useful Links _Disk Management_
+#### Useful Links **Disk Management**
 
 - [Using the Mac OS X automounter](https://useyourloaf.com/blog/using-the-mac-os-x-automounter/)
 - [superuser.com - _automount **ext** fs_](https://superuser.com/questions/1299736/how-to-automount-an-ext-filesystem-in-macos)
@@ -921,7 +922,7 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 
 <a href="launchd-general-notes"></a>
 
-#### launchd _General Notes_
+#### launchd **General Notes**
 
 > If a launchd service / `.plist` file calls / runs a shell script one can verify the the shell script contains no errors by passing the `-n` flag as an arugument to the shell script, ie.
 
@@ -945,7 +946,7 @@ launchd start $HOME/Library/LaunchAgents/com.mr-fancy.plist
 
 <a href="launchd-gotchas"></a>
 
-#### launchd _Gotchas_
+#### launchd **Gotchas**
 
 > launchd `.plist` files can contain **spaces** in `<string>` values, ie.
 
@@ -969,14 +970,14 @@ launchctl error 127
 
 <a href="useful-links-launchd"></a>
 
-#### Useful Links _launchd_
+#### Useful Links **launchd**
 
 - [launchd.info](http://www.launchd.info)
 - [developer.apple.com _Daemons and Services Programming Guide_](https://developer.apple.com/library/content/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-SW7-BCIEDDBJ)
 - [osxdaily _remove launchd service_](http://osxdaily.com/2011/03/08/remove-an-agent-from-launchd/)
 - [launchd.plist _env vars_](http://www.dowdandassociates.com/blog/content/howto-set-an-environment-variable-in-mac-os-x-launchd-plist/)
 
-#### TODOs _launchd_ 
+#### TODOs **launchd**
 - [ ] see if environment variables can be used in `.sh` asociated with launchd.
 - [ ] see if environment variables can be used in `.plist` files asociated with launchd.
 
@@ -986,7 +987,7 @@ launchctl error 127
 
 <a href="useful-links-applescript"></a>
 
-#### Useful Links _AppleScript_
+#### **Useful Links** AppleScript
 
 - [The language of automation](https://macosxautomation.com/applescript/firsttutorial/11.html)
 - [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
@@ -1551,7 +1552,7 @@ To see if Google Analytics is installed within mediawiki
 
 ### Working with SSH
 
-To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
+To properly set permissions of SSH directories and files, see [🙈](https://superuser.com/questions/215504)
 
 Some useful settings for setting up SSH permissions
 
