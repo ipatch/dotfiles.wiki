@@ -1553,6 +1553,19 @@ To see if Google Analytics is installed within mediawiki
 
 To properly set permissions of SSH directories / files, see [🙈](https://superuser.com/questions/215504)
 
+Some useful settings for setting up SSH permissions
+
+1. `$HOME/.ssh` should be set to **700**
+2. `$HOME/.ssh/[encryption_type].pub` should be set to **644**
+3. `$HOME/.ssh/[encryption_type]` ie. `id_rsa` _the private key_ should be set to **600**
+4. The users `$HOME` directory should not have a group write permission, and should be set to **755**
+
+A useful command for **debugging** an SSH session, ie. debugging X11 Forwarding
+
+```fish
+ssh -v -X -l [mr_fancy_user_name] -p [mr_fancy_port] [hostname]
+```
+
 <a name="working-with-systemd"></a>
 
 ### Working with systemd
