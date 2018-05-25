@@ -20,7 +20,7 @@
 
 <a href="gotchas"></a>
 
-## Gotchas 😬
+## Gotchas 😬 [🔝](#contents)
 
 `git` can not expand SHELL environment variables stored in the `.gitconfig`, ie. `$HOME` will not be expanded in `.gitconfig`.
 
@@ -36,7 +36,7 @@ git rm --cached /path/to/mr-fancy-pants
 
 <a href="gotchas-working-with-remote-branches"></a>
 
-### Gotchas _working with remote branches_
+### Gotchas **working with remote branches** [🔝](#contents)
 
 🚨 make sure there is a **tracking information** setup for the branch if trying to fetch remote counterparts without merging them, ie. `git remote update` will not print any warnings or errors when run on a local branch without a remote counterpart. _true story_
 
@@ -52,6 +52,18 @@ git branch --set-upstream-to=origin/[mr-fancy-branch] [mr-fancy-local-branch]
 <a name="github-notes"></a>
 
 ## GitHub Notes
+
+To test and make sure OpenSSH is working properly with GitHub
+
+```fish
+ssh -T git@github.com
+```
+
+should output the below,
+
+```
+Hi ipatch! You've successfully authenticated, but GitHub does not provide shell access.
+```
 
 To search for a particular file on GitHub.com
 
