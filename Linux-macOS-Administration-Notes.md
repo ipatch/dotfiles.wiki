@@ -385,7 +385,7 @@ Server listening on 0.0.0.0 port 4321.
 
 <a href="gotchas-working-with-brewed-openssh"></a>
 
-#### **Gotchas** Working with brewed OpenSSH
+#### **Gotchas** Working with brewed OpenSSH [🔝](#contents)
 
 When launching the service with `launchctl start homebrew.mxcl.sshd` and trying to verify if the process is running with `launchctl list` the process ID won't be listed 🤦‍♂️ with `launchctl list` however the process ID can be retrieved 🐕 by running, 
 
@@ -409,7 +409,7 @@ If there is an issue with the OpenSSH server itself, ie. a bad configuration set
 
 <a href="todos-working-with-brewed-openssh"></a>
 
-#### **TODOs** Working with brewed OpenSSH
+#### **TODOs** Working with brewed OpenSSH [🔝](#contents)
 
 > With your newly aquired knowledge you should be able to setup `ssh-agent`.
 
@@ -418,7 +418,7 @@ If there is an issue with the OpenSSH server itself, ie. a bad configuration set
 
 <a name="working-with-homebrew-sshd"></a>
 
-#### Working with homebrew sshd
+#### Working with homebrew sshd [🔝](#cotents)
 
 1. copy `cp -iv /System/Library/LaunchDaemons/ssh.plist /Library/LaunchDaemons/homebrew.mxcl.sshd.plist`
 
@@ -439,14 +439,15 @@ launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
 
 <a name="homebrew-sshd-gotchas"></a>
 
-##### **Gotchas** homebrew sshd
+##### **Gotchas** homebrew sshd [🔝](#cotents)
 
-> Couldn't get password login in working, so setup public key auth
+> In order to get password auth working with OpenSSH Server `UsePAM yes` must be set within `sshd_config`
+
 > Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
 
 <a name="setup-x11-forwarding-through-ssh"></a>
 
-#### Setting Up X11 Forwarding through SSH
+#### Setting Up X11 Forwarding through SSH [🔝](#contents)
 
 > Native macOS apps won't run on \*nix because their not X11 apps, but rather their cocoa apps.
 
