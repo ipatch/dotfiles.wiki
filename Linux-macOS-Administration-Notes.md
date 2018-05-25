@@ -164,16 +164,16 @@ To find all directories on a file system with a particular name
 find / -type d -name "mr-fancy-dir" -ls
 ```
 
-<a href="useful-links-find"></a>
+<a href="useful-links-find"></a> [🔝](#contens)
 
 #### Useful Links **find** [🔝](#contents)
 
 - [superuser.com **question**](https://superuser.com/questions/1299649)
 - [cyberciti.biz **using find**](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
 
-<a href="working-with-grep"></a> [🔝](#contents)
+<a href="working-with-grep"></a> 
 
-### Working with `grep`
+### Working with `grep` [🔝](#contents)
 
 To search for expression from STDOUT, ie. searching for **nerd** and **plex** from the output of `fc-list` on macOS
 
@@ -195,7 +195,7 @@ find . -name "*.md" | xargs grep -i "linux"
 
 <a href="grep-gotchas"></a>
 
-#### `grep` Gotchas
+#### `grep` Gotchas [🔝](#contents)
 
 When searching for the phrase **set showmode** grep will not return any results because the search string will explicity search for **set showmode** even though the config line within the `.vimrc` is **set noshowmode**
 
@@ -217,7 +217,7 @@ EOF
 
 <a href="useful-links-macos"></a>
 
-### **Useful Links** macOS
+### **Useful Links** macOS [🔝](#contents)
 
 For a comprohensive list of changes of macOS between releases [see](https://developer.apple.com/library/content/releasenotes/MacOSX/WhatsNewInOSX/WhatsNewInOSX.html)
 
@@ -227,7 +227,7 @@ To download old versions of Apple Software, ie. iMovie
 
 <a name="searching-for-files-using-find"></a>
 
-### searching for files using `find`
+### searching for files using `find` [🔝](#contents)
 
 To `find` files from the current working directory
 
@@ -237,7 +237,7 @@ find . -name '.DS_Store'
 
 <a name="searching-for-files-using-locate"></a>
 
-### searching for files using `locate`
+### searching for files using `locate` [🔝](#contents)
 
 To `locate` a file with a particular extension
 
@@ -249,7 +249,7 @@ locate "*.csv"
 
 <a name="ncurses"></a>
 
-### ncures
+### ncures [🔝](#contents)
 
 To print / show the current version of ncures installed on a system, ie. macOS
 
@@ -259,7 +259,7 @@ cat /usr/include/ncurses.h | grep -i "version"
 
 <a name="working-with-ssh"></a>
 
-### Working with SSH
+### Working with SSH [🔝](#contents)
 
 When troubleshooting OpenSSH, and making changes to `~/.ssh/config` for particular host entries, neither the OpenSSH server or the current shell need to be restarted.
 
@@ -336,7 +336,7 @@ lsof -i | grep "sshd"
 
 3. Copy or download my provided `sshd_config` along with my `homebrew.mxcl.sshd.plist` from [this repo](https://github.com/ipatch/dotfiles/)
 
-> Personally I keep those two files in my dofiles repo, and symlink them to their respected locations, so I can preserve a copy of the files, and not have to modify / keep track of two seperate files. 👍
+> Personally I keep those two files in my dotfiles repo, and symlink them to their respected locations, so I can preserve a copy of the files, and not have to modify / keep track of two seperate files. 👍
 
 ```fish
 curl https://raw.githubusercontent.com/ipatch/dotfiles/master/config/brew/macOS/Sierra/etc/ssh/sshd_config --output /usr/local/etc/ssh/sshd_config
