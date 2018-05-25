@@ -1,4 +1,4 @@
-# Contents
+## git Notes **Contents** <a name="contents"></a>
 - [Gotchas](#gotchas)
   - [Working with remote branches](#gotchas-working-with-remote-branches)
 - [GitHub Notes](#github-notes)
@@ -239,7 +239,7 @@ git stash list
 
 <a name="git-tags"></a>
 
-## git tags
+## git tags [🔝](#contents)
 
 To create a git tag for a particular commit
 
