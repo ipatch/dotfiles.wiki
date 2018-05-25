@@ -14,7 +14,7 @@
 - [homebrew and linuxbrew formula Notes](homebrew-and-linuxbrew-formula-Notes)
 - [Hyper term Notes](hyper-term-Notes)
 - [iTerm2 Notes](iTerm2-Notes)
-- [Linux and macOS Administration Notes](linux-macos-Administration-Notes)
+- [**Linux and macOS Administration Notes**](linux-macos-Administration-Notes)
 - [Linux and macOS Troubleshooting notes](linux-macos-troubleshooting-Notes)
 - [MacBook Pro Late 2013 Notes](macbookpro-late-2013-Notes)
 - [Neovim Vim Notes](neovim-vim-Notes)
