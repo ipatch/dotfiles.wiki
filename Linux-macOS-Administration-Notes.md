@@ -13,71 +13,71 @@
   <details>
     <summary><a href="#macos">macOS</a></summary>
     <ul>
-      <li><a href="macos-useful-links"><strong>Useful Links</strong> macOS</a></li>
-      <li><a href="searching-for-files-using-find">searching for files using <code>find</code></a></li>
-      <li><a href="searching-for-files-using-locate">searching for files using <code>locate</code></a></li>
-      <li><a href="ncurses">ncurses</a></li>
+      <li><a href="#macos-useful-links"><strong>Useful Links</strong> macOS</a></li>
+      <li><a href="#searching-for-files-using-find">searching for files using <code>find</code></a></li>
+      <li><a href="#searching-for-files-using-locate">searching for files using <code>locate</code></a></li>
+      <li><a href="#ncurses">ncurses</a></li>
       <details>
         <summary><a href="#working-with-ssh">Working with SSH</a></summary>
         <ul>
-          <li><a href="working-with-brewed-openssh">Working with brewed OpenSSH</a></li>
-          <li><a href="gotchas-working-with-brewed-openssh"><strong>Gotchas</strong> Working with brewed OpenSSH</a></li>
-          <li><a href="tshooting-working-with-brewed-openssh"><strong>Troubleshooting</strong> Working with brewed OpenSSH</strong></a></li>
-          <li><a href="todos-working-with-brewed-openssh"><strong>TODOs</strong> Working with brewed OpenSSH</a></li>
-          <li><a href="working-with-homebrew-sshd">Working with homebrew sshd</a></li>
-          <li><a href="homebrew-sshd"><strong>Gotchas</strong> homebrew sshd</a></li>
+          <li><a href="#working-with-brewed-openssh">Working with brewed OpenSSH</a></li>
+          <li><a href="#gotchas-working-with-brewed-openssh"><strong>Gotchas</strong> Working with brewed OpenSSH</a></li>
+          <li><a href="#tshooting-working-with-brewed-openssh"><strong>Troubleshooting</strong> Working with brewed OpenSSH</strong></a></li>
+          <li><a href="#todos-working-with-brewed-openssh"><strong>TODOs</strong> Working with brewed OpenSSH</a></li>
+          <li><a href="#working-with-homebrew-sshd">Working with homebrew sshd</a></li>
+          <li><a href="#homebrew-sshd"><strong>Gotchas</strong> homebrew sshd</a></li>
         </ul>
       </details>
-        <li><a href="setup-x11-forwarding-through-ssh">Setting Up X11 Forwarding through SSH</a></li>
+        <li><a href="#setup-x11-forwarding-through-ssh">Setting Up X11 Forwarding through SSH</a></li>
           <ul>
-            <li><a href="connecting-to-x11-server">Connecting to an X11 Server</a></li>
+            <li><a href="#connecting-to-x11-server">Connecting to an X11 Server</a></li>
           </ul>
         </ul>
-      <li><a href="#">Working with locales</a></li>
-      <li><a href="#">Working with users and groups</a></li>
+      <li><a href="#working-with-locales">Working with locales</a></li>
+      <li><a href="#working-with-users-and-groups">Working with users and groups</a></li>
         <ul>
-          <li><a href="#"><strong>Useful Links</strong> Working with users and groups</a></li>
+          <li><a href="#useful-links-working-with-users-and-groups"><strong>Useful Links</strong> Working with users and groups</a></li>
         </ul>
-      <li><a href="#">Image Processing</a></li>
+      <li><a href="#image-processing">Image Processing</a></li>
         <ul>
-          <li><a href="#"><strong>Useful Links</strong> Image Processing</a></li>
+          <li><a href="#useful-links-image-processing"><strong>Useful Links</strong> Image Processing</a></li>
         </ul>
-      <li><a href="#">Xcode</a></li>
-      <li><a href="#">Working with files in Finder</a></li>
-      <li><a href="#">Working with files via CLI</a></li>
-      <li><a href="#">tweaking macOS settings from the CLI</a></li>
-      <li><a href="#">macOS Automating CLI tasks</a></li>
+      <li><a href="#xcode">Xcode</a></li>
+      <li><a href="#working-with-files-in-finder">Working with files in Finder</a></li>
+      <li><a href="#working-with-files-via-cli">Working with files via CLI</a></li>
+      <li><a href="#tweaking-macos-settings-from-the-cli">tweaking macOS settings from the CLI</a></li>
+      <li><a href="#macos-automating-cli-tasks">macOS Automating CLI tasks</a></li>
         <ul>
-        <li><a href="#">macOS Automating tasks on Sierra</a></li>
+        <li><a href="#macos-automating-tasks-on-sierra">macOS Automating tasks on Sierra</a></li>
           <ul>
-          <li><a href="#"><strong>Useful Links</strong> macOS Automating tasks</a></li>
+          <li><a href="#useful-links-macos-automating-tasks"><strong>Useful Links</strong> macOS Automating tasks</a></li>
           </ul>
         </ul>
-      <li><a href="#">Working with Audio on macOS</a></li>
-      <li><a href="#">Working with filesystems</a></li>
-      <li><a href="#">Building macOS install boot media</a></li>
-      <li><a href="#">Disk Management</a></li>
+      <li><a href="#working-with-audio-on-macos">Working with Audio on macOS</a></li>
+      <li><a href="#working-with-filesystems">Working with filesystems</a></li>
+      <li><a href="#building-macos-install-boot-media">Building macOS install boot media</a></li>
+      <li><a href="#disk-management">Disk Management</a></li>
         <ul>
-        <li><a href="#"><strong>Useful Links</strong> Disk Management</a></li>
+        <li><a href="#useful-links-disk-management"><strong>Useful Links</strong> Disk Management</a></li>
         </ul>
-      <li><a href="#">Backing up with <code>rsync</code></a></li>
+      <li><a href="#backing-up-rsync">Backing up with <code>rsync</code></a></li>
         <ul>
-        <li><a href="#">Useful <code>rsync</code> flags</a></li>
-        <li><a href="#">Useful <code>rsync</code> commands</a></li>
-        <li><a href="#"><strong>Useful Links</strong> <code>rsync</code></a></li>
+        <li><a href="#useful-rsync-flags">Useful <code>rsync</code> flags</a></li>
+        <li><a href="#useful-rsync-commands">Useful <code>rsync</code> commands</a></li>
+        <li><a href="#useful-links-rsync"><strong>Useful Links</strong> <code>rsync</code></a></li>
         </ul>
-      <li><a href="#">Working with Java</a></li>
-      <li><a href="#">Working with launchd</a></li>
+      <li><a href="#working-with-java">Working with Java</a></li>
+      <li><a href="#working-with-launchd">Working with launchd</a></li>
         <ul>
-        <li><a href="#">launchd <strong>General Notes</strong></a></li>
-        <li><a href="#">launchd <strong>Gotchas</strong></a></li>
-        <li><a href="#"><strong>Useful Links</strong> launchd</a></li>
-        <li><a href="#"><strong>TODOs</strong> launchd</a></li>
+        <li><a href="#launchd-general-notes">launchd <strong>General Notes</strong></a></li>
+        <li><a href="#launchd-gotchas">launchd <strong>Gotchas</strong></a></li>
+        <li><a href="#useful-links-launchd"><strong>Useful Links</strong> launchd</a></li>
+        <li><a href="#launchd"><strong>TODOs</strong> launchd</a></li>
         </ul>
       <li><a href="working-with-postgres">Working with Postgres</a></li>
-      <li><a href="#">Working with AppleScript</a></li>
+      <li><a href="#working-with-applescript">Working with AppleScript</a></li>
         <ul>
-        <li><a href="#"><strong>Useful Links</strong> AppleScript</a></li>
+        <li><a href="#useful-links-applescript"><strong>Useful Links</strong> AppleScript</a></li>
         </ul>
       </ul>
   </details>
@@ -88,35 +88,35 @@
     <ul>
       <li><a href="#general-commands">General Commands</a></li>
       <li><a href="#working-with-apt">Working with <code>apt</code></a></li>
-      <li><a href="#">Upgrading from Jessie to Stretch</a></li>
+      <li><a href="#upgrading-from-jessie-to-stretch">Upgrading from Jessie to Stretch</a></li>
     </ul>
-    <li><a href="#">Working with <code>cron</code></a></li>
-    <li><a href="#">Working with Users and Groups</a></li>
-    <li><a href="#">Working with pam.d</a></li>
-    <li><a href="#">Working with locales</a></li>
+    <li><a href="#working-with-cron">Working with <code>cron</code></a></li>
+    <li><a href="#working-with-users-and-groups">Working with Users and Groups</a></li>
+    <li><a href="#working-with-pamd">Working with pam.d</a></li>
+    <li><a href="#working-with-locales">Working with locales</a></li>
       <ul>
-      <li><a href="#">Useful Commands for Working with locales</a></li>
+      <li><a href="#useful-commands-for-working-with-locales">Useful Commands for Working with locales</a></li>
       </ul>
-    <li><a href="#">PostgreSQL</a></li>
+    <li><a href="#postgresql">PostgreSQL</a></li>
       <ul>
-      <li><a href="#">PostgreSQL <strong>Backing Up databases</strong></a></li>
-      <li><a href="#">Working with  postgres on Debian</a></li>
-      <li><a href="#">Getting postgres to work with systemd</a></li>
-      <li><a href="#">Working with <code>psql</code></a></li>
+      <li><a href="#postgresql-backing-up-databases">PostgreSQL <strong>Backing Up databases</strong></a></li>
+      <li><a href="#working-with-postgres-on-debian">Working with  postgres on Debian</a></li>
+      <li><a href="#getting-postgres-to-work-with-systemd">Getting postgres to work with systemd</a></li>
+      <li><a href="#working-with-psql">Working with <code>psql</code></a></li>
       </ul>
-    <li><a href="#">Working with PHP</a></li>
-    <li><a href="#">Working with Nginx</a></li>
-    <li><a href="#">Working with MySQL</a></li>
+    <li><a href="#working-with-php">Working with PHP</a></li>
+    <li><a href="#working-with-nginx">Working with Nginx</a></li>
+    <li><a href="#working-with-mysql">Working with MySQL</a></li>
     <ul>
-      <li><a href="#"><strong>Useful Links</strong> MySQL</a></li>
+      <li><a href="#useful-links-mysql"><strong>Useful Links</strong> MySQL</a></li>
     </ul>
-    <li><a href="#">MediaWiki</a></li>
-    <li><a href="#">Working with systemd</a></li>
-    <li><a href="#">Working with <code>man</code> pages</a></li>
+    <li><a href="#mediawiki">MediaWiki</a></li>
+    <li><a href="#working-with-systemd">Working with systemd</a></li>
+    <li><a href="#working-with-man-pages">Working with <code>man</code> pages</a></li>
       <ul>
-      <li><a href="#"><strong>Useful Links</strong> man pages</a></li>
+      <li><a href="#useful-links-man-pages"><strong>Useful Links</strong> man pages</a></li>
       </ul>
-    <li><a href="#">Working with <code>ld</code></a></li>
+    <li><a href="#working-with-ld">Working with <code>ld</code></a></li>
   </ul>
 </details>
 <details open>
@@ -998,9 +998,10 @@ launchctl error 127
 #### Useful Links **launchd**
 
 - [launchd.info](http://www.launchd.info)
-- [developer.apple.com _Daemons and Services Programming Guide_](https://developer.apple.com/library/content/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-SW7-BCIEDDBJ)
-- [osxdaily _remove launchd service_](http://osxdaily.com/2011/03/08/remove-an-agent-from-launchd/)
-- [launchd.plist _env vars_](http://www.dowdandassociates.com/blog/content/howto-set-an-environment-variable-in-mac-os-x-launchd-plist/)
+- [developer.apple.com **Daemons and Services Programming Guide**](https://developer.apple.com/library/content/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-SW7-BCIEDDBJ)
+- [osxdaily **remove launchd service**](http://osxdaily.com/2011/03/08/remove-an-agent-from-launchd/)
+- [launchd.plist **env vars**](http://www.dowdandassociates.com/blog/content/howto-set-an-environment-variable-in-mac-os-x-launchd-plist/)
+- [Babo D's Corner **Launchctl 2.0 Syntax**](https://babodee.wordpress.com/2016/04/09/launchctl-2-0-syntax)
 
 #### TODOs **launchd**
 - [ ] see if environment variables can be used in `.sh` asociated with launchd.
