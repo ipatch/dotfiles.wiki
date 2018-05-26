@@ -36,7 +36,7 @@
       <li><a href="#">Working with locales</a></li>
       <li><a href="#">Working with users and groups</a></li>
         <ul>
-          <li><a href="#"><strong>Useful Links</strong>Working with users and groups</a></li>
+          <li><a href="#"><strong>Useful Links</strong> Working with users and groups</a></li>
         </ul>
       <li><a href="#">Image Processing</a></li>
         <ul>
@@ -74,6 +74,7 @@
         <li><a href="#"><strong>Useful Links</strong> launchd</a></li>
         <li><a href="#"><strong>TODOs</strong> launchd</a></li>
         </ul>
+      <li><a href="working-with-postgres">Working with Postgres</a></li>
       <li><a href="#">Working with AppleScript</a></li>
         <ul>
         <li><a href="#"><strong>Useful Links</strong> AppleScript</a></li>
@@ -1004,6 +1005,30 @@ launchctl error 127
 #### TODOs **launchd**
 - [ ] see if environment variables can be used in `.sh` asociated with launchd.
 - [ ] see if environment variables can be used in `.plist` files asociated with launchd.
+
+<a href="working-with-postgres"></a>
+
+### Working with Postgres
+
+To start the homebrew implementation of PostgreSQL
+
+```fish
+launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
+```
+
+> The above command will load the homebrew implementation PostgreSQL as a service using launchd on macOS.
+
+To verify if the service is running
+
+```
+launchctl list | grep -i "homebrew"
+```
+
+To stop the newly added launchd service
+
+```fish
+
+```
 
 <a href="working-with-applescript"></a>
 
