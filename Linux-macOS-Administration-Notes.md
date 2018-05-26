@@ -20,13 +20,11 @@
       <details>
         <summary><a href="#working-with-ssh">Working with SSH</a></summary>
         <ul>
-          <li><a href="#working-with-brewed-openssh">Working with brewed OpenSSH</a></li>
+        <li><a href="#working-with-brewed-openssh">Working with brewed OpenSSH</a></li>
           <li><a href="#gotchas-working-with-brewed-openssh"><strong>Gotchas</strong> Working with brewed OpenSSH</a></li>
           <li><a href="#tshooting-working-with-brewed-openssh"><strong>Troubleshooting</strong> Working with brewed OpenSSH</strong></a></li>
           <li><a href="#todos-working-with-brewed-openssh"><strong>TODOs</strong> Working with brewed OpenSSH</a></li>
-          <li><a href="#working-with-homebrew-sshd">Working with homebrew sshd</a></li>
-          <li><a href="#homebrew-sshd"><strong>Gotchas</strong> homebrew sshd</a></li>
-        </ul>
+          </ul>
       </details>
         <li><a href="#setup-x11-forwarding-through-ssh">Setting Up X11 Forwarding through SSH</a></li>
           <ul>
@@ -412,14 +410,6 @@ If there is an issue with the OpenSSH server itself, ie. a bad configuration set
 - [ ] See if it's possible if the homebrewed version of OpenSSH server can play nice 👨‍👧‍👦with macOS System Prefrences. 🤔
 
 <a name="working-with-homebrew-sshd"></a>
-
-#### Working with homebrew sshd [🔝](#cotents)
-
-<a name="homebrew-sshd-gotchas"></a>
-
-##### **Gotchas** homebrew sshd [🔝](#cotents)
-
-
 
 <a name="setup-x11-forwarding-through-ssh"></a>
 
