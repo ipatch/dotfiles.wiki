@@ -262,9 +262,7 @@ cat /usr/include/ncurses.h | grep -i "version"
 
 ### Working with SSH [🔝](#contents)
 
-When troubleshooting OpenSSH, and making changes to `~/.ssh/config` for particular host entries, neither the OpenSSH server or the current shell need to be restarted.
-
-
+When troubleshooting OpenSSH, and making changes to `~/.ssh/config` for particular host entries, neither the OpenSSH server or the current shell need to be restarted, ie. reinvoked as changes made to `~/.ssh/config` are reflected in realtime when using `ssh`.
 
 For an incompetent guide comparing LibreSSL to OpenSSL, see [this](https://github.com/ipatch/re/wiki/ssl-battle)
 
@@ -280,7 +278,7 @@ cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && ec
 
 ### Working with brewed OpenSSH [🔝](#contents)
 
-> ⚠️  First off, grab a cup of joe ☕️ or tea 🍵 if it is that time of the day for you because this isn't something that your gunna why to skim 🍼  through, that said, you have your cup of **covfefe** 🙄  and you're ready to roll 🚗
+> First off, grab a cup of joe or tea if it is that time of the day for you because this isn't something that your gunna why to skim through, that said, if you have your cup of **covfefe** 🙄  and you're ready to roll 🚗
 
 1. Download and install OpenSSH using homebrew
 
@@ -303,10 +301,10 @@ brew install openssh --with-libressl
 >
 > `OpenSSH_7.7p1, LibreSSL 2.7.3`
 
-> However, the `sshd` service will need to be stopped and started because launchd doesn't a "restart" feature per se on macOS in order for OpenSSH to load the new version of LibreSSL.
+> However, the `sshd` service will need to be stopped and started because launchd doesn't have a "restart" feature per se on macOS in order for OpenSSH to load the new version of LibreSSL.
 > ```
-> launchctl stop homebrew.mxcl.sshd
-> launchctl start homebrew.mxcl.sshd
+> launchctl unload homebrew.mxcl.sshd
+> launchctl load homebrew.mxcl.sshd
 > ```
 
 > If using the Apple provided service of OpenSSH _which happens to be compiled with LibreSSL as well ...hmmm 🤔 wonder why that is_ then your first gunna wanna stop that launchd service, and unload it from launchd.
@@ -337,7 +335,7 @@ lsof -i | grep "sshd"
 
 3. Copy or download my provided `sshd_config` along with my `homebrew.mxcl.sshd.plist` from [this repo](https://github.com/ipatch/dotfiles/)
 
-> Personally I keep those two files in my dotfiles repo, and symlink them to their respected locations, so I can preserve a copy of the files, and not have to modify / keep track of two seperate files. 👍
+> Personally I keep those two files checked into my dotfiles repo, and symlink them to their respected locations on macOS, so I can preserve a copy of the files, and not have to modify / keep track of two seperate files. 👍
 
 ```fish
 curl https://raw.githubusercontent.com/ipatch/dotfiles/master/config/brew/macOS/Sierra/etc/ssh/sshd_config --output /usr/local/etc/ssh/sshd_config
@@ -380,7 +378,7 @@ Server listening on 0.0.0.0 port 4321.
 
 > ...if the server is up and running.
 
-**Pat yourself on the back 🙆‍♂️ if you made this far and your server is up and running, and make sure to tip your dev ops engineer 👩‍💻**
+Pat yourself on the back if you made this far and your server is up and running, and make sure to tip your dev ops engineer.
 
 > because developers need heros too. 
 
@@ -388,23 +386,19 @@ Server listening on 0.0.0.0 port 4321.
 
 #### **Gotchas** Working with brewed OpenSSH [🔝](#contents)
 
-When launching the service with `launchctl start homebrew.mxcl.sshd` and trying to verify if the process is running with `launchctl list` the process ID won't be listed 🤦‍♂️ with `launchctl list` however the process ID can be retrieved 🐕 by running, 
-
-```fish
-cat /usr/local/var/run/ssh/sshd.pid
-```
-
-...and the output should be the process ID of the OpenSSH server.
+> Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
 
 The access list for allowing users who can login remotely using SSH is still maintained via **System Preferences...** > **Sharing** > **Remote Login** and toggling the users adding their name to the **Only theses users:** list.
 
+> In order to get **password** auth working with OpenSSH Server `UsePAM yes` must be set within the respected `sshd_config` file.
+
 <a href="tshooting-working-with-brewed-openssh"></a>
 
-#### **Troubleshooting** Working with brewed OpenSSH
+#### **Troubleshooting** Working with brewed OpenSSH [🔝](#contents)
 
 > I am [avaible](https://www.patreon.com/ipatch/) for children's birthday parties and bar mitzvahs.
 
-If launchd runs into any errors with the provided plist file, it should dump the error messages into `/usr/local/var/log/sshd-error.log` and output into `/usr/local/var/log/sshd-error.log`
+If launchd runs into any errors with the provided plist file, when starting `sshd` it should dump the error messages into `/usr/local/var/log/sshd-error.log`.
 
 If there is an issue with the OpenSSH server itself, ie. a bad configuration setting with the `sshd_config` the server should put the error message into `/usr/local/var/log/sshd.log`
 
@@ -421,30 +415,11 @@ If there is an issue with the OpenSSH server itself, ie. a bad configuration set
 
 #### Working with homebrew sshd [🔝](#cotents)
 
-1. copy `cp -iv /System/Library/LaunchDaemons/ssh.plist /Library/LaunchDaemons/homebrew.mxcl.sshd.plist`
-
-2. edit the file to your liking.
-
-3. Then stop the Apple provided `sshd` service
-```
-launchctl stop com.openssh.sshd
-```
-4. Unload the service from starting in the future
-```
-launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
-```
-5. Then launch newly created `sshd` service provided by homebrew
-```
-launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.sshd.plist
-```
-
 <a name="homebrew-sshd-gotchas"></a>
 
 ##### **Gotchas** homebrew sshd [🔝](#cotents)
 
-> In order to get password auth working with OpenSSH Server `UsePAM yes` must be set within `sshd_config`
 
-> Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
 
 <a name="setup-x11-forwarding-through-ssh"></a>
 
