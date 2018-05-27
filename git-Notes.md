@@ -6,7 +6,7 @@
   - [GitHub Useful Links](#github-useful-links)
 - [git rebase](#git-rebase)
 - [git Submodules](#git-submodules)
-- [git Clone](#git-clone)
+- [git clone](#git-clone)
 - [git merge](#git-merge)
 - [git branch](#git-branch)
 - [git stash](#gitstash)
@@ -390,6 +390,12 @@ Edit `config.fish`
 
 ## git Troubleshooting
 
+To fix `(shallow update not allowed)`
+
+```fish
+git fetch --unshallow
+```
+
 git fatal The current branch master has multiple upstream branches, refusing to push
 
 ```fish
@@ -432,6 +438,7 @@ git reset
 - [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
 - [StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
 - [DigitalOcean - Setting Up a `git` server](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-git-server-on-a-vps)
+- [StackOverflow - **git mergetool**](https://stackoverflow.com/a/163659/708807)
 
 <a name="todos"></a>
 
