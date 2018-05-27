@@ -198,6 +198,26 @@ find . -name "*.md" | xargs grep -i "linux"
 
 When searching for the phrase **set showmode** grep will not return any results because the search string will explicity search for **set showmode** even though the config line within the `.vimrc` is **set noshowmode**
 
+<a href="working-with-gnu-sed"></a>
+
+#### Working with GNU sed
+
+To iterate over all files in a directory and search for a pattern and remove all occurances of the pattern within the files.
+
+```fish
+for i in *.rb
+  sed -i -e 's/<<<<<<< HEAD//g' $i
+end
+```
+
+> The above command will remove all occurances of `<<<<<<< HEAD` within all the files defined in the `for` loop.
+
+To verify the pattern has been erased
+
+```fish
+pt "<<<<<<< HEAD"
+```
+
 <a href="legacy-communcation"></a>
 
 ### Legacy communication [🔝](#contents)
