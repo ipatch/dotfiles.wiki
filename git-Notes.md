@@ -233,6 +233,12 @@ To delete a remote branch
 git push origin --delete mr-fancy-pants
 ```
 
+To push a locally created branch to its remote counterpart
+
+```fish
+git push -u origin [mr-fancy-branch]
+```
+
 <a name="git-stash"></a>
 
 ## git stash
