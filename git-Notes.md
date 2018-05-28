@@ -390,6 +390,13 @@ Edit `config.fish`
 
 ## git Troubleshooting
 
+To fix `error: insufficient permission for adding an object to repository database .git/objects`
+
+1. `cd /path/to/repo.git`
+2. `chgrp -R groupname .`
+3. `chmod -R g+rwX .`
+4. `find . -type d -exec chmod g+s '{}' +
+
 To fix `(shallow update not allowed)`
 
 ```fish
@@ -433,7 +440,6 @@ git reset
 <a name="useful-links"></a>
 
 ## Useful Links 🔗
-
 - [git-scm.com - working with submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
 - [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
 - [StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
