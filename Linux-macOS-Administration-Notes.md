@@ -1258,7 +1258,7 @@ See [this](https://askubuntu.com/questions/173924) for more details.
 
 ### Working with Users and Groups
 
-To list the default options that will be applied to a new user to the system
+To list the default options that will be applied when creating a new user on the system
 
 ```fish
 useradd -D
@@ -1276,6 +1276,12 @@ To create a new user with a specified shell, home directory, and user name
 
 ```fish
 useradd -s /bin/bash -m -d /home/vanilla vanilla
+```
+
+To print **all** groups on a Linux system
+
+```fish
+cut -d: -f1 /etc/group
 ```
 
 To print user and groups values of a particular user
