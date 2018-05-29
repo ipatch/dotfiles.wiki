@@ -578,37 +578,23 @@ nvim --startuptime /tmp/nvim.log
 
 ## Plugins
 
-<a href="working-with-plugins"></a>
+<a href="plugin-definitions"></a>
 
-### Working with Plugins
+### Plugin **Definitions**
 
-To print all loaded vim scripts on a seperate line
-
-```vim
-:scriptnames
-```
-
-<a href="working-with-fzf-in-vim-and-neovim"></a>
-
-#### Working with `fzf` within Vim & Neovim
-
-___TODO___ flesh commands that can be used with `fzf` and Vim to search for specific contents within a project, ie. the source files that comprise a project.
-
-In the meantime, use [the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher) to search for specific terms within source files, ie.
-
-To search for a miss spelling of `ProTypes` within a React project
-
-```fish
-pt ProTypes
-```
-
-The above command will search through the entire project for the syntax error and print the offending file along with the line the error occurs on to STDOUT.
+- **minpac** - is a lightweight plugin manager written around the new **packages** and **jobs** features introduced in Vim 8.x and Neovim 0.2.x
+- **vim-projectionist** - a handy plugin for opening a source file's counterpart.
+- **vim-multiple-cursors** - the name kind of says it all.
+- **limelight.vim** - grey out code blocks that don't have focus
+- **ALE** - a useful plugin for linting various source code files 
+- **Deoplete** - inline completion for Neovim.
+- **vim-markdown-composer** - preview the current `.md` document in the default browser.
 
 <a href="working-with-minpac"></a>
 
-#### Working with minpac
+### Working with [minpac](https://github.com/k-takata/minpac)
 
-> Minpac builds on top vim's job-control features introduced in Vim 8.
+minpac builds on top vim's job-control features introduced in Vim 8.
 
 To print a log of messages from running `PackUpdate`
 
@@ -635,7 +621,7 @@ call minpac#clean()
 :PackClean
 ```
 
-Minpac stores plugins in the following directories
+Minpac stores plugins downloaded from git repositories in the following directories
 
 ```fish
 $dots/editors/vim/vim/pack/minpac/start
@@ -646,13 +632,39 @@ or
 $HOME/.vim/pack/minpac/start/
 ```
 
+<a href="working-with-plugins"></a>
+
+### Working with Plugins
+
+To print all loaded vim scripts on a seperate line
+
+```vim
+:scriptnames
+```
+
+<a href="working-with-fzf-in-vim-and-neovim"></a>
+
+#### Working with `fzf` within Vim & Neovim
+
+___TODO___ flesh commands that can be used with `fzf` and Vim to search for specific contents within a project, ie. the source files that comprise a project.
+
+In the meantime, use [the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher) to search for specific terms within source files, ie.
+
+To search for a miss spelling of `ProTypes` within a React project
+
+```fish
+pt ProTypes
+```
+
+The above command will search through the entire project for the syntax error and print the offending file along with the line the error occurs on to STDOUT.
+
 <a href="airline"></a>
 
 #### Airline
 
 <a href="useful-links-airline"></a>
 
-##### Useful Links _airline_
+##### Useful Links **airline**
 
 - [StackExchange - fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
 
@@ -662,7 +674,7 @@ $HOME/.vim/pack/minpac/start/
 
 <a href="deoplete-troubleshooting"></a>
 
-##### Deoplete _troubleshooting_
+##### Deoplete **troubleshooting**
 
 > The below no longer applies to my setup because I switched to `pyenv` to manage pythons.
 
@@ -674,17 +686,7 @@ pip3 install --upgrade neovim
 
 <a href="plugin-definitions"></a>
 
-### Plugin _Definitions_
-
-- **vim-projectionist** - a handy plugin for opening a source file's counterpart.
-- **vim-multiple-cursors** - the name kind of says it all.
-- **limelight.vim** - grey out code blocks that don't have focus
-- **ALE** - a useful plugin for linting various source code files 
-- **Deoplete** - inline completion for Neovim.
-- **vim-markdown-composer** - preview the current `.md` document in the default browser.
-
-
-### Plugins _Useful Links_
+### Plugins **Useful Links**
 
 - [vim-projectionist](https://github.com/tpope/vim-projectionist)
 - [limelight.vim](https://github.com/junegunn/limelight.vim)
@@ -719,7 +721,7 @@ To replace ___all occurances___ of `mr-fancy` with `mr-fancy-pants`
 
 <a href="useful-links-vimscript"></a>
 
-### Useful Links _Vimscript_
+### Useful Links **Vimscript**
 
 To get some help writing Vimscripts
 
@@ -763,7 +765,7 @@ To collopase all _code folds_
 
 <a href="useful-links-code-folding"></a>
 
-#### Useful Links _Code Folding_
+#### Useful Links **Code Folding**
 
 - [vimcasts.org - setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
 - [YouTube - wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
