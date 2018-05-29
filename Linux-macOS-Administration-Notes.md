@@ -1013,7 +1013,13 @@ launchctl list | grep -i "homebrew"
 To stop the newly added launchd service
 
 ```fish
+launchctl stop [com.mr-fancy-service]
+```
 
+or
+
+```fish
+launchctl unload [com.mr-fancy-service]
 ```
 
 <a href="working-with-applescript"></a>
@@ -1026,6 +1032,12 @@ To stop the newly added launchd service
 
 - [The language of automation](https://macosxautomation.com/applescript/firsttutorial/11.html)
 - [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
+
+### Working with **Messages**
+
+To instert a newline or line break using Messages
+
+<kbd>option</kbd> + <kbd>return</kbd>
 
 <a name="linux"></a>
 
