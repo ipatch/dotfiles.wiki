@@ -211,6 +211,22 @@ ie.
 :verbose set termguicolors?
 ```
 
+<a href="working-with-autocommands"></a>
+
+### Working with **autocommands**, ie. `autocmd`
+
+**Protip** when working with autocommands, and expiermenting with new features in `.vimrc` or `init.vim` make certain to enclose `autocmd!` within an `augroup` block or the `autocmd!` will be reloaded, and **NOT** flush out the previously defined `autocmd!`.
+
+A proper way to define autocommands within a `.vimrc`
+
+```vim
+augroup customColorscheme
+  " Clear the group
+autocmd!
+autocmd ColorScheme * call CustomHighlights()
+augroup END
+```
+
 <a href="searching-for-patterns"></a>
 
 ## Searching For Patterns **[the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher)**
@@ -291,7 +307,7 @@ ___TL;DR___
 
 <a href="working-with-sessions-and-views-manually-invoking"></a>
 
-### Working with Sessions and Views _Manually Invoking_
+### Working with Sessions and Views **Manually Invoking**
 
 To manually create a session file for the current Vim session
 
@@ -438,7 +454,7 @@ To check and see if Neovim supports Python 3
 
 <a href="useful-links-python-support"></a>
 
-### Useful Links _Python Support_
+### Useful Links **Python Support**
 
 - [blog _getting Neovim setup to work with python {2,3}_](https://sk1u.com/blog/2018/04/16/pyenv-neovim)
 
