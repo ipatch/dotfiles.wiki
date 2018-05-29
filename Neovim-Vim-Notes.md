@@ -65,6 +65,10 @@ To copy all lines of an open buffer to the system clipboard
 :%y+
 ```
 
+To display the **decimal**, **octal**, and **hex** representation of a character in Vim
+
+<kbd>g</kbd> + <kbd>a</kbd>
+
 To repeat the previous command or last operation
 
 <kbd>.</kbd>
