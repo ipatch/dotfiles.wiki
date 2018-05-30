@@ -1134,6 +1134,24 @@ To **search** for a particular package from the `apt-get` sources
 apt-cache search [mr-fancy-apt-package]
 ```
 
+To **show** or list the dependencies a package requires using `apt`
+
+```fish
+apt-cache depends [mr-fancy-package]
+```
+
+ie.
+
+```fish
+apt-cache depends xsel
+```
+
+or
+
+```fish
+apt-cache depends xclip
+```
+
 > Running `apt-get update` on Debian 9.x was giving an expired an key error.
 
 See the following [issue](https://github.com/fish-shell/fish-shell/issues/4753) about getting the updated key in order to resolve the expired key issue for OpenSuse server, ie. it is related to fish shell.
