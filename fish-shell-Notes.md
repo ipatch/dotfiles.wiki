@@ -17,7 +17,6 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-
 <a href="general-usage"></a>
 
 ## General Usage
@@ -50,6 +49,17 @@ then to display a list of completions for a command, ie.
 </details>
 
 > the <kbd>tab</kbd> key must be pressed after inserting the <kbd>-</kbd> to display a list of completions.
+
+To prevent **fish** from _stair stepping emojis_ when using a prompt that has the **right prompt** enabled
+
+```fish
+set -gx fish_emoji_width 2
+```
+
+<details>
+<summary>Screenshot 📸</summary>
+<img src="https://i.imgur.com/Gv1auas.png" alt="fish-shell-stairway-to-hell">
+</details>
 
 To reload the fish shell environment without closing the current shell session, ie. closing a tab / window in iTerm.
 
