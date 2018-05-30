@@ -205,6 +205,32 @@ To merge two git repos with unrelated histories
 git merge --allow-unrelated-histories
 ```
 
+To resolve changes that can not be auto merged, use **the_platinum_searcher** along with **fish** and **sed** to search for certain patterns within the `Formula` directory
+
+ie. to remove all lines where the first char begins with `=` and ends with `=`
+
+```fish
+for i in *.rb
+  sed -i -e 's/^==$//g' $i
+end
+```
+
+ie. to remove all lines that start with `>>>>>>> [followed-by-a-41-char-hash]`
+
+```fish
+for i in *.rb
+  sed -i -e 's/>>>>>>>.*//g' $i
+end
+```
+
+ie. to remove all occurences of `<<<<<<< HEAD`
+
+```fish
+for i in *.rb
+  sed -i -e 's/<<<<<<< HEAD//g' $i
+end
+```
+
 <a name="git-branch"></a>
 
 ## git branch
