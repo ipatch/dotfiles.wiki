@@ -215,6 +215,39 @@ ie.
 :verbose set termguicolors?
 ```
 
+To display the current key mappings for **normal**, **visual**, **insert**
+
+```vim
+:nmap
+```
+```vim
+:vmap
+```
+```vim
+:imap
+```
+
+To display all key mappings within a Neovim session
+
+```vim
+:map
+```
+
+To display a value of an environment variable within a Neovim session
+
+```vim
+:echo [$MR_FANCY_ENV_VAR_01, $MR_FANCY_ENV_VAR_02]
+```
+
+ie. to display the values of the below environment variables with Neovim
+
+```vim
+:echo [$LANG, $LC_CTYPE, $LC_ALL]
+```
+
+
+
+
 <a href="working-with-autocommands"></a>
 
 ### Working with **autocommands**, ie. `autocmd`
@@ -341,7 +374,7 @@ To update a session file
 
 <a href="python-support-remove-anaconda"></a>
 
-### Python Support _Uninstalling anaconda_
+### Python Support **Uninstalling anaconda**
 
 To uninstall anaconda on macOS follow the instructions provided by the below link.
 [Official _anaconda uninstall_](https://docs.anaconda.com/anaconda/install/uninstall)
