@@ -62,6 +62,12 @@ To print a pretty 💋 list of installed Homebrew formula and their dependencies
 brew deps --tree --installed
 ```
 
+To (re)compile a program from source, ie. Vim
+
+```fish
+brew -v reinstall --build-from-source vim
+```
+
 [More information](https://docs.brew.sh/Taps) for working with taps
 
 ## Generating a list of installed packages, ie. formula and casks

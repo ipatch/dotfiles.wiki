@@ -18,7 +18,7 @@
   - [Working with `fzf` in Vim & Neovim](#working-with-fzf-in-vim-and-neovim)
   - [Working with minpac](#working-with-minpac)
   - [Airline](#airline)
-    - [Useful Links _airline_](#useful-links-airline)
+    - [**Useful Links** airline](#useful-links-airline)
   - [Deoplete](#deoplete)
     - [Deoplete](#deoplete-troubleshooting)
   - [Plugin Definitions](#plugin-definitions)
@@ -27,13 +27,30 @@
   - [Find and Replace](#find-and-replace)
 - [Vimscript **Useful Links**](#vimscript-useful-links)
   - [Writing custom code folds](#writing-custom-code-folds)
-    - [Useful Links _Code Folds_](#useful-links-code-folds) 
+    - [**Useful Links** Code Folds](#useful-links-code-folds) 
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
 <a href="general"></a>
 
 ## General
+
+### Installing Vim using Linuxbrew
+
+> To get clipboard support working with Vim when installing Vim 8.x on Debian, make sure the following dependencies have been installed.
+
+1. `libx11-dev`
+2. `libxtst-dev`
+
+```fish
+apt-get install libx11-dev libxtst-dev
+```
+
+If Vim has already been installed via brew it can be reinstalled,
+
+```fish
+brew -v reinstall --build-from-source --with-client-server vim
+```
 
 <a href="file-structure-general"></a>
 
