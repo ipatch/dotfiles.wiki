@@ -1,9 +1,9 @@
 ## Contents
 - [General homebrew usage](#general-homebrew-usage)
 - [Homebrew Cask](#homebrew-cask)
-  - [Homebrew Cask _Installation_](#homebrew-cask-installation)
-- [Working with Python _2.x / 3.x_](#working-with-python-2-3)
-  - [Python Useful Links](#python-useful-links)
+  - [Homebrew Cask **Installation**](#homebrew-cask-installation)
+- [Working with Python **2.x / 3.x**](#working-with-python-2-3)
+  - [Python **Useful Links**](#python-useful-links)
 - [Build time options / parameters](#build-time-options)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
@@ -14,14 +14,12 @@
 
 To remove soure tarballs and downloaded `.DMGs` for homebrew and cask
 
-~~~TODO: add PATH where homebrew stores source tarballs and `.DMGs`.~~~
-
 ```fish
 brew cleanup
 brew cask cleanup
 ```
 
-...will remove downloaded tarballs and image files stored within the below directory
+...will remove downloaded tarballs and image files stored within the below directory on macOS.
 
 ```fish
 $HOME/Library/Caches/Homebrew
@@ -43,7 +41,7 @@ To show outdated formula for homebrew
 
 ```fish
 brew outdated
-brew cask outdated
+brew cask outdated --greedy
 ```
 
 > A lot of formula installed with `cask` update themeselves, but can also be updated with the `--greedy` flag.
@@ -52,7 +50,7 @@ brew cask outdated
 brew cask upgrade --greedy
 ```
 
-To print a list of sources tapped for homebrew usage
+To print a list of **taps** sourced for homebrew usage
 
 ```fish
 brew tap
@@ -78,15 +76,9 @@ To overwrite an existing `Brewfile`
 brew bundle --force dump
 ```
 
-<a href="homebrew-cask"></a>
-
-## homebrew cask
-
-> ⚠️ [Homebrew cask](https://caskroom.github.io/) is not the SAME thing as [emacs cask](https://cask.readthedocs.io/en/latest/index.html)
-
 <a href="homebrew-cask-installation"></a>
 
-### Homebrew-Cask _Installation_
+### Homebrew-Cask **Installation**
 
 To install Homebrew-Cask via [Homebrew](http://brew.sh)
 
@@ -94,7 +86,9 @@ To install Homebrew-Cask via [Homebrew](http://brew.sh)
 brew tap caskroom/cask
 ```
 
-### [Homebrew-Cask Versions](https://github.com/caskroom/homebrew-versions) _Installation_
+> **Homebrew-Cask** has recently been migrated to the **Homebrew** umbrella on github, ie. `Homebrew/homebrew-cask` whereas the "main" formula are located at `Homebrew/homebrew-core` on github.
+
+### [Homebrew-Cask Versions](https://github.com/caskroom/homebrew-versions) **Installation**
 
 To install the above mentioned repo
 
@@ -126,12 +120,9 @@ python -m pip install --upgrade pip
 
 > ⚠️   When using the `--user` flag with `pip` on macOS packages, ie. `virtualenv` will be placed in `$HOME/Library/Python/[major.minor]/bin/
 
-
-
-
 Homebrew can install concurrent Pythons on the local system.
 
-Homebrew seperates the pythons by creating seperate binaries, ie.
+Homebrew seperates its pythons by creating seperate binaries, ie.
 python 2.x is located at
 
 ```fish
@@ -143,7 +134,7 @@ and python 3.x is located at
 /usr/local/bin/python3
 ```
 
-Both pythons use a seperate `pip` package to manage python dependencies, ie. python 2.x uses
+Both pythons use seperate `pip` packagemanagers to manage python dependencies, ie. python 2.x uses
 
 ```fish
 /usr/local/opt/python/libexec/bin/pip
@@ -155,10 +146,9 @@ and python 3.x uses
 /usr/local/bin/pip3
 ```
 
-
 <a href="python-useful-links"></a>
 
-### Python Useful Links
+### Python **Useful Links**
 [Homebrew documentation - Python](https://docs.brew.sh/Homebrew-and-Python.html)
 
 <a href="build-time-options"></a>
@@ -199,24 +189,12 @@ Then to install kodi
 brew cask install kodi
 ```
 
----
-
-Homebrew 🍻 formula are stored in the following location on macOS (10.12.6)
-
-```shell
-/usr/local/Homebrew/Library/Taps/homebrew/homebrew-core/Formula/
-```
-However, linuxbrew formula are more than likely located at the below path on Debian Jessie
-
-```shell
-/home/linuxbrew/.linuxbrew/Homebrew/Library/Taps/homebrew/homebrew-core/Formula/
-```
-
 To edit a formula, make sure the `$EDITOR` environment variable is set to your favorite text editor, ie. in the fish shell,
 
 ```shell
 set -x EDITOR /path/to/your/favorite/editor
 ```
+
 Example
 
 ```shell
@@ -228,6 +206,7 @@ Then one can edit the formula of choosing with the below command,
 ```shell
 brew edit <name_of_formula.rb>
 ```
+
 Example
 
 ```shell
@@ -240,6 +219,7 @@ To list all installed packages with homebrew 🍻
 brew list
 brew cask list
 ```
+
 To get the SHA 256 hash of a file
 
 ```fish
