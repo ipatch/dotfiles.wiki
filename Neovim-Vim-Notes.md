@@ -52,6 +52,12 @@ If Vim has already been installed via brew it can be reinstalled,
 brew -v reinstall --build-from-source --with-client-server vim
 ```
 
+To test if `xclip` is working within a remote ssh session
+
+```fish
+echo "copy me" | xclip -selection clipboard
+```
+
 <a href="file-structure-general"></a>
 
 ### **File Structure** General
