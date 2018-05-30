@@ -27,6 +27,18 @@ brew cask cleanup
 $HOME/Library/Caches/Homebrew
 ```
 
+To print the location / directory where homebrew is storing tarballs for downloaded / installed apps.
+
+```fish
+brew --cache
+```
+
+The above command should print the output of the location of the tarballs, ie.
+
+```fish
+/home/$USER/.cache/Homebrew
+```
+
 To show outdated formula for homebrew
 
 ```fish
