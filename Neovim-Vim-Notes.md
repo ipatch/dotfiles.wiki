@@ -35,7 +35,7 @@
 
 ## General
 
-### Installing Vim using Linuxbrew
+### Installing Vim using Linuxbrew **with clipboard support**
 
 > To get clipboard support working with Vim when installing Vim 8.x on Debian, make sure the following dependencies have been installed.
 
@@ -86,6 +86,12 @@ To copy all lines of an open buffer to the system clipboard
 
 ```vim
 :%y+
+```
+
+To display a list of commands in Vim or Neovim
+
+```vim
+:Commands
 ```
 
 To display the **decimal**, **octal**, and **hex** representation of a character in Vim

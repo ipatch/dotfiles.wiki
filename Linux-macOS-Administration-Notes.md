@@ -579,6 +579,18 @@ To allow text selection in Quick Look
 defaults write com.apple.finder QLEnableTextSelection -bool true
 ```
 
+<a href="working-with-prefrencepances"></a>
+
+### Working with PrefrencePanes
+
+Custom installed **PrefrencePanes** on macOS 10.13.x are located within `/Library/PrefrencePanes/`
+
+> Try and avoid putting custom **PrefrencePanes** within `/System/Library/PrefrencePanes` because macOS does not like 3rd party files in that location.
+
+> The above mentioned directory is `755` with `root` owner and `wheel` group perms by default.
+
+**IMHO** I put my daily driver user `echo (whoami)` in the **wheel** group and set the permisions to `775`, so my `$USER` could create custom `PreferencePanes` if needed.
+
 <a href="working-with-files-via-cli"></a>
 
 ### Working with files via CLI
