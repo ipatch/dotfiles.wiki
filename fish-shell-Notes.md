@@ -326,7 +326,17 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 ## BASH Notes
 
+**aliases** should be placed within `$HOME/.bashrc` or `$HOME/.bash_aliases`.
+
+> Make sure **bash** sources the `.bash_aliases` file if it is used.
+
 To add an alias to BASH place the custom shell alias within the `~/.bashrc` file.
+
+To add a custom PATH to the BASH environment, ie. `/mr/fancy/pants/path/` add it to `$HOME/.bashrc` ie.
+
+```bash
+PATH=/mr/fancy/pants/path:$PATH
+```
 
 To lint, ie. check a bash script for syntax errors
 
@@ -335,11 +345,13 @@ bash -n mr-fancy-bash-script.sh
 ```
 
 ### bass
+
 If bass is installed using a fish plugin manager, simple BASH scripts be run from within fish, ie.
+
 ```fish
 bash export X=3
 ```
-will properly set env var using fish grammar. 👍
+will properly set the env var using fish grammar. 👍
 
 Executing a programs through BASH as a fish shell function, use
 
@@ -358,7 +370,7 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 - [Great 👌 writeup for setting up fish shell on macOS](https://ellerbrock.github.io/fish-shell-setup-osx/)
 - [GitHub - fish-shell cookbook](https://github.com/JorgeBucaran/fish-shell-cookbook)
 - [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
-- [Great 👍 explanation of bracketed paste](https://cirw.in/blog/bracketed-paste)
+- [Great 👍 explanation of **bracketed paste**](https://cirw.in/blog/bracketed-paste)
 
 
 <a href="todos"></a>

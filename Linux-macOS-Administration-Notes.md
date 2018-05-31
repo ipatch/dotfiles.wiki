@@ -1358,7 +1358,7 @@ To list the locales on a system
 locale -a
 ```
 
-🚨  When generating locales using `locale-gen` run as root do not use `sudo` i you value your sanity 👩‍⚕️
+🚨  When generating locales using `locale-gen` run as root do not use `sudo` if you value your sanity 👩‍⚕️
 
 To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales. 
 
@@ -1373,6 +1373,8 @@ sudo apt-get install localepurge
 ```
 
 Unselect all the locales that aren't being used.
+
+> When changing *locale* for a particular user, sometimes reloading the shell, ie. `exec bash` will not pick up on the *locale* change, so it's important to "logout" and "log" back in. 
 
 <a href="useful-commands-for-working-with-locales"></a>
 
