@@ -494,6 +494,8 @@ To add a user to the system
 sysadminctl -addUser [ipatch]
 ```
 
+To rename a user from the **System Prefrences** using the Cocoa GUI [see](https://support.apple.com/en-us/HT201548)
+
 <a name="useful-links-working-with-users-and-groups"></a>
 
 #### **Useful Links** working with users and groups
@@ -640,7 +642,7 @@ The below directories run commands automatically
 /etc/periodic/monthly
 ```
 
-To run the _periodic_ scripts in macOS
+To run the **periodic** scripts in macOS
 
 ```fish
 periodic daily weekly monthly
@@ -666,12 +668,11 @@ $HOME/Library/LaunchAgents/
 launchctl load -w ~/Library/LaunchAgents/com.chrisrjones.mr-fancy-task.plist
 ```
 
-<a href="useful-links-macOS-automating-tasks"></a>
+<a href="useful-links-macos-automating-tasks"></a>
 
 ##### **Useful Links** macOS Automating tasks
 
 - [Web Interface for generating `.plist` launchd tasks](http://launched.zerowidth.com/)
-
 
 <a href="working-with-audio-on-macOS"></a>
 
@@ -761,7 +762,7 @@ time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
         0.49 real         0.00 user         0.18 sys
 ```
 
-<a name="building-macOS-install-boot-media"></a>
+<a name="building-macos-install-boot-media"></a>
 
 ### Building macOS install / boot media
 
@@ -849,33 +850,33 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 
 #### Useful `rsync` flags
 
-- -a = files should be archived, meaning most characteristics are preserved
+- `-a` files should be archived, meaning most characteristics are preserved
 
-    > the `-a` flag implies `--recursive` and also implies `--links`.
+> the `-a` flag implies `--recursive` and also implies `--links`.
 
-- -A = update the destination ACLs with the source ACLs.
+- `-A` update the destination ACLs with the source ACLs.
 
-- --exclude = exclude the directories contained within curly braces.
+- `--exclude` exclude the directories contained within curly braces.
 
-- --info=progress2 = uses the new verbose output 👌, and the `-v` flag is not required if this flag is used.
+- `--info=progress2` uses the new verbose output 👌, and the `-v` flag is not required if this flag is used.
 
-- -h, --human-readable = print output in friendly human-readable format.
+- `-h`, `--human-readable` print output in friendly human-readable format.
 
-- --links = symlinks are recreated on the destination.
+- `--links` symlinks are recreated on the destination.
 
-- --no-i-r = scan completely before copying, ie. know how long the entire procedure will take.  Also known as **-no-inc-recursive** or **disable incremental recursion**
+- `--no-i-r` scan completely before copying, ie. know how long the entire procedure will take.  Also known as **-no-inc-recursive** or **disable incremental recursion**
 
-- -P, --partial --progress = keeps partially transferred files & show progress bar
+- `-P`, `--partial --progress` keeps partially transferred files & show progress bar
 
-- -r, --recursive = to recurse into directories
+- `-r`, `--recursive` to recurse into directories
 
-- -S, --sparse = handle sparse files efficiently, ie. this is useful when backing up files such as Docker images.
+- `-S`, `--sparse` handle sparse files efficiently, ie. this is useful when backing up files such as Docker images.
 
-- --status = record a verbose set of statistics of the file transfer.
+- `--status` record a verbose set of statistics of the file transfer.
 
-- -X = update the destination with extended attributes to be the same as the source.
+- `-X` update the destination with extended attributes to be the same as the source.
 
-- -x = prohibits `rsync` from going beyond the local filesystem.
+- `-x` prohibits `rsync` from going beyond the local filesystem.
 
 <a href="useful-rsync-commands"></a>
 
@@ -887,7 +888,7 @@ rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modu
 
 <a href="useful-links-rsync"></a>
 
-#### Useful Links _rsync_
+#### **Useful Links** rsync
 
 - [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
@@ -980,7 +981,7 @@ launchctl error 127
 
 <a href="useful-links-launchd"></a>
 
-#### Useful Links **launchd**
+#### **Useful Links** launchd
 
 - [launchd.info](http://www.launchd.info)
 - [developer.apple.com **Daemons and Services Programming Guide**](https://developer.apple.com/library/content/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-SW7-BCIEDDBJ)
@@ -988,7 +989,7 @@ launchctl error 127
 - [launchd.plist **env vars**](http://www.dowdandassociates.com/blog/content/howto-set-an-environment-variable-in-mac-os-x-launchd-plist/)
 - [Babo D's Corner **Launchctl 2.0 Syntax**](https://babodee.wordpress.com/2016/04/09/launchctl-2-0-syntax)
 
-#### TODOs **launchd**
+#### **TODOs** launchd
 - [ ] see if environment variables can be used in `.sh` asociated with launchd.
 - [ ] see if environment variables can be used in `.plist` files asociated with launchd.
 
