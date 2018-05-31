@@ -12,6 +12,22 @@
 
 ## General homebrew `brew` & `cask` usage
 
+> Homebrew / Linuxbrew provides analytics for monitoring Homebrew usage out of the box
+
+To status if Homebrew analytics is enabled
+
+```fish
+brew analytics
+```
+
+To **disable** Homebrew Linuxbrew analytics
+
+```fish
+brew analytics off
+```
+
+
+
 To remove soure tarballs and downloaded `.DMGs` for homebrew and cask
 
 ```fish
