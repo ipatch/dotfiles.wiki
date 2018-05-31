@@ -1530,6 +1530,8 @@ systemctl start postgresql
 psql -d postgres -f m backup-may-30-2018
 ```
 
+> For more detailed instructions [see](https://www.postgresql.org/docs/10/static/upgrading.html)
+
 <a href="working-with-psql"></a>
 
 #### Working with `psql`
