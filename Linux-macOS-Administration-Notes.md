@@ -1488,11 +1488,46 @@ The units file that interacts with Postgres server is,
 /lib/systemd/system/postgresql.service
 ```
 
-
 As of March 21, 2018, all database records / data are stored in the below location
 
 ```fish
 /var/lib/postgresql/10_3_1
+```
+
+<a href="upgrading-postgres-from-10-3-to-10-4"></a>
+
+#### Upgrading Postgres from 10.3.x to 10.4.x
+
+1. Installed Postgresql 10.4.x using **apt-get**
+2. Dumped all existing data from 10.3.x
+```fish
+pg_dumpall > backup-may-30-2018
+```
+3. Stop the current database server, ie. Postgresql 10.3.x
+```fish
+pg_ctl stop
+```
+if using **systemd**
+```fish
+systemctl stop postgresql
+```
+4. Create a new **database cluster**
+```fish
+initdb -D /var/lib/postgresql/10_4_1
+```
+5. Start the new database server
+```fish
+postgres -D /var/lib/postgresql/10_4_1
+```
+
+> systemd
+```fish
+systemctl start postgresql
+```
+
+6. Restore the data from 10_3_1
+```fish
+psql -d postgres -f m backup-may-30-2018
 ```
 
 <a href="working-with-psql"></a>
