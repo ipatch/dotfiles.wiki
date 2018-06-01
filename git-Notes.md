@@ -10,7 +10,7 @@
 - [git merge](#git-merge)
 - [git branch](#git-branch)
 - [git stash](#gitstash)
-- [git tags](#git-tags)
+- [git tag](#git-tag)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
 - [git GPG](#git-setu)
@@ -316,9 +316,9 @@ git stash clear
 git stash list
 ```
 
-<a name="git-tags"></a>
+<a name="git-tag"></a>
 
-## git tags [🔝](#contents)
+## git tag [🔝](#contents)
 
 To create a git tag for a particular commit
 
@@ -355,6 +355,34 @@ git checkout tags/v0.0.8
 ```
 
 > The above command will checkout the release v0.0.8 in a detached head state.
+
+<a href="git-tag-troubleshooting"></a>
+
+### git tag **troubleshooting**
+
+To delete a remote tag stored a git repository somewhere
+
+```fish
+git push --delete origin [mr-fancy-tag]
+```
+
+To delete a local tag
+
+```fish
+git tag --delete [mr-fancy-tag]
+```
+
+To make a tag point / reference a particular commit
+
+```fish
+git tag -a [mr-fancy-tag] [commit-hash-bdeb92d] -m "mr-fancy-tag-message-here"
+```
+
+To push the newly created tag to a remote repository
+
+```fish
+git push --tags origin master
+```
 
 <a name="git-remote"></a>
 
