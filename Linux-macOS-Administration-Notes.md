@@ -523,7 +523,19 @@ To install Xcode Command Line Tools
 xcode-select --install
 ```
 
->**Install Command Line Developer Tools.app** can be located within _/System/Library/CoreServices_
+>**Install Command Line Developer Tools.app** can be located within `/System/Library/CoreServices`
+
+The command line developer tools, ie. `clang` are located in as of macOS 10.13.x with Xcode 9.4 installed.
+
+```fish
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/
+```
+
+To display all the Xcode SDKs installed on a system
+
+```fish
+xcodebuild -showsdks
+```
 
 <a name="working-with-files-in-finder"></a>
 

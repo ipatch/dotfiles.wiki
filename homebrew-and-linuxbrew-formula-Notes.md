@@ -26,8 +26,6 @@ To **disable** Homebrew Linuxbrew analytics
 brew analytics off
 ```
 
-
-
 To remove soure tarballs and downloaded `.DMGs` for homebrew and cask
 
 ```fish
