@@ -3,6 +3,7 @@
     - [truecolor support](#truecolor-support)
 - [General Notes](#general-nots)
 - [General tmux Usage](#general-usage)
+- [Plugins](#plugins)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -131,7 +132,7 @@ or
 tmux new -s [session-name]
 ```
 
-To create a new tmux session in a _detached_
+To create a new tmux session in a **detached** state
 
 ```fish
 tmux new -s [session-name] -d
@@ -154,6 +155,7 @@ To list available tmux sessions
 ```fish
 tmux list-sessions
 ```
+
 or
 
 ```fish
@@ -162,9 +164,9 @@ tmux ls
 
 To display a list of sessions known to the local box
 
-```fish
-<kbd>prefix</kbd> then <kbd>s</kbd>
-```
+> The below key-binding works by pressing the **prefix** key combo, then pressing <kbd>s</kbd>
+
+<kbd>prefix</kbd> + <kbd>s</kbd>
 
 To attach to a tmux session using its name
 
@@ -214,7 +216,15 @@ To maximize a pane within a tmux window
 To restore the pane to the previous size
 <kbd>prefix</kbd> + <kbd>z</kbd>
 
+<a href="plugins"></a>
+
+## Plugins
+To manage tmux plugins check out [tpm](https://github.com/tmux-plugins/tpm)
+
+To manage sessions, windows, panes (including pane layouts), [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect)
+
 <a href="pair-programming-with-tmux"></a>
+
 
 ## Pair Programmming with tmux
 
