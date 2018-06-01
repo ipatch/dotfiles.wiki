@@ -195,6 +195,41 @@ To clone a repository with a specified history use the `--depth` flag, ie. 50 sp
 git clone --depth 50 git@github.com:ipatch/dotfiles.git
 ```
 
+## git clean
+
+To **clean** artifacts when **configuring** and **building** projects from within the git project root
+
+```fish
+git clean
+```
+
+> The above command is useful for cleaning artifacts from running the below commands
+
+- `./configure`
+- `make`
+
+<a href="git-rm"></a>
+
+## git rm
+
+To remove a file from a git repository, and stop tracking the file with git
+
+```fish
+git rm mr-fancy-file.txt
+```
+
+### git rm **use case**
+
+You have accidently pushed local files to a remote repository, and now you do not want the files on the remote repository
+
+```fish
+git rm --cached -r .
+```
+
+> The above command will remove all cached files in the working directory.
+
+> ⚠️  Remember to update the `.gitignore` for the repo to reflect the new changes.
+
 <a name="git-merge"></a>
 
 ## git merge
