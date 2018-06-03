@@ -266,6 +266,16 @@ locate "*.csv"
 
 > Make sure the locate database has been updated recently before running the `locate` command, ie. `/usr/libexec/locate.updatedb`
 
+<a name="networking-in-macos"></a>
+
+### Networking in macOS
+
+To print the IPv4 and IPv6 address of a network interface
+
+```fish
+ifconfig en0
+```
+
 <a name="ncurses"></a>
 
 ### ncures [🔝](#contents)
@@ -849,6 +859,32 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 ```fish
 /opt/gnu/sbin/mkfs.ext4 /dev/disk2s2
 ```
+
+<a href="working-with-fuse-ext2"></a>
+
+#### Working with [fuse-ext2](https://github.com/alperakcan/fuse-ext2)
+
+To mount an external disk with an ext{2,3,4} filesystem using **fuse-ext2**
+
+```fish
+sudo -E mount -t fuse-ext2 /path/to/external/disk/partition /path/to/fancy/mnount/point
+```
+
+> `sudo` must be used to mount the filesytem.
+
+To verify if the filesystem successfully mounted using **FUSE for macOS**
+
+```fish
+mount
+```
+
+To unmount a fuse-ext2 filesystem
+
+```fish
+sudo -E unmount /full/path/to/mount/point
+```
+
+> The above command will display all locally mounted filesystems.
 
 <a href="useful-links-disk-management"></a>
 
