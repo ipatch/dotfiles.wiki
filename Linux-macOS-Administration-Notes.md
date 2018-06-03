@@ -1015,6 +1015,13 @@ To manually / arbitraily start a launchd service / .plist
 launchd start $HOME/Library/LaunchAgents/com.mr-fancy.plist
 ```
 
+To start a launchd service as a specific user via a `.plist file
+
+```xml
+<key>UserName</key>
+<string>mr-fancy-user</string>
+```
+
 <a href="launchd-gotchas"></a>
 
 #### launchd **Gotchas**

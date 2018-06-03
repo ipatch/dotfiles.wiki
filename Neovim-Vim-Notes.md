@@ -274,8 +274,27 @@ ie. to display the values of the below environment variables with Neovim
 :echo [$LANG, $LC_CTYPE, $LC_ALL]
 ```
 
+<a href="working-with-buffers"></a>
 
+### Working with buffers
 
+To display a list of open buffers
+
+```vim
+:ls
+```
+
+To switch to the previous buffer
+
+```vim
+:bp
+```
+
+To switch to the new buffer
+
+```vim
+:bN
+``` 
 
 <a href="working-with-autocommands"></a>
 
