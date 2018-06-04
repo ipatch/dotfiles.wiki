@@ -9,7 +9,8 @@
 - [git clone](#git-clone)
 - [git merge](#git-merge)
 - [git branch](#git-branch)
-- [git stash](#gitstash)
+- [git pull](#git-pull)
+- [git stash](#git-stash)
 - [git tag](#git-tag)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
@@ -298,6 +299,16 @@ To push a locally created branch to its remote counterpart
 
 ```fish
 git push -u origin [mr-fancy-branch]
+```
+
+<a name="git-pull"></a>
+
+## git pull
+
+To undo a `git pull`
+
+```fish
+git reset --hard
 ```
 
 <a name="git-stash"></a>
