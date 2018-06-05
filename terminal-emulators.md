@@ -1,6 +1,10 @@
 ## Contents
 - [Working with iTerm2](#working-with-iterm2)
 	- [iTerm2 **Gotchas**](#iterm2-gotchas)
+	- [iTerm2 **Useful Links**](#iterm2-useful-links)
+	- [iTerm2 **TODOs**](#iterm2-todos)
+- [Working with Hyper](#working-with-hyper)
+	- [Hyper **Useful Links**](#hyper-useful-links)
 - [Working with Alacritty](#working-with-alacritty)
     - [Alacritty **Gotchas**](#alacritty-gotchas)
 - [Useful Links](#useful-links)
@@ -12,27 +16,39 @@
 
 <a href="iterm2-gotchas"></a>
 
-## iTerm2 **Gotchas**
+### iTerm2 **Gotchas**
 
 When messing around with locale settings make sure,
 
-> As of June 4, 2018, I no longer have **Set local variables automatically** checked for my iTerm2 profiles.
  [x] Set locale variables automatically
 
 is set, within the `Terminal` under the `Profiles` tab.
 
 If the above setting isn't set within iTerm2 locale settings have been know to get jacked. 🏋️‍♀️
 
-<a href="useful-links"></a>
+> Both **iTerm2** and **Terminal.app** get their locale settings from `AppleLocale`
 
-## Useful Links
+The `AppleLocale` setting can be statused with
+
+```fish
+defaults read -g AppleLocale
+```
+<a href="iterm2-useful-links"></a>
+
+### iTerm2 **Useful Links**
 
 - Cursor color tricks, see [🙈](http://ass.kameli.org/cursor_tricks.html)
 
-<a href="todos"></a>
+<a href="iterm2-todos"></a>
 
-## TODOs
+### iTerm2 **TODOs**
 
+<a href="working-with-hyper"></a>
+
+## Working with Hyper
+
+### Hyper **Useful Links**
+- [GitHub - An awesome 👌 guide to setting up hyper](https://github.com/bnb/awesome-hyper)
 
 <a href="working-with-alacritty"></a>
 
@@ -69,7 +85,6 @@ fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 <a href="useful-links-dotfiles-wiki"></a>
 
 ### Useful Links **dotfiles wiki**
-- [iTerm2 Notes](iTerm2-Notes)
 - [tmux Notes](tmux-Notes)
 
 <a href="todos"></a>
