@@ -326,6 +326,12 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 ## BASH Notes
 
+To list all exported variables and functions
+
+``bash
+export -p
+```
+
 **aliases** should be placed within `$HOME/.bashrc` or `$HOME/.bash_aliases`.
 
 > Make sure **bash** sources the `.bash_aliases` file if it is used.
@@ -343,6 +349,8 @@ To lint, ie. check a bash script for syntax errors
 ```sh
 bash -n mr-fancy-bash-script.sh
 ```
+
+<a href="bass"></a>
 
 ### bass
 
@@ -371,7 +379,6 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 - [GitHub - fish-shell cookbook](https://github.com/JorgeBucaran/fish-shell-cookbook)
 - [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
 - [Great 👍 explanation of **bracketed paste**](https://cirw.in/blog/bracketed-paste)
-
 
 <a href="todos"></a>
 
