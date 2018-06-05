@@ -646,9 +646,13 @@ To generate documentation for installed plugins
 ```
 
 To write to / save a file opened in nvim without having proper permissions
+
 ```vim
-:w !sudo tee %
+:w !sudo tee > /dev/null %
 ```
+
+> For a deeper understanding of what the command is doing [see](https://stackoverflow.com/a/7078429/708807)
+
 > see [🙈](https://superuser.com/a/785016/148584) for more info.<br />
 
 To adjust the indentation of a particular line within a file
