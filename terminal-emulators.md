@@ -1,9 +1,38 @@
-# Contents
-
+## Contents
+- [Working with iTerm2](#working-with-iterm2)
+	- [iTerm2 **Gotchas**](#iterm2-gotchas)
 - [Working with Alacritty](#working-with-alacritty)
-    - [Alacritty _Gotchas_](#alacritty-gotchas)
+    - [Alacritty **Gotchas**](#alacritty-gotchas)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
+
+<a href="working-with-iterm2"></a>
+
+## Working with iTerm2
+
+<a href="iterm2-gotchas"></a>
+
+## iTerm2 **Gotchas**
+
+When messing around with locale settings make sure,
+
+> As of June 4, 2018, I no longer have **Set local variables automatically** checked for my iTerm2 profiles.
+ [x] Set locale variables automatically
+
+is set, within the `Terminal` under the `Profiles` tab.
+
+If the above setting isn't set within iTerm2 locale settings have been know to get jacked. 🏋️‍♀️
+
+<a href="useful-links"></a>
+
+## Useful Links
+
+- Cursor color tricks, see [🙈](http://ass.kameli.org/cursor_tricks.html)
+
+<a href="todos"></a>
+
+## TODOs
+
 
 <a href="working-with-alacritty"></a>
 
@@ -15,7 +44,7 @@ Alacritty does not provide a way to create a new window.
 
 <a href="alacritty-gotchas"></a>
 
-### Alacritty _Gotchas_
+### Alacritty **Gotchas**
 
 If the correct font is not properly set within the `alacritty.yml` file within the `$XDG_CONFIG_HOME` Alacritty will fail to launch.
 
@@ -32,17 +61,14 @@ fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 <a href="useful-links"></a>
 
 ## Useful Links
-
 - [iTerm2](https://iterm2.com/)
 - [kitty](https://github.com/kovidgoyal/kitty)
 - [alacritty](https://github.com/jwilm/alacritty)
-- [alacritty _install & setup_](https://arslan.io/2018/02/05/gpu-accelerated-terminal-alacritty/)
+- [alacritty **install & setup**](https://arslan.io/2018/02/05/gpu-accelerated-terminal-alacritty/)
 
 <a href="useful-links-dotfiles-wiki"></a>
 
-### Useful Links _dotfiles wiki_
-
-- [Hyper Notes](Hyper-term-Notes)
+### Useful Links **dotfiles wiki**
 - [iTerm2 Notes](iTerm2-Notes)
 - [tmux Notes](tmux-Notes)
 
