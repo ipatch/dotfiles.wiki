@@ -1,4 +1,4 @@
-# Useful wikis
+## Useful Wikis
 
 For information pertaining to Ruby, rails, & friends 👫
 - [GitHub - ruby_bookmarks](https://github.com/ipatch/ruby_bookmarks/wiki)
@@ -14,13 +14,10 @@ For information pertaining to Apple AirPort devices
 <a href="useful-links"></a>
 
 ## Useful Links
-
 - [zeef.com - _Find info through people_](zeef.com)
 
 ### Randoms
-
 - [Hammerspoon and iTerm](https://blog.theodo.fr/2018/03/making-runtime-funtime-hammerspoon/)
-
 - [devhints.io](https://devhints.io/)
 
 <a href="machine-learning"></a>
@@ -41,8 +38,4 @@ For information pertaining to Apple AirPort devices
 
 ### Shells
 
-- [Rosetta Stone of shells, hyperployglot.org](http://hyperpolyglot.org/unix-shells)
-
-### HTML
-
-- [HTML: The Living Standard](https://html.spec.whatwg.org/dev/)
+- [**Rosetta Stone of shells** hyperployglot.org](http://hyperpolyglot.org/unix-shells)
