@@ -112,13 +112,13 @@ git push origin master
 
 <a name="github-useful-links"></a>
 
-### GitHub Useful Links
+### GitHub **Useful Links**
 
 - [performing searches on GitHub.com](https://help.github.com/articles/searching-code/)
 - [hub](https://hub.github.com/)
 - [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
-- [GitHub _Syncing a fork_](https://help.github.com/articles/syncing-a-fork/)
-- [StackOverflow _push remote changes to local fork_](https://stackoverflow.com/questions/17200158)
+- [GitHub **Syncing a fork**](https://help.github.com/articles/syncing-a-fork/)
+- [StackOverflow **push remote changes to local fork**](https://stackoverflow.com/questions/17200158)
 
 <a name="git-rebase"></a>
 
@@ -409,6 +409,18 @@ Example
 
 ```fish
 git remote set-url origin git@github.com:ipatch/neomutt.git
+```
+
+To add an additional **origin** to existing git repo
+
+```fish
+git remote set-url --add origin git@gitlab.com:truckmonth/dotfiles.git
+```
+
+To add an additional remote with a **different** name
+
+```fish
+git remote add gitlab git@gitlab.com:truckmonth/dotfiles.git
 ```
 
 <a name="configuring-a-remote-fork"></a>
