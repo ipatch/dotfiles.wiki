@@ -893,7 +893,7 @@ To see example an example a bad / good startup time / performance
 <details>
 <summary>📸  ⌚︎ Profiling startup time</summary>
 
-![Vim startup time profiling](https://imgur.com/a/ngLbM94)
+![Vim startup time profiling](https://i.imgur.com/QTvYCZ2.png)
 
 </details>
 
