@@ -28,6 +28,7 @@
 - [Vimscript **Useful Links**](#vimscript-useful-links)
   - [Writing custom code folds](#writing-custom-code-folds)
     - [**Useful Links** Code Folds](#useful-links-code-folds) 
+- [Troubleshooting](#troubleshooting)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -876,6 +877,25 @@ To collopase all _code folds_
 - [YouTube - wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
 - [stackexchange.com - code folding](https://unix.stackexchange.com/a/336537/33002)
 - [learnvimscriptthehardway _Advanced Folding_](http://learnvimscriptthehardway.stevelosh.com/chapters/49.html)
+
+<a href="troubleshooting"></a>
+
+## Troubleshooting
+
+If Vim or Neovim is getting sluggish when starting up, profile the start time
+
+```fish
+vim --startuptime ~/logs/nvim-boot-time.log
+```
+
+To see example an example a bad / good startup time / performance
+
+<details>
+<summary>📸  ⌚︎ Profiling startup time</summary>
+
+![Vim startup time profiling](https://imgur.com/a/ngLbM94)
+
+</details>
 
 <a href="useful-links"></a>
 
