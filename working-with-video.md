@@ -9,7 +9,6 @@ To lower / raise the volume of the audio in mpv via CLI
 
 <kbd>9</kbd> or <kbd>0</kbd>
 
-
 <a href="useful-links"></a>
 
 ## Useful Links
