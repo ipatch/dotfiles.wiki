@@ -907,13 +907,14 @@ To verify if the filesystem successfully mounted using **FUSE for macOS**
 mount
 ```
 
+> The above command will display all locally mounted filesystems.
+
 To unmount a fuse-ext2 filesystem
 
 ```fish
 sudo -E unmount /full/path/to/mount/point
 ```
 
-> The above command will display all locally mounted filesystems.
 
 <a href="useful-links-disk-management"></a>
 
