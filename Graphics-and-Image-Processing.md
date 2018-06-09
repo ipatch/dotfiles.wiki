@@ -22,6 +22,12 @@ To transcode a x265 HEV1 encoded video file
 ffmpeg -i input.MOV -filter:v scale=1280:-1 -r 30 -c:v libx265 -crf 21 -c:a aac -b:a 128k -f mp4 -pix_fmt yuv420p -tag:v hvc1 -movflags faststart output.mp4
 ```
 
+To transcode a video from container format to another, ie. from `.mkv` to `.mp4`
+
+```fish
+ffmpeg -i input.mkv -codec copy output.mp4
+```
+
 To transcode an audio file from codec to another, ie. Microsoft WAV to mp3
 
 ```fish

@@ -976,6 +976,12 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
 ```
 
+To update files that have already been backed up using rsync and **not** overwrite the destinations files with the source files if there have been no changes made to the source files, use the `--ignore-existing` ie.
+
+```fish
+rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --ignore-existing /path/to/source/files /path/to/destination/files
+```
+
 <a href="useful-links-rsync"></a>
 
 #### **Useful Links** rsync
