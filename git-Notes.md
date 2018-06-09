@@ -381,6 +381,14 @@ To fix the dreaded **This branch is 12800 commits ahead of MrFancyRepo:master**
 git reset --hard upstream/master
 ```
 
+To sync a local origin with it's upstream counterpart
+
+```fish
+git remote update
+git reset --hard upstream master --
+git push -f origin master
+```
+
 2. Push local upstream changes to remote origin
 
 ```fish
