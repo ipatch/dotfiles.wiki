@@ -6,6 +6,51 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
+<a href="ffmpeg"></a>
+
+## ffmpeg
+
+To install ffmpeg with all the goodies 🍩 🥃 🍪
+
+```fish
+brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
+```
+
+To transcode a x265 HEV1 encoded video file
+
+```fish
+ffmpeg -i input.MOV -filter:v scale=1280:-1 -r 30 -c:v libx265 -crf 21 -c:a aac -b:a 128k -f mp4 -pix_fmt yuv420p -tag:v hvc1 -movflags faststart output.mp4
+```
+
+To transcode an audio file from codec to another, ie. Microsoft WAV to mp3
+
+```fish
+ffmpeg -i input.wav -vn -ar 44100 -ac 2 -ab 192k -f mp3 output.mp3
+```
+
+To extract an audio stream from a audio video interlieved file
+
+```fish
+ffmpeg -i input.avi -vn -acoded copy output.mp3
+```
+
+> The above command will NOT transcode the stream and keep the audio stream in the same codec.
+
+To combine seperate audio / video files into one output file
+
+```fish
+echo file file1.mp4 > list.txt
+echo file file2.mp4 >> list.txt
+echo file file3.mp4 >> list.txt
+echo file file4.mp4 >> list.txt
+```
+
+Concatenate the files in one continuos file
+
+```fish
+ffmpeg -f concat -i list.txt -c copy output.mp4
+```
+
 <a href="imagemagick"></a>
 
 ## ImageMagick
