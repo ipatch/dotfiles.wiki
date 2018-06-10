@@ -371,29 +371,6 @@ git checkout tags/v0.0.8
 
 ### git tag **troubleshooting**
 
-To fix the dreaded **This branch is 12800 commits ahead of MrFancyRepo:master**
-
-![branch-ahead](https://i.imgur.com/mKNoqKs.png)
-
-1. Pull upstream changes
-
-```fish
-git reset --hard upstream/master
-```
-
-To sync a local origin with it's upstream counterpart
-
-```fish
-git remote update
-git reset --hard upstream master --
-git push -f origin master
-```
-
-2. Push local upstream changes to remote origin
-
-```fish
-git push -f origin master
-```
 
 To delete a remote tag stored a git repository somewhere
 
@@ -525,6 +502,30 @@ Edit `config.fish`
 <a name="git-troubleshooting"></a>
 
 ## git Troubleshooting
+
+To fix the dreaded **This branch is 12800 commits ahead of MrFancyRepo:master**
+
+![branch-ahead](https://i.imgur.com/mKNoqKs.png)
+
+1. Pull upstream changes
+
+```fish
+git reset --hard upstream/master
+```
+
+To sync a local origin with it's upstream counterpart
+
+```fish
+git remote update
+git reset --hard upstream master --
+git push -f origin master
+```
+
+2. Push local upstream changes to remote origin
+
+```fish
+git push -f origin master
+```
 
 To fix `error: insufficient permission for adding an object to repository database .git/objects`
 
