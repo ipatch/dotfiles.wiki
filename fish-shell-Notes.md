@@ -15,6 +15,7 @@
 - [Profiling](#prfiling)
 - [BASH Notes](#bash-notes)
 - [Useful Links](#useful-links)
+- [Troubleshooting](#troubleshooting)
 - [TODOs](#todos)
 
 <a href="general-usage"></a>
@@ -387,6 +388,29 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 - [GitHub - fish-shell cookbook](https://github.com/JorgeBucaran/fish-shell-cookbook)
 - [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
 - [Great 👍 explanation of **bracketed paste**](https://cirw.in/blog/bracketed-paste)
+
+<a href="troubleshooting"></a>
+
+## Troubleshooting
+
+Fish provides a `bind` builtin / command to work with key bindings when using an interactive fish shell session.
+
+> To paste text on the CLI using fish use <kbd>control</kbd> + <kbd>v</kbd> and text stored in the system clipoard should be pasted at the prompt.
+
+To list all the different **modes** fish provides when working with key bindings
+
+```fish
+bind -L
+```
+
+should output something like
+
+```
+default
+paste
+```
+
+
 
 <a href="todos"></a>
 
