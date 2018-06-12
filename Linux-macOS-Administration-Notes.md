@@ -309,9 +309,9 @@ To print / show the current version of ncures installed on a system, ie. macOS
 cat /usr/include/ncurses.h | grep -i "version"
 ```
 
-<a name="working-with-ssh"></a>
+<a name="working-with-openssh"></a>
 
-### Working with SSH [🔝](#contents)
+### Working with OpenSSH [🔝](#contents)
 
 When troubleshooting OpenSSH, and making changes to `~/.ssh/config` for particular host entries, neither the OpenSSH server or the current shell need to be restarted, ie. reinvoked as changes made to `~/.ssh/config` are reflected in realtime when using `ssh`.
 
@@ -324,6 +324,14 @@ cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && ec
 ```
 
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
+
+<a name="working-with-ssh-agent"></a>
+
+#### Working with ssh-agent
+
+**ssh-agent** is a utility app that allows the OS / user session to store unencrypted SSH keys in memory.
+
+> The safest place to store unencrypted keys for SSH sessions would be in memory and **NOT** on disk.
 
 <a name="working-with-brewed-openssh"></a>
 
