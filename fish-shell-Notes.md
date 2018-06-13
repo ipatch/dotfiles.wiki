@@ -337,7 +337,7 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 To list all exported variables and functions
 
-``bash
+```bash
 export -p
 ```
 
@@ -357,6 +357,18 @@ To lint, ie. check a bash script for syntax errors
 
 ```sh
 bash -n mr-fancy-bash-script.sh
+```
+
+To use a **no-op** instruction with BASH
+
+```bash
+if [ `id -un` = capin ] ; then
+  echo "yup its me"
+elif [ `id -un` = root ] ; then
+  : # `:` is the no-op instruction
+else # everyone else
+  echo "blah"
+fi
 ```
 
 <a href="bass"></a>
