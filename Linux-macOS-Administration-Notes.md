@@ -163,6 +163,18 @@ To find all directories on a file system with a particular name
 find / -type d -name "mr-fancy-dir" -ls
 ```
 
+To find all directories on a local file system with the word `.kext` in the directory name
+
+```fish
+find / -type d -name "*.kext"
+```
+
+> VirtualBox stores its custom kernel extensions within,
+
+```fish
+/Library/Application Support/VirtualBox/
+```
+
 <a href="useful-links-find"></a> [🔝](#contens)
 
 #### Useful Links **find** [🔝](#contents)
@@ -178,6 +190,11 @@ To search for expression from STDOUT, ie. searching for **nerd** and **plex** fr
 
 ```fish
 grep -iP '^(?=.*nerd)(?=.*plex)'
+```
+
+To invert the matching using grep
+```fish
+grep -v
 ```
 
 To search for a pattern within all text files through a directory and sub directories.
