@@ -21,10 +21,16 @@ A decent window size for power shell is
 
 ## Working with environment variables on Windows 10
 
-To set an environment variable in Windows 10
+To set an environment variable for a running terminal session and then have it clear when the session finishes in Windows 10
 
 ```
 set code=C:\opt\code
+```
+
+To set the value of an environment variable permanently
+
+```
+setx code "C:\opt\code"
 ```
 
 To print the value of an environment variable
