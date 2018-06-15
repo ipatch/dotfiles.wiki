@@ -47,7 +47,25 @@ echo %code%
 
 > Cannot figure out how to use `git` to clone git repositories using the **git** protocol, however **https** appears to be working. 👍 
 
+To show the settings in a user derived git configuration file
 
+```
+git config --list
+```
+
+## Working with [Cmder](http://cmder.net/)
+
+To set an alias for `git status`
+
+```
+alias gs=git status $*
+```
+
+To set an alias for `git push`
+
+```
+alias gp=git push $*
+```
 
 
 ## Useful Links
