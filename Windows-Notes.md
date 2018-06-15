@@ -67,6 +67,17 @@ To set an alias for `git push`
 alias gp=git push $*
 ```
 
+To refresh "shell" / environment using **cmder**
+
+```
+refreshenv
+```
+
+> The above command is useful when changes to such things as `PATH` have been made, and the terminal does not need to closed and reopened.
+
+
+
+
 
 ## Useful Links
 * [cmder.net - An alternative to command prompt](http://cmder.net/)
