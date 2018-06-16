@@ -19,6 +19,14 @@ A decent window size for power shell is
 **Width** 100
 **Height** 30
 
+## Working with PowerShell on Windows 10
+
+To avoid the  ** `mr-fancy-script.ps1` is not digitally signed.**
+
+```
+Set-ExecutionPolicy -Scope CurrentUser Bypass
+```
+
 ## Working with environment variables on Windows 10
 
 To set an environment variable for a running terminal session and then have it clear when the session finishes in Windows 10
