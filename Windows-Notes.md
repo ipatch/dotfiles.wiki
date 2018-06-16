@@ -83,7 +83,19 @@ refreshenv
 
 > The above command is useful when changes to such things as `PATH` have been made, and the terminal does not need to closed and reopened.
 
+## Working with Firefox
 
+To access a locally running app, ie. a Node.js / Express app on a local port on Windows 10
+
+1. about:config
+2. search for `ports`
+3. add the below setting
+```
+network.security.ports.banned.override
+```
+4. Add a list of ports, ie. 4242,3000
+
+For more information [see](https://support.mozilla.org/en-US/questions/1083282)
 
 
 
