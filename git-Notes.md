@@ -15,6 +15,7 @@
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
 - [git GPG](#git-setu)
+- [Working with Identities](#working-with-identites)
 - [git Troubleshooting](#git-troubleshooting)
 - [Useful Links](#useful-links)
 - [TODO](#todo)
@@ -499,6 +500,24 @@ Edit `config.fish`
 
  > iTerm2 may need to be restarted for gpg to pick up on new passphrase settings, and the passphrase may need to be entered at least once for the gpg-agent to capture the passphrase permanently.
 
+<a name="working-with-identities"></a>
+
+## Working with Identities
+
+For a good explanatioin about working with different git `user` accounts in a `.gitconfig` see [this](https://stackoverflow.com/a/43009080/708807)
+
+**TL;DC**
+
+Within a git repo run
+
+```
+git identity github
+```
+
+to set the identity for a particular git project.
+
+> Global `user.name` and `user.email` will need to be unset with this approach
+
 <a name="git-troubleshooting"></a>
 
 ## git Troubleshooting
@@ -572,6 +591,7 @@ To undo the currently staged commits
 ```fish
 git reset
 ```
+
 <!-- END troubleshooting -->
 
 <a name="useful-links"></a>
