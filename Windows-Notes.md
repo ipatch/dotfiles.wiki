@@ -97,7 +97,11 @@ network.security.ports.banned.override
 
 For more information [see](https://support.mozilla.org/en-US/questions/1083282)
 
+## Working with networking in Windows 10
 
+To be able to ping a Windows host on a LAN
+
+> Open the firewall settings, and make sure firewall settings are disabled for private networks.
 
 ## Useful Links
 * [cmder.net - An alternative to command prompt](http://cmder.net/)
