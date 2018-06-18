@@ -203,6 +203,17 @@ To search for a pattern within all text files through a directory and sub direct
 grep -r [mr-fancy-search-pattern] .
 ```
 
+To recursively search for a pattern in all text files, ie. source code files within the current directory
+
+```
+grep -rnw '/path/to/mr/fancy/dir' -e 'mr-fancy-pattern'
+grep -rnw . -e 'mrs-fancy-pattern'
+```
+
+**-r** search recursively through sub directories
+**-n** print the line number for returned results
+**-w** match whole word
+
 To search and print all markdown documents recursively for the word **linux**
 
 ```fish
