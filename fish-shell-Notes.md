@@ -371,6 +371,26 @@ else # everyone else
 fi
 ```
 
+<a href="advanced-bash-usage"></a>
+
+### Advanced BASH Usage 🙄
+
+To pad a directory of files with `000` etc, so listing the files, will print the files in a more sane order, useful for viewing files in "correct" order.
+
+1. pad all existing files with a set of zeros
+
+```
+for f in mr-fancy-file[0-9]*; do mv $f `printf mr-fancy-file%05d ${f#mr-fancy-file}`; done
+```
+
+> **OPTIONAL** if desired reapply extension to modified files
+
+2. reapply extension
+
+```
+for f in *; do mv "$f" "f.mr-fancy-file-extension"; done
+```
+
 <a href="bass"></a>
 
 ### bass
