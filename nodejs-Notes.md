@@ -28,10 +28,6 @@ The above command will explicity define the package within the `package.json` fi
 
 > In the past certain NPM modules / packages can create a `.v8flags.{version}.{md5-hash-of-username}.json within the users home directory.  These files can safely be deleted. see [this](https://stackoverflow.com/questions/34612415) for more information.
 
-
-
-
-
 <a href="working-with-npm"></a>
 
 ## Working with NPM
@@ -114,6 +110,12 @@ yarn global add create-react-app
 The above installation command should place the `create-react-app` binary within `~/.config/yarn/bin/`
 
 The dependencies, ie. `node_modules` for `create-react-app` should be within `~/.config/yarn/global/node_modules`
+
+To list globally installed modules ie. packages within yarn
+
+```
+yarn global list
+```
 
 <a href="useful-links"></a>
 
