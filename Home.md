@@ -1,25 +1,20 @@
-<!-- mr-fancy-markdown-comment -->
-
-
 ## Useful Wikis 🙈
 
-<!-- you gunna make it after all -->
-
 For information pertaining to Ruby, rails, & friends 👫
-- [GitHub - ruby_bookmarks](https://github.com/ipatch/ruby_bookmarks/wiki)
-- [GitHub - crj.com wiki](https://github.com/ipatch/crj.com/wiki)
+- [GitHub **ruby_bookmarks**](https://github.com/ipatch/ruby_bookmarks/wiki)
+- [GitHub **crj.com wiki**](https://github.com/ipatch/crj.com/wiki)
 
 For information pertaining to Elixir, phx, & friends 👫
-- [GitHub - elixir_bookmarks](https://github.com/ipatch/elixir_bookmarks/wiki)
+- [GitHub **elixir_bookmarks**](https://github.com/ipatch/elixir_bookmarks/wiki)
 
 For information pertaining to Apple AirPort devices
-- [GitHub - theairportwiki](https://github.com/ipatch/theairportwiki/wiki)
+- [GitHub **theairportwiki**](https://github.com/ipatch/theairportwiki/wiki)
 
 
 <a href="useful-links"></a>
 
 ## Useful Links
-- [zeef.com - _Find info through people_](zeef.com)
+- [zeef.com  _Find info through people_](zeef.com)
 
 ### Randoms
 - [Hammerspoon and iTerm](https://blog.theodo.fr/2018/03/making-runtime-funtime-hammerspoon/)
