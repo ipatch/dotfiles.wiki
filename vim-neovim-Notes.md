@@ -36,6 +36,20 @@
 
 ## General
 
+To print a statement to messages
+
+```vim
+echom 'mr fancy message'
+```
+
+To clear messages in Vim / Neovim
+
+> The below command requires Vim 7.4.1735
+
+```vim
+:messages clear
+```
+
 ### Installing Vim using Linuxbrew **with clipboard support**
 
 > To get clipboard support working with Vim when installing Vim 8.x on Debian, make sure the following dependencies have been installed.
@@ -315,7 +329,7 @@ augroup END
 
 <a href="searching-for-patterns"></a>
 
-## Searching For Patterns **[the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher)**
+## Searching For Patterns with **[the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher)**
 
 To search for a pattern within all text / source code files within the current working directory
 
@@ -738,6 +752,14 @@ or
 $HOME/.vim/pack/minpac/start/
 ```
 
+To generate help tag files for plugins maintained by minpac
+
+```vim
+helptags ALL
+```
+
+> When running **minpac#update()** tag files will be generated.
+
 <a href="working-with-plugins"></a>
 
 ### Working with Plugins
@@ -801,6 +823,31 @@ pip3 install --upgrade neovim
 
 ## Working with Vimscript
 
+To get some help writing Vimscripts
+
+```vim
+:help usr_40.txt
+```
+
+```vim
+:help function-list
+```
+
+To do string equality on a variable using **Vimscript**
+
+```vim
+if actor ==? 'Michael Keaton'
+  echom 'I am Batman!'
+else
+  echom 'No sir ree bob'
+endif
+```
+
+> **==?** performs case insensitive pattern matching
+> **==#** peforms case sensitive pattern matching
+
+
+
 When writing a function in Vimscript make sure the function name begins with a captial letter.
 
 ```vim
@@ -829,15 +876,7 @@ To replace ___all occurances___ of `mr-fancy` with `mr-fancy-pants`
 
 ### Useful Links **Vimscript**
 
-To get some help writing Vimscripts
-
-```vim
-:help usr_41.txt
-```
-
-```vim
-:help function-list
-```
+- [**IBM** Scripting Vim](https://www.ibm.com/developerworks/library/l-vim-script-1/) 
 
 <a href="writing-custom-code-folds"></a>
 
