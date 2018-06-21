@@ -371,6 +371,8 @@ else # everyone else
 fi
 ```
 
+To test a file / directory is writeable use `[ -w` within a shell script.
+
 <a href="advanced-bash-usage"></a>
 
 ### Advanced BASH Usage 🙄
