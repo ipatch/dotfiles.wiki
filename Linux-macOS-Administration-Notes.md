@@ -17,6 +17,7 @@
       <li><a href="#searching-for-files-using-find">searching for files using <code>find</code></a></li>
       <li><a href="#searching-for-files-using-locate">searching for files using <code>locate</code></a></li>
       <li><a href="#ncurses">ncurses</a></li>
+      <li>
       <details>
         <summary><a href="#working-with-ssh">Working with SSH</a></summary>
         <ul>
@@ -24,13 +25,11 @@
           <li><a href="#gotchas-working-with-brewed-openssh"><strong>Gotchas</strong> Working with brewed OpenSSH</a></li>
           <li><a href="#tshooting-working-with-brewed-openssh"><strong>Troubleshooting</strong> Working with brewed OpenSSH</strong></a></li>
           <li><a href="#todos-working-with-brewed-openssh"><strong>TODOs</strong> Working with brewed OpenSSH</a></li>
+          <li><a href="#setup-x11-forwarding-through-ssh">Setting Up X11 Forwarding through SSH</a></li>
+          <li><a href="#connecting-to-x11-server">Connecting to an X11 Server</a></li>
           </ul>
       </details>
-        <li><a href="#setup-x11-forwarding-through-ssh">Setting Up X11 Forwarding through SSH</a></li>
-          <ul>
-            <li><a href="#connecting-to-x11-server">Connecting to an X11 Server</a></li>
-          </ul>
-        </ul>
+      </li>
       <li><a href="#working-with-locales">Working with locales</a></li>
       <li><a href="#working-with-users-and-groups">Working with users and groups</a></li>
         <ul>
@@ -44,13 +43,15 @@
       <li><a href="#working-with-files-in-finder">Working with files in Finder</a></li>
       <li><a href="#working-with-files-via-cli">Working with files via CLI</a></li>
       <li><a href="#tweaking-macos-settings-from-the-cli">tweaking macOS settings from the CLI</a></li>
-      <li><a href="#macos-automating-cli-tasks">macOS Automating CLI tasks</a></li>
+      <li>
+      <details>
+      <summary><a href="#macos-automating-cli-tasks">macOS Automating CLI tasks</a></summary>
         <ul>
         <li><a href="#macos-automating-tasks-on-sierra">macOS Automating tasks on Sierra</a></li>
-          <ul>
-          <li><a href="#useful-links-macos-automating-tasks"><strong>Useful Links</strong> macOS Automating tasks</a></li>
-          </ul>
+        <li><a href="#useful-links-macos-automating-tasks"><strong>Useful Links</strong> macOS Automating tasks</a></li>
         </ul>
+        </details>
+        </li>
       <li><a href="#working-with-audio-on-macos">Working with Audio on macOS</a></li>
       <li><a href="#working-with-filesystems">Working with filesystems</a></li>
       <li><a href="#building-macos-install-boot-media">Building macOS install boot media</a></li>
@@ -58,25 +59,33 @@
         <ul>
         <li><a href="#useful-links-disk-management"><strong>Useful Links</strong> Disk Management</a></li>
         </ul>
-      <li><a href="#backing-up-rsync">Backing up with <code>rsync</code></a></li>
+        <li>
+        <details>
+        <summary><a href="#backing-up-rsync">Backing up with <code>rsync</code></a></summary>
         <ul>
         <li><a href="#useful-rsync-flags">Useful <code>rsync</code> flags</a></li>
         <li><a href="#useful-rsync-commands">Useful <code>rsync</code> commands</a></li>
         <li><a href="#useful-links-rsync"><strong>Useful Links</strong> <code>rsync</code></a></li>
         </ul>
+        </details>
+        </li>
       <li><a href="#working-with-java">Working with Java</a></li>
-      <li><a href="#working-with-launchd">Working with launchd</a></li>
+      <li>
+      <details>
+      <summary><a href="#working-with-launchd">Working with launchd</a></summary>
         <ul>
         <li><a href="#launchd-general-notes">launchd <strong>General Notes</strong></a></li>
         <li><a href="#launchd-gotchas">launchd <strong>Gotchas</strong></a></li>
         <li><a href="#useful-links-launchd"><strong>Useful Links</strong> launchd</a></li>
         <li><a href="#launchd"><strong>TODOs</strong> launchd</a></li>
         </ul>
+      </li>
       <li><a href="working-with-postgres">Working with Postgres</a></li>
       <li><a href="#working-with-applescript">Working with AppleScript</a></li>
         <ul>
         <li><a href="#useful-links-applescript"><strong>Useful Links</strong> AppleScript</a></li>
         </ul>
+      </ul>
       </ul>
   </details>
 <details>
