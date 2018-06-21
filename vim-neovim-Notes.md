@@ -444,6 +444,8 @@ To uninstall anaconda on macOS follow the instructions provided by the below lin
 
 ### Python Support **Setting Up Python 2/3**
 
+> 🚨 Make certain that a Homebrew / Linuxbrew python is not the $PATH when trying to install a particular version of Python using `pyenv`, especially on a Linux box.
+
 To setup different versions of Python for a particular user, use [pyenv](https://github.com/pyenv/pyenv)
 
 > pyenv can be installed via homebrew or cloning the github repo `pyenv/pyenv`  I chose the latter because I was running into issues using the homebrew version of pyenv.

@@ -16,7 +16,7 @@
 - [Linux and macOS Troubleshooting Notes](linux-macos-troubleshooting-Notes)
 - [MacBook Pro Late 2013 Notes](macbookpro-late-2013-Notes)
 - [**Neovim Vim Notes**](vim-neovim-Notes)
-- [Nodejs Notes](nodejs-Notes)
+- [Node.js Notes](nodejs-Notes)
 - [Working with Video](working-with-video)
 - [Python Notes](python-Notes)
 - [radare Notes](radare-Notes)

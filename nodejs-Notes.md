@@ -1,4 +1,4 @@
-# Contents
+## Contents
 - [Working with Node.js](#working-with-nodejs)
 - [Working with NPM](#working-with-npm)
 - [package.json](#package-json)
@@ -11,6 +11,16 @@
   - [v8](#v8)
   - [GraphQL](#graphql)
 - [TODOs](#todos)
+
+<a href="using-node-with-nvim"></a>
+
+## Using Node.js with Neovim
+
+To install the Node.js provider package for Neovim make sure the **neovim** package has been install using a Node.js package manager.
+
+```
+npm -g i neovim
+```
 
 <a href="working-with-nodejs"></a>
 
