@@ -960,6 +960,25 @@ To unmount a fuse-ext2 filesystem
 sudo -E unmount /full/path/to/mount/point
 ```
 
+#### fuse-ext2 Gotchas
+
+When working with fuse-ext2 to mount ext{2,3,4} filesystems, presently `sudo` is required to mount a filesystem _boo_.  In order to mount a filesystem and to allow access for a particular user on the system
+
+```
+,3,4} filesystems, presently `sudo` is required to mount a filesystem _boo_.  In order to mount a filesystem and to allow access for a particular user on the system
+
+```
+,3,4} filesystems, presently `sudo` is required to mount a filesystem _boo_.  In order to mount a filesystem and to allow access for a particular user on the system
+
+```
+sudo -E fuse-ext2 /path/to/disk/s[num] /path/to/mount/point -o rw+,allow_other,uid=[num],gid=[num]
+```
+
+**Ex.**
+
+```
+sudo -E fuse-ext2 /dev/disk2s2 ~/mnt/ext-m2-1tb -o rw+,allow_other,uid=501,gid=20
+```
 
 <a href="useful-links-disk-management"></a>
 
@@ -1027,6 +1046,14 @@ To update files that have already been backed up using rsync and **not** overwri
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --ignore-existing /path/to/source/files /path/to/destination/files
 ```
 
+To show an overall progress bar / meter when transferring file using rsync `--info=name0` to the rescue ⛑
+
+**Ex.**
+
+```
+rsync -APSXh --stats --no-i-r --info=name0 --info=progress2 /path/to/source/dir /path/to/dest/dir
+```
+
 <a href="useful-links-rsync"></a>
 
 #### **Useful Links** rsync
@@ -1076,6 +1103,12 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 
 #### launchd **General Notes**
 
+> A daemon is a program that runs in the background as part of the overall system (that is, it is not tied to a particular user). A daemon cannot display any GUI; more specifically, it is not allowed to connect to the window server.    
+>    [...]
+> An agent is a process that runs in the background on behalf of a particular user. Agents are useful because they can do things that daemons can't, like reliably access the user's home directory or connect to the window server.
+
+---
+
 > If a launchd service / `.plist` file calls / runs a shell script one can verify the the shell script contains no errors by passing the `-n` flag as an arugument to the shell script, ie.
 
 ```
@@ -1096,7 +1129,7 @@ To manually / arbitraily start a launchd service / .plist
 launchd start $HOME/Library/LaunchAgents/com.mr-fancy.plist
 ```
 
-To start a launchd service as a specific user via a `.plist file
+To start a launchd service as a specific user via a `.plist` file
 
 ```xml
 <key>UserName</key>
