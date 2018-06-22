@@ -1,5 +1,9 @@
+## Frequent Flyers ✈️
+- [**Linux and macOS Administration Notes**](linux-macos-Administartion-Notes)
+- [**Neovim & Vim Notes**](vim-neovim-Notes)
+- [**git Notes**](git-Notes)
+- [**fish shell Notes**](fish-shell-Notes)
 ## ❤️ ~/.🛠🐈
-- [Home](Home)
 - [asdf version manager Notes](asdf-version-manager-Notes)
 - [Bind9 Notes](bind9-Notes)
 - [Creating a custom motd on Debian Jessie](creating-a-custom-motd-on-Debian-Jessie)
