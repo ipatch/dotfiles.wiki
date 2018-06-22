@@ -1,8 +1,15 @@
 
-# Contents
+## Contents
+- [Working with mutt](#working-with-mutt)
 - [Mutt & Neomutt Links](#mutt-neomutt-links)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
+
+<a href="working-with-mutt"></a>
+
+## Working with mutt
+
+> 🚨 As of June 22 2018 `mutt` cannont open my 🙋 custom term info file. The band aid fix is to use `tmux` when launching `mutt`
 
 <a href="mutt-neomutt-links"></a>
 
@@ -21,3 +28,4 @@
 <a href="todos"></a>
 
 ## TODOs
+- [ ] get mutt working on Debian without having to use tmux
