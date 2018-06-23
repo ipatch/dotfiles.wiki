@@ -213,6 +213,12 @@ To inspect the runtimepath
 :set rtp?
 ```
 
+To print a list of all scripts in the order in which they were loading at runtime
+
+```
+:scriptnames
+```
+
 To print the current working directory
 
 ```vim
