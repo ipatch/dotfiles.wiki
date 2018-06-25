@@ -1,5 +1,5 @@
 ## Frequent Flyers ✈️
-- [**Linux and macOS Administration Notes**](linux-macos-Administartion-Notes)
+- [**Linux and macOS Administration Notes**](linux-macos-administration-Notes)
 - [**Neovim & Vim Notes**](vim-neovim-Notes)
 - [**git Notes**](git-Notes)
 - [**fish shell Notes**](fish-shell-Notes)
@@ -16,7 +16,7 @@
 - [Graphics and Image Processing](graphics-and-image-processing)
 - [GUI text editor Notes](gui-text-editor-Notes)
 - [homebrew and linuxbrew formula Notes](homebrew-and-linuxbrew-formula-Notes)
-- [**Linux and macOS Administration Notes**](linux-macos-Administration-Notes)
+- [**Linux and macOS Administration Notes**](linux-macos-administration-Notes)
 - [Linux and macOS Troubleshooting Notes](linux-macos-troubleshooting-Notes)
 - [MacBook Pro Late 2013 Notes](macbookpro-late-2013-Notes)
 - [**Neovim Vim Notes**](vim-neovim-Notes)
