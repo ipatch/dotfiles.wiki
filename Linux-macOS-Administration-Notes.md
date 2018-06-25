@@ -1103,7 +1103,7 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 
 #### launchd **General Notes**
 
-> A daemon is a program that runs in the background as part of the overall system (that is, it is not tied to a particular user). A daemon cannot display any GUI; more specifically, it is not allowed to connect to the window server.    
+> A daemon is a program that runs in the background as part of the overall system (that is, it is not tied to a particular user). A daemon cannot display any GUI; more specifically, it is not allowed to connect to the window server. 
 >    [...]
 > An agent is a process that runs in the background on behalf of a particular user. Agents are useful because they can do things that daemons can't, like reliably access the user's home directory or connect to the window server.
 
@@ -1272,6 +1272,31 @@ aptitude clean
 <a name="working-with-apt"></a>
 
 #### Working with `apt`
+
+To generate a list of all packages installed with `apt` / `apt-get`
+
+```
+dpkg --get-selection
+```
+
+> Debian 9.x and above provides **apt-mark**
+
+To generate a list of all manually installed packages by a user, and **not** their dependencies
+
+```
+apt-mark showmanual > [mr-fancy-42-package.list.txt]
+```
+
+To reinstall all the **manually** installed packages provided by **apt** / **apt-get**
+
+```
+xargs < [mr-fancy-42-package.list.txt] apt-get install
+
+To print a list of files asociated with a package
+
+```
+dpkg -L [mr-fancy-42-package]
+```
 
 To show package records for a particular package 
 
