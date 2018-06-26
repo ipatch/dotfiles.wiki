@@ -291,7 +291,7 @@ git branch --all
 ```
 
 ```
-git cb "mr-fancy-42-remote-branch"
+git checkout "mr-fancy-42-remote-branch"
 ```
 
 To delete a local git branch
