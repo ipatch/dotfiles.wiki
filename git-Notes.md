@@ -284,6 +284,16 @@ To get a list of _remote_ branches for the current _git_ repo / project
 git branch -r
 ```
 
+> As of June 26 2018, I don't think git provides a facility to checkout all remote branches for a repo. 🤷  That said, the two below commands pair well 🍷 🧀 together.
+
+```
+git branch --all
+```
+
+```
+git cb "mr-fancy-42-remote-branch"
+```
+
 To delete a local git branch
 
 ```fish
