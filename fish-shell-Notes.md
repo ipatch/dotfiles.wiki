@@ -22,6 +22,22 @@
 
 ## General Usage
 
+To record a terminal session that **doesn't** record time between key presses or commands but rather records, ie waits for input, but **doesn't** record the time between input, thus allowing for terse terminal session recordings. 👍 there is the `script` command.
+
+> macOS uses the BSD derivative of `script`
+
+To record a terminal session using script on macOS
+
+```
+script -r /path/to/mr-fancy-script-recording.log
+```
+
+To playback the script recording using `script`
+
+```
+script -p /path/to/mr-fancy-script-recording.log
+```
+
 To debug and direct **all** output from a command run via a fish shell 
 
 ```fish
