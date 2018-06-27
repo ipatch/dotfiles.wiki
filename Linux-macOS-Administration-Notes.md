@@ -816,6 +816,12 @@ To copy the contents of an ISO to a USB drive
 dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 ```
 
+#### Creating a Bootable Windows 10 USB Install Drive
+
+The quickest and most painless way of creating a bootable Windows 10 USB drive on macOS is to use **Boot Camp Assistant** provided by Apple.
+
+> **Etcher.app** will NOT be able to create a bootable Windows 10 USB drive. 😩
+
 <a href="working-with-filesystems"></a>
 
 ### Working with filesystems
