@@ -120,6 +120,7 @@ git push origin master
 - [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
 - [GitHub **Syncing a fork**](https://help.github.com/articles/syncing-a-fork/)
 - [StackOverflow **push remote changes to local fork**](https://stackoverflow.com/questions/17200158)
+- [Viewing a GitHub's wiki history](https://help.github.com/articles/viewing-a-wiki-s-history-of-changes/)
 
 <a name="git-rebase"></a>
 
@@ -532,6 +533,14 @@ to set the identity for a particular git project.
 
 ## git Troubleshooting
 
+To print the files that were changed for a specific commit
+
+```
+git show --pretty="" --name-only [123456f]
+```
+
+> The complete git hash is not required, and only the short 7 char git hash is required.
+
 To fix the dreaded **This branch is 12800 commits ahead of MrFancyRepo:master**
 
 ![branch-ahead](https://i.imgur.com/mKNoqKs.png)
@@ -561,7 +570,7 @@ To fix `error: insufficient permission for adding an object to repository databa
 1. `cd /path/to/repo.git`
 2. `chgrp -R groupname .`
 3. `chmod -R g+rwX .`
-4. `find . -type d -exec chmod g+s '{}' +
+4. `find . -type d -exec chmod g+s '{}' +`
 
 To fix `(shallow update not allowed)`
 
