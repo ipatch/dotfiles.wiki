@@ -1210,6 +1210,20 @@ or
 launchctl unload [com.mr-fancy-service]
 ```
 
+<a href="working-with-screen-savers-on-macos"></a>
+
+### Working with Screen Savers on macOS
+
+The default location for system Screen Savers on macOS
+
+```
+/System/Library/Screen Savers/
+```
+
+
+#### Useful Links
+- [**osxdaily.com** default screen saver locations](http://osxdaily.com/2018/06/03/default-screen-saver-locations-mac/)
+
 <a href="working-with-applescript"></a>
 
 ### Working with AppleScript
@@ -1772,6 +1786,9 @@ To change the owner of a particular database
 ```sql
 postgres=# ALTER DATABASE [mr_fancy_database] OWNER TO [mr_fancy_owner_name];
 ```
+
+#### PostgreSQL Useful Links
+- [the PostgreSQL Wiki](https://wiki.postgresql.org/wiki/Main_Page)
 
 <a href="working-with-php"></a>
 

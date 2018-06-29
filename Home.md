@@ -1,4 +1,4 @@
-## Useful Wikis 🙈
+## Awesome Wikis 🙈
 
 For information pertaining to Ruby, rails, & friends 👫
 - [GitHub **ruby_bookmarks**](https://github.com/ipatch/ruby_bookmarks/wiki)
@@ -30,21 +30,24 @@ For information pertaining to Apple AirPort devices
 <a href="computer-science"></a>
 
 ### Computer Science
-
 - [medium.com - learn all data structures in a week](https://codeburst.io/i-learned-all-data-structures-in-a-week-this-is-what-it-did-to-my-brain-547194ed5047)
 - [Desktop compare _2002_ to _2015_](https://anders.unix.se/2015/12/10/screenshots-from-developers--2002-vs.-2015/)
 
 <a href="shells"></a>
 
 ### Shells
-
 - [**Rosetta Stone of shells** hyperployglot.org](http://hyperpolyglot.org/unix-shells)
 
 ### Social
-
 - [neoAIM](http://iwarg.ddns.net/aim/index.php?action=main)
 
 ### Humor
-
 - [**reddit** PHP Humor](https://www.reddit.com/r/ProgrammerHumor/comments/7uugy8/id_rather_javascript/)
 - [**Wikipedia** List of Emoticons](https://en.wikipedia.org/wiki/List_of_emoticons)
+
+### Working with dotfiles
+- [**GitHub** fresh](https://github.com/freshshell/fresh)
+
+### 🙈
+- [🙈](http://www.marvelarchive.com/cards/action_card.php?action=2_029&id=2)
+

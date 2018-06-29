@@ -43,8 +43,6 @@ On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the
 
 🚨 Setting `MANPATH` on either macOS or Debian is problematic because both OSes look for `MANPATH` entries from a supplied system file.  For that reason, I am going to try and avoid setting `MANPATH` on both systems, but rather symlink the man pages to a directory that is writable for the current user running asdf.
 
-
-
 ## `man` page directory layout
 
 | Directory | Section | Name |
@@ -60,7 +58,6 @@ On Debian `manpath` will output all the `PATH`s `man` looks for man pages on the
 | manl      | (l)     | Local |
 | mann      | (n)     | New |
 | mano      | (o)     | Old |
-
 
 <a href="my-man-page-journey-hacking-away-at-asdf"></a>
 
@@ -78,10 +75,6 @@ install flag.
 
 Most if not all asdf commands are shell script **functions**
 
-
-
-
-
 <a href="my-man-page-journey-working-with-bash"></a>
 
 ### My man page journey _working with bash_
@@ -92,21 +85,17 @@ To check a bash script for syntax errors, but not run the script
 bash -n mr_fancy_script
 ```
 
-
-
-
-
 <a href="useful-links"></a>
 
 ## Useful Links
-
 - [Creating plugins](https://github.com/asdf-vm/asdf/blob/master/docs/creating-plugins.md)
 - [asdf plugins repository](https://github.com/asdf-vm/asdf-plugins)
 - [asdf plugin list](https://github.com/asdf-vm/asdf-plugins/tree/master/plugins)
 
-    <!-- foobar -->
+### Medium
+- [Switching to ASDF version manager](https://medium.com/@sidneyliebrand/switching-to-asdf-version-manager-eb6569e4e562)
 
-    <a href="todos"></a>
+<a href="todos"></a>
 
 ## TODOs
 
