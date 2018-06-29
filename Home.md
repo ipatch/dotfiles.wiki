@@ -39,3 +39,12 @@ For information pertaining to Apple AirPort devices
 ### Shells
 
 - [**Rosetta Stone of shells** hyperployglot.org](http://hyperpolyglot.org/unix-shells)
+
+### Social
+
+- [neoAIM](http://iwarg.ddns.net/aim/index.php?action=main)
+
+### Humor
+
+- [**reddit** PHP Humor](https://www.reddit.com/r/ProgrammerHumor/comments/7uugy8/id_rather_javascript/)
+- [**Wikipedia** List of Emoticons](https://en.wikipedia.org/wiki/List_of_emoticons)

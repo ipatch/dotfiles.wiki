@@ -1,4 +1,6 @@
-## git Notes **Contents** <a name="contents"></a>
+<a name="contents"></a>
+
+## git Notes **Contents** 
 - [Gotchas](#gotchas)
   - [Working with remote branches](#gotchas-working-with-remote-branches)
 - [GitHub Notes](#github-notes)
@@ -54,6 +56,16 @@ git branch --set-upstream-to=origin/[mr-fancy-branch] [mr-fancy-local-branch]
 <a name="github-notes"></a>
 
 ## GitHub Notes
+
+To view the history / log of a GitHub wiki
+
+```
+https://github.com/[USER]/[REPO]/wiki/_history
+```
+
+```
+https://github.com/mr-fancy-user/42/wiki/_history
+```
 
 To test and make sure OpenSSH is working properly with GitHub
 
