@@ -22,6 +22,10 @@
 
 ## General Usage
 
+☣️  Highly opinionated statement below
+
+> Fish follows a philsophy of avoding special syntax for _things_ that can be expressed as a command, ie. the difference in BASH and fish handle process substitution. 
+
 To record a terminal session that **doesn't** record time between key presses or commands but rather records, ie waits for input, but **doesn't** record the time between input, thus allowing for terse terminal session recordings. 👍 there is the `script` command.
 
 > macOS uses the BSD derivative of `script`
