@@ -1220,6 +1220,14 @@ The default location for system Screen Savers on macOS
 /System/Library/Screen Savers/
 ```
 
+The default `$USER` location for screen savers on macOS
+
+```
+~/Library/Screen Savers/
+```
+
+
+
 #### Useful Links
 - [**osxdaily.com** default screen saver locations](http://osxdaily.com/2018/06/03/default-screen-saver-locations-mac/)
 
