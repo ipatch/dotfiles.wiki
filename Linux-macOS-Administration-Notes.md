@@ -603,6 +603,10 @@ To rename a user from the **System Prefrences** using the Cocoa GUI [see](https:
 
 ### Image Processing
 
+To take a screen capture using a GUI on macOS use **Grab**
+
+> **Grab** is able to take a screen capture including the mouse cursor.
+
 <a href="useful-links-image-processing"></a>
 
 #### **Useful Links** Image Processing
