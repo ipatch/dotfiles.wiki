@@ -12,6 +12,7 @@
         <ul>
           <li><a href="#grep-gotchas"><code>grep</code> Gotchas</a></li>
         </ul>
+      </li>
       <li><a href="#legacy-communication">Legacy Communication</a></li>
     </ul>
   </details>
