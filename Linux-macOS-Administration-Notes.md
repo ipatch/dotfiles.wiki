@@ -3,10 +3,15 @@
   <details>
     <summary><a href="#nix-bsd-macos-universal-tooling">*nix, BSD, or macOS <strong>Universal Tooling</strong></a></summary>
     <ul>
-      <li><a href="#working-with-find">Working with <code>find</code></a></li>
-      <li><a href="#useful-links-find">Useful Links <code>find</code></a></li>
-      <li><a href="#working-with-grep">Working with <code>grep</code></a></li>
-      <li><a href="#grep-gotchas"><code>grep</code> Gotchas</a></li>
+      <li><a href="#working-with-find">Working with <code>find</code></a>
+        <ul>
+          <li><a href="#useful-links-find">Useful Links <code>find</code></a></li>
+        </ul>
+      </li>
+      <li><a href="#working-with-grep">Working with <code>grep</code></a>
+        <ul>
+          <li><a href="#grep-gotchas"><code>grep</code> Gotchas</a></li>
+        </ul>
       <li><a href="#legacy-communication">Legacy Communication</a></li>
     </ul>
   </details>
@@ -184,6 +189,12 @@ find / -type d -name "*.kext"
 /Library/Application Support/VirtualBox/
 ```
 
+To find all regular files with a specific criteria on a system using `find`
+
+```
+find / -name '[mr-fancy-pants]' -type f
+```
+
 <a href="useful-links-find"></a> [🔝](#contens)
 
 #### Useful Links **find** [🔝](#contents)
@@ -237,7 +248,7 @@ When searching for the phrase **set showmode** grep will not return any results 
 
 <a href="working-with-gnu-sed"></a>
 
-#### Working with GNU sed
+### Working with GNU sed
 
 To iterate over all files in a directory and search for a pattern and remove all occurances of the pattern within the files.
 
@@ -594,8 +605,8 @@ To rename a user from the **System Prefrences** using the Cocoa GUI [see](https:
 <a href="useful-links-image-processing"></a>
 
 #### **Useful Links** Image Processing
-
-- [StackExchange - combine images](https://apple.stackexchange.com/a/52882/43460)
+- [**StackExchange** combine images](https://apple.stackexchange.com/a/52882/43460)
+- [**StackExchange** VLC media user](https://apple.stackexchange.com/a/317474/43460)
 
 <a href="xcode"></a>
 
@@ -1226,10 +1237,12 @@ The default `$USER` location for screen savers on macOS
 ~/Library/Screen Savers/
 ```
 
-
-
 #### Useful Links
 - [**osxdaily.com** default screen saver locations](http://osxdaily.com/2018/06/03/default-screen-saver-locations-mac/)
+- [**StackExchange** setting `asciiquarium` as a screen saver](https://unix.stackexchange.com/questions/395151/how-can-i-install-asciiquarium-as-a-screensaver)
+
+#### TODO
+- [ ] Mess around with Screen Saver project template in Xcode
 
 <a href="working-with-applescript"></a>
 

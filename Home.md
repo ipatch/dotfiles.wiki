@@ -44,6 +44,7 @@ For information pertaining to Apple AirPort devices
 ### Humor
 - [**reddit** PHP Humor](https://www.reddit.com/r/ProgrammerHumor/comments/7uugy8/id_rather_javascript/)
 - [**Wikipedia** List of Emoticons](https://en.wikipedia.org/wiki/List_of_emoticons)
+- [**Imgur** Program in **C** gifv](https://i.imgur.com/Yd00GWf.gifv)
 
 ### Working with dotfiles
 - [**GitHub** fresh](https://github.com/freshshell/fresh)
