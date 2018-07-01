@@ -1728,6 +1728,8 @@ pg_restore --dbname=mr-fancy-42-db --verbose --host=localhost --username=mr-fanc
 
 > When restoring a DB that works with a rails web application, make sure to restore the DB, before running the migrations, and then run the migrations after restoring the database. 👌
 
+If the `schema.rb` file is affected from importing data, and migrations are rerun, more than likely puma will need to be restarted after intitial deploy with new data in the database.
+
 <a href="working-with-postgres-on-debian"></a>
 
 #### Working with Postgres on Debian
