@@ -1681,7 +1681,19 @@ ps -ef | grep postgre
 To reload postgresql
 
 ```fish
-/etc/init.d/postgresql reload
+/etc/init.d/Qpostgresql reload
+```
+
+To create a user for Postgres
+
+```
+createdb [mr-fancy-42-user]
+```
+
+> The above command helps alleviate the common below error message
+
+```
+psql: FATAL: database [user] does not exist
 ```
 
 <a href="postgres-backing-up-databases"></a>
@@ -1703,6 +1715,18 @@ To back a Postgresql database, [see](https://www.digitalocean.com/community/tuto
 ```fish
 pg_dump [name_of_database] > name_of_backup_file.sql
 ```
+
+#### Postgres Restoring a database
+
+> As of June 30 2018 I have a couple of shell scripts running to automate the process of taking daily snapshots of my Postgres databases. That said the scripts produce two back up files, ie. a **.gz** and a **.custom**
+
+To restore a Postgres database from a snapshot using the `.custom` file, use the following,
+
+```
+pg_restore --dbname=mr-fancy-42-db --verbose --host=localhost --username=mr-fancy-username --password ~/path/to/mr-fancy-42-db.custom
+```
+
+> When restoring a DB that works with a rails web application, make sure to restore the DB, before running the migrations, and then run the migrations after restoring the database. 👌
 
 <a href="working-with-postgres-on-debian"></a>
 
