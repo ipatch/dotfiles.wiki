@@ -595,6 +595,10 @@ to set the identity for a particular git project.
 
 ## git Troubleshooting
 
+### Troubleshooting GnuPG with git
+
+If a repo is showing / registering commits as **unverified** but other repos are showing **verified** compare the repo configuration files, ie. `.git/config` of the problematic repo with the working repo.  In my particular use case, my dotfiles repo had `[user]` settings contained within the `.git/config` that were making the commits for that particular repo univerified.  🤷
+
 To print the files that were changed for a specific commit
 
 ```
