@@ -497,7 +497,7 @@ patch originalFile changes.patch
 
 ## git GPG
 
-To get GnuPG to play nice with git
+### Working with git and GnuPG
 
 To set the PGP program to GnuPG within a `.gitconfig`
 
@@ -510,6 +510,8 @@ To setup a `.gitconfig` to sign commits for a repo
 ```
 git config commit.gpgsign true
 ```
+
+> The above config line will sign all commits and not require `-S` flag when making a commit.
 
 To setup git to sign all commits from the localhost
 
