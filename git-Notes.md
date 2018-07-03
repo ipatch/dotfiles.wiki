@@ -16,7 +16,8 @@
 - [git tag](#git-tag)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
-- [git GPG](#git-setu)
+- [git GPG](#git-gpg)
+- [Working with **git hooks**](#working-with-git-hooks)
 - [Working with Identities](#working-with-identites)
 - [git Troubleshooting](#git-troubleshooting)
 - [Useful Links](#useful-links)
@@ -578,6 +579,12 @@ Edit `config.fish`
  ```
 
  > iTerm2 may need to be restarted for gpg to pick up on new passphrase settings, and the passphrase may need to be entered at least once for the gpg-agent to capture the passphrase permanently.
+
+<a name="working-with-git-hooks"></a>
+
+## Working with git hooks
+
+> 🚨 When  modifying or editing hooks at a `$USER` scale, I consider it a best practice to run, `git init` in the project repo in order for updates made withint the `hooks` dir to ripple down to the project repo.
 
 <a name="working-with-identities"></a>
 
