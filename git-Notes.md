@@ -521,7 +521,6 @@ To setup GnuPG to always sign commits, and to not require a passphrase 🤞, **g
 
 > **gpg-agent** and **gpg** as of July 3 2018 share the same version, ie. **v2.2.8**
 
-
 ```
 brew install pinentry
 gpgconf --kill gpg-agent
@@ -535,6 +534,28 @@ gpg2 -K --keyid-format SHORT
 ```fish
 git config --global user.signingkey 12345678
 ```
+
+### Setting up GitHub to work with GnuPG
+
+#### Adding a GnuPG public key to GitHub
+
+1. List the GnuPG keys for both public and private key pairs.
+
+```
+gpg --list-secret-keys --key-id-format LONG
+```
+
+2. Copy the GPG key ID
+
+> sec   rsa2048/**012345678ABCDEF0** 2018-07-02 [SC]
+
+3. Paste the output from the below command
+
+```
+gpg --armor --export 012345678ABCDEF0 | pbcopy
+```
+
+4. Then paste the contents of the clipboard into GitHub settings.
 
 Edit `config.fish`
 
