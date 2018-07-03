@@ -1336,8 +1336,9 @@ To reinstall all the **manually** installed packages provided by **apt** / **apt
 
 ```
 xargs < [mr-fancy-42-package.list.txt] apt-get install
+```
 
-To print a list of files asociated with a package
+To print a list of files associated with a package
 
 ```
 dpkg -L [mr-fancy-42-package]
@@ -1368,7 +1369,8 @@ To remove artifacts from `apt-get` installed packages
 ```fish
 rm -rf /var/lib/apt/lists/*
 ```
-the rerun the below command.
+
+then rerun the below command.
 
 ```fish
 apt-get update
