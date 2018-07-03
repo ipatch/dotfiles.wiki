@@ -391,6 +391,12 @@ git checkout tags/v0.0.8
 
 > The above command will checkout the release v0.0.8 in a detached head state.
 
+To verify GPG signed tag release
+
+```
+git tag --verify [v[MAJOR.MINOR.PATCH]]
+```
+
 <a href="git-tag-troubleshooting"></a>
 
 ### git tag **troubleshooting**
