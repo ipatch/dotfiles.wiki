@@ -535,6 +535,12 @@ gpg2 -K --keyid-format SHORT
 git config --global user.signingkey 12345678
 ```
 
+To sign a commit using GnuPG
+
+```
+git commit -S -m "mr fancy commit message"
+```
+
 ### Setting up GitHub to work with GnuPG
 
 #### Adding a GnuPG public key to GitHub
