@@ -395,7 +395,6 @@ git checkout tags/v0.0.8
 
 ### git tag **troubleshooting**
 
-
 To delete a remote tag stored a git repository somewhere
 
 ```fish
@@ -498,17 +497,22 @@ patch originalFile changes.patch
 
 ## git GPG
 
-To get GPG to play nice with git
+To get GnuPG to play nice with git
+
+To set the PGP program to GnuPG within a `.gitconfig`
 
 ```fish
 git config --global gpg.program gpg
+```
+
+```
 brew install pinentry
 gpgconf --kill gpg-agent
 gpg -K --keyid-format SHORT
 gpg2 --gen-key
-
 gpg2 -K --keyid-format SHORT
 ```
+
 > sec rsa2048/12345678
 
 ```fish
