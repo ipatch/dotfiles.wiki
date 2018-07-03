@@ -505,6 +505,23 @@ To set the PGP program to GnuPG within a `.gitconfig`
 git config --global gpg.program gpg
 ```
 
+To setup a `.gitconfig` to sign commits for a repo
+
+```
+git config commit.gpgsign true
+```
+
+To setup git to sign all commits from the localhost
+
+```
+git config --global commit.gpgsign true
+```
+
+To setup GnuPG to always sign commits, and to not require a passphrase 🤞, **gpg-agent** to th rescue ⛑
+
+> **gpg-agent** and **gpg** as of July 3 2018 share the same version, ie. **v2.2.8**
+
+
 ```
 brew install pinentry
 gpgconf --kill gpg-agent
