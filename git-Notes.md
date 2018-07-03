@@ -618,7 +618,23 @@ To print the files that were changed for a specific commit
 git show --pretty="" --name-only [123456f]
 ```
 
-> The complete git hash is not required, and only the short 7 char git hash is required.
+> The complete git hash is not required, and only the short 7 char git hash is required, however if one can supply 41 char hex sequence that is preferred. 👍
+
+To troubleshoot the below error messages
+
+```
+gpg: WARNING: server 'gpg-agent' is older than us (2.1.18 < 2.2.8)
+gpg: Note: Outdated servers may lack important security fixes.
+gpg: Note: Use the command "gpgconf --kill all" to restart them.
+```
+
+To restart an outdated gpg service
+
+```
+gpgconf --kill all
+```
+
+### Troubleshooting forking, ie. pushing / pull local with remote and upstreams
 
 To fix the dreaded **This branch is 12800 commits ahead of MrFancyRepo:master**
 
