@@ -12,6 +12,20 @@
   - [GraphQL](#graphql)
 - [TODOs](#todos)
 
+<a href="working-with-eslint"></a>
+
+## Working with [eslint](https://eslint.org)
+
+To setup a `$USER`, ie. a global configuration file for eslint for a particular user that will be used for pretty much every Node.js project, or `.js` / `.jsx` file, create `~/.eslintrc`, which can be formatted using JSON. 👍
+
+> If a particular ECMAScript project does not contain a local eslint configuration file, then eslint will traverse up the file heirarchy to look for a configuration file until eslint reaches the `$USER`'s home directory.
+
+To setup a ECMAScript project to use a local eslint configuration file, eslint provides a wizard by running the below command in the project root.
+
+```
+eslint --init
+```
+
 <a href="using-node-with-nvim"></a>
 
 ## Using Node.js with Neovim
