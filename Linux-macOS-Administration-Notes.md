@@ -1596,7 +1596,7 @@ usermod -a -G prettyladies diana
 
 ### Working with pam.d
 
-To restart pam.d service
+To restart the **pam.d** service
 
 ```fish
 /usr/sbin/pam-auth-update
@@ -1683,7 +1683,7 @@ ps -ef | grep postgre
 To reload postgresql
 
 ```fish
-/etc/init.d/Qpostgresql reload
+/etc/init.d/postgresql reload
 ```
 
 To create a user for Postgres
@@ -1963,6 +1963,28 @@ ssh -v -X -l [mr_fancy_user_name] -p [mr_fancy_port] [hostname]
 <a name="working-with-systemd"></a>
 
 ### Working with systemd
+
+On Debian 9.x **systemd** stores system services in the below location
+
+```
+/lib/systemd/system/[mr-fancy-system.service]
+```
+
+**systemd** also stores `$USER` services in the below location
+
+```
+/usr/lib/systemd/user/[mr-fancy-user.service]
+```
+
+To start a systemd service for a particular `$USER`
+
+```
+systemctl --user start [service-name]
+```
+
+> The full path and the `.service` extension can be omitted if the **unit** file, (ie. that is what systemd calls the `.service` files.) is either of the above mentioned paths.
+
+
 
 To install libpam-systemd
 
