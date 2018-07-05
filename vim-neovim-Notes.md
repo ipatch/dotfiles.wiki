@@ -36,6 +36,24 @@
 
 ## General
 
+> `has()` checks for **features**
+
+To get a list of features supported by Vim or Neovim
+
+```
+:h feature-list
+```
+
+That said, `mkview` is a command, and not a feature 🤷.
+
+To check if Vim or Neovim suports a command in a Vimscript file, ie. `.vim`
+
+```
+exists(':mr42fancy') == 2
+```
+
+> `2` will do an exact literal string match for `mr42fancy`.
+
 To print a statement to messages
 
 ```vim
