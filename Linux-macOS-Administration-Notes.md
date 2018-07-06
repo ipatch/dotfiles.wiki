@@ -1288,6 +1288,47 @@ To instert a newline or line break using Messages
 
 To add a **path** for every user on the system edit `/etc/login.defs` and the respected **path** entries for normal users, and root user.
 
+#### Debian Stretch, ie. 9.x
+
+##### SELinux
+
+> Stretch enabled support for [SELinux](https://en.wikipedia.org/wiki/Security-Enhanced_Linux) on Debian, but is disabled on a default install.
+
+To check whether **SELinux** is enabled / disabled on Stretch
+
+```
+grep FSC /etc/default/rcS
+```
+
+If the output from the above command returns
+
+```
+#FSCKFIX=no
+```
+
+then **SELinux** has not been enabled on the box.
+
+##### Setting up SELinux on Debian
+
+```
+apt-get install selinux-basics selinux-policy-default auditd
+```
+
+3. Download the [**_load_selinux_policy**](https://wiki.debian.org/SELinux/Setup?action=AttachFile&do=view&target=_load_selinux_policy) script.
+  1. Move the script into `/usr/share/initramfs-tools/scripts/init-bottom`
+  2. Run `update-initramfs -u`
+
+4. Run `selinux-activate` to configure GRUB and PAM to work with **SELinux**
+  1. Create `/.autorelabel`
+
+5. Reboot the system.
+
+> Debian packaged kernels provide support for **SELinux** out the box.
+
+###### SELinux Useful Links
+- [**Debian wiki** SELinux](https://wiki.debian.org/SELinux/Setup)
+- [**Debian wiki** SELinux Prereqs](https://wiki.debian.org/SELinux/Setup#kernel)
+
 <a href="general-commands"></a>
 
 #### General Commands 
