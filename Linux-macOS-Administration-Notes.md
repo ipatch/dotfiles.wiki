@@ -1434,6 +1434,25 @@ To download the source for a particular package that would installed using **apt
 apt-get source [packagename]
 ```
 
+##### Working with source using apt-get
+
+> Source code for Debian packages installed via `apt-get` is currently being maintained on [salsa.debian.org](https://salsa.debian.org)
+
+An account will need me made on the _GitLab_ clone thingy, ie. server specifically designed for Debian packages, and then the apropriate package can be cloned to a local box.
+
+To clone a package from **salsa.debian.org**
+
+- 1. `sudo apt-get install git-buildpackage`
+- 2. `gbp clone git@salsa.debian.org:[mr-fancy-guest]/[mr-fancy-42-package].git`
+
+To build a debian package from source using a git clone
+
+```
+cd [mr-fancy-42-package]/
+gbp buildpackage --git-pbuilder
+```
+
+
 #### **Troubleshooting** apt
 
 If `apt-get` is having difficulty finding scripts to run, ie. `/usr/sbin/update-info-dir` make certain that `/usr/sbin` is in the current `$USER`'s `$PATH`
