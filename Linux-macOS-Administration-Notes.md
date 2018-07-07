@@ -1303,7 +1303,7 @@ grep FSC /etc/default/rcS
 If the output from the above command returns
 
 ```
-#FSCKFIX=no
+FSCKFIX=no
 ```
 
 then **SELinux** has not been enabled on the box.
@@ -2087,8 +2087,6 @@ systemctl --user start [service-name]
 ```
 
 > The full path and the `.service` extension can be omitted if the **unit** file, (ie. that is what systemd calls the `.service` files.) is either of the above mentioned paths.
-
-
 
 To install libpam-systemd
 
