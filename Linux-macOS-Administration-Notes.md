@@ -1322,6 +1322,10 @@ apt-get install selinux-basics selinux-policy-default auditd
   1. Create `/.autorelabel`
 
 5. Reboot the system.
+  1. Run `check-selinux-installation` to see the errors / warnings about **SELinux**
+
+6. Finally add `enforcing=1` to `/etc/default/grub`
+7. Reboot, 
 
 > Debian packaged kernels provide support for **SELinux** out the box.
 
