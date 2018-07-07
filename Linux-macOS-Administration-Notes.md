@@ -1308,6 +1308,12 @@ If the output from the above command returns
 
 then **SELinux** has not been enabled on the box.
 
+Another way to check if **SELinux** is enabled / disabled on a Debian 9.x box.
+
+```
+sestatus
+```
+
 ##### Setting up SELinux on Debian
 
 ```
