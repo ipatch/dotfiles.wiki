@@ -1505,14 +1505,9 @@ gbp buildpackage --git-pbuilder
 
 ##### Pbuilder Howto
 
-
-
 ##### Working with source using apt-get Useful Links
 - [**wiki.ubuntu.com** Pbuilder Howto](https://wiki.ubuntu.com/PbuilderHowto)
 - [**debian.org** Packaging Tutorial](https://www.debian.org/doc/manuals/packaging-tutorial/packaging-tutorial.en.pdf)
-
-
-
 
 #### **Troubleshooting** apt
 
