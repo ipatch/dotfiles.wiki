@@ -5,13 +5,47 @@
 
 <a href="working-with-mpv"></a>
 
+## Working with mpv
+
 To control the volume output of the audio in mpv via CLI
+
+### mpv Understanding hardware decoding in mpv
+
+The main difference between hardware decoding vs. software decoding is that hardware decoding decompresses the binary blob of data, ie. the video file directly on the video card, where as with software decoding it is to my understanding that the binary blob of data will be decompressed via the CPU and then moved onto the GPU, ie. the decompressing of the video / blob of data does not happen on the GPU.
 
 To print a list of video output drivers accessible to mpv
 
 ```
 mpv --vo=help
 ```
+
+> On macOs put `vo=gpu` in `~/.config/mpv/mpv.conf`
+
+To print a list of hardware, ie. GPU accelerated decoding codecs
+
+```
+mpv --hwdec=help
+```
+
+> On macOS put `hwdec=videotoolbox` in `~/.config/mpv/mpv.conf`
+
+> Running mpv on Linux, and using hardware acceleration will obviously require different settings. 🤷
+
+
+### Troubleshooting mpv
+
+#### Troubleshooting hardware decoding in mpv
+
+To troubleshoot the below warning / error message
+
+```
+Not trying to use hardware decoding: codec h264 is not on whitelist, or does not support hardware acceleration.
+```
+
+
+
+### mpv Useful Links
+- [online version of the mpv man page](https://jlk.fjfi.cvut.cz/arch/manpages/man/mpv.1)
 
 <kbd>9</kbd> or <kbd>0</kbd>
 
