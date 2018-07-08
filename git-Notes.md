@@ -511,7 +511,7 @@ patch originalFile changes.patch
 
 ## git GPG
 
-To restart a **gpg-agent** or kickstart a **gpg-agent**
+To restart / kickstart a **gpg-agent**
 
 ```
 gpg-connect-agent reloadagent /bye
