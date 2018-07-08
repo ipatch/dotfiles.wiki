@@ -36,13 +36,17 @@ mpv --hwdec=help
 
 #### Troubleshooting hardware decoding in mpv
 
-To troubleshoot the below warning / error message
+To troubleshoot the below warning / error message on macOS add the below config settings.
 
 ```
 Not trying to use hardware decoding: codec h264 is not on whitelist, or does not support hardware acceleration.
 ```
 
-
+**mpv.conf** settings _macOS_ specific
+```
+vo=gpu
+hwdec=videotoolbox
+```
 
 ### mpv Useful Links
 - [online version of the mpv man page](https://jlk.fjfi.cvut.cz/arch/manpages/man/mpv.1)
