@@ -347,8 +347,15 @@ git stash --include-untracked
 git pull
 ```
 
+To remove all local entries from the local stash
+
 ```fish
 git stash clear
+```
+
+To list all local entries in the local stash
+
+```
 git stash list
 ```
 
@@ -504,6 +511,12 @@ patch originalFile changes.patch
 
 ## git GPG
 
+To restart a **gpg-agent** or kickstart a **gpg-agent**
+
+```
+gpg-connect-agent reloadagent /bye
+```
+
 ### Working with git and GnuPG
 
 To set the PGP program to GnuPG within a `.gitconfig`
@@ -576,7 +589,7 @@ Edit `config.fish`
 
 ```fish
  set -gx GPG_TTY (tty)
- ```
+```
 
  > iTerm2 may need to be restarted for gpg to pick up on new passphrase settings, and the passphrase may need to be entered at least once for the gpg-agent to capture the passphrase permanently.
 
