@@ -1503,6 +1503,16 @@ cd [mr-fancy-42-package]/
 gbp buildpackage --git-pbuilder
 ```
 
+##### Pbuilder Howto
+
+
+
+##### Working with source using apt-get Useful Links
+- [**wiki.ubuntu.com** Pbuilder Howto](https://wiki.ubuntu.com/PbuilderHowto)
+- [**debian.org** Packaging Tutorial](https://www.debian.org/doc/manuals/packaging-tutorial/packaging-tutorial.en.pdf)
+
+
+
 
 #### **Troubleshooting** apt
 
@@ -2057,6 +2067,14 @@ ssh -v -X -l [mr_fancy_user_name] -p [mr_fancy_port] [hostname]
 Systemd was introduced by RedHat to replace / compliment SYSV for Linux distrobutions.  Traditionally SYSV used syslogd or rsyslogd to log errors and output to log files for services and daemons running on the system.  However systemd provides own logging facility which interacts for special journal files.
 
 #### Systemd Working with journaling
+
+To control the journaling settings for **systemd** edit the below
+
+```
+/etc/systemd/journald.conf
+```
+
+> To get journaling to work properly on Debian 9.x I had to explicity set compression for the journal files to `off`
 
 To allow a standard user to access and manipulate log files controlled by the journaling capabilities provided by systemd, perform the below
 
