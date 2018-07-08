@@ -5,7 +5,13 @@
 
 <a href="working-with-mpv"></a>
 
-To lower / raise the volume of the audio in mpv via CLI
+To control the volume output of the audio in mpv via CLI
+
+To print a list of video output drivers accessible to mpv
+
+```
+mpv --vo=help
+```
 
 <kbd>9</kbd> or <kbd>0</kbd>
 
