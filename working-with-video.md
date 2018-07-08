@@ -31,7 +31,6 @@ mpv --hwdec=help
 
 > Running mpv on Linux, and using hardware acceleration will obviously require different settings. 🤷
 
-
 ### Troubleshooting mpv
 
 #### Troubleshooting hardware decoding in mpv
@@ -52,6 +51,14 @@ hwdec=videotoolbox
 - [online version of the mpv man page](https://jlk.fjfi.cvut.cz/arch/manpages/man/mpv.1)
 
 <kbd>9</kbd> or <kbd>0</kbd>
+
+## Working with VLC
+
+To start **vlc** with logging
+
+```
+vlc --verbose=2 --file-logging --logfile=/path/to/vlc.log
+```
 
 <a href="useful-links"></a>
 
