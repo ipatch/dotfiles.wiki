@@ -2,6 +2,16 @@
 
 ## Contents
 
+To set the **global** prefix bin where packages that are installed with yarn globally and store the binaires
+
+```
+yarn config set prefix ~/.config/yarn/global
+```
+
+> The above configuration command will create `bin` dir within `global` dir to store the symlinks to the globally installed binaries.
+
+To print the path to where yarn will store the global binaries, ie. `create-react-app`
+
 To upgrade a specific npm module / package using yarn
 
 ```
