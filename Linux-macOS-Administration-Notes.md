@@ -196,6 +196,21 @@ To find all regular files with a specific criteria on a system using `find`
 find / -name '[mr-fancy-pants]' -type f
 ```
 
+To replace all spaces <kbd>␣</kbd> with a hyphen `-` for files and directories
+
+```
+find -name "* *" -print0 | sort -rz | \
+while read -d $'\0' f; do mv -v "$f" "$(dirname "$f")/$(basename "${f// /_}")"; done
+```
+
+> The above command needs be run with a **POSIX** shell, ie. bash or zsh
+
+To change permissions of files and **not** folders recursively
+
+```
+find . -name '*.jpg' -type f | xargs chmod -x
+```
+
 <a href="useful-links-find"></a> [🔝](#contens)
 
 #### Useful Links **find** [🔝](#contents)
