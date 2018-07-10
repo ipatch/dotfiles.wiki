@@ -326,6 +326,19 @@ To push a locally created branch to its remote counterpart
 git push -u origin [mr-fancy-branch]
 ```
 
+To rename a branch locally and remotely
+
+```
+git branch -m [old-branch-name] [new-branch-name]
+```
+
+### git branch rename workflow
+
+1. rename the branch locally
+2. push new branch name to remote repository
+2. delete old-branch locally
+3. delete old-branch remotely
+
 <a name="git-pull"></a>
 
 ## git pull
