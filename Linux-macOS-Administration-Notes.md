@@ -1764,6 +1764,21 @@ dpkg-reconfigure localepurge
 
 ### Postgresql
 
+#### General Notes about working with PostgreSQL
+
+To check the server version of PostgreSQL if it has been installed
+
+```
+postgres -V
+```
+
+To check the installed version the PostgreSQL client
+
+```
+psql -V
+```
+
+
 **TL;DR**
 
 To restart PostgreSQL on Debian 8.x & 9.x
