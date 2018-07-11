@@ -1676,6 +1676,12 @@ To print **all** groups on a Linux system
 cut -d: -f1 /etc/group
 ```
 
+To print **all** users on a Linux box
+
+```
+cut -d: -f1 /etc/passwd
+```
+
 To print user and groups values of a particular user
 
 ```fish
