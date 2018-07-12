@@ -1301,7 +1301,7 @@ To instert a newline or line break using Messages
 
 ### Debian
 
-To add a **path** for every user on the system edit `/etc/login.defs` and the respected **path** entries for normal users, and root user.
+To add a **path** for every user on the system edit `/etc/login.defs` and the respected **path** entries for normal users, and the root user.
 
 #### Debian Stretch, ie. 9.x
 
@@ -1395,6 +1395,25 @@ aptitude clean
 <a name="working-with-apt"></a>
 
 #### Working with `apt`
+
+##### Setting up backports on Debian Stretch
+
+To setup Debian Stretch 9.x to work with a **backports-repo**
+
+1. Edit `/etc/apt/sources.list` file or add a `.list` file, ie. a `debian-strech-backports.list` file within the `/etc/apt/sources.list.d/` directory and add the below entry.
+
+```
+deb http://ftp.debian.org/debian stretch-backports main
+```
+
+To install a package from a backports repo
+
+```
+apt-get update
+apt-get -t stretch-backports install [mr-fancy-backport-package]
+```
+
+For more info on working with **backports** [see](https://backports.debian.org/Instructions/)
 
 To generate a list of all packages installed with `apt` / `apt-get`
 
