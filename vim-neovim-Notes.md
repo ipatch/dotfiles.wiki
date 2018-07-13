@@ -370,13 +370,21 @@ The above command is quite useful for finding syntax errors that are scattered t
 
 ## Working with Splits
 
-Splits within Vim can be launched horizontally & vertically within a Vim session.
+Vim can create horizontal vertical splits within a Vim session.
 
 To a create vertical split within Vim
 
 ```vim
 :vsplit
 ```
+
+To create a **vertical** split using key bindings
+
+<kbd>control</kbd> + <kbd>W</kbd> then <kbd>v</kbd>
+
+To create a **horizontal** split using key bindings
+
+<kbd>control</kbd> + <kbd>W</kbd> then <kbd>S</kbd>
 
 To close all splits other than the active split / _window_
 
