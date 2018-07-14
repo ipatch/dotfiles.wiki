@@ -756,6 +756,24 @@ To disable the macOS boot chime
 nvram SystemAudioVolume=" "
 ```
 
+To always boot macOS in verbose mode, ie. typically how a GNU/Linux displays boot messages when booting
+
+```
+sudo nvram boot-args="-v"
+```
+
+To disable **boot-args** ie. change macOS from booting verbosely
+
+```
+sudo nvram boot-args=
+```
+
+To check and see if verbose booting is enabled on macOS
+
+```
+nvram -p | grep -i "boot-args"
+```
+
 To always have the save dialog / panel expanded
 
 ```fish
