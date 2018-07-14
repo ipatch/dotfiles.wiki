@@ -423,6 +423,12 @@ To check out all tags for a particular repo
 git fetch --all --tags
 ```
 
+To delete a tag
+
+```
+git tag -d [mr-fancy-tag-name]
+```
+
 **Example**
 
 ```fish
