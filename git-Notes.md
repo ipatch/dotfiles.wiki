@@ -20,6 +20,7 @@
 - [Working with **git hooks**](#working-with-git-hooks)
 - [Working with Identities](#working-with-identites)
 - [git Troubleshooting](#git-troubleshooting)
+  - [Troubleshooting GnuPG](#troubleshooting-gnupg)
 - [Useful Links](#useful-links)
 - [TODO](#todo)
 
@@ -651,6 +652,8 @@ to set the identity for a particular git project.
 <a name="git-troubleshooting"></a>
 
 ## git Troubleshooting
+
+<a href="troubleshooting-gnupg"></a>
 
 ### Troubleshooting GnuPG with git
 
