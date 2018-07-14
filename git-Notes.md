@@ -332,6 +332,24 @@ To rename a branch locally and remotely
 git branch -m [old-branch-name] [new-branch-name]
 ```
 
+### git branch Advanced Usage 🙄
+
+To remove a reference from a local repo to a remote branch that no longer exists
+
+```
+git fetch --prune
+```
+
+> The above command will update local refs to remote counterparts
+
+To delete all local tracking branches that don't exist on the remote
+
+```
+git branch -r | awk '{print $1}' | egrep -v -f /dev/fd/0 <(git branch -vv | grep origin) | awk '{print $1}' | xargs git branch -d
+```
+
+> The above command will need to be run bash
+
 ### git branch rename workflow
 
 1. rename the branch locally
