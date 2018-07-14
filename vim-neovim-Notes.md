@@ -386,6 +386,8 @@ To create a **horizontal** split using key bindings
 
 <kbd>control</kbd> + <kbd>W</kbd> then <kbd>S</kbd>
 
+> Yes, that is a capital **S** and not a lower case *s*
+
 To close all splits other than the active split / _window_
 
 ```vim
