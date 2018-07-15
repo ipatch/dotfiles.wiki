@@ -1,6 +1,8 @@
 <a href="contents"></a>
 
 ## Contents
+- [Working with yarn on Debian](#working-with-yarn-on-debian)
+- [Useful Links](#useful-links)
 
 To set the **global** prefix bin where packages that are installed with yarn globally and store the binaires
 
@@ -56,6 +58,8 @@ To add a package as a development dependency, see [🙈](https://yarnpkg.com/lan
 yarn add <package> [-D/--dev]
 ```
 
+<a href="working-with-yarn-on-debian"></a>
+
 ## Working with yarn on Debian
 
 If the below error message arises run the command below the error message.
@@ -68,5 +72,7 @@ W: An error occurred during the signature verification. The repository is not up
 wget -qO - https://raw.githubusercontent.com/yarnpkg/releases/gh-pages/debian/pubkey.gpg | sudo apt-key add -
 ```
 
+<a href="useful-links"></a>
+
 ## Useful Links
-  * [Upgrading a yarn package](https://yarnpkg.com/lang/en/docs/cli/upgrade/)
+- [Upgrading a yarn package](https://yarnpkg.com/lang/en/docs/cli/upgrade/)
