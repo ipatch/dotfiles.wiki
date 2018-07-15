@@ -1227,6 +1227,14 @@ To get a human readable explanation of a launchd error code, ie. `127`
 launchctl error 127
 ```
 
+When creating a **launchd** service at a system level, ie. putting a service file in `/Library/LaunchDaemons/`, running
+
+```
+lc list | grep `chrisrjones`
+```
+
+...will not list the service, because it is running a a system level.
+
 <a href="useful-links-launchd"></a>
 
 #### **Useful Links** launchd
