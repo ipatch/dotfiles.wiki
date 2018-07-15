@@ -3,8 +3,10 @@
 For information pertaining to Ruby, rails, Elixir, Phoenix framework & friends 👫
 - [GitHub **crj.com wiki**](https://github.com/ipatch/crj.com/wiki)
 
-For information pertaining to Apple AirPort devices
+For information pertaining to Apple AirPort devices, ie. routers and NASes
 - [GitHub **theairportwiki**](https://github.com/ipatch/theairportwiki/wiki)
+
+> ⚠  Language specific notes, ie. documents that were perviously stored within this wiki submodule repo have been moved to **README.md** files in the respected [lang](https://github.com/ipatch/dotfiles/tree/master/lang)
 
 
 <a href="useful-links"></a>

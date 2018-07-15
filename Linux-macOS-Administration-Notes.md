@@ -2204,6 +2204,23 @@ systemctl daemon-reload
 
 ### Working with man pages
 
+#### `man` page directory layout
+
+| Directory | Section | Name |
+| --------- | ------- | ---- |
+| man1      | (1)     | User Commands |
+| man2      | (2)     | System Calls |
+| man3      | (3)     | Subroutines |
+| man4      | (4)     | Devices |
+| man5      | (5)     | File Formats |
+| man6      | (6)     | Games |
+| man7      | (7)     | Miscellaneous |
+| man8      | (8)     | Sys. Administration |
+| manl      | (l)     | Local |
+| mann      | (n)     | New |
+| mano      | (o)     | Old |
+
+
 When working with man pages on macOS user added CLI commands can store their man page in `/usr/local/share/man/man1`.  The `man1` directory is reserved for user added CLI commands, but **make certain** the man page has a `.1` or a `.1.gz` unless you don't want to read 📖 the man page ಠ_ಠ
 
 <a href="useful-links-man-pages"></a>
