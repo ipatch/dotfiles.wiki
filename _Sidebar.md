@@ -22,7 +22,7 @@
 - [**Neovim Vim Notes**](vim-neovim-Notes)
 - [Node.js Notes](nodejs-Notes)
 - [Working with Video](working-with-video)
-- [Python Notes](python-Notes)
+- [Python Notes](https://github.com/ipatch/dotfiles/blob/master/lang/python/README.md)
 - [radare Notes](radare-Notes)
 - [Raspberry Pi Notes](raspberry-pi-Notes)
 - [Terminal Emulators](terminal-emulators)
