@@ -372,7 +372,13 @@ git reset --hard
 
 ## git stash
 
-To blow up local changes and overwrite with the remote counterparts
+To create a stash with a specific **name**
+
+```
+git stash save [mr-fancy-42-stash-name]
+```
+
+To blow up 💣 local changes and overwrite with the remote counterparts
 
 ```fish
 git stash --include-untracked

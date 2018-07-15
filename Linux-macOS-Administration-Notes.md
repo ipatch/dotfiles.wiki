@@ -2204,6 +2204,8 @@ systemctl daemon-reload
 
 ### Working with man pages
 
+**man** pages are divided into various groups, ie. man pages about using a specific command, ie. `uname` will be located within **Section 1** where as getting a understanding of how the programming works for the `uname` command will be located within **Section 2**
+
 #### `man` page directory layout
 
 | Directory | Section | Name |
