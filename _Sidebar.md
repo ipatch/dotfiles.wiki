@@ -4,7 +4,7 @@
 - [**git Notes**](git-Notes)
 - [**fish shell Notes**](fish-shell-Notes)
 ## ❤️ ~/.🛠🐈
-- [asdf version manager Notes](asdf-version-manager-Notes)
+- [asdf version manager Notes](https://github.com/ipatch/dotfiles/tree/master/asdf)
 - [Bind9 Notes](bind9-Notes)
 - [Creating a custom motd on Debian Jessie](creating-a-custom-motd-on-Debian-Jessie)
 - [Email client Notes](email-client-Notes)
