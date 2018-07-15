@@ -1,7 +1,7 @@
-# Contents
-
+## Contents
 - [Working with Atom](#working-with-atom)
-
+  - [Atom Setup](#atom-setup)
+- [Working with VSCode](#working-with-vscode)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -9,12 +9,11 @@
 
 ## Working with Atom
 
-
 <a href="atom-setup"></a>
 
 ### [Atom](http://atom.io)
 
-To get Atom up and running üèÉ run the below commad after you have it installed<br />
+To get Atom up and running run the below commad after you have it installed<br />
 
 ```shell
 apm install --packages-file /path/to/where/you/saved/packages.list
@@ -40,6 +39,10 @@ within the below block,
 
 [Credit](https://github.com/atom/atom/issues/1718#issuecomment-162242357)
 
+<a href="working-with-vscode"></a>
+
+## Working with VSCode
+
 <a href="useful-links"></a>
 
 ## Useful Links
@@ -47,4 +50,7 @@ within the below block,
 <a href="todos"></a>
 
 ## TODOs
-
+- [ ] **vscode** why does terminal is vscode display nasty blue when running color test.
+> my 🙋 educated guess, is it's an issue related to **tern.js**
+- [ ] **vscode** look into some sort of automated process for generating a toc for mardown docs.
+- [ ] **vscode** make all new windows (?+shift+n) the same size as the previous window.
