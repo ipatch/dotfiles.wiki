@@ -6,7 +6,7 @@ For information pertaining to Ruby, rails, Elixir, Phoenix framework & friends �
 For information pertaining to Apple AirPort devices, ie. routers and NASes
 - [GitHub **theairportwiki**](https://github.com/ipatch/theairportwiki/wiki)
 
-> ⚠  Language specific notes, ie. documents that were perviously stored within this wiki submodule repo have been moved to **README.md** files in the respected [lang](https://github.com/ipatch/dotfiles/tree/master/lang) **Ex.** To see notes about working with the python 🐍 programming language, [click here]()
+> ⚠  Language specific notes, ie. documents that were perviously stored within this wiki submodule repo have been moved to **README.md** files in the respected [lang](https://github.com/ipatch/dotfiles/tree/master/lang) directory of my dotfiles repo. **Ex.** To see notes about working with the python 🐍 programming language, [click here](https://github.com/ipatch/dotfiles/tree/master/lang/python)
 
 
 <a href="useful-links"></a>
