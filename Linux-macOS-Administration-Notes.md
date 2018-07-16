@@ -341,7 +341,7 @@ For a comprohensive list of changes of macOS between releases [see](https://deve
 
 To download old versions of Apple Software, ie. iMovie
 
-[https://support.apple.com/downloads](https://support.apple.com/downloads)
+[support.apple.com/downloads](https://support.apple.com/downloads)
 
 <a name="searching-for-files-using-find"></a>
 
@@ -355,7 +355,7 @@ find . -name '.DS_Store'
 
 <a name="searching-for-files-using-locate"></a>
 
-### searching for files using `locate` [🔝](#contents)
+### searching for files using `locate` [  🔝](#contents)
 
 To `locate` a file with a particular extension
 
@@ -369,11 +369,84 @@ locate "*.csv"
 
 ### Networking in macOS
 
-To print the IPv4 and IPv6 address of a network interface
+#### Setting up a NFS Server / Share in macOS High Sierra
+
+By default macOS has the NFS daemon disabled by default, but it can be enabled.
+
+1. Make certain that SIP, ie. System Integrity Protection has been disabled.
+2. Edit `/System/Library/LaunchDaemons/com.apple.nfsd.plist` to include the `-N` flag, so that non root users can mount **nfs** shares hosted on macOS.
+3. Edit `/etc/exports` and include a path to a directory to be shared.
+**Ex**
+```
+/Users/mr-fany/Movies/42 -ro -mapall=mr-fancy:mr-fancy -alldirs
+```
+
+The above example presently works on macOS 10.13.6 🤞
+
+4. With super user privileges load the above mentioned plist using **launchctl**
+```
+sudo -E launchctl -load /System/Library/LaunchDaemons/com.apple.nfsd.plist
+````
+
+To verify if the service was successfully loaded into launchd service manager with launchctl
+
+```
+sudo -E launchctl list | grep -i "nfsd"
+```
+
+The above command should list the process ID of **nfsd**
+
+##### Troubleshooting nfsd, ie. a NFS Server on macOS
+
+To verify if the `/etc/exports` has properly been configured
+
+```
+nfsd checkexports
+```
+
+If there is an error the above mentioned file, nfsd will print the errors to STDOUT.
+
+If **nfsd** needs to restarted, it can be restarted directly ie. launchctl is not required. 👍
+
+```
+nfsd restart
+```
+
+To get the status of **nfsd**
+
+```
+nfsd status
+```
+
+To display locally served file shares
+
+```
+showmount -e
+```
+
+To verify there are no syntax errors in the above mentioned **.plist** file
+
+```
+plutil -lint /System/Library/LaunchDaemons/com.apple.nfsd.plist
+```
+
+##### Useful Resources for working with nfsd
+
+```
+man nfs
+man nfs.conf
+man nfsd
+man exports
+```
+
+
 
 ```fish
 ifconfig en0
 ```
+
+#### Setting up a NFS Server on macOS 10.13 High Sierra
+
 
 <a name="ncurses"></a>
 
