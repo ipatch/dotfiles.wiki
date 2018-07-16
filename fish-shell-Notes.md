@@ -355,6 +355,20 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 ## BASH Notes
 
+### BASH Working with environment variables
+
+To unset an environment variable in BASH
+
+```shell
+unset [env-var]
+```
+
+**Ex**
+
+```shell
+unset HOST_CC
+```
+
 To list all exported variables and functions
 
 ```bash
@@ -365,7 +379,7 @@ export -p
 
 > Make sure **bash** sources the `.bash_aliases` file if it is used.
 
-To add an alias to BASH place the custom shell alias within the `~/.bashrc` file.
+To add an alias for BASH place the custom shell alias within the `~/.bashrc` file.
 
 To add a custom PATH to the BASH environment, ie. `/mr/fancy/pants/path/` add it to `$HOME/.bashrc` ie.
 
@@ -387,7 +401,7 @@ if [ `id -un` = capin ] ; then
 elif [ `id -un` = root ] ; then
   : # `:` is the no-op instruction
 else # everyone else
-  echo "blah"
+  echo "erbody else"
 fi
 ```
 
