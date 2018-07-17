@@ -309,6 +309,18 @@ git branch --all
 git checkout "mr-fancy-42-remote-branch"
 ```
 
+To list all branches of a git repository
+
+```
+git branch -a
+```
+
+To checkout a remote branch that presently isn't available locally
+
+```
+git co mr-fancy-42-branch/develop
+```
+
 To delete a local git branch
 
 ```fish
