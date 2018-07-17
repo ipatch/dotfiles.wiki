@@ -1,6 +1,6 @@
-# Contents
+## Contents
 - [Gotchas](#gotchas)
-    - [truecolor support](#truecolor-support)
+  - [truecolor support](#truecolor-support)
 - [General Notes](#general-nots)
 - [General tmux Usage](#general-usage)
 - [Plugins](#plugins)
@@ -241,10 +241,8 @@ tmux new-session -t apples-and-oranges -s user2session
 <a href="useful-links"></a>
 
 ## Useful Links 🔗
-
 - [How to fix mouse breakage in tmux](https://gist.github.com/subfuzion/814b3360e9f0b2d89c08)
 - [hackernoon.com - Gentle Intro to tmux](https://codeburst.io/all-about-node-js-you-wanted-to-know-25f3374e0be7)
-
 
 <a href="todos"></a>
 

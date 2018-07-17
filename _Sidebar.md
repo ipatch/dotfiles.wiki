@@ -30,5 +30,4 @@
 - [Web Browser Notes](web-browser-Notes)
 - [weechat Notes](weechat-Notes)
 - [Windows Notes](windows-Notes)
-- [QEMU Notes](working-with-qemu)
 - [yarn Notes](yarn-Notes)
