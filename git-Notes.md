@@ -793,3 +793,4 @@ git reset
 ## TODOs
 - [x] ~~add a Table on Contents to this document.~~
 - [x] ~~figure out how to work with submodules, ie. `add`, `commit`, `push`~~
+- [ ] add a `git lzy` ie. a **git lazy** command to inclusively **add** **commit** and **push** all changes in all repos, submodules included.

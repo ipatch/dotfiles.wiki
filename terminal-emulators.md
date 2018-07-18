@@ -90,3 +90,4 @@ fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 <a href="todos"></a>
 
 ## TODOs
+- [ ] _time permitting_ do some research on auto resizing termnial windows based on the width of the output
