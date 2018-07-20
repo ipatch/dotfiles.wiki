@@ -737,6 +737,12 @@ To display all the Xcode SDKs installed on a system
 xcodebuild -showsdks
 ```
 
+To purge old symbol files for unused versions iOS used by Xcode iOS version [X.X.X] can be deleted from
+
+```
+$USER/Developer/Xcode/iOS DeviceSupport/[MAJOR.MINOR.PATCH]
+```
+
 <a name="working-with-files-in-finder"></a>
 
 ### Working with files in Finder
