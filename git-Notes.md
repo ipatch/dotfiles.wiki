@@ -517,6 +517,18 @@ To add an additional remote with a **different** name
 git remote add gitlab git@gitlab.com:truckmonth/dotfiles.git
 ```
 
+To add an upstream repo that Pull Requests can be set to from a local fork
+
+```
+git remote add upstream git@github.com:GitOrg/mr_fancy_42_project.git
+```
+
+To verify the new upstream repo has been added
+
+```
+git remotes
+```
+
 <a name="configuring-a-remote-fork"></a>
 
 ### configuring a remote fork
