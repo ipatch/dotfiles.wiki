@@ -16,6 +16,8 @@
 - [git tag](#git-tag)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
+- [Working with `git-crypt`](#working-with-git-crypt)
+  - [`git-crypt` workflow](#git-crypt-workflow)
 - [git GPG](#git-gpg)
 - [Working with **git hooks**](#working-with-git-hooks)
 - [Working with Identities](#working-with-identites)
@@ -574,6 +576,22 @@ To update the original file
 ```fish
 patch originalFile changes.patch
 ```
+
+<a name="working-with-git-crypt"></a>
+
+## Working with `git-crypt`
+
+<a name="git-crypt-workflow"></a>
+
+### `git-crypt` workflow
+
+1. Update `.gitattributes` to include the file that you want encrypted
+**Ex**
+```
+mr-fancy-42-secret filter=git-crypt diff=git-crypt
+```
+2. Run, `git-crypt init` to update the keys for the repo, because the `.gitattributes` file was updated.
+3. Copy `mr-fancy-42-secret` file to repo, and then use standard git workflow.
 
 <a name="git-gpg"></a>
 
