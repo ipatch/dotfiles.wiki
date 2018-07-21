@@ -581,6 +581,8 @@ patch originalFile changes.patch
 
 ## Working with `git-crypt`
 
+⚠️ When working with **git-crypt** and the repo is in a **unlocked** state, my prompt, [theme-neolambda](https://github.com/ipatch/theme-neolambda) will display a dirty working tree, ie. a **+1** in the git prompt, even though there are no files that need to be added or commited.
+
 <a name="git-crypt-workflow"></a>
 
 ### `git-crypt` workflow
