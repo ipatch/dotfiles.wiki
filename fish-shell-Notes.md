@@ -1,5 +1,6 @@
 ## fish shell Notes **Contents**
 - [General Usage](#general-usage)
+  - [Scripting](#scripting)
 - [Working with find](#working-with-find)
 - [Searching For Patterns **the_platinum_searcher**](#the-platinum-searcher)
 - [Working with lambda theme](#working-with-lambda-theme)
@@ -21,6 +22,16 @@
 <a href="general-usage"></a>
 
 ## General Usage
+
+<a href="scripting"></a>
+
+### Scripting
+
+Putting the below line at the top of a script file will exit the script if there are any errors.
+
+```
+set -e
+```
 
 ☣️  Highly opinionated statement below
 
