@@ -978,6 +978,41 @@ or
 diskutil list
 ```
 
+<a href="working-with-automountd"></a>
+
+#### Working with automountd
+
+**automountd** is a service provided by macOS that can automount filesystems, disks, local & remote, ie. across the network.
+
+The configuration files for **automountd**
+
+```
+/etc/autofs.conf
+/etc/auto_master
+/etc/auto_resources
+```
+
+To show the filesystems / partitions that have been automatically mounted
+
+```
+automount -v
+```
+
+If a change is made to one of the above files, the cache needs to be flushed
+
+```
+automount -cv
+```
+
+Some useful man pages include
+
+```
+man automount
+man automountd
+man auto_master
+man autofs.conf
+```
+
 <a href="benchmarking-hdd-performance"></a>
 
 #### Benchmarking HDD performance
