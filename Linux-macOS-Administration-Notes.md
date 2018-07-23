@@ -814,15 +814,15 @@ defaults write com.apple.finder QLEnableTextSelection -bool true
 
 <a href="working-with-prefrencepances"></a>
 
-### Working with PrefrencePanes
+### Working with PreferencePanes
 
 Custom installed **Preference Panes** on macOS 10.13.x are located within `/Library/PrefrencePanes/`
 
-> Try and avoid putting custom **Preference Panes** within `/System/Library/PrefrencePanes` because macOS does not like 3rd party files in that location.
+> Try and avoid putting custom **Preference Panes** within `/System/Library/PreferencePanes` because macOS does not like 3rd party files in that location.
 
 > The above mentioned directory is `755` with `root` owner and `wheel` group perms by default.
 
-**IMHO** I put my daily driver user `echo (whoami)` in the **wheel** group and set the permisions to `775`, so my `$USER` could create custom `PreferencePanes` if needed.
+**IMHO** I put my daily driver user `echo (whoami)` in the **wheel** group and set the permissions to `775`, so my `$USER` could create custom `PreferencePanes` if needed.
 
 <a href="working-with-files-via-cli"></a>
 
@@ -979,7 +979,7 @@ The quickest and most painless way of creating a bootable Windows 10 USB drive o
 
 <a href="working-with-filesystems"></a>
 
-### Working with filesystems
+### Working with file systems
 
 A quick way to list the file system, ie. _HFS+_ for a particular mount point
 
@@ -1007,7 +1007,7 @@ The configuration files for **automountd**
 /etc/auto_resources
 ```
 
-To show the filesystems / partitions that have been automatically mounted
+To show the file systems / partitions that have been automatically mounted
 
 ```
 automount -v
@@ -1096,7 +1096,7 @@ defaults write com.apple.DiskUtility DUDebugMenuEnabled 1
 
 > The above command may not be applicable for macOS High Sierra as **Disk Utility** by default can show all partitions.
 
-To list the supported filesystems a disk can formatted with
+To list the supported file systems a disk can formatted with
 
 ```fish
 diskutil listFilesystems
@@ -1116,7 +1116,7 @@ diskutil eraseVolume free %noformat% [IDENTIFIER]
 
 > [IDENTIFIER] can be printed using `diskutil list`
 
-To erase a disk and format with a paritcular filesystem
+To erase a disk and format with a particular file system
 
 ```fish
 diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
@@ -1140,17 +1140,17 @@ To mount an external disk with an ext{2,3,4} file system using **fuse-ext2**
 sudo -E mount -t fuse-ext2 /path/to/external/disk/partition /path/to/fancy/mnount/point
 ```
 
-> `sudo` must be used to mount the filesytem.
+> `sudo` must be used to mount the file system.
 
-To verify if the filesystem successfully mounted using **FUSE for macOS**
+To verify if the file system successfully mounted using **FUSE for macOS**
 
 ```fish
 mount
 ```
 
-> The above command will display all locally mounted filesystems.
+> The above command will display all locally mounted file systems.
 
-To unmount a fuse-ext2 filesystem
+To unmount a fuse-ext2 file system
 
 ```fish
 sudo -E unmount /full/path/to/mount/point
@@ -1164,7 +1164,7 @@ When working with fuse-ext2 to mount ext{2,3,4} file systems, presently `sudo` i
 ,3,4} filesystems, presently `sudo` is required to mount a filesystem _boo_.  In order to mount a filesystem and to allow access for a particular user on the system
 
 ```
-,3,4} filesystems, presently `sudo` is required to mount a filesystem _boo_.  In order to mount a filesystem and to allow access for a particular user on the system
+,3,4} file systems, presently `sudo` is required to mount a file system _boo_.  In order to mount a file system and to allow access for a particular user on the system
 
 ```
 sudo -E fuse-ext2 /path/to/disk/s[num] /path/to/mount/point -o rw+,allow_other,uid=[num],gid=[num]
@@ -1375,8 +1375,42 @@ lc list | grep `chrisrjones`
 - [Babo D's Corner **Launchctl 2.0 Syntax**](https://babodee.wordpress.com/2016/04/09/launchctl-2-0-syntax)
 
 #### **TODOs** launchd
-- [ ] see if environment variables can be used in `.sh` asociated with launchd.
-- [ ] see if environment variables can be used in `.plist` files asociated with launchd.
+- [ ] see if environment variables can be used in `.sh` associated with launchd.
+- [ ] see if environment variables can be used in `.plist` files associated with launchd.
+
+<a href="working-with-devices-on-macos"></a>
+
+### Working with devices on macOS
+
+To status devices, ie. devices connected via Bluetooth or USB, macOS provides **ioreg** and **system_profiler**
+
+Either one of the tools can be used from the CLI to status devices internal or external to a running version of macOS.
+
+To get a crude list of devices attached to a USB bus on macOS
+
+```
+ioreg -p IOUSB
+```
+
+> The **-p** flag will scan the ioregistry over a given plane, and in the above example the plane specified is **IOUSB**.
+
+To get more verbose / detailed information about USB devices connected to macOS
+
+```
+ioreg -p IOUSB -w0 -l
+```
+
+> **-w0** will not constrain the output to the width of the window ,and the **-l** will add to the verbosity of the **ioreg** command.
+
+> ⚠️  The **-l** flag is useful for listing the **idProduct** and **idVendor**
+
+An alternative to **ioreg** is **system_profiler**
+
+To status USB devices connected to macOS using **system_profiler**
+
+```
+system_profiler SPUSBDataType
+```
 
 <a href="working-with-postgres"></a>
 
