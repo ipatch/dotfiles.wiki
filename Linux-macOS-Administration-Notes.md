@@ -743,6 +743,20 @@ To purge old symbol files for unused versions iOS used by Xcode iOS version [X.X
 $USER/Developer/Xcode/iOS DeviceSupport/[MAJOR.MINOR.PATCH]
 ```
 
+#### Working with Xcode from the command line
+
+To compile an [Objective-C](https://en.wikipedia.org/wiki/Objective-C) file from the CLI on macOS, use **xcrun**
+
+```
+xcrun clang /path/to/mr-fancy-42.m -o mr-fancy-42.o -c
+```
+
+To compile a Swift source file using the Xcode toolchain from the CLI on macOS, use **xcrun**
+
+```
+xcrun swiftc -c /path/to/mr-fancy-42.swift
+```
+
 <a name="working-with-files-in-finder"></a>
 
 ### Working with files in Finder
