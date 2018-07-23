@@ -144,7 +144,7 @@
 
 ## *nix, BSD, or macOS **Universal Tooling** [🔝](#contents)
 
-> The concepts outlined in this section should be aplicable to most if not all modern OS's derived from a UNIX platform.
+> The concepts outlined in this section should be applicable to most if not all modern OS's derived from a UNIX platform.
 
 <a name="working-with-find"></a>
 
@@ -164,7 +164,7 @@ To delete all files within a particular folder / directory and preserve the fold
 find . -path ['*/mr_fancy_pants_dir/*'] -delete
 ```
 
-A pratical example
+A practical example
 
 ```fish
 find . -path '*/node_modules/*' -delete
@@ -229,6 +229,7 @@ grep -iP '^(?=.*nerd)(?=.*plex)'
 ```
 
 To invert the matching using grep
+
 ```fish
 grep -v
 ```
@@ -260,13 +261,13 @@ find . -name "*.md" | xargs grep -i "linux"
 
 #### `grep` Gotchas [🔝](#contents)
 
-When searching for the phrase **set showmode** grep will not return any results because the search string will explicity search for **set showmode** even though the config line within the `.vimrc` is **set noshowmode**
+When searching for the phrase **set showmode** grep will not return any results because the search string will explicitly search for **set showmode** even though the config line within the `.vimrc` is **set noshowmode**
 
 <a href="working-with-gnu-sed"></a>
 
 ### Working with GNU sed
 
-To iterate over all files in a directory and search for a pattern and remove all occurances of the pattern within the files.
+To iterate over all files in a directory and search for a pattern and remove all occurrences of the pattern within the files.
 
 ```fish
 for i in *.rb
@@ -337,7 +338,7 @@ EOF
 
 ### **Useful Links** macOS [🔝](#contents)
 
-For a comprohensive list of changes of macOS between releases [see](https://developer.apple.com/library/content/releasenotes/MacOSX/WhatsNewInOSX/WhatsNewInOSX.html)
+For a comprehensive list of changes of macOS between releases [see](https://developer.apple.com/library/content/releasenotes/MacOSX/WhatsNewInOSX/WhatsNewInOSX.html)
 
 To download old versions of Apple Software, ie. iMovie
 
@@ -623,7 +624,7 @@ Uncomment the `-d` flag in the above mentioned `.plist` file to start **sshd** i
 > With your newly aquired knowledge you should be able to setup `ssh-agent`.
 
 - [x] ~~~Setup ssh-agent to work with newly built OpenSSH server~~~
-- [ ] See if it's possible if the homebrewed version of OpenSSH server can play nice 👨‍👧‍👦with macOS System Prefrences. 🤔
+- [ ] See if it's possible if the homebrewed version of OpenSSH server can play nice 👨 👧 👦 with macOS System Preferences. 🤔
 
 <a name="working-with-homebrew-sshd"></a>
 
@@ -690,7 +691,7 @@ To add a user to the system
 sysadminctl -addUser [ipatch]
 ```
 
-To rename a user from the **System Prefrences** using the Cocoa GUI [see](https://support.apple.com/en-us/HT201548)
+To rename a user from the **System Preferences** using the Cocoa GUI [see](https://support.apple.com/en-us/HT201548)
 
 <a name="useful-links-working-with-users-and-groups"></a>
 
@@ -815,9 +816,9 @@ defaults write com.apple.finder QLEnableTextSelection -bool true
 
 ### Working with PrefrencePanes
 
-Custom installed **PrefrencePanes** on macOS 10.13.x are located within `/Library/PrefrencePanes/`
+Custom installed **Preference Panes** on macOS 10.13.x are located within `/Library/PrefrencePanes/`
 
-> Try and avoid putting custom **PrefrencePanes** within `/System/Library/PrefrencePanes` because macOS does not like 3rd party files in that location.
+> Try and avoid putting custom **Preference Panes** within `/System/Library/PrefrencePanes` because macOS does not like 3rd party files in that location.
 
 > The above mentioned directory is `755` with `root` owner and `wheel` group perms by default.
 
@@ -827,7 +828,7 @@ Custom installed **PrefrencePanes** on macOS 10.13.x are located within `/Librar
 
 ### Working with files via CLI
 
-To delete all `.DS_Store` files in the current working directory & and all sub directories recurisvely
+To delete all `.DS_Store` files in the current working directory & and all sub directories recursively
 
 ```fish
 find . -name '.DS_Store' -delete
@@ -950,7 +951,7 @@ nvram SystemAudioVolume
 
 ### Working with Disk Images
 
-To convert an ISO filesystem to a macOS image file
+To convert an ISO file system to a macOS image file
 
 ```fish
 hdiutil convert /path/to/ISO -format UDRW -o /path/to/destination
@@ -980,7 +981,7 @@ The quickest and most painless way of creating a bootable Windows 10 USB drive o
 
 ### Working with filesystems
 
-A quick way to list the filesystem, ie. _HFS+_ for a particular mount point
+A quick way to list the file system, ie. _HFS+_ for a particular mount point
 
 ```fish
 diskutil info -all
@@ -996,7 +997,7 @@ diskutil list
 
 #### Working with automountd
 
-**automountd** is a service provided by macOS that can automount filesystems, disks, local & remote, ie. across the network.
+**automountd** is a service provided by macOS that can automount file systems, disks, local & remote, ie. across the network.
 
 The configuration files for **automountd**
 
@@ -1033,7 +1034,7 @@ man autofs.conf
 
 To test HDD performance on a macOS / Linux system, [see](https://www.cyberciti.biz/faq/howto-linux-unix-test-disk-performance-with-dd-command/)
 
-A general universal command to test read / write peformance to a storage media
+A general universal command to test read / write performance to a storage media
 
 ```fish
 time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
@@ -1133,7 +1134,7 @@ diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 
 #### Working with [fuse-ext2](https://github.com/alperakcan/fuse-ext2)
 
-To mount an external disk with an ext{2,3,4} filesystem using **fuse-ext2**
+To mount an external disk with an ext{2,3,4} file system using **fuse-ext2**
 
 ```fish
 sudo -E mount -t fuse-ext2 /path/to/external/disk/partition /path/to/fancy/mnount/point
@@ -1157,7 +1158,7 @@ sudo -E unmount /full/path/to/mount/point
 
 #### fuse-ext2 Gotchas
 
-When working with fuse-ext2 to mount ext{2,3,4} filesystems, presently `sudo` is required to mount a filesystem _boo_.  In order to mount a filesystem and to allow access for a particular user on the system
+When working with fuse-ext2 to mount ext{2,3,4} file systems, presently `sudo` is required to mount a file system _boo_.  In order to mount a file system and to allow access for a particular user on the system
 
 ```
 ,3,4} filesystems, presently `sudo` is required to mount a filesystem _boo_.  In order to mount a filesystem and to allow access for a particular user on the system
@@ -1253,7 +1254,7 @@ rsync -APSXh --stats --no-i-r --info=name0 --info=progress2 /path/to/source/dir 
 
 #### **Useful Links** rsync
 
-- [wiki.archlinux - rsync](https://wiki.archlinux.org/index.php/Rsync)
+- [**wiki.archlinux** rsync](https://wiki.archlinux.org/index.php/Rsync)
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
 
 <a href="working-with-java"></a>
@@ -1287,9 +1288,10 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
     ```fish
     launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
     ```
+    ...and **NOT** the `<key>Label</key>` in the `.plist` file.
 - when testing a launchd service refer to the value in `<string>` defined below the `<key>Label</key>` within the `.plist`, ie.
     ```fish
-    launchctl com.example.mr-fancy.sh
+    launchctl list com.example.mr-fancy-42-service
     ```
 - if `StandardErrorPath` & `StandardOutPath` or defined in the `.plist` file / service, launchd should create the files if not created yet, _NOTE_ double check permissions of directory where files will be written.
 - launchd should append to the files defined by `StandardErrorPath` & `StandardOutPath` and not overwrite them each time the service is started. 👌
@@ -1299,10 +1301,9 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 #### launchd **General Notes**
 
 > A daemon is a program that runs in the background as part of the overall system (that is, it is not tied to a particular user). A daemon cannot display any GUI; more specifically, it is not allowed to connect to the window server. 
->    [...]
+
 > An agent is a process that runs in the background on behalf of a particular user. Agents are useful because they can do things that daemons can't, like reliably access the user's home directory or connect to the window server.
 
----
 
 > If a launchd service / `.plist` file calls / runs a shell script one can verify the the shell script contains no errors by passing the `-n` flag as an arugument to the shell script, ie.
 
@@ -1310,15 +1311,15 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 sh -n mr_fancy_shell_script.sh
 ```
 
-If the above command does not print any output in the terimnal then their aren't any syntax errors using that particular shell interperter.
+If the above command does not print any output in the terminal then their aren't any syntax errors using that particular shell interpreter.
 
 To test / lint a `.plist` file for syntax errors
 
 ```fish
-plutil $HOME/Library/LaunchAgents/com.mr-fancy.plist
+plutil -lint $HOME/Library/LaunchAgents/com.mr-fancy.plist
 ```
 
-To manually / arbitraily start a launchd service / .plist
+To manually / arbitrarily start a launchd service / .plist
 
 ```fish
 launchd start $HOME/Library/LaunchAgents/com.mr-fancy.plist

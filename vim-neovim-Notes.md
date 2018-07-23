@@ -365,7 +365,6 @@ The above command is quite useful for finding syntax errors that are scattered t
 
 <a href="working-with-cursor-color-and-shape"></a>
 
-
 <a href="working-with-splits"></a>
 
 ## Working with Splits
@@ -653,16 +652,26 @@ To close a `netrw` buffer,
 ## Spell Checking
 
 To enable spell checking in vim
+
 ```vim
 set spell
 ```
+
 > A dictionary file may need to be downloaded before spell checking can be enabled.
 
 To add a "misspelled" word to a local dictionary file
+
 <kbd>z</kbd> then <kbd>g</kbd>
 
 To remove a "misspelled" word from a local dictionary file
+
 <kbd>z</kbd> then <kbd>w</kbd>
+
+To correct a misspelled word
+
+<kbd>z</kbd> + <kbd>=</kbd>
+
+> The above commands must be run from **command** mode
 
 <a href="visual-block-mode"></a>
 
