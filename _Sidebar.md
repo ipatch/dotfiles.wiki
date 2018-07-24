@@ -12,7 +12,7 @@
 - [Emoji side quest](emoji-side-quest)
 - [fish shell Notes](fish-shell-Notes)
 - [git it got it good](git-it-got-it-good)
-- [git Notes](git-Notes)
+- [**git Notes**](git-Notes)
 - [Graphics and Image Processing](graphics-and-image-processing)
 - [GUI text editor Notes](gui-text-editor-Notes)
 - [homebrew and linuxbrew formula Notes](homebrew-and-linuxbrew-formula-Notes)

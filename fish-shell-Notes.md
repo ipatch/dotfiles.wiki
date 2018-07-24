@@ -1,6 +1,6 @@
-## fish shell Notes **Contents**
+## Contents
 - [General Usage](#general-usage)
-  - [Scripting](#scripting)
+- [Scripting](#scripting)
 - [Working with find](#working-with-find)
 - [Searching For Patterns **the_platinum_searcher**](#the-platinum-searcher)
 - [Working with lambda theme](#working-with-lambda-theme)
@@ -25,7 +25,33 @@
 
 <a href="scripting"></a>
 
-### Scripting
+## Scripting
+
+### Iterating files with fish
+
+To prepend a sequential numerical value to a directory of files based on their creation date using fish shell.
+
+> fish **does not** evaluate expressions the same way bash or other POSIX shells do.
+
+1. To list all the files in a directory from oldest to newest, ie. oldest at the top of the list, and newest at the bottom of the list.
+
+```
+ls -tr
+```
+
+> The above command will list **just** the basename for the files in a directory and put the oldest file at the top of the outputted list, and new file at the bottom of the list.  The **-r** flag reverses the order. 👍
+
+To iterate over the file in a directory a **while** loop can be used.
+
+```
+set n 0
+ls -tr | while read fname
+  set n (math $n + 1)
+  mv -iv $fname (printf '%02d%s\n' $n $fname)
+end
+```
+
+> The above command will iterate over the entire list of files in the directory and increment the variable **n** for each file, and the **printf** command will prepend a two digit number to the file name starting with **01** and should sequential number each file based on it's creation date.
 
 Putting the below line at the top of a script file will exit the script if there are any errors.
 
@@ -92,16 +118,16 @@ then to display a list of completions for a command, ie.
 
 To prevent **fish** from _stair stepping emojis_ when using a prompt that has the **right prompt** enabled
 
-```fish
-set -gx fish_emoji_width 2
-```
-
 <details>
 <summary>Screenshot 📸</summary>
 <img src="https://i.imgur.com/Gv1auas.png" alt="fish-shell-stairway-to-hell">
 </details>
 
-To reload the fish shell environment without closing the current shell session, ie. closing a tab / window in iTerm.
+```fish
+set -gx fish_emoji_width 2
+```
+
+To reload the fish shell environment without closing the current shell session, ie. closing a tab / window in iTerm2.
 
 > The below command is useful when editing files such as `config.fish` and want to see the changes applied in the current session.
 
