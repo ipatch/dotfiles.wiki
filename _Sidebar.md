@@ -10,7 +10,7 @@
 - [Email client Notes](email-client-Notes)
 - [Email Server Setup Notes **Postfix** & **Dovecot**](email-server-setup-Notes)
 - [Emoji side quest](emoji-side-quest)
-- [fish shell Notes](fish-shell-Notes)
+- [**fish shell Notes**](fish-shell-Notes)
 - [git it got it good](git-it-got-it-good)
 - [**git Notes**](git-Notes)
 - [Graphics and Image Processing](graphics-and-image-processing)
