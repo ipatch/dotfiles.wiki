@@ -5,15 +5,16 @@
 - [Searching For Patterns **the_platinum_searcher**](#the-platinum-searcher)
 - [Working with lambda theme](#working-with-lambda-theme)
 - [Working with jobs](#working-with-jobs)
-  - [Moving a jobs to and from foreground to background](#moving-jobs-fg-bg)
+  - [Moving a jobs _to_ and _from_ foreground to background](#moving-jobs-fg-bg)
 - [Working with PATHs](#working-with-paths)
 - [Working with aliases](#working-with-aliases)
 - [Random Hacky shit](#random-hacky-shit)
 - [Working with Functions](#working-with-functions)
+- [Working with abbreviations](#working-with-abbreviations)
 - [Frameworks](#frameworks)
   - [omf](#omf)
 - [fzf](#fzf)
-- [Profiling](#prfiling)
+- [Profiling _Benchmarking_ Performance](#prfiling)
 - [BASH Notes](#bash-notes)
 - [Useful Links](#useful-links)
 - [Troubleshooting](#troubleshooting)
@@ -26,7 +27,6 @@
 <a href="scripting"></a>
 
 ## Scripting
-
 ### Iterating files with fish
 
 To prepend a sequential numerical value to a directory of files based on their creation date using fish shell.
@@ -284,6 +284,12 @@ autoloaded
 scope-shadowing
 toggle homebrew python 🐍
 ```
+
+<a href="working-with-abbreviations"></a>
+
+## Working with abbreviations
+
+> ⚠️  With recent version of fish abbreviations are stored as universal variables, that said all universal variables can be edited by modifying `~/config/fish/fish_universal_variables` file, as opposed to removing manually using `abbr -e [mr-fancy-abbr]`.
 
 <a href="frameworks"></a>
 
