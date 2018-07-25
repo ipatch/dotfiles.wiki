@@ -43,6 +43,8 @@ within the below block,
 
 ## Working with VSCode
 
+For a great writeup / doc about how Javascript can be written inside VS Code [see](https://code.visualstudio.com/Docs/languages/javascript)
+
 <a href="useful-links"></a>
 
 ## Useful Links
