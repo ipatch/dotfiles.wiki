@@ -3,6 +3,7 @@
 - [**Neovim & Vim Notes**](vim-neovim-Notes)
 - [**git Notes**](git-Notes)
 - [**fish shell Notes**](fish-shell-Notes)
+- [**ECMAScript Tooling**](https://github.com/ipatch/dotfiles/tree/master/lang/javascript/README)
 ## ❤️ ~/.🛠🐈
 - [asdf version manager Notes](https://github.com/ipatch/dotfiles/tree/master/asdf)
 - [Bind9 Notes](bind9-Notes)
