@@ -318,6 +318,20 @@ The command I use to generate file structure for this git project / repo and the
 tree -a -I "tmux_resurrect_*|.git|undo|swap|target|tmp|*.pyc|*.vader|tests|.vscode|.netrwhist|*.weechatlog|*.gpg"
 ```
 
+<a href="working-with-du"></a>
+
+### Working with `du`
+
+To display the to 10 largest files and directories within a given directory
+
+```
+\du -a $HOME | sort -n -r | head -n 10
+```
+
+> Applying the `-h` flag jacks up 💪 shit up 🤷
+
+
+
 <a href="legacy-communcation"></a>
 
 ### Legacy communication [🔝](#contents)
@@ -1509,6 +1523,10 @@ To instert a newline or line break using Messages
 ### Debian
 
 To add a **path** for every user on the system edit `/etc/login.defs` and the respected **path** entries for normal users, and the root user.
+
+#### Working with KVM
+
+- [**wiki.debian.org** KVM](https://wiki.debian.org/KVM)
 
 #### Debian Stretch, ie. 9.x
 

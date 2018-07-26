@@ -24,9 +24,28 @@
 
 ## General Usage
 
+### Working a pseudo brace expansion in fish, using _index range expansion_
+
+Contrast BASH fish does not play well with using brace expansion when working with ranges.  That said, fish provides **index range expasion** which works well as a substitue to BASH's brace expansion. 👍
+
+To perform an action in BASH on a range of values
+
+```
+rm -rf /path/to/mr-fancy-dir-{1..42}
+```
+
+To perform the above expression in fish, ie. remove a range of directories or values
+
+```
+rm -rif (ls /path/to/mr-fancy-dir)[1..42]
+```
+
+> The above expression should get the same mileage as bash. 🚗
+
 <a href="scripting"></a>
 
 ## Scripting
+
 ### Iterating files with fish
 
 To prepend a sequential numerical value to a directory of files based on their creation date using fish shell.
@@ -169,7 +188,7 @@ The above command is quite useful for finding syntax errors that are scattered t
 
 ## working with [lambda theme](https://github.com/hasanozgan/theme-lambda)
 
-### lambda theme - sub shells
+### lambda theme _sub shells_
 
 > The idea 💡  display a "number in exponential notation" when a subshell is invoked, ie. provide some form / sort of feedback to let the user know if their within a nested shell.
 
@@ -180,7 +199,6 @@ How to display a number to a power, ie. 2 to the 2^2 power?
 Numbers represented as exponents on a computer screen are referred to as _superscript_.
 
 #### Character Encoding _Useful Links_
-
 - [Mapping codepoints to Unicode encoding form](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=iws-appendixa) 
 - [Unicode.org _Unicode Subscripts & Superscripts_](https://unicode.org/charts/PDF/U2070.pdf)
 - [console codes](http://man7.org/linux/man-pages/man4/console_codes.4.html)
