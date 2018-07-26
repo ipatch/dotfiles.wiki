@@ -206,6 +206,22 @@ To get scroll back history when using tmux with iTerm2, see [💳](https://stack
 To rename a tmux window
 <kbd>prefix</kbd>+<kbd>,</kbd>
 
+To move the current window to alternate position, ie. move window 10 to window 1 in the index of tmux windows
+1. Enter into tmux command mode
+<kbd>prefix</kbd>+<kbd>:</kbd>
+2. Enter the below command
+```
+swap-window -t 1
+```
+
+> The above command will move the current window to the right one position, and if the current window is the last window in the index of windows, then it will move it to window 1 within the index, and move all other windows accordingly.
+
+To move the current window to the left by 1
+
+```
+:swap-window -t -1
+```
+
 <a href="working-with-panes"></a>
 
 ### Working with Panes
