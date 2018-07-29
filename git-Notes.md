@@ -607,29 +607,37 @@ mr-fancy-42-secret filter=git-crypt diff=git-crypt
 2. Run, `git-crypt init` to update the keys for the repo, because the `.gitattributes` file was updated.
 3. Copy `mr-fancy-42-secret` file to repo, and then use standard git workflow.
 
-### git-crypt Workflow take 2 🎬
+## git-crypt Workflow take 2 🎬
 
 ___the git-crypt two step___ goes as follows,
 
 1. Obviously the working repo needs to be initialized using **git-crypt** with the below command.
+
 ```
 cd /path/to/secret/sauce/git/repo
 git-crypt init
 ```
+
 2. Create a `.gitattributes` file within the repo root.
+
 ```
 touch .gitattributes
 ```
+
 > Now this is where things become highly opinionated.
+
 3. Open the `.gitattributes` file  with preferred text editor.
+
 ```
 nvim .gitattributes
 ```
 
 4. Add the below lines to the `.gitattribues` file
+
 ```
 *.shu filter=git-crypt diff=git-crypt
 ```
+
 > From my experience the above line should recursively encrypt all files throughout the repo that have an extension with `.shu`.
 
 5. Save and close the `.gitattribues` file.
@@ -641,15 +649,18 @@ nvim .gitattributes
 ```
 git-crypt status | grep -i "shu"
 ```
+
 <img width="508" alt="screen shot 2018-07-28 at 2 32 17 pm" src="https://user-images.githubusercontent.com/613805/43359982-182b3d6c-9273-11e8-80a1-c828f100bec7.png">
 
 7b. Files can be **force** encrypted with the below command
+
 ```
 git-crypt status -f
 ```
 > The above command will print error messages if there is any issue with staging or committing the encrypted files.
 
 8. Stage, commit, push files as required
+
 ```
 git add --all
 git commit -m "??"
@@ -661,7 +672,9 @@ git push
 ## Gotchas
 
 ### Staging a whitelisted file in a locked repo state
+
 If a file is created, while **git-crypt** has a repo in a locked state, and even if the file is whitelisted in the `.gitattribues` to be encrypted, the file will not be encrypted when staging an "untracked" file in a git repo.  From my personal experience I run into the below issue.
+
 <img width="712" alt="screen shot 2018-07-28 at 1 42 31 pm" src="https://user-images.githubusercontent.com/613805/43359730-e8f602b2-926c-11e8-83d1-21f984c6aa66.png">
 
 To get around such mentioned issue, make certain the repo **isn't** in a "locked state" when adding a new file that conforms to the `.gitattributes` file for files being encrypted with `git-crypt`. So before adding a new `.shu` file to the repo make certain the repo is in an unlocked state.
@@ -679,9 +692,11 @@ git commit -m "add some secret sauce ?? to the repo
 
 > Optional, verify the newly added and committed file has been encrypted
 > ```git-crypt status | grep -i "shu"```
+
 <img width="523" alt="screen shot 2018-07-28 at 1 55 58 pm" src="https://user-images.githubusercontent.com/613805/43359776-32ac892a-926e-11e8-9c8d-7756a4814c88.png">
 
 > The repo still should probably be in a locked state before pushing files to a public repo, so one should lock the repo.  The present [fish prompt](https://github.com/ipatch/theme-neolambda) I'm using will display dirty working tree even if all files have been added and committed, that said to alleviate the dirty working tree prompt, lock the repo using git-crypt. 
+
 ```
 git-crypt lock
 ```
@@ -693,10 +708,13 @@ git push
 ```
 
 > Optional one can verify the files have been encrypted by trying to view the file on the public repo.
+
 <img width="992" alt="screen shot 2018-07-28 at 2 04 24 pm" src="https://user-images.githubusercontent.com/613805/43359825-2f74d306-926f-11e8-96e9-d25ea9b07696.png">
 
 ### Updating white listed encrypted files
+
 The repo will need to be placed back in an unencrypted state in order to modify / update file that has been encrypted using **git-crypt** because the file locally will be in an encrypted state, which can be verified by opening a encrypted file in a text editor.
+
 <img width="712" alt="screen shot 2018-07-28 at 2 09 36 pm" src="https://user-images.githubusercontent.com/613805/43359846-e6a8b1dc-926f-11e8-8cb9-a881e615a119.png">
 
 To put the repo back in a state where files can be updated
@@ -705,9 +723,7 @@ To put the repo back in a state where files can be updated
 git-crypt unlock
 ```
 
-Then, update white listed encrypted files accordingly.
-
-?? To the best of my knowledge, the repo can remain in an **unlocked** state if the `.gitattribues` file has not be modified, and the updates to the white listed encrypted files can be **added**, **committed**, and pushed to a public repo, and should remain encrypted on the repo, while the repo is in **unlocked** state locally. Thus, my reasoning for adding a `.shu` extension to files that should be white listed for encryption, ie. only one rule needs to be added to the `.gitattribues` file.
+Then, update white listed encrypted files accordingly.  To the best of my knowledge, the repo can remain in an **unlocked** state if the `.gitattribues` file has not be modified, and the updates to the white listed encrypted files can be **added**, **committed**, and pushed to a public repo, and should remain encrypted on the repo, while the repo is in **unlocked** state locally. Thus, my reasoning for adding a `.shu` extension to files that should be white listed for encryption, ie. only one rule needs to be added to the `.gitattribues` file.
 
 ## Homework
 - [ ] write a git hook to unencrypt `.shu` files, copy the `secrect.sause.shu` file to `secret.sause`, ie. without the `.shu` extension within the same directory and add and verify the `secret.sauce` file is in the global `.gitignore` file for the repo.
