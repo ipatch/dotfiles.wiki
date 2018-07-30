@@ -28,6 +28,35 @@ To set IRC _realname_ setting
 
 > When changing the _realname_ setting you will have to disconnect / reconnect to the server for the change to percolate. 
 
+<a href="customizing-weechat-setup"></a>
+
+## Customizing weechat setup
+
+<a href="enable-ssl-with-weechat"></a>
+
+### Enable SSL with weechat
+
+**Ex**
+
+```
+/set irc.server.freenode.ssl on
+/set irc.server.freenode.ssl_verify on
+/set irc.server_default.sasl_mechanism dh-blowfish
+/set irc.server.freenode.sasl_username "mr-fancy-username"
+/set irc.server.freenode.sasl_password "mr-fancy-password"
+```
+
+<a href="set-autoconnect-and-auth-with-nickserv"></a>
+
+### Set autoconnect and authenticat with nickserver
+
+**Ex**
+
+```
+/set irc.server.freenode.autoconnect on
+/set irc.server.freenode.command '/msg NickServ identify "mr-fancy-password"'
+```
+
 <a href="working-with-colors-in-weechat"></a>
 
 ## Working with Colors 🌈 in WeeChat
@@ -210,6 +239,8 @@ To toggle the buffer list in weechat with a sane key binding
 - [**GitHub** weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
 - [**GitHub** weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
 - [**Gist** setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
+- [**blog** FiXato's guide to WeeChat](https://guides.fixato.org/weechat/) 
+- [**wiki.archlinux.org** WeeChat](https://wiki.archlinux.org/index.php/WeeChat)
 
 <a name="todo"></a>
 
