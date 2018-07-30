@@ -1,3 +1,5 @@
+<a href="contents"></a>
+
 ## Contents
 - [General homebrew usage](#general-homebrew-usage)
 - [Homebrew Cask](#homebrew-cask)
@@ -245,6 +247,13 @@ To get the SHA 256 hash of a file
 ```fish
 shasum -a 256 <name_of_file> | awk '{printf $1}' | pbcopy
 ```
+
+<a href="working-with-homebrew-linuxbrew-formula"></a>
+
+## Working with Homebrew / Linuxbrew formula
+
+- [Instructions for modifying an existing 🍻 homebrew formula](https://github.com/Homebrew/brew/blob/master/docs/How-To-Open-a-Homebrew-Pull-Request.md#formulae-related-pull-request)
+- [more instructions](https://github.com/Homebrew/brew/blob/master/docs/Formula-Cookbook.md#commit)
 
 <a href="useful-links"></a>
 

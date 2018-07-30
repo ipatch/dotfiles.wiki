@@ -1,4 +1,6 @@
-# Table of Contents
+<a href="contents"></a>
+
+## Contents
 - [Universal IRC command](#universal-irc-commands)
 - [Working with colors 🌈 in weechat](#working-with-colors-in-weechat)
 - [Toggle time stamps in chat window](#timestamp-toggle)
@@ -152,40 +154,6 @@ If installing weechat via homebrew make sure to enable python 🐍 support
 brew reinstall weechat --with-python
 ```
 
-<a href="php-notes"></a>
-
-## PHP notes
-
-I installed php7.1 via homebrew following the steps outlined [here](https://developerjack.com/blog/2016/installing-php71-with-homebrew/)
-
-Also make sure `/usr/local/sbin` is ahead of `/sbin` in `$PATH` which can be verified with
-
-```shell
-php --version
-```
-
-if not, I suggest editing the `/etc/paths` to reflect the proper ordering.
-
-```shell
-brew reinstall --with-httpd homebrew/php/php71
-```
-
-~~brew unlink httpd24~~ <= probably gunna want those in order to satisfy phplib requirements of weechat 🤔
-
-`phplib7.so` is located in the below path
-
->/usr/local/Cellar/php71/7.1.12_23/libexec/apache2/libphp7.so
-
-[Instructions for modifying an existing 🍻 homebrew formula](https://github.com/Homebrew/brew/blob/master/docs/How-To-Open-a-Homebrew-Pull-Request.md#formulae-related-pull-request)
-
-[more instructions](https://github.com/Homebrew/brew/blob/master/docs/Formula-Cookbook.md#commit)
-
-[🖕](https://gist.github.com/ipatch/fd4e36972e19c3e168c4db7267b760a2)
-
-[Official - php.net - List of core configure options](http://php.net/manual/en/configure.about.php)
-
-homebrew issue / question<br />
-https://github.com/Homebrew/homebrew-php/issues/4557
 
 <a name="weechat-installation-notes"></a>
 
@@ -227,10 +195,8 @@ To toggle the buffer list in weechat with a sane key binding
 
 <a name="useful-links"></a>
 
-### Useful Links 🔗
-
+## Useful Links 🔗
 - [Obtaining a cloak on freenode](https://freenode-feminism.github.io/cloak/)
-
 - [Gist - Setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
 - [How to make multi line links clickable within weechat](https://weechat.org/blog/post/2014/02/16/Bare-display)<br />
 - [How to find channels on freenode](https://freenode.net/kb/answer/findingchannels)<br />
@@ -240,17 +206,15 @@ To toggle the buffer list in weechat with a sane key binding
 
 <a href="useful-links-notfications"></a>
 
-#### Useful Links - Notifications
-
-- [GitHub - weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
-- [GitHub - weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
-- [Gist - setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
+### Useful Links - Notifications
+- [**GitHub** weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
+- [**GitHub** weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
+- [**Gist** setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
 
 <a name="todo"></a>
 
 ### TODOs
 
-- [ ] move PHP notes to a different document
 - [x] ~~figure out a way to toggle timestamps using the meta key + t then + s~~
 - [ ] Review the following [link 🔗](https://zanshin.net/2015/01/10/a-guide-for-setting-up-weechat-and-bitlbee/) for setting up Bitlebee within weechat
 - [ ] Review the following [link 🔗](https://blog.bennycornelissen.nl/post/using-slack-in-your-terminal-with-weechat/) for setting up Slack chat within weechat
