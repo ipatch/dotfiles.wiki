@@ -204,6 +204,25 @@ To push all git repos including submodules with staged commits
 git push --recurse-submodules=on-demand
 ```
 
+### Troubleshooting git submodules
+
+If you run into the below error when working git submodules
+
+```
+mr-fancy-42-repo already exists in the index
+```
+
+1. Remove the submodule folder / directory
+2. Remove the **git cache** for the folder / directory
+3. Then reinitialize submodule
+
+```
+rm -rf /path/to/mr-fancy-42-repo
+git rm -r /path/to/mr-fancy-42-repo
+git submodule add [mr-fancy-42-submodule-repo] /path/to/initialize/submodule/repo
+```
+
+
 <a name="git-clone"></a>
 
 ## git clone
@@ -671,9 +690,9 @@ git push
 
 ## Gotchas
 
-### Staging a whitelisted file in a locked repo state
+### Staging a white listed file in a locked repo state
 
-If a file is created, while **git-crypt** has a repo in a locked state, and even if the file is whitelisted in the `.gitattribues` to be encrypted, the file will not be encrypted when staging an "untracked" file in a git repo.  From my personal experience I run into the below issue.
+If a file is created, while **git-crypt** has a repo in a locked state, and even if the file is white listed in the `.gitattribues` to be encrypted, the file will not be encrypted when staging an "untracked" file in a git repo.  From my personal experience I run into the below issue.
 
 <img width="712" alt="screen shot 2018-07-28 at 1 42 31 pm" src="https://user-images.githubusercontent.com/613805/43359730-e8f602b2-926c-11e8-83d1-21f984c6aa66.png">
 
