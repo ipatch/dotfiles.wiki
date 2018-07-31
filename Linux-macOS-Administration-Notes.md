@@ -1920,6 +1920,12 @@ To print **all** groups on a Linux system
 cut -d: -f1 /etc/group
 ```
 
+To create a new group on a Linux system
+
+```
+groupadd [mr-fancy-42-group]
+```
+
 To print **all** users on a Linux box
 
 ```
@@ -1944,7 +1950,9 @@ To add an existing Linux system user to an existing group
 usermod -a -G [name_of_group] [name_of_user]
 ```
 
-Example
+> If adding a $USER to a group on a remote system through ssh more than likely the $USER will have to logout and then log back in after adding the $USER to a group.
+
+**Ex**
 
 ```fish
 usermod -a -G prettyladies diana
