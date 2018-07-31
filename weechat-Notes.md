@@ -52,9 +52,9 @@ To set IRC _realname_ setting
 
 **Ex**
 
-```
+```diff
 /set irc.server.freenode.autoconnect on
-~~~/set irc.server.freenode.command '/msg NickServ identify "mr-fancy-password"'~~~
+- /set irc.server.freenode.command '/msg NickServ identify "mr-fancy-password"
 /set irc.server freenode.command "/msg nickserv identify ${sec.data.freenode}"
 ```
 
