@@ -54,7 +54,8 @@ To set IRC _realname_ setting
 
 ```
 /set irc.server.freenode.autoconnect on
-/set irc.server.freenode.command '/msg NickServ identify "mr-fancy-password"'
+~~~/set irc.server.freenode.command '/msg NickServ identify "mr-fancy-password"'~~~
+/set irc.server freenode.command "/msg nickserv identify ${sec.data.freenode}"
 ```
 
 <a href="working-with-colors-in-weechat"></a>
