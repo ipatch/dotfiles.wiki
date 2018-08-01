@@ -2,6 +2,7 @@
 - [Working with Google Chrome](#working-with-google-chrome)
 - [Working with Brave Browser](#working-with-brave-browser)
   - [Settings / Preferences _Brave Browser_](#settings-preferences)
+- [Working with Firefox](#working-with-firefox)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -28,6 +29,17 @@ Brave stores its settings on macOS in the below location
 ```
 ~/Library/Application\ Support/brave/
 ```
+
+<a href="working-with-firefox"></a>
+
+## Working with Firefox
+
+To print or list the total number of bookmarks in Firefox
+
+1. Select **Show All Bookmarks** from the **Bookmarks** menu.
+2. Click on **All Bookmarks** on the left hand side of the window.
+3. In the search input, put a `/` **forward slash** and then Firefox should list all bookmarks.
+4. Within the main pane of the Bookmarks window, select all bookmarks, <kbd>⌘</kbd>+<kbd>A</kbd>, and at the bottom of the window, ie. something like **1100 items** should be displayed if all bookmarks have been selected in the Bookmarks window.
 
 <a href="useful-links"></a>
 
