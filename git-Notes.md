@@ -574,6 +574,26 @@ git config --global core.excludesfile "$XDG_CONFIG_HOME/git/ignore"
 
 > To get the above command to work properly on both a macOS environment and a Linux box, link the `/home` dir on macOS to the `/Users` dir, and put `/home/[username]/.config/git/ignore` in the `gitconfig` file, and everything should be kosher ✡️
 
+### Troubleshooting .gitignore
+
+As of git >= 1.8.2 git supports `**` in a **.gitignore** file.
+
+**Ex**
+
+```
+**/node_modules/*
+```
+
+> The above line should ignore all files within a **node_modules** directory.
+
+If the files are already being tracked 🚐 by git, then they will have be removed from the **git cache**
+
+**Ex**
+
+```
+git rm -r --cached node_modules
+```
+
 ### macOS
 
 To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line to your `.gitignore`, [💳](https://stackoverflow.com/a/26454988/708807)
