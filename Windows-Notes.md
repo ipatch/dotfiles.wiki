@@ -17,6 +17,14 @@ To access the emoji context menu
 
 <kbd>™</kbd>+<kbd>.</kbd>
 
+> ™️ is a reference to the **Windows** key.
+
+To get a diagnostic report, a la **System Inoformation** on macOS on Windows™️
+
+1. Open a _run_ dialog box
+<kbd>™️</kbd>+<kbd>r</kbd>
+2. Input **msinfo32** into the box, press **enter** and a diagnostic report of the system should display within a window.
+
 <a href="working-with-chocolately"></a>
 
 ## Working with Chocolately
