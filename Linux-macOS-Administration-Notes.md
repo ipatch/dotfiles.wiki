@@ -1089,6 +1089,11 @@ grub-install -v --target=x86_64-efi --efi-directory=/Volumes/[USB-DRIVE-LABEL] -
 Installation finished. No error reported
 ```
 
+<a href="macos-and-grub-useful-links"></a>
+
+##### macOS and GRUB Useful Links
+- [refind](http://www.rodsbooks.com/refind/)
+> **refind** is the successor to [refit](http://refit.sourceforge.net/)
 
 
 <a href="working-with-automountd"></a>
