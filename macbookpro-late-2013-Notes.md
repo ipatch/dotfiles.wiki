@@ -452,5 +452,5 @@ Where is `xorg.conf` on an Arch Linux system?
 ## TODOs
 - [x] ~~~check to see if the below statement is still valid.~~~
 
-**Update** the below quoted statement only applies on the 32bit systems because 32bit systems are limited to allocating 4GB of memory, thus the max memory a user space process can occupy is 3GB because 1GB is reserved for the kernel.  That said 64bit systems can allocate a shit load more memory, ie. in the range of 16 exabytes.  Now most systems don't come close to having 16 exabytes so most hardware / software only enables certain bits for address space ~ 2^48 = 256TB / 2^42 ~ 4TB of addressable space which done for performance reasons for modern systems.
+**Update** the below quoted statement only applies on the 32bit systems because 32bit systems are limited to allocating 4GB of memory, thus the max memory a user space process can occupy is 3GB because 1GB is reserved for the kernel.  That said 64bit systems can allocate a shit load more memory, ie. in the range of 16 exabytes.  Now most systems don't come close to having 16 exabytes so most hardware / software only enables certain bits for address space ~ 2^48 = 256TB / 2^42 ~ 4TB of addressable space which is done for performance reasons for modern systems.
 > note each user space process is still limited to a 3GB of memory
