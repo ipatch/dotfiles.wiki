@@ -126,9 +126,9 @@ grub-mkconfig -o /boot/grub/grub.cfg
 <a href="useful-links-for-working-with-grub2"></a>
 
 #### Useful Links for working with GRUB2
-* [MultiBoot USB with Grub2 - boot directly from iso files](http://www.panticz.de/MultiBootUSB)
-* [GRUB 2 bootloader - Full tutorial](https://www.dedoimedo.com/computers/grub-2.html)
-* [GRUB ISO boot Examples - Ubuntu](https://help.ubuntu.com/community/Grub2/ISOBoot/Examples)
+- [MultiBoot USB with Grub2 - boot directly from iso files](http://www.panticz.de/MultiBootUSB)
+- [GRUB 2 bootloader - Full tutorial](https://www.dedoimedo.com/computers/grub-2.html)
+- [GRUB ISO boot Examples - Ubuntu](https://help.ubuntu.com/community/Grub2/ISOBoot/Examples)
 
 
 <a href="working-with-storage"></a>
@@ -167,9 +167,8 @@ mv my-fancy-pants.img my-fancy-pants.iso
 
 <a href="useful-links-working-with-storage"></a>
 
-#### Useful Links 🔗 **Working with Storage**
-
-* [Arch wiki - badblocks](https://wiki.archlinux.org/index.php/Badblocks)
+#### Useful Links 🔗 Working with Storage
+- [Arch wiki - badblocks](https://wiki.archlinux.org/index.php/Badblocks)
 
 <a href="working-with-the-kernel"></a>
 
@@ -181,26 +180,30 @@ mv my-fancy-pants.img my-fancy-pants.iso
 
 <a href="the-three-types-of-modules"></a>
 
-#### The three types of modules
+#### three types of modules
 
-1. **char module** - is a device that can be accessed like a file, stream of bytes.
-2. **block module** - block drivers have a completely different interface than char drivers.
+1. **char module** is a device that can be accessed like a file, stream of bytes.
+2. **block module** block drivers have a completely different interface than char drivers.
 3. **network module**
-
 > **char module** - synchronous<br />
 > **block device** - asynchronous
 
 > `/proc/iomem` should show what area of memory a device is occupying
 
 To list known modules loaded in a Linux kernel
+
 ```fish
 lsmod
 ```
+
 To list info about a specific kernel module
+
 ```fish
 modinfo <moduleName>
 ```
+
 To load the **vfio** kernel module
+
 ```fish
 sudo modprobe vfio
 ```
@@ -211,13 +214,13 @@ sudo modprobe vfio
 
 To get megahertz of CPU
 
-```fish
+```
 lscpu
 ```
 
 To print a list of devices attached to the PCI bus
 
-```fish
+```
 lspci -nn
 ```
 
@@ -227,11 +230,10 @@ lspci -nn
 ### Working with processes
 
 In UNIX / Linux a process is created using _**fork()**_ and is composed of
-  * address space
-  * one thread upon creation 
-  * a process contains one thread
+- address space
+- one thread upon creation 
+- a process contains one thread
 > user space programs talk to the kernel via system calls, and the kernel talks to the hardware via interrupts.
-
 
 <a href="simple-hello-world-module"></a>
 
@@ -265,19 +267,19 @@ module_exit(hello_exit);
 
 To get the current version of ASLA
 
-```fish
+```
 cat /proc/asound/version
 ```
 
 To print the installed sound devices / cards on the system
 
-```fish
+```
 cat /proc/asound/cards
 ```
 
 To reload pulseaudio / ALSA sound server
 
-```fish
+```
 pulseaudio -k; alsa force-reload
 ```
 
@@ -288,22 +290,22 @@ see 🙈, `pacmd`
 
 To show a list of available sound cards
 
-```fish
+```
 aplay -l
 ```
 
-> ALSA - is kernel sound mixing<br />
+> ALSA - is kernel sound mixing
 > PulseAudio - is user level sound mixing
 
 To print the state of the sound system
 
-```fish
+```
 aplay -l
 ```
 
 To print the state of the sound system
 
-```fish
+```
 pactl list
 ```
 
@@ -311,55 +313,57 @@ How to fix the distorted audio / sound playback?
 
 > enable the following flag when launching qemu
 
-```fish
+```
 --audio-drv-list=alsa
 ```
 
 <a href="useful-links-troubleshooting-audio"></a>
 
-#### Useful Links **Troubleshooting Audio**
+#### Useful Links Troubleshooting Audio
 
-* [StackExchange - Full duplex audio](https://unix.stackexchange.com/questions/189322/how-to-troubleshoot-audio-problems-issues-in-arch)
+- [StackExchange - Full duplex audio](https://unix.stackexchange.com/questions/189322/how-to-troubleshoot-audio-problems-issues-in-arch)
 
 <a href="working-with-qemu-and-gdb"></a>
 
 ## Working with QEMU and GDB
 
-To start qemu with gdb
+To start qemu with gdb support, ie. debugging qemu with gdb
 
 ```
 qemu [-s/-gdb]
 ```
-> Open GDB in a different $TERM / $SHELL and make sure the appropriate architecture is set
-see [🙈](https://stackoverflow.com/questions/4896316) for more info
+
+> Launch GDB in a different $TERM or $SHELL and make sure the appropriate architecture is set see [🙈](https://stackoverflow.com/questions/4896316) for more info
 
 To print the version of Python 🐍 that GDB using
+
 ```gdb
 python import sys;print sys.version
 ```
+
 > The above command must be run within the **(gdb)** prompt
 
 <a href="working-with-qemu"></a>
 
 ## Working with QEMU
 
-To attach an iPhone / iPod within qemu
+To attach an iPhone or iPod within qemu
 
 > see [🙈](https://superuser.com/questions/830890)
 
-To launch a Windows 7 VM via qemu
+To launch a Windows 7 VM from QEMU
 
-```fish
+```
 qemu-system-x86_64 -m 2048 -enable-kvm -vga qxl VM/windows7.img -usbdevice tablet -monitor stdio
 ```
 
-To setup macOS within qemu
+To setup macOS within QEMU 
 
 > see [🙈](http://www.contrib.andrew.cmu.edu/~somlo/OSXKVM/)
 
-To pass through USB device to qemu
+To pass USB device through to QEMU
 
-```fish
+```
 (qemu) usb_add host:03eb:6124
 ```
 
@@ -367,45 +371,45 @@ To pass through USB device to qemu
 
 <a href="useful-links-working-with-qemu"></a>
 
-### Useful Links **Working with QEMU**
+### Useful Links Working with QEMU
 
-* [libvirt - A useful app for managing VM's](https://wiki.archlinux.org/index.php/libvirt)
-* [KVM/QEMU hypervisor driver](http://libvirt.org/drvqemu.html)
-* [A nice 👌 little write up on using macOS with qemu](https://blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/)
+- [libvirt - A useful app for managing VM's](https://wiki.archlinux.org/index.php/libvirt)
+- [KVM/QEMU hypervisor driver](http://libvirt.org/drvqemu.html)
+- [A nice 👌 little write up on using macOS with qemu](https://blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/)
 
 <a href="arch-linux"></a>
 
-## Arch Linux
+### Arch Linux
 
 To list network interfaces on a system
 
-```fish
+```
 ip link
 ```
 
 To find wireless interface name
 
-```fish
+```
 iw dev
 ```
 
 To remove a package and all it’s dependencies
 
-```fish
+```
 pacman -Rs <packageName>
 ```
 
 <a href="useful-links-arch-linux"></a>
 
-### Useful Links 🔗  **Arch Linux**
+#### Useful Links 🔗  Arch Linux
 
-* [MBP 11,3 setting up Arch Linux](http://lukeluo.blogspot.com/2014/04/mac-book-pro-113-linux-customization-1.html)
+- [MBP 11,3 setting up Arch Linux](http://lukeluo.blogspot.com/2014/04/mac-book-pro-113-linux-customization-1.html)
 - [Apple Mac EFI systems](https://help.ubuntu.com/community/UEFIBooting#Apple_Mac_EFI_systems_.28both_EFI_architecture.29)
-* [Arch wiki - Broadcom wireless](https://wiki.archlinux.org/index.php/broadcom_wireless)
-* [How to setup a Live USB to boot an Arch Linux ISO](https://bbs.archlinux.org/viewtopic.php?pid=1415507#p1415507)
-* [Dual booting macOS and Arch Linux](http://panks.me/posts/2013/06/arch-linux-installation-with-os-x-on-macbook-air-dual-boot/)
-* [Arch wiki - HiDPI explained](https://wiki.archlinux.org/index.php/HiDPI)
-* [Great 👌 writeup about setting up Arch on a 💻](http://loicpefferkorn.net/2015/01/arch-linux-on-macbook-pro-retina-2014-with-dm-crypt-lvm-and-suspend-to-disk/)
+- [Arch wiki - Broadcom wireless](https://wiki.archlinux.org/index.php/broadcom_wireless)
+- [How to setup a Live USB to boot an Arch Linux ISO](https://bbs.archlinux.org/viewtopic.php?pid=1415507#p1415507)
+- [Dual booting macOS and Arch Linux](http://panks.me/posts/2013/06/arch-linux-installation-with-os-x-on-macbook-air-dual-boot/)
+- [Arch wiki - HiDPI explained](https://wiki.archlinux.org/index.php/HiDPI)
+- [Great 👌 writeup about setting up Arch on a 💻](http://loicpefferkorn.net/2015/01/arch-linux-on-macbook-pro-retina-2014-with-dm-crypt-lvm-and-suspend-to-disk/)
 
 <a href="x11"></a>
 
@@ -413,38 +417,40 @@ pacman -Rs <packageName>
 
 Where is `xorg.conf` on an Arch Linux system?
 
-> /etc/X11/xorg.conf
+```
+/etc/X11/xorg.conf
+```
 
 <a href="running-macos-on-kvm"></a>
 
-### Running macOS on KVM
+### Running macOS with KVM
 
 <a href="useful-links-running-macos-on-kvm"></a>
 
-#### Useful Links 🔗  **Running macOS on KVM**
+#### Useful Links 🔗  Running macOS with KVM
 
-* [https://blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/](https://blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/)
+- [blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/](https://blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/)
 
 <a href="useful-links"></a>
 
 ## Useful Links 🔗
 
-  * [Arch wiki covering MacBook 11,x](https://wiki.archlinux.org/index.php/MacBookPro11,x)
-  * [GitHub wiki for broadcom webcam driver](https://github.com/patjak/bcwc_pcie/wiki)
-  * [How to mount a Time Capsule volume under GNU/Linux](https://ineed.coffee/418/how-to-automatically-mount-and-umount-apple-time-capsule-on-linux/)
-  * [How to mount and ISO filesystem in GNU/Linux](https://www.cyberciti.biz/tips/how-to-mount-iso-image-under-linux.html)
-  * [How to mount DMG images within a GNU/Linux](http://slopjong.de/2013/01/22/mount-apple-disk-images-dmg-in-linux/)
-  * [Debian EFI mode boot on a Macbook Pro, without rEFIt](https://glandium.org/blog/?p=2830)
-  * [9 Linux Parted Command Examples – mkpart, mkpartfs, resize partitions](https://www.thegeekstuff.com/2011/09/parted-command-examples/)
-  * [LiveUSB/Guide - Gentoo wiki](https://wiki.gentoo.org/wiki/LiveUSB/Guide)
-  * [Set partition labels - cyberciti](https://www.cyberciti.biz/faq/linux-partition-howto-set-labels/)
-  * [Arch Linux BBS thread on mounting a Time Capsule](https://bbs.archlinux.org/viewtopic.php?pid=485813#p485813)
-  * [😬 Click at your own risk ⚠️](https://www.x.org/wiki/Building_the_X_Window_System/)
+- [Arch wiki covering MacBook 11,x](https://wiki.archlinux.org/index.php/MacBookPro11,x)
+- [**GitHub** wiki for broadcom webcam driver](https://github.com/patjak/bcwc_pcie/wiki)
+- [How to mount a Time Capsule volume under GNU/Linux](https://ineed.coffee/418/how-to-automatically-mount-and-umount-apple-time-capsule-on-linux/)
+- [How to mount and ISO filesystem in GNU/Linux](https://www.cyberciti.biz/tips/how-to-mount-iso-image-under-linux.html)
+- [How to mount DMG images within a GNU/Linux](http://slopjong.de/2013/01/22/mount-apple-disk-images-dmg-in-linux/)
+- [Debian EFI mode boot on a Macbook Pro, without rEFIt](https://glandium.org/blog/?p=2830)
+- [9 Linux Parted Command Examples – mkpart, mkpartfs, resize partitions](https://www.thegeekstuff.com/2011/09/parted-command-examples/)
+- [LiveUSB/Guide - Gentoo wiki](https://wiki.gentoo.org/wiki/LiveUSB/Guide)
+- [Set partition labels - cyberciti](https://www.cyberciti.biz/faq/linux-partition-howto-set-labels/)
+- [Arch Linux BBS thread on mounting a Time Capsule](https://bbs.archlinux.org/viewtopic.php?pid=485813#p485813)
+- [😬 Click at your own risk ⚠️](https://www.x.org/wiki/Building_the_X_Window_System/)
 
 <a href="todos"></a>
 
 ## TODOs
+- [x] ~~~check to see if the below statement is still valid.~~~
 
- - [ ] check to see if the below statement is still valid.
-
+**Update** the below quoted statement only applies on the 32bit systems because 32bit systems are limited to allocating 4GB of memory, thus the max memory a user space process can occupy is 3GB because 1GB is reserved for the kernel.  That said 64bit systems can allocate a shit load more memory, ie. in the range of 16 exabytes.  Now most systems don't come close to having 16 exabytes so most hardware / software only enables certain bits for address space ~ 2^48 = 256TB / 2^42 ~ 4TB of addressable space which done for performance reasons for modern systems.
 > note each user space process is still limited to a 3GB of memory
