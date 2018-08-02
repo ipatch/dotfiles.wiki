@@ -1027,7 +1027,7 @@ diskutil list
 
 <a href="building-grub-on-macos-from-source"></a>
 
-#### Building GNU GRUB on macOS from source
+#### Building GNU GRUB v2 on macOS from source
 
 1. Clone the grub source
 ```
@@ -1051,13 +1051,44 @@ mkdir grub-build
 make
 make install
 ```
-> **make** should be run the **grub-build** dir and **NOT** the grub git source root.
+> **make** should be run the **grub-build** dir and **NOT** the grub git source project root.
 
-**Optional**
-6. Specify a font to use with GRUB, on macOS most system fonts can be found in **/Library/Fonts**, that said, choose a **.ttf** font for the below command.
+6. **Optional** Specify a font to use with GRUB, on macOS most system fonts can be found in **/Library/Fonts**, that said, choose a **.ttf** font for the below command.
 ```
 /path/to/grub-mkfont -o share/grub/unicode.pf2 /Library/Fonts/Times\ New\ Roman.ttf
 ```
+7. Create a **build** dir preferably in the git source root for building a self contained GRUB binary to work with a UEFI system, ie. a MacBook
+```
+cd /path/to/grub/git/src
+mkdir build
+```
+8. Create a **grub.cfg** file, and put the following lines within the file
+```
+insmod part_msdos
+set root=(hd0,msdos1)
+```
+9. Build a standalone GRUB binary to bootstrap an ISO, ie. an install media from a USB drive.
+```
+/path/to/bin/grub-mkstandalone -O x86_64-efi -o BOOTX64.EFI "boot/grub/grub.cfg=build/grub.cfg"
+```
+If all goes well there should be a **BOOTX64.EFI** file within the **build/** directory.
+
+<a href="install-grub-on-a-removable-usb-drive"></a>
+
+##### Install GRUB on a removable USB drive
+
+To install the GRUB bootloader on a removable USB drive using macOS
+
+```
+grub-install -v --target=x86_64-efi --efi-directory=/Volumes/[USB-DRIVE-LABEL] --boot-directory=/Volumes/[USB-DRIVE-LABEL --removable --bootlader-id=grub
+```
+
+> If the above command succeeds the following message will output to STDOUT
+
+```
+Installation finished. No error reported
+```
+
 
 
 <a href="working-with-automountd"></a>
