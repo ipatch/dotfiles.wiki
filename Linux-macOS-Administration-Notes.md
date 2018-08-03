@@ -1011,7 +1011,7 @@ The quickest and most painless way of creating a bootable Windows 10 USB drive o
 
 <a href="working-with-filesystems"></a>
 
-### Working with file systems
+### Working with file systems and disks, ie. storage devices
 
 A quick way to list the file system, ie. _HFS+_ for a particular mount point
 
@@ -1045,6 +1045,21 @@ diskutil unmountDisk /path/to/disk
 
 ```
 diskutil unmountDisk /dev/disk2
+```
+
+To quick and dirty way to see the type of partition table a disk using on macOS
+
+```
+diskutil list
+```
+
+> The above command should 99% of the time list volume 0 as either **GUID_partition_scheme** or **FDISK_partition_scheme**
+
+**Ex**
+
+```
+/dev/disk3 (external, physical):
+0: GUID_partition_shceme
 ```
 
 To format a file system on macOS with a specific format
@@ -1148,6 +1163,12 @@ Installation finished. No error reported
 #### Working with the bless command on macOS
 
 In order to boot from a removable media, ie. a USB flash drive on macOS a drive or Volume needs to blessed, using the native **bless** command from macOS or using the **hfs-bless** provided by mactel linux.
+
+To see / print the currently **blessed** disk that will boot macOS
+
+```
+bless -getBoot
+```
 
 <a href="working-with-automountd"></a>
 
