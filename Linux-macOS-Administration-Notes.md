@@ -1143,6 +1143,11 @@ Installation finished. No error reported
 - [refind](http://www.rodsbooks.com/refind/)
 > **refind** is the successor to [refit](http://refit.sourceforge.net/)
 
+<a href="working-with-the-bless-command-on-macos"></a>
+
+#### Working with the bless command on macOS
+
+In order to boot from a removable media, ie. a USB flash drive on macOS a drive or Volume needs to blessed, using the native **bless** command from macOS or using the **hfs-bless** provided by mactel linux.
 
 <a href="working-with-automountd"></a>
 
