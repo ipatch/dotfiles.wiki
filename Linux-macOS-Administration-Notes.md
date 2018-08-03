@@ -1152,6 +1152,32 @@ grub-install -v --target=x86_64-efi --efi-directory=/Volumes/[USB-DRIVE-LABEL] -
 Installation finished. No error reported
 ```
 
+###### grub-install alternative
+
+To install grub on a GPT formatted removable USB disk using macOS a couple of steps will need to be performed
+0. Verify the disk has been formatted with a GPT parititon table, and **not** an MBR partition table.
+```
+diskutil list
+```
+1. set a path to where the EFI partition can be mounted, and you have read/write access to the path.
+**Ex**
+```
+mkdir /Volumes/usb-gpt-efi
+sudo chown -R $USER:wheel /Volumes/usb-gpt-efi
+```
+2. mount the **EFI** partition of the USB disk
+```
+sudo mount -t msdos /dev/disk3s1 /Volumes/usb-gpt-efi
+```
+3. Verify the partition has properly been mounted.
+```
+mount
+```
+4. Install GRUB boot loader to the USB drive to work with a **UEFI** system / boot rom.
+```
+grub-install -v --target=x86_64-efi --efi-directory=/Volumes/usb-gpt-efi --boot-directory=/Volumes/grub-for-mac/boot --removable --bootloader-id=grub
+```
+
 <a href="macos-and-grub-useful-links"></a>
 
 ##### macOS and GRUB Useful Links
@@ -1364,7 +1390,6 @@ sudo gdisk
 ```
 diskutil eraseVolume FAT32 [VOLUME_NAME] /dev/disk[ID_PARTITION_NUMBER]
 ```
-
 
 To erase a disk and format with a particular file system
 
