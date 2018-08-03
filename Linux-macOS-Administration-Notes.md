@@ -1293,19 +1293,96 @@ diskutil eraseVolume free %noformat% [IDENTIFIER]
 
 > [IDENTIFIER] can be printed using `diskutil list`
 
+To erase an entire disk and not just a partition / volume on a disk and allocate with _free space_
+
+```
+diskutil eraseDisk free %noformat% [IDENTIFIER]
+```
+
+> The [IDENTIFIER] can be obtained with `diskutil list`, and verified with the **/dev/disk[NUMBER]**, also using the above command will format the disk with a GUID partition map, ie. known as a **Scheme** in the macOS world.
+
+**Ex**
+
+```
+diskutil list
+```
+
+**Output**
+
+```
+/dev/disk3 (external, physical):
+...
+```
+
+To resize a partition for a particular disk, ie. a USB flash drive using **diskutil** on macOS, use the **eraseDisk** in conjunction with the **resizeVolume** command.
+
+> From my empirical evidence (could be wrong on this assessment) using diskUtil on macOS it's not possible to create a partition with a specific size from a **free space** drive using **diskUtil** on macOS. The reason for this is because there are **no** logical volumes, ie. partitions on the disk, that said, that's why the simplest solution I found was to create a **JHFS+** partition that can be resized at later date and time.
+
+1. Create a JHFS+ partition that occupies all free / empty space for a disk.
+```
+diskutil eraseDisk JHFS+ grub-for-mac /dev/disk3
+```
+> About the above command, **eraseDisk** will nuke 🤯 the entire disk ie. removing all data from it, **grub-for-mac** will be the **volume label** for the disk, and **/dev/disk3** specifies the path to the disk to put the **JHFS** file system and partition on.
+2. Validate the disk is properly partitioned and formatted.
+```
+diskutil list
+```
+> Should see ~ 3 partitions indexed at 0
+- 0. GUID_partition_scheme
+- 1. EFI
+- 2. Apple_HFS
+
+3. Next resize the JHFS+ partition to a smaller size
+```
+diskutil resizeVolume /dev/disk3s2 512M
+```
+> To get an idea of what size a file system and partition can be
+```
+diskutil resizeVolume /dev/disk3s2 limits
+```
+
+There now should be a partition on the removable USB disk that is ~ 512MB in size and formatted with a JHFS+ file system.
+
+To create an additional partition on the above mentioned disk with a 512MB JHFS+ partition use an external program named **gdisk**.
+
+1. **gdisk** can be easily obtained if [Homebrew](brew.sh) is installed.
+```
+brew cask install gdisk
+```
+> ⚠ To modify any attributes associated with a disk **gdisk** needs be launched with super user privileges. 
+
+2. Launch **gdisk**
+```
+sudo gdisk
+```
+3. Specify path to disk
+```
+/dev/disk[NUMBER]
+```
+4. Create a partition with they type hex code of **0700** so a FAT file system can be formatted to the partition.
+5. Format the newly created partition with a **FAT-32** file system
+```
+diskutil eraseVolume FAT32 [VOLUME_NAME] /dev/disk[ID_PARTITION_NUMBER]
+```
+
+
 To erase a disk and format with a particular file system
+
+> diskutil eraseDisk [fileSystem] [label / name] [/path/to/disk]
+
+**Ex**
 
 ```fish
 diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 ```
 
-> diskutil eraseDisk [fileSystem] [label / name] [/path/to/disk]
-
-> 🚨 The above mentioned command will create a `ext2` formatted filesystem.  If you'd prefer to use an `ext4` filesystem.
+To create Linux compatible file system for a particular partition on a disk
 
 ```fish
-/opt/gnu/sbin/mkfs.ext4 /dev/disk2s2
+/opt/gnu/sbin/mkfs.ext2 /dev/disk2s2
 ```
+
+> 🚨 The above mentioned command will create a `ext2` formatted filesystem.  If you'd prefer to use an `ext4` filesystem, use **mkfs.ext4** instead.  Also the required tools need to be properly installed and setup on macOS in order to format a disk with a **ext{2,3,4} file system.
 
 <a href="working-with-fuse-ext2"></a>
 
