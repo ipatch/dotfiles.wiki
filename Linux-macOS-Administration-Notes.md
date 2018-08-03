@@ -1025,6 +1025,52 @@ or
 diskutil list
 ```
 
+To display / show all file systems accessible to a macOS system
+
+```
+mount
+```
+
+> No flags or arguments are required to display the currently mounted file systems on macOS, and the above command should the mounted disks, ie. a removable USB drive and their respected file systems accessible to macOS.
+
+To unmount a file system on macOS
+
+```
+diskutil unmountDisk /path/to/disk
+```
+
+> The above command will unmount all volumes associated with a disk.
+
+**Ex**
+
+```
+diskutil unmountDisk /dev/disk2
+```
+
+To format a file system on macOS with a specific format
+
+```
+newfs_* -F /path/to/device
+```
+
+To format a USB disk with a MSDOS FAT 16 file system on macOS
+
+**Ex**
+
+```
+newfs_msdos -v "MR_FANCY_VOLUME" -F 16 /dev/disk2
+```
+
+> BSD derivatives of UNIX use  **newfs_[FS_TYPE]** to where as GNU derivatives use **mkfs.[FS_TYPE]** 
+
+On macOS an alternative way to format a disk is to use **diskutil**
+
+**Ex**
+
+```
+diskutil eraseDisk "MS-DOS FAT16" MR_FANCY_DISK_NAME /dev/disk2
+```
+
 <a href="building-grub-on-macos-from-source"></a>
 
 #### Building GNU GRUB v2 on macOS from source
@@ -1080,14 +1126,18 @@ If all goes well there should be a **BOOTX64.EFI** file within the **build/** di
 To install the GRUB bootloader on a removable USB drive using macOS
 
 ```
-grub-install -v --target=x86_64-efi --efi-directory=/Volumes/[USB-DRIVE-LABEL] --boot-directory=/Volumes/[USB-DRIVE-LABEL --removable --bootlader-id=grub
+grub-install -v --target=x86_64-efi --efi-directory=/Volumes/[USB-DRIVE-LABEL] --boot-directory=/Volumes/[USB-DRIVE-LABEL]/boot --removable --bootlader-id=grub
 ```
+
+> The above command will not succeed on a removable USB drive if **--removable** is omitted from the command.
 
 > If the above command succeeds the following message will output to STDOUT
 
 ```
 Installation finished. No error reported
 ```
+
+
 
 <a href="macos-and-grub-useful-links"></a>
 
