@@ -514,9 +514,11 @@ git push --tags origin master
 
 ## git remote
 
-To set the `origin` URL for a git repo
+To set the **origin** URL / remote for a git repo
 
-```fish
+**Ex**
+
+```
 git remote set-url origin git@github.com:<user_name>/<repo_name>.git
 ```
 
@@ -544,11 +546,18 @@ To add an upstream repo that Pull Requests can be set to from a local fork
 git remote add upstream git@github.com:GitOrg/mr_fancy_42_project.git
 ```
 
+> The above command is useful for setting up a clone to send local changes to an upstream repo.
+
 To verify the new upstream repo has been added
 
 ```
 git remotes
 ```
+
+To manually modify the remotes for a git repo
+
+1. Edit `.git/config`
+2. Look for the **[remote "origin"]** heading and edit accordingly.
 
 <a name="configuring-a-remote-fork"></a>
 
@@ -597,7 +606,12 @@ git rm -r --cached node_modules
 ### macOS
 
 To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line to your `.gitignore`, [💳](https://stackoverflow.com/a/26454988/708807)
-> \**/.DS_Store
+
+```
+\**/.DS_Store
+```
+
+> The above line in a `.gitignore` file will recursively ignore all `.DS_Store` files from a git repo or in a git project.
 
 <a name="diff-patch"></a>
 
