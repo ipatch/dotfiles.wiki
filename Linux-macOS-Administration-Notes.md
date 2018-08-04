@@ -1027,7 +1027,7 @@ To reset the NVRAM on a modern MacBook
 
 ### Working with file systems and disks, ie. storage devices
 
-A quick way to list the file system, ie. _HFS+_ for a particular mount point
+A quick way to list the file system, ie. **HFS+** for a particular mount point
 
 ```fish
 diskutil info -all
@@ -1285,8 +1285,9 @@ time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
 1024+0 records out
 104857600 bytes transferred in 0.212054 secs (494485334 bytes/sec)
         0.34 real         0.00 user         0.16 sys
+
 ╭─capin at rogue in /opt/Code/dotfiles (master ✔)
-╰─λ ls -lah /tmp/testfile                                fuck-python-2 | 0 < 20:24:59
+╰─λ ls -lah /tmp/testfile
 -rw-r--r--  1 capin  wheel   100M May 19 20:24 /tmp/testfile
 ╭─capin at rogue in /opt/Code/dotfiles (master ✔)
 ╰─λ time sh -c "dd if=/dev/zero of=/tmp/testfile2 bs=100k count=1k && sync"
@@ -1294,6 +1295,7 @@ time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
 1024+0 records out
 104857600 bytes transferred in 0.086153 secs (1217108667 bytes/sec)
         0.20 real         0.00 user         0.12 sys
+
 ╭─capin at rogue in /opt/Code/dotfiles (master ✔)
 ╰─λ time sh -c "dd if=/dev/zero of=/tmp/testfile3 bs=100k count=1k && sync"
 1024+0 records in
