@@ -12,6 +12,7 @@
 - [git merge](#git-merge)
 - [git branch](#git-branch)
 - [git pull](#git-pull)
+- [git push](#git-push)
 - [git stash](#git-stash)
 - [git tag](#git-tag)
 - [git remote](#git-remote)
@@ -24,7 +25,7 @@
 - [git Troubleshooting](#git-troubleshooting)
   - [Troubleshooting GnuPG](#troubleshooting-gnupg)
 - [Useful Links](#useful-links)
-- [TODO](#todo)
+- [TODOs](#todos)
 
 <a href="gotchas"></a>
 
@@ -400,6 +401,32 @@ To undo a `git pull`
 ```fish
 git reset --hard
 ```
+
+<a href="git-push"></a>
+
+## git push
+
+To push a submodule repo, ie. the repo that houses this wiki 🙋 to a specific remote repo, ie. [notabug.org](https://notabug.org)
+
+```
+git push notabug.org master
+```
+
+> The remote repo name is contingent on the name of the remote repo in the **config** file for the git project.
+
+To push local changes to a remote repo and overwrite the remote changes
+
+```
+git push -f [remote-repo-name] [branch]
+```
+
+**Ex**
+
+```
+git push -f notabug.org master
+```
+
+> **-f** flag force local changes to overwrite remote counterparts.
 
 <a name="git-stash"></a>
 
