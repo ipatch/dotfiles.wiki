@@ -876,15 +876,30 @@ gpg --list-secret-keys --key-id-format LONG
 
 2. Copy the GPG key ID
 
-> sec   rsa2048/**012345678ABCDEF0** 2018-07-02 [SC]
+```
+sec   rsa2048/012345678ABCDEF0 2018-07-02 [SC]
+```
 
-3. Paste the output from the below command
+**Ex**
+
+```
+echo "012345678ABCDEF0" | pbcopy 
+```
+
+3. Put the GPG **public key** into the system clipboard.
 
 ```
 gpg --armor --export 012345678ABCDEF0 | pbcopy
 ```
 
-4. Then paste the contents of the clipboard into GitHub settings.
+4. Then paste the contents of the clipboard into GitHub settings for working with keys.
+
+```
+https://github.com/settings/keys
+```
+
+> The above link will only work if logged into GitHub.
+
 
 Edit `config.fish`
 
