@@ -1023,6 +1023,18 @@ To reset the NVRAM on a modern MacBook
 
 <kbd>⌘</kbd>+<kbd>option</kbd>+<kbd>p</kbd>+<kbd>r</kbd>
 
+To check and see if an Intel Mac is using a 32 or 64 bit UEFI system
+
+```
+ioreg -l -p IODeviceTree | grep firmware-abi
+```
+
+The above command 👆 should either print **EFI64** or **EFI32**
+
+To boot an Intel Mac into Internet Recovery Mode
+
+<kbd>option</kbd>+<kbd>⌘</kbd>+<kbd>R</kbd> or <kbd>shift</kbd>+<kbd>option</kbd>+<kbd>⌘</kbd>+<kbd>R</kbd>
+
 <a href="working-with-filesystems"></a>
 
 ### Working with file systems and disks, ie. storage devices
@@ -1173,7 +1185,7 @@ If all goes well there should be a **BOOTX64.EFI** file within the **build/** di
 To install the GRUB bootloader on a removable USB drive using macOS
 
 ```
-grub-install -v --target=x86_64-efi --efi-directory=/Volumes/[USB-DRIVE-LABEL] --boot-directory=/Volumes/[USB-DRIVE-LABEL]/boot --removable --bootlader-id=grub
+grub-install -v --target=x86_64-efi --efi-directory=/mnt/[USB-DRIVE-LABEL] --boot-directory=/Volumes/[USB-DRIVE-LABEL]/boot --removable --bootloader-id=grub
 ```
 
 > The above command will not succeed on a removable USB drive if **--removable** is omitted from the command.
