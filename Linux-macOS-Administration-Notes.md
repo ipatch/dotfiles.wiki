@@ -1035,6 +1035,13 @@ To boot an Intel Mac into Internet Recovery Mode
 
 <kbd>option</kbd>+<kbd>⌘</kbd>+<kbd>R</kbd> or <kbd>shift</kbd>+<kbd>option</kbd>+<kbd>⌘</kbd>+<kbd>R</kbd>
 
+To boot an Intel Mac into **Apple Diagnostic/Hardware Test** mode
+
+1. Turn the computer completely off
+2. Hold <kbd>option</kbd>+<kbd>D</kbd> after the startup chime, select the appropiate WIFI network, and then the Mac should download the appropiate **Apple Diagnosit/Hardware Test** for the Mac.
+
+> Apple changed the **Apple Diagnostic/Hardware Test** program some time around 2013, and Macs prior to 2013 user an older blue GUI version of the test.
+
 <a href="working-with-filesystems"></a>
 
 ### Working with file systems and disks, ie. storage devices
