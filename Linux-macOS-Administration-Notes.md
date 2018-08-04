@@ -140,8 +140,6 @@
 </details>
 </details>
 
-<!-- foo -->
-
 <a name="nix-bsd-macos-universal-tooling"></a>
 
 ## *nix, BSD, or macOS **Universal Tooling** [🔝](#contents)
