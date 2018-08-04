@@ -1007,7 +1007,21 @@ dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 
 The quickest and most painless way of creating a bootable Windows 10 USB drive on macOS is to use **Boot Camp Assistant** provided by Apple.
 
+> 🚨 A bootable Windows 10 USB Install drive created with **Boot Camp Assistant** will only work with a Intel Mac, ie. modern MacBook Pro, and **will not** work with other UEFI laptops!
+
 > **Etcher.app** will NOT be able to create a bootable Windows 10 USB drive. 😩
+
+<a href="troubleshooting-modern-intel-mac-hardware"></a>
+
+### Troubleshooting modern Intel Mac hardware
+
+To boot an Intel Mac, ie. a modern MacBook Pro, ie. 8,2 version into single-user mode.
+
+<kbd>⌘</kbd>+<kbd>s</kbd> after booting up the computer, and shortly after hearing the Mac boot chime.
+
+To reset the NVRAM on a modern MacBook
+
+<kbd>⌘</kbd>+<kbd>option</kbd>+<kbd>p</kbd>+<kbd>r</kbd>
 
 <a href="working-with-filesystems"></a>
 
@@ -1086,9 +1100,27 @@ On macOS an alternative way to format a disk is to use **diskutil**
 diskutil eraseDisk "MS-DOS FAT16" MR_FANCY_DISK_NAME /dev/disk2
 ```
 
+To copy / _burn_ the contents of an ISO image to a USB drive or other removable storage
+
+```
+sudo dd if=/path/to/mr-fancy-42.iso of=/dev/disk[NUMBER]
+```
+
+> **sudo** will be required to write to block level device
+
+**Pro Tip** to see get status of the transfer on macOS
+
+<kbd>control</kbd>+<kbd>shift</kbd>+<kbd>T</kbd>
+
+To display an active progress bar when using a command such as **dd** use **pv**
+
+```
+pv /path/to/mr-fancy-42.iso | sudo dd of=/dev/disk[NUMBER]
+```
+
 <a href="building-grub-on-macos-from-source"></a>
 
-#### Building GNU GRUB v2 on macOS from source
+### Building GNU GRUB v2 on macOS from source
 
 1. Clone the grub source
 ```
@@ -1136,7 +1168,7 @@ If all goes well there should be a **BOOTX64.EFI** file within the **build/** di
 
 <a href="install-grub-on-a-removable-usb-drive"></a>
 
-##### Install GRUB on a removable USB drive
+#### Install GRUB on a removable USB drive
 
 To install the GRUB bootloader on a removable USB drive using macOS
 
@@ -1152,7 +1184,7 @@ grub-install -v --target=x86_64-efi --efi-directory=/Volumes/[USB-DRIVE-LABEL] -
 Installation finished. No error reported
 ```
 
-###### grub-install alternative
+##### grub-install alternative
 
 To install grub on a GPT formatted removable USB disk using macOS a couple of steps will need to be performed
 0. Verify the disk has been formatted with a GPT parititon table, and **not** an MBR partition table.
@@ -1162,9 +1194,10 @@ diskutil list
 1. set a path to where the EFI partition can be mounted, and you have read/write access to the path.
 **Ex**
 ```
-mkdir /Volumes/usb-gpt-efi
-sudo chown -R $USER:wheel /Volumes/usb-gpt-efi
+mkdir /mnt/usb-gpt-efi
+sudo chown -R $USER:wheel /mnt/usb-gpt-efi
 ```
+> If the above directory is created within the `/Volumes` directory then the mount point, ie. directory that holds the mounted file system will be deleted.
 2. mount the **EFI** partition of the USB disk
 ```
 sudo mount -t msdos /dev/disk3s1 /Volumes/usb-gpt-efi
@@ -1180,7 +1213,7 @@ grub-install -v --target=x86_64-efi --efi-directory=/Volumes/usb-gpt-efi --boot-
 
 <a href="macos-and-grub-useful-links"></a>
 
-##### macOS and GRUB Useful Links
+#### macOS and GRUB Useful Links
 - [refind](http://www.rodsbooks.com/refind/)
 > **refind** is the successor to [refit](http://refit.sourceforge.net/)
 
