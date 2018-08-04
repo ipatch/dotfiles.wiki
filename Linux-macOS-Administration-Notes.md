@@ -1421,6 +1421,7 @@ sudo gdisk
 /dev/disk[NUMBER]
 ```
 4. Create a partition with they type hex code of **0700** so a FAT file system can be formatted to the partition.
+> To create a partition with a specific size using **gdisk** ie. create a 5GB on a 32GB disk use `+5G`
 5. Format the newly created partition with a **FAT-32** file system
 ```
 diskutil eraseVolume FAT32 [VOLUME_NAME] /dev/disk[ID_PARTITION_NUMBER]
