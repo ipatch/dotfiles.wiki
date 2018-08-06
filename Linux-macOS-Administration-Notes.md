@@ -1148,7 +1148,17 @@ To the best of my knowledge the largest file a FAT-32 file system can store is  
 To split a **really** large file into chunks 🤮 that can be copied to a **FAT-32** file system
 
 ```
-rar a -v4G /path/to/mr-fancy-42-universe.rar /path/to/mr-fancy-42-universe.qcow2```
+rar a -v4G /path/to/mr-fancy-42-universe.rar /path/to/mr-fancy-42-universe.qcow2
+```
+
+An alternative to using **rar** is using **GNU Core Utilites** to split the file using the aptly named **split** command.
+
+```
+split --bytes=3500M /path/to/mr-fancy-42-universe.qcow2 /path/to/output/splits/mr-fancy-42-universe.qcow2
+```
+
+> When using the **split** command, specifying **-bytes=4G** will create files too large for a FAT32 file system.
+
 
 <a href="building-grub-on-macos-from-source"></a>
 
