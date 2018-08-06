@@ -1137,6 +1137,19 @@ To display an active progress bar when using a command such as **dd** use **pv**
 pv /path/to/mr-fancy-42.iso | sudo dd of=/dev/disk[NUMBER]
 ```
 
+<a href="working-with-fat32-file-systems"></a>
+
+#### Working with FAT-32 file systems
+
+To the best of my knowledge the largest file a FAT-32 file system can store is  4GB.
+
+##### Working with large files on a FAT-32 file system
+
+To split a **really** large file into chunks 🤮 that can be copied to a **FAT-32** file system
+
+```
+rar a -v4G /path/to/mr-fancy-42-universe.rar /path/to/mr-fancy-42-universe.qcow2```
+
 <a href="building-grub-on-macos-from-source"></a>
 
 ### Building GNU GRUB v2 on macOS from source
