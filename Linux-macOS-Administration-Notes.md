@@ -1159,6 +1159,17 @@ split --bytes=3500M /path/to/mr-fancy-42-universe.qcow2 /path/to/output/splits/m
 
 > When using the **split** command, specifying **-bytes=4G** will create files too large for a FAT32 file system.
 
+###### Transferring large files to a FAT-32 file system
+
+**cp** is great for copying files, however it lacks any sort of progress bar, but there are various bolt-on 🔩 solutions, ie. piping through **pv** or using some form of python, but from my personal expierence **rsync** is the best solution for transferring large files.
+
+```
+rsync -ah --progress /path/to/mr-fancy-42-universe.qcow2 /path/to/external/media/fat32/mr-fancy-42-universe.qcow2
+```
+
+> **-a** will preserve file permissions 👍 _FAT32 doesn't support permissions though_
+> **-h** will make the progres bar in human readable output
+> **--progress** will transfer the file will outputting the progress to STDOUT
 
 <a href="building-grub-on-macos-from-source"></a>
 
