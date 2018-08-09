@@ -173,6 +173,16 @@ To change the commit message after rebasing
 git commit --amend -m "my fancy ammended commit"
 ```
 
+<a href="git-rebase-troubleshooting"></a>
+
+### git rebase Troubleshooting
+
+To **abort** a rebase
+
+```
+git rebase --abort
+```
+
 <a name="git-submodules"></a>
 
 ## git Submodules
