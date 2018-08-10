@@ -87,6 +87,12 @@ For more info IR support [see](https://discussions.apple.com/thread/5683758)
 To determine wether macOS is using the _discrete GPU_ or the _integrated GPU_
 - [apple.com - determine what apps are using _discrete_ vs _integrated_](https://support.apple.com/en-us/HT202053)
 
+To check and see if the EFI on a Intel Mac is 32bit or 64 bit
+
+```
+ioreg -l -p IODeviceTree | grep firmware-abi
+```
+
 <a href="useful-links-macos"></a>
 
 ### Useful Links 🔗 **macOS**

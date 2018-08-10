@@ -1015,6 +1015,14 @@ The quickest and most painless way of creating a bootable Windows 10 USB drive o
 
 ### Troubleshooting modern Intel Mac hardware
 
+To check and see if the EFI on a Intel Mac is 32bit or 64 bit
+
+```
+ioreg -l -p IODeviceTree | grep firmware-abi
+```
+
+The output from the above command should either ouput **"EFI64"** or **"EFI32"**
+
 To boot an Intel Mac, ie. a modern MacBook Pro, ie. 8,2 version into single-user mode.
 
 <kbd>⌘</kbd>+<kbd>s</kbd> after booting up the computer, and shortly after hearing the Mac boot chime.
@@ -1375,6 +1383,41 @@ To create a bootable macOS Mavericks install media _USB_
 sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
 ```
 
+### Building a USB drive / install media for an Intel Mac with GRUB
+
+**directory layout**
+
+```
+EFI
+  debian
+    grubx64.ef
+mach_kernel
+System
+  Library
+    CoreServices
+      boot.efi
+      SystemVersion.plist
+.VolumeIcon.icns
+```
+
+The contents of the **SystemVersion.plist** file will roughly look like the following
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+"http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>ProductBuildVersion</key>
+  <string></string>
+  <key>ProductName</key>
+  <string>GNU+Linux</string>
+  <key>ProductVersion</key>
+  <string>GRUB V2</string>
+</dict>
+</plist>
+```
+
 <a href="disk-management"></a>
 
 ### Disk Management
@@ -1450,7 +1493,7 @@ diskutil list
 ```
 diskutil resizeVolume /dev/disk3s2 512M
 ```
-> To get an idea of what size a file system and partition can be
+> To get an idea of what size a file system on a partition / logical volume can be
 ```
 diskutil resizeVolume /dev/disk3s2 limits
 ```
