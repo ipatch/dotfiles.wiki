@@ -86,6 +86,16 @@ brew -v reinstall --build-from-source vim
 
 [More information](https://docs.brew.sh/Taps) for working with taps
 
+<a href="installing-homebrew-linuxbrew"></a>
+
+## Installing Homebrew Linuxbrew
+
+<a href="installing-linuxbrew-on-raspi-raspbian"></a>
+
+### Installing Linuxbrew on a Raspberry Pi running Raspbian
+
+
+
 ## Generating a list of installed packages, ie. formula and casks
 
 ```fish
