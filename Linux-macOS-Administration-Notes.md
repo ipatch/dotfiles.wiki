@@ -1743,6 +1743,21 @@ To start a launchd service as a specific user via a `.plist` file
 <string>mr-fancy-user</string>
 ```
 
+<a href="working-with-environment-variables-in-launchd"></a>
+
+#### Working with Environment Variables in Launchd
+
+To create an environment variable in launchd add the below to the respected **.plist** file.
+
+```
+<array>
+  <string>/bin/launchctl</string>
+  <string>setenv</string>
+  <string>MR_FANCY</string>
+  <string>42</string>
+</array>
+```
+
 <a href="launchd-gotchas"></a>
 
 #### launchd **Gotchas**
