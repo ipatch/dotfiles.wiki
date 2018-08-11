@@ -2372,6 +2372,16 @@ To list the locales on a system
 locale -a
 ```
 
+To configure locales on a Debian based distro, ie. Raspbian
+
+```
+dpkg-reconfigure locales
+```
+
+> Follow the instructions in the curses based menu program.
+
+> ⚠ `dpkg-reconfigure locales` must be run as **root** and not used via **sudo**
+
 🚨  When generating locales using `locale-gen` run as root do not use `sudo` if you value your sanity 👩‍⚕️
 
 To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales. 
