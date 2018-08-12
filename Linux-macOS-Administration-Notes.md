@@ -1941,7 +1941,11 @@ sudo dpkg-reconfigure tzdata
 
 - [**wiki.debian.org** KVM](https://wiki.debian.org/KVM)
 
+<a href="debian-stretch-9.x"></a>
+
 #### Debian Stretch, ie. 9.x
+
+<a href="selinux"></a>
 
 ##### SELinux
 
@@ -1967,6 +1971,8 @@ Another way to check if **SELinux** is enabled / disabled on a Debian 9.x box.
 sestatus
 ```
 
+<a href="setting-up-selinux-on-debian"></a>
+
 ##### Setting up SELinux on Debian
 
 ```
@@ -1987,6 +1993,8 @@ apt-get install selinux-basics selinux-policy-default auditd
 7. Reboot, 
 
 > Debian packaged kernels provide support for **SELinux** out the box.
+
+<a href="selinux-useful-links"></a>
 
 ###### SELinux Useful Links
 - [**Debian wiki** SELinux](https://wiki.debian.org/SELinux/Setup)
@@ -2033,6 +2041,8 @@ aptitude clean
 <a name="working-with-apt"></a>
 
 #### Working with `apt`
+
+<a href="setting-up-backports-on-debian-stretch"></a>
 
 ##### Setting up backports on Debian Stretch
 
@@ -2157,7 +2167,9 @@ To download the source for a particular package that would installed using **apt
 apt-get source [packagename]
 ```
 
-##### Working with source using apt-get
+<a href="working-with-source-code-using-apt-get"></a>
+
+##### Working with source code using apt-get
 
 > Source code for Debian packages installed via `apt-get` is currently being maintained on [salsa.debian.org](https://salsa.debian.org)
 
@@ -2175,11 +2187,17 @@ cd [mr-fancy-42-package]/
 gbp buildpackage --git-pbuilder
 ```
 
+<a href="pbuilder-howto"></a>
+
 ##### Pbuilder Howto
+
+<a href="apt-get-useful-links"></a>
 
 ##### Working with source using apt-get Useful Links
 - [**wiki.ubuntu.com** Pbuilder Howto](https://wiki.ubuntu.com/PbuilderHowto)
 - [**debian.org** Packaging Tutorial](https://www.debian.org/doc/manuals/packaging-tutorial/packaging-tutorial.en.pdf)
+
+<a href="troubleshooting-apt"></a>
 
 #### **Troubleshooting** apt
 
