@@ -1916,7 +1916,26 @@ To instert a newline or line break using Messages
 
 ### Debian
 
-To add a **path** for every user on the system edit `/etc/login.defs` and the respected **path** entries for normal users, and the root user.
+To add a **path** for every user on the system edit `/etc/login.defs` add the respected **path** entries for normal users, and the root user.
+
+<a href="debian-date-time-timezone"></a>
+
+#### Debian date, time, timezone
+
+The quickest way to setup the proper time + date, and correct timezone is to install **ntp** if a network connection is present.
+
+```
+apt-get install ntp
+```
+
+To configure the Debian system for a specific timezone, ie. US Centeral TZ
+
+```
+sudo dpkg-reconfigure tzdata
+```
+
+> Follow the curses based menus for setting up tz data.
+
 
 #### Working with KVM
 
