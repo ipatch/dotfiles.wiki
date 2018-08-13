@@ -1960,6 +1960,12 @@ To change the hostname of the system
 hostnamectl set-hostname mr-fancy-pants-hostname-here
 ```
 
+To extract a directory of rar files
+
+```
+find . -name "*.rar" -exec unrar x -o+ {} \;
+```
+
 <a href="linux-working-with-users-and-groups"></a>
 
 ### Working with Users and Groups
