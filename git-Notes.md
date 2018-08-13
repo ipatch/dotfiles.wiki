@@ -173,6 +173,12 @@ To change the commit message after rebasing
 git commit --amend -m "my fancy ammended commit"
 ```
 
+To overwrite all local changes with those of the **upstream master** branch
+
+```
+git pull --rebase upstream master
+```
+
 <a href="git-rebase-troubleshooting"></a>
 
 ### git rebase Troubleshooting
