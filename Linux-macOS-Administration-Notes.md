@@ -2058,8 +2058,34 @@ To create a new user with a specified shell, home directory, and user name
 
 > [see](https://www.thegeekstuff.com/2009/06/useradd-adduser-newuser-how-to-create-linux-users/)
 
-```fish
+```
 useradd -s /bin/bash -m -d /home/vanilla vanilla
+```
+
+To print a users home directory, ie. **/home/mr-fancy-42-user**
+
+```
+grep mr-fancy-42-user /etc/passwd | cut -d ":" -f6
+```
+
+<a href="setting-new-files-in-a-directory-to-belong-to-a-particular-group"></a>
+
+#### Setting new files in a directory to belong to a particular group
+
+1. Set the directory to have a **umask** of 007
+```
+umask 007
+```
+
+> The above command will make all newly created files to
+```
+u=rwx,g=rwx,o=
+```
+
+To verify the above setting
+
+```
+umask -S
 ```
 
 To print **all** groups on a Linux system
