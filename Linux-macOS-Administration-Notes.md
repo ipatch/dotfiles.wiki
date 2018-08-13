@@ -1647,7 +1647,7 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
 ```
 
-To update files that have already been backed up using rsync and **not** overwrite the destinations files with the source files if there have been no changes made to the source files, use the `--ignore-existing` ie.
+To update files that have already been backed up using rsync and **not** overwrite the destinations files with the source files if there has been no changes made to the source files, use the `--ignore-existing` ie.
 
 ```fish
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --ignore-existing /path/to/source/files /path/to/destination/files
@@ -1660,6 +1660,14 @@ To show an overall progress bar / meter when transferring file using rsync `--in
 ```
 rsync -APSXh --stats --no-i-r --info=name0 --info=progress2 /path/to/source/dir /path/to/dest/dir
 ```
+
+To copy files using **rsync** and **ssh** across a local network
+
+```
+rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnowHostsFile=/devnull" --progress [user]@[hostname.local]:/path/to/remote/file_or_directory /path/to/local/file_or_directory
+```
+
+> The above command will copy a remote file or directory using ssh authorization and using rsync for the copying / transfer process, and copy a remote file from a remote box on the local network to the computer that the rsync command was issued from.
 
 <a href="useful-links-rsync"></a>
 
@@ -1935,7 +1943,6 @@ sudo dpkg-reconfigure tzdata
 ```
 
 > Follow the curses based menus for setting up tz data.
-
 
 ### Debian Working with KVM
 
