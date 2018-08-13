@@ -1937,17 +1937,17 @@ sudo dpkg-reconfigure tzdata
 > Follow the curses based menus for setting up tz data.
 
 
-#### Working with KVM
+### Debian Working with KVM
 
 - [**wiki.debian.org** KVM](https://wiki.debian.org/KVM)
 
 <a href="debian-stretch-9.x"></a>
 
-#### Debian Stretch, ie. 9.x
+### Debian Stretch, ie. 9.x
 
 <a href="selinux"></a>
 
-##### SELinux
+### SELinux
 
 > Stretch enabled support for [SELinux](https://en.wikipedia.org/wiki/Security-Enhanced_Linux) on Debian, but is disabled on a default install.
 
@@ -1973,7 +1973,7 @@ sestatus
 
 <a href="setting-up-selinux-on-debian"></a>
 
-##### Setting up SELinux on Debian
+#### Setting up SELinux on Debian
 
 ```
 apt-get install selinux-basics selinux-policy-default auditd
@@ -1996,13 +1996,13 @@ apt-get install selinux-basics selinux-policy-default auditd
 
 <a href="selinux-useful-links"></a>
 
-###### SELinux Useful Links
+#### SELinux Useful Links
 - [**Debian wiki** SELinux](https://wiki.debian.org/SELinux/Setup)
 - [**Debian wiki** SELinux Prereqs](https://wiki.debian.org/SELinux/Setup#kernel)
 
 <a href="general-commands"></a>
 
-#### General Commands 
+### General Commands 
 
 To find the `/dev` node asosciated with a removable storage device, ie. a USB flash drive.
 
@@ -2037,6 +2037,75 @@ To remove / purge old packages `.deb` files on a Debian system
 ```fish
 aptitude clean
 ```
+
+<a href="linux-working-with-users-and-groups"></a>
+
+### Working with Users and Groups
+
+To list the default options that will be applied when creating a new user on the system
+
+```fish
+useradd -D
+```
+
+To delete a user from the system, for more info [see](https://www.cyberciti.biz/faq/linux-remove-user-command/)
+
+```fish
+userdel mr_fancy_user
+```
+
+To create a new user with a specified shell, home directory, and user name
+
+> [see](https://www.thegeekstuff.com/2009/06/useradd-adduser-newuser-how-to-create-linux-users/)
+
+```fish
+useradd -s /bin/bash -m -d /home/vanilla vanilla
+```
+
+To print **all** groups on a Linux system
+
+```fish
+cut -d: -f1 /etc/group
+```
+
+To create a new group on a Linux system
+
+```
+groupadd [mr-fancy-42-group]
+```
+
+To print **all** users on a Linux box
+
+```
+cut -d: -f1 /etc/passwd
+```
+
+To print user and groups values of a particular user
+
+```fish
+id [user_name]
+```
+
+To print the group memberships for a particular user
+
+```fish
+groups [mr_fancy_user_name]
+```
+
+To add an existing Linux system user to an existing group
+
+```fish
+usermod -a -G [name_of_group] [name_of_user]
+```
+
+> If adding a $USER to a group on a remote system through ssh more than likely the $USER will have to logout and then log back in after adding the $USER to a group.
+
+**Ex**
+
+```fish
+usermod -a -G prettyladies diana
+```
+
 
 <a name="working-with-apt"></a>
 
@@ -2199,7 +2268,7 @@ gbp buildpackage --git-pbuilder
 
 <a href="troubleshooting-apt"></a>
 
-#### **Troubleshooting** apt
+#### Troubleshooting apt
 
 If `apt-get` is having difficulty finding scripts to run, ie. `/usr/sbin/update-info-dir` make certain that `/usr/sbin` is in the current `$USER`'s `$PATH`
 
@@ -2320,74 +2389,6 @@ crontab -l
 > When using env vars in a shell script run by cron make sure the env vars are set within the script itself.
 
 See [this](https://askubuntu.com/questions/173924) for more details.
-
-<a href="linux-working-with-users-and-groups"></a>
-
-### Working with Users and Groups
-
-To list the default options that will be applied when creating a new user on the system
-
-```fish
-useradd -D
-```
-
-To delete a user from the system, for more info [see](https://www.cyberciti.biz/faq/linux-remove-user-command/)
-
-```fish
-userdel mr_fancy_user
-```
-
-To create a new user with a specified shell, home directory, and user name
-
-> [see](https://www.thegeekstuff.com/2009/06/useradd-adduser-newuser-how-to-create-linux-users/)
-
-```fish
-useradd -s /bin/bash -m -d /home/vanilla vanilla
-```
-
-To print **all** groups on a Linux system
-
-```fish
-cut -d: -f1 /etc/group
-```
-
-To create a new group on a Linux system
-
-```
-groupadd [mr-fancy-42-group]
-```
-
-To print **all** users on a Linux box
-
-```
-cut -d: -f1 /etc/passwd
-```
-
-To print user and groups values of a particular user
-
-```fish
-id [user_name]
-```
-
-To print the group memberships for a particular user
-
-```fish
-groups [mr_fancy_user_name]
-```
-
-To add an existing Linux system user to an existing group
-
-```fish
-usermod -a -G [name_of_group] [name_of_user]
-```
-
-> If adding a $USER to a group on a remote system through ssh more than likely the $USER will have to logout and then log back in after adding the $USER to a group.
-
-**Ex**
-
-```fish
-usermod -a -G prettyladies diana
-```
 
 <a href="working-with-pamd"></a>
 
