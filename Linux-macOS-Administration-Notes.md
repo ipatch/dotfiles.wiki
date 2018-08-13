@@ -1669,6 +1669,14 @@ rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnowHostsFile=/devnull" --
 
 > The above command will copy a remote file or directory using ssh authorization and using rsync for the copying / transfer process, and copy a remote file from a remote box on the local network to the computer that the rsync command was issued from.
 
+To do a simple file / directory transfer using **rsync** and have it display a progress bar for each file transferred
+
+```
+rsync -ah --progress /path/to/src/file_or_dir[/] /path/to/dest/file_or_dir
+```
+
+> The above command is useful for displaying a progress bar when copying large files or directories.
+
 <a href="useful-links-rsync"></a>
 
 #### **Useful Links** rsync
@@ -1920,93 +1928,6 @@ To instert a newline or line break using Messages
 
 ## Linux
 
-<a name="debian"></a>
-
-### Debian
-
-To add a **path** for every user on the system edit `/etc/login.defs` add the respected **path** entries for normal users, and the root user.
-
-<a href="debian-date-time-timezone"></a>
-
-#### Debian date, time, timezone
-
-The quickest way to setup the proper time + date, and correct timezone is to install **ntp** if a network connection is present.
-
-```
-apt-get install ntp
-```
-
-To configure the Debian system for a specific timezone, ie. US Centeral TZ
-
-```
-sudo dpkg-reconfigure tzdata
-```
-
-> Follow the curses based menus for setting up tz data.
-
-### Debian Working with KVM
-
-- [**wiki.debian.org** KVM](https://wiki.debian.org/KVM)
-
-<a href="debian-stretch-9.x"></a>
-
-### Debian Stretch, ie. 9.x
-
-<a href="selinux"></a>
-
-### SELinux
-
-> Stretch enabled support for [SELinux](https://en.wikipedia.org/wiki/Security-Enhanced_Linux) on Debian, but is disabled on a default install.
-
-To check whether **SELinux** is enabled / disabled on Stretch
-
-```
-grep FSC /etc/default/rcS
-```
-
-If the output from the above command returns
-
-```
-FSCKFIX=no
-```
-
-then **SELinux** has not been enabled on the box.
-
-Another way to check if **SELinux** is enabled / disabled on a Debian 9.x box.
-
-```
-sestatus
-```
-
-<a href="setting-up-selinux-on-debian"></a>
-
-#### Setting up SELinux on Debian
-
-```
-apt-get install selinux-basics selinux-policy-default auditd
-```
-
-3. Download the [**_load_selinux_policy**](https://wiki.debian.org/SELinux/Setup?action=AttachFile&do=view&target=_load_selinux_policy) script.
-  1. Move the script into `/usr/share/initramfs-tools/scripts/init-bottom`
-  2. Run `update-initramfs -u`
-
-4. Run `selinux-activate` to configure GRUB and PAM to work with **SELinux**
-  1. Create `/.autorelabel`
-
-5. Reboot the system.
-  1. Run `check-selinux-installation` to see the errors / warnings about **SELinux**
-
-6. Finally add `enforcing=1` to `/etc/default/grub`
-7. Reboot, 
-
-> Debian packaged kernels provide support for **SELinux** out the box.
-
-<a href="selinux-useful-links"></a>
-
-#### SELinux Useful Links
-- [**Debian wiki** SELinux](https://wiki.debian.org/SELinux/Setup)
-- [**Debian wiki** SELinux Prereqs](https://wiki.debian.org/SELinux/Setup#kernel)
-
 <a href="general-commands"></a>
 
 ### General Commands 
@@ -2037,12 +1958,6 @@ To change the hostname of the system
 
 ```fish
 hostnamectl set-hostname mr-fancy-pants-hostname-here
-```
-
-To remove / purge old packages `.deb` files on a Debian system
-
-```fish
-aptitude clean
 ```
 
 <a href="linux-working-with-users-and-groups"></a>
@@ -2139,14 +2054,103 @@ usermod -a -G [name_of_group] [name_of_user]
 usermod -a -G prettyladies diana
 ```
 
+<a href="working-with-disks-block-devices-and-filesystems-on-linux"></a>
 
-<a name="working-with-apt"></a>
+### Working with disks block devices and filesystems on Linux
 
-#### Working with `apt`
+To list all the partitions for block devices, ie. disks on a Linux system
+
+```
+lsblk
+```
+
+To create, modify, delete a partition on Linux system, **gparted** is a popular command
+
+> **gparted** only works with devices and volumes, ie disks and partitions.
+
+To display the **free space** on a disk using **gparted**
+
+```
+gparted /dev/disk
+(parted) print free
+```
+
+To display the partition lables for a particular device, ie. disk
+
+```
+e2label /dev/disk
+```
+
+To display a parttion label for a particular volume / partition
+
+```
+e2label /dev/disk[Partiton#]
+```
+
+To set a label for a partition which can referenced ie in a **/etc/fstab** file for auto mounting a file system when present.
+
+```
+e2label /dev/disk[Parttion#] [mr-fancy-partition-label]
+```
+
+To remove a partition label
+
+```
+e2label /dev/disk[Parttion#] ""
+```
+
+To create **FAT-32** file system on a removable USB device on the **3rd** partition / volume of the device
+
+```
+mkdosfs -F 32 -I /dev/sda3
+```
+
+> /dev/sda is dependent on the disk path!
+
+To remove a removable USB disk from a Linux system, make sure all partitions have been umounted, then use **udisksctl**
+
+```
+udiskctl power-off -b /dev/sd[A,B,C]
+```
+
+> **[A,B,C]** referes to the disk that one would like to unmount.
+
+
+
+<a href="selinux"></a>
+
+### SELinux
+
+> Stretch enabled support for [SELinux](https://en.wikipedia.org/wiki/Security-Enhanced_Linux) on Debian, but is disabled on a default install.
+
+To check whether **SELinux** is enabled / disabled on Stretch
+
+```
+grep FSC /etc/default/rcS
+```
+
+If the output from the above command returns
+
+```
+FSCKFIX=no
+```
+
+then **SELinux** has not been enabled on the box.
+
+Another way to check if **SELinux** is enabled / disabled on a Debian 9.x box.
+
+```
+sestatus
+```
+
+
+<a name="debian"></a>
+
+### Debian
 
 <a href="setting-up-backports-on-debian-stretch"></a>
 
-##### Setting up backports on Debian Stretch
+#### Setting up backports on Debian Stretch
 
 To setup Debian Stretch 9.x to work with a **backports-repo**
 
@@ -2268,6 +2272,76 @@ To download the source for a particular package that would installed using **apt
 ```
 apt-get source [packagename]
 ```
+
+To add a **path** for every user on the system edit `/etc/login.defs` add the respected **path** entries for normal users, and the root user.
+
+<a href="debian-date-time-timezone"></a>
+
+#### Debian date, time, timezone
+
+The quickest way to setup the proper time + date, and correct timezone is to install **ntp** if a network connection is present.
+
+```
+apt-get install ntp
+```
+
+To configure the Debian system for a specific timezone, ie. US Centeral TZ
+
+```
+sudo dpkg-reconfigure tzdata
+```
+
+> Follow the curses based menus for setting up tz data.
+
+#### Debian Working with KVM
+
+- [**wiki.debian.org** KVM](https://wiki.debian.org/KVM)
+
+<a href="debian-stretch-9.x"></a>
+
+#### Debian Stretch, ie. 9.x
+
+<a href="setting-up-selinux-on-debian"></a>
+
+#### Setting up SELinux on Debian
+
+```
+apt-get install selinux-basics selinux-policy-default auditd
+```
+
+3. Download the [**_load_selinux_policy**](https://wiki.debian.org/SELinux/Setup?action=AttachFile&do=view&target=_load_selinux_policy) script.
+  1. Move the script into `/usr/share/initramfs-tools/scripts/init-bottom`
+  2. Run `update-initramfs -u`
+
+4. Run `selinux-activate` to configure GRUB and PAM to work with **SELinux**
+  1. Create `/.autorelabel`
+
+5. Reboot the system.
+  1. Run `check-selinux-installation` to see the errors / warnings about **SELinux**
+
+6. Finally add `enforcing=1` to `/etc/default/grub`
+7. Reboot, 
+
+> Debian packaged kernels provide support for **SELinux** out the box.
+
+<a href="selinux-useful-links"></a>
+
+#### SELinux Useful Links
+- [**Debian wiki** SELinux](https://wiki.debian.org/SELinux/Setup)
+- [**Debian wiki** SELinux Prereqs](https://wiki.debian.org/SELinux/Setup#kernel)
+
+
+
+<a name="working-with-apt"></a>
+
+#### Working with `apt`
+
+To remove / purge old packages `.deb` files on a Debian system
+
+```fish
+aptitude clean
+```
+
 
 <a href="working-with-source-code-using-apt-get"></a>
 
@@ -2820,7 +2894,9 @@ ssh -v -X -l [mr_fancy_user_name] -p [mr_fancy_port] [hostname]
 
 ### Working with systemd
 
-#### History
+<a href="systemd-history"></a>
+
+#### systemd History
 
 Systemd was introduced by RedHat to replace / compliment SYSV for Linux distrobutions.  Traditionally SYSV used syslogd or rsyslogd to log errors and output to log files for services and daemons running on the system.  However systemd provides own logging facility which interacts for special journal files.
 
