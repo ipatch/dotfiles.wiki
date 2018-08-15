@@ -52,6 +52,24 @@ The default user for Raspbian is `pi` and the password is `raspberry`.
 2. Edit **/etc/hostname**
   - change **raspberrypi** to [mr-fancy-42-hostname]
 
+An alternative way to change the hostname on a Raspberry Pi running Raspbian is to use **raspi-config**
+
+```
+sudo raspi-config
+```
+
+> Hostnames **can not** contain underscores <kbd>_</kbd>
+
+## Update date and TZ on a Raspberry Pi running Raspbian
+
+If the Raspberry Pi is connected to active internet connection
+
+```
+sudo raspi-config
+```
+
+1. Select the **Country** and then a **timezone** within the country under the **localization** settings.
+
 <a href="cross-compile-using-docker"></a>
 
 ## Build a Cross-Compile Toolchain for Raspi using docker
