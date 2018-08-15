@@ -2,6 +2,7 @@
 - [SD Card Setup](#sd-card-setup)
   - [SD Card Setup **SSH**](#sd-card-setup-ssh)
 - [First Login](#first-login)
+- [Change the hostname on a Raspberry Pi](#change-the-hostname-of-a-raspberry-pi)
 - [Build a Cross-Compile Toolchain for Raspi using docker](#cross-compile-using-docker)
 - [Setup an additional `apt` source](#setup-an-additional-apt-source)
 - [Using Raspberry Pi as a DVR](#using-raspi-as-a-dvr)
@@ -41,6 +42,15 @@
 The default user for Raspbian is `pi` and the password is `raspberry`.
 
 > If there is no keyboard  present, the pi can be directly connected to the router via ethernet, and a virtual keyboard can be installed if SSH has been enabled.
+
+<a href="change-the-hostname-of-a-raspberry-pi"></a>
+
+## Change the hostname of a Raspberry Pi
+
+1. Edit **/etc/hosts**
+  - change the entry with **127.0.1.1** [mr-fancy-42-hostname]
+2. Edit **/etc/hostname**
+  - change **raspberrypi** to [mr-fancy-42-hostname]
 
 <a href="cross-compile-using-docker"></a>
 
