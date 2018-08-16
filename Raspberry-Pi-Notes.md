@@ -102,6 +102,37 @@ To attach to a dettached **screen** session
 screen -r
 ```
 
+<a href="raspi-soft-blocking"></a>
+
+## Raspberry Pi Soft-blocking
+
+To get a list of **soft-blocked** devices on a Raspberry Pi
+
+```
+sudo rfkill list
+```
+
+To unblock all **soft-blocked** radio devices
+
+```
+sudo rfkill unblock all
+```
+
+## Raspberry Pi wireless networking
+
+To bring up a wireless interface on Raspbian Linux
+
+```
+sudo ifconfig wlan0 up
+```
+
+To bring down a wireless interface on Raspbian
+
+```
+sudo ifconfig wlan0 down
+```
+
+
 <a href="cross-compile-using-docker"></a>
 
 ## Build a Cross-Compile Toolchain for Raspi using docker
