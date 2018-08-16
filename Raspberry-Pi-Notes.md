@@ -118,6 +118,12 @@ To unblock all **soft-blocked** radio devices
 sudo rfkill unblock all
 ```
 
+To **soft-block** a radio, ie. Bluetooth or Wi-Fi on a Raspberry Pi
+
+```
+sudo iwconfig wlan0 txpower off
+```
+
 ## Raspberry Pi wireless networking
 
 To bring up a wireless interface on Raspbian Linux
