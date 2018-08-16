@@ -70,6 +70,38 @@ sudo raspi-config
 
 1. Select the **Country** and then a **timezone** within the country under the **localization** settings.
 
+<a href="connect-to-uart-on-raspi-from-macos"></a>
+
+## Connecting to a UART interface on a Raspberry Pi running Raspbian from macOS
+
+> The UART interface on a Raspberry Pi needs be enabled first before being able to use it as a serial console.  The interface can be enabled using **raspi-config**
+
+If a properly configured **FTDI** board is connected to a macOS system, and jumper wires are connected to the correct GPIO pins of the Raspberry Pi, then a serial connection can be established using **screen**
+
+To connect to a Raspberry Pi UART using **screen** on macOS
+
+```
+screen /dev/tty.usbserial-[SERIAL_NUMBER] 115200
+```
+
+If properly connected one should be presented with a login prompt.
+
+### Working with screen
+
+To detach from a **screen** session
+
+<kbd>control</kbd>+<kbd>a</kbd> then <kbd>d</kbd>
+
+To kill a screen session
+
+<kbd>control</kbd>+<kbd>a</kbd> then <kbd>k</kbd>
+
+To attach to a dettached **screen** session
+
+```
+screen -r
+```
+
 <a href="cross-compile-using-docker"></a>
 
 ## Build a Cross-Compile Toolchain for Raspi using docker
