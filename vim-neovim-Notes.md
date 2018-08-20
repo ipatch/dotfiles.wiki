@@ -317,6 +317,12 @@ ie. to display the values of the below environment variables with Neovim
 
 ### Working with buffers
 
+To reload all buffers, ie. will update code folds when new ones are added
+
+```
+:bufdo e
+```
+
 To display a list of open buffers
 
 ```vim
