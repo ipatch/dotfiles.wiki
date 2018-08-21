@@ -244,6 +244,8 @@ git submodule add [mr-fancy-42-submodule-repo] /path/to/initialize/submodule/rep
 
 ## git clone
 
+> ⚠️  When performing a **git clone** git defaults to cloning all **meta data** related to the **master** branch.
+
 To clone a repository with a specified history use the `--depth` flag, ie. 50 specifies the last number of commits to be cloned into the local git repo.
 
 ```fish
