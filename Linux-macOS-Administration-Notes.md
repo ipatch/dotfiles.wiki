@@ -868,7 +868,7 @@ find . -name '.DS_Store' -delete
 
 <a href="tweaking-macos-settings-from-the-cli"></a>
 
-### tweaking macOS settings from the CLI
+### Tweaking macOS settings from the CLI
 
 To check and verify if **[SIP](https://en.wikipedia.org/wiki/System_Integrity_Protection)** is enabled
 
@@ -924,6 +924,8 @@ To disable shadow in screenshots
 ```fish
 defaults write com.apple.screencapture disable-shadow -bool true
 ```
+
+> When editing system settings using **defaults write** settings for $USER are stored in /Users/$USER/Library/Preferences as a Apple binary Plist file.
 
 <a href="macos-automating-cli-tasks"></a>
 
@@ -1003,7 +1005,7 @@ To copy the contents of an ISO to a USB drive
 dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 ```
 
-#### Creating a Bootable Windows 10 USB Install Drive
+#### Creating a Bootable Windows 10 USB Install Drive for Intel Macs
 
 The quickest and most painless way of creating a bootable Windows 10 USB drive on macOS is to use **Boot Camp Assistant** provided by Apple.
 
@@ -1852,6 +1854,16 @@ To status USB devices connected to macOS using **system_profiler**
 
 ```
 system_profiler SPUSBDataType
+```
+
+<a href="working-with-kernel-boot-arguments"></a>
+
+### Working with Kernel, ie. Darwin boot arguments
+
+To manually kernel boot arguments for the Darwin kernel on macOS, edit the below file.
+
+```
+/Library/Preferences/SystemConfiguration/com.apple.Boot.plist
 ```
 
 <a href="working-with-postgres"></a>

@@ -17,7 +17,7 @@
 - [**git Notes**](git-Notes)
 - [Graphics and Image Processing](graphics-and-image-processing)
 - [GUI text editor Notes](gui-text-editor-Notes)
-- [homebrew and linuxbrew formula Notes](homebrew-and-linuxbrew-formula-Notes)
+- [Homebrew and Linuxbrew formula Notes](homebrew-and-linuxbrew-formula-Notes)
 - [**Linux and macOS Administration Notes**](linux-macos-administration-Notes)
 - [Linux and macOS Troubleshooting Notes](linux-macos-troubleshooting-Notes)
 - [MacBook Pro Late 2013 Notes](macbookpro-late-2013-Notes)
