@@ -872,6 +872,13 @@ find . -name '.DS_Store' -delete
 
 To automatically reopen windows for an application after it has been closed on macOS
 
+```
+ → System Preferences... → General
+```
+
+![restore-app-windows-macOS](https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/restore-app-windows.png)
+
+
 <a href="tweaking-macOS-settings-from-the-cli"></a>
 
 #### Tweaking macOS settings from the CLI
