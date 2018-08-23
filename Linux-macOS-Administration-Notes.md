@@ -866,9 +866,15 @@ To delete all `.DS_Store` files in the current working directory & and all sub d
 find . -name '.DS_Store' -delete
 ```
 
-<a href="tweaking-macos-settings-from-the-cli"></a>
+<a href="tweaking-macos-settings"></a>
 
-### Tweaking macOS settings from the CLI
+### Tweaking macOS settings
+
+To automatically reopen windows for an application after it has been closed on macOS
+
+<a href="tweaking-macOS-settings-from-the-cli"></a>
+
+#### Tweaking macOS settings from the CLI
 
 To check and verify if **[SIP](https://en.wikipedia.org/wiki/System_Integrity_Protection)** is enabled
 
