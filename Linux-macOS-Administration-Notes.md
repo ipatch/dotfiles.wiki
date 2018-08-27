@@ -1180,6 +1180,14 @@ diskutil mount /dev/disk3s2
 
 > The above command will mount the file system within the **/Volumes** directory on the local macOS system with the respected volume label as the mount point.
 
+To unmount a volume / partition on macOS with FAT[16-32] file system.
+
+```
+diskutil umount /path/to/mount/point
+```
+
+> The path to the block device can also be specified.
+
 ##### Working with large files on a FAT-32 file system
 
 To split a **really** large file into chunks 🤮 that can be copied to a **FAT-32** file system
