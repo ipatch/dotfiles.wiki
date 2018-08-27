@@ -1586,7 +1586,7 @@ To create Linux compatible file system for a particular partition on a disk
 /opt/gnu/sbin/mkfs.ext2 /dev/disk2s2
 ```
 
-> 🚨 The above mentioned command will create a `ext2` formatted filesystem.  If you'd prefer to use an `ext4` filesystem, use **mkfs.ext4** instead.  Also the required tools need to be properly installed and setup on macOS in order to format a disk with a **ext{2,3,4} file system.
+> 🚨 The above mentioned command will create a **ext2** formatted filesystem.  If you'd prefer to use an **ext4** filesystem, use **mkfs.ext4** instead.  Also **mkfs.ext2** requires tools to be properly installed and setup on macOS in order to format a disk with a **ext{2,3,4}** file system.
 
 <a href="working-with-fuse-ext2"></a>
 
@@ -1594,8 +1594,15 @@ To create Linux compatible file system for a particular partition on a disk
 
 To mount an external disk with an ext{2,3,4} file system using **fuse-ext2**
 
-```fish
-sudo -E mount -t fuse-ext2 /path/to/external/disk/partition /path/to/fancy/mnount/point
+```diff
+- sudo -E mount -t fuse-ext2 /path/to/external/disk/partition /path/to/fancy/mnount/point
++ sudo fuse-ext2 /path/to/block/device/partition /path/to/mount/point -o rw+,allow_other,uid=[INT],gid=[INT]
+```
+
+**Ex**
+
+```
+sudo fuse-ext2 /dev/disk2s2 ~/mnt/sdcard -o rw+,allow_other,uid=501,gid=20
 ```
 
 > `sudo` must be used to mount the file system.
@@ -1619,12 +1626,6 @@ sudo -E unmount /full/path/to/mount/point
 When working with fuse-ext2 to mount ext{2,3,4} file systems, presently `sudo` is required to mount a file system _boo_.  In order to mount a file system and to allow access for a particular user on the system
 
 ```
-,3,4} filesystems, presently `sudo` is required to mount a filesystem _boo_.  In order to mount a filesystem and to allow access for a particular user on the system
-
-```
-,3,4} file systems, presently `sudo` is required to mount a file system _boo_.  In order to mount a file system and to allow access for a particular user on the system
-
-```
 sudo -E fuse-ext2 /path/to/disk/s[num] /path/to/mount/point -o rw+,allow_other,uid=[num],gid=[num]
 ```
 
@@ -1644,7 +1645,7 @@ sudo -E fuse-ext2 /dev/disk2s2 ~/mnt/ext-m2-1tb -o rw+,allow_other,uid=501,gid=2
 
 <a name="backing-up-with-rsync"></a>
 
-### Backing up with `rsync`
+### Backing up with rsync
 
 To display a progress meter when transferring a file to a remote box, use `rsync` and not `scp`
 
@@ -1653,6 +1654,39 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 ```
 
 > One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
+
+#### Backing up a root partition using rsync
+
+> The below write up will demonstrate how to back a SD card that contains Raspbian on it.
+
+To perform a full system backup of a root file system using **rsync**
+
+```
+rsync -aAXh --exclude=/path/to/rsync-exclude-file --info=progress2 /path/to/source/directory/or/file /path/to/destination/directory/or/file
+```
+
+To restore from an **rsync** backup reverse the **source** and **destination** paths.
+
+A typical rsync excludes file, ie. **rsync-excludes**  will contain
+
+```
+/.fseventsd/*
+/boot/*
+/dev/*
+/lib/modules/*
+/media/*
+/mnt/*
+/proc/*
+/run/*
+/sys/*
+/tmp/*
+/var/log/*
+/lost+found
+/etc/fstab
+/etc/mtab
+/etc/modules
+/etc/network/interfaces
+```
 
 <a href="useful-rsync-flags"></a>
 
