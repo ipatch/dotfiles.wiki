@@ -211,6 +211,16 @@ To change permissions of files and **not** folders recursively
 find . -name '*.jpg' -type f | xargs chmod -x
 ```
 
+To **count** the total number of files and directories within a path
+
+```
+find /path/to/directory -type f | wc -l
+```
+
+> The above command will output the total count of the files and directories within the path specified.
+
+> An alternative, but much more verbose solution is to use the **tree** command with the **a** flag. Personally, 🙋‍♂️ I would not recommend this solution.
+
 <a href="useful-links-find"></a> 
 
 #### Useful Links **find** [🔝](#contents)
