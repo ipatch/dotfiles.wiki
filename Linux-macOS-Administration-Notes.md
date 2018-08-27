@@ -1166,6 +1166,20 @@ pv /path/to/mr-fancy-42.iso | sudo dd of=/dev/disk[NUMBER]
 
 To the best of my knowledge the largest file a FAT-32 file system can store is  4GB.
 
+To mount a FAT[16-32] file system on macOS using **diskutility**
+
+```
+diskutil mount /path/to/blockDevice
+```
+
+**Ex**
+
+```
+diskutil mount /dev/disk3s2
+```
+
+> The above command will mount the file system within the **/Volumes** directory on the local macOS system with the respected volume label as the mount point.
+
 ##### Working with large files on a FAT-32 file system
 
 To split a **really** large file into chunks 🤮 that can be copied to a **FAT-32** file system
