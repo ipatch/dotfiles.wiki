@@ -360,7 +360,7 @@ EOF
 
 <a href="useful-links-macos"></a>
 
-### **Useful Links** macOS [🔝](#contents)
+### Useful Links macOS [🔝](#contents)
 
 For a comprehensive list of changes of macOS between releases [see](https://developer.apple.com/library/content/releasenotes/MacOSX/WhatsNewInOSX/WhatsNewInOSX.html)
 
@@ -603,7 +603,7 @@ Pat yourself on the back if you made this far and your server is up and running,
 
 <a href="gotchas-working-with-brewed-openssh"></a>
 
-#### **Gotchas** Working with brewed OpenSSH [🔝](#contents)
+#### Gotchas Working with brewed OpenSSH [🔝](#contents)
 
 > Presently the OpenSSH provided by homebrew compiles with OpenSSL by default when installing 🙄 _boo_
 
@@ -627,7 +627,7 @@ presently does not display the sshd service 🤷‍♂️
 
 <a href="tshooting-working-with-brewed-openssh"></a>
 
-#### **Troubleshooting** Working with brewed OpenSSH [🔝](#contents)
+#### Troubleshooting Working with brewed OpenSSH [🔝](#contents)
 
 > I am [avaible](https://www.patreon.com/ipatch/) for children's birthday parties and bar mitzvahs.
 
@@ -643,7 +643,7 @@ Uncomment the `-d` flag in the above mentioned `.plist` file to start **sshd** i
 
 <a href="todos-working-with-brewed-openssh"></a>
 
-#### **TODOs** Working with brewed OpenSSH [🔝](#contents)
+#### TODOs Working with brewed OpenSSH [🔝](#contents)
 
 > With your newly aquired knowledge you should be able to setup `ssh-agent`.
 
@@ -674,7 +674,7 @@ ssh -Y [user]@[host]
 
 <a href="useful-links-openssh"></a>
 
-#### **Useful Links** OpenSSH
+#### Useful Links OpenSSH
 - [coderwall.com _using SSH provided by homebrew_](https://coderwall.com/p/qdwcpg/using-the-latest-ssh-from-homebrew-on-osx)
 
 <a name="working-with-locales-on-macOS"></a>
@@ -719,7 +719,7 @@ To rename a user from the **System Preferences** using the Cocoa GUI [see](https
 
 <a name="useful-links-working-with-users-and-groups"></a>
 
-#### **Useful Links** working with users and groups
+#### Useful Links working with users and groups
 
 - [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 - [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
@@ -734,7 +734,7 @@ To take a screen capture using a GUI on macOS use **Grab**
 
 <a href="useful-links-image-processing"></a>
 
-#### **Useful Links** Image Processing
+#### Useful Links Image Processing
 - [**StackExchange** combine images](https://apple.stackexchange.com/a/52882/43460)
 - [**StackExchange** VLC media user](https://apple.stackexchange.com/a/317474/43460)
 
@@ -879,6 +879,19 @@ find . -name '.DS_Store' -delete
 <a href="tweaking-macos-settings"></a>
 
 ### Tweaking macOS settings
+
+macOS menu bar icon entries located in the following path
+
+```
+/System/Library/CoreServices/Menu Extras
+```
+
+**Ex**
+
+```
+/System/Library/CoreServices/Menu Extras/Volume.menu
+```
+
 
 To automatically reopen windows for an application after it has been closed on macOS
 
@@ -1051,6 +1064,8 @@ The quickest and most painless way of creating a bootable Windows 10 USB drive o
 <a href="troubleshooting-modern-intel-mac-hardware"></a>
 
 ### Troubleshooting modern Intel Mac hardware
+
+> **SMC** a Intel Mac controls the the power management features of a Mac.
 
 To reset **SMC** on an Intel Mac without a touch bar
 
