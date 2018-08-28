@@ -4,6 +4,7 @@
 - [**git Notes**](git-Notes)
 - [**fish shell Notes**](fish-shell-Notes)
 - [**ECMAScript Tooling**](https://github.com/ipatch/dotfiles/tree/master/lang/javascript/README.md)
+- [**Raspberry Pi Notes**](raspberry-pi-Notes)
 ## ❤️ ~/.🛠🐈
 - [asdf version manager Notes](https://github.com/ipatch/dotfiles/tree/master/asdf)
 - [Bind9 Notes](bind9-Notes)
@@ -25,7 +26,7 @@
 - [Working with Video](working-with-video)
 - [Python Notes](https://github.com/ipatch/dotfiles/blob/master/lang/python/README.md)
 - [radare Notes](radare-Notes)
-- [Raspberry Pi Notes](raspberry-pi-Notes)
+- [**Raspberry Pi Notes**](raspberry-pi-Notes)
 - [Terminal Emulators](terminal-emulators)
 - [tmux Notes](tmux-Notes)
 - [Web Browser Notes](web-browser-Notes)
