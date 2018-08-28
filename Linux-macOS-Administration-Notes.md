@@ -1004,6 +1004,16 @@ To determine the value of `SystemAudioVolume`
 nvram SystemAudioVolume
 ```
 
+<a href="working-with-power-management-on-macos"></a>
+
+### Working with Power Management on macOS
+
+To check the remaining time the system can run on battery power
+
+```
+pmset -g batt
+```
+
 <a href="working-with-disk-images"></a>
 
 ### Working with Disk Images
