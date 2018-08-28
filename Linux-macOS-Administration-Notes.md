@@ -1052,6 +1052,13 @@ The quickest and most painless way of creating a bootable Windows 10 USB drive o
 
 ### Troubleshooting modern Intel Mac hardware
 
+To reset **SMC** on an Intel Mac without a touch bar
+
+1. Press and hold <kbd>shift</kbd> + <kbd>control</kbd> + <kbd>option</kbd>
+2. Keep the keys pressed for 10 seconds while holding the power button.
+3. Release the power button along with the three keys
+4. Then press the power button again to turn on the computer.
+
 To check and see if the EFI on a Intel Mac is 32bit or 64 bit
 
 ```
