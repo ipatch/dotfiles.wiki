@@ -1,4 +1,7 @@
+<a href="contents"></a>
+
 ## Contents
+- [General Windows 10 Notes](#general-windows-10-notes)
 - [Working with Chocolately](#working-with-chocolately)
 - [Working with PowerShell on Windows 10](#working-with-powershell-on-windows-10)
 - [Working with Environment Variables on Windows 10](#working-with-environment-variables-on-windows-10)
@@ -12,6 +15,10 @@
 <a href="general-windows-10-notes"></a>
 
 ## General Windows 10 Notes
+
+To see how long it took for a Windows 10 system to boot, open **Event Viewer**
+
+
 
 To access the emoji context menu
 
