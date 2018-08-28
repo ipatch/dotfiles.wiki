@@ -124,6 +124,21 @@ To **soft-block** a radio, ie. Bluetooth or Wi-Fi on a Raspberry Pi
 sudo iwconfig wlan0 txpower off
 ```
 
+<a href="disable-bluetooth-on-raspbian"></a>
+
+## Disable Bluetooth on Raspbian
+
+To permananetly disable bluetooth of Raspbian
+
+1. Edit `/etc/modprobe.d/raspi-blacklist.conf`
+2. Add the below lines to the file.
+
+```
+# Disable bluetooth
+blacklist btbcm
+blacklist hci_uart
+```
+
 ## Raspberry Pi wireless networking
 
 To bring up a wireless interface on Raspbian Linux
