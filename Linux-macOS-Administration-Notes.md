@@ -1014,6 +1014,8 @@ To check the remaining time the system can run on battery power
 pmset -g batt
 ```
 
+To get an approximate time of how long a macOS system has been running on battery 🔋 power see **Activity Monitor.app**
+
 <a href="working-with-disk-images"></a>
 
 ### Working with Disk Images
