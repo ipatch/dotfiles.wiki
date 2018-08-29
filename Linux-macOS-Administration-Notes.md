@@ -338,9 +338,15 @@ To display the to 10 largest files and directories within a given directory
 \du -a $HOME | sort -n -r | head -n 10
 ```
 
-> Applying the `-h` flag jacks up 💪 shit up 🤷
+> Applying the `-h` flag jacks 💪 shit up 
 
+To get a recursive size of a directory and all files and directories within that directory
 
+```
+du -sh /path/to/mr-fancy-dir
+```
+
+> The above command should output a single line and **not** the typical du outputshit.
 
 <a href="legacy-communcation"></a>
 
