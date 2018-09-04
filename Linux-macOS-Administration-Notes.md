@@ -1035,6 +1035,36 @@ pmset -g batt
 
 To get an approximate time of how long a macOS system has been running on battery 🔋 power see **Activity Monitor.app**
 
+To display all settings related to power management on macOS
+
+```
+pmset -g
+```
+
+#### Experimenting power management settings on macOS
+
+To change the **standbydelay** time on macOS using **pmset**
+
+```
+sudo pmset -a standbydelay [INTEGER]
+```
+
+> The above integer is in **milliseconds** 
+
+**Ex**
+
+To set the **standbydelay** time on macOS for 12 hours
+
+```
+sudo pmset -a standbydelay 43200000
+```
+
+To disable **standby** ie. deep sleep on macOS
+
+```
+sudo pmset -a standby 0
+```
+
 <a href="working-with-disk-images"></a>
 
 ### Working with Disk Images
