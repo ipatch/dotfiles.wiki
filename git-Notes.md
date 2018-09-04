@@ -957,6 +957,65 @@ to set the identity for a particular git project.
 
 <a href="useful-links-working-with-large-git-repositories"></a>
 
+**Ex**
+
+To remove unecessary objects from a git repository, ie. the **DerivedData** and **Pods** directory from a Objective-C project / repo.
+
+1. Install [**bfg**](https://github.com/rtyley/bfg-repo-cleaner)
+
+```
+brew install bfg
+```
+
+> **bfg** requires some form of Java to be installed because it is written Scala
+
+2. Clone and mirror the repo in question
+
+```
+git clone --mirror --recursive git@github.com:[USER]/repo.git
+```
+
+3. Remove the **Pods** and **DerviedData** objects from the repo
+
+```
+bfg --delete-folders 'DerivedData,Pods' repo
+```
+
+4. Reflog the repo and do a git garbage collection
+
+```
+cd repo.git
+git reflog expire --expire=now --all && git gc --prune=now --agressive
+```
+
+5. Remove references to pull requests for the repo, specific to GitHub
+
+```
+git for-each-ref --format 'delete %(refname)' refs/pull | git update-ref --stdin
+```
+
+6. Push the newly refactored repo to GitHub
+
+```
+git push origin master
+```
+
+**Optional**
+
+> If the repo has already been cloned, and one wants to update it with the newly pushed objects from GitHub
+
+7. Fetch the remote changes from GitHub
+
+```
+git fetch origin master
+```
+
+8. Merge the changes into the **HEAD** of the already cloned repo in question.
+
+```
+git reset --hard origin
+```
+
 ### Useful Links Working with Large git Repositories
 - [**bitbucket**](https://confluence.atlassian.com/bitbucket/reduce-repository-size-321848262.html)
 
