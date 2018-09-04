@@ -951,6 +951,15 @@ to set the identity for a particular git project.
 
 > Global `user.name` and `user.email` will need to be unset with this approach
 
+<a href="working-with-large-git-repositories"></a>
+
+## Working with Large git Repositories
+
+<a href="useful-links-working-with-large-git-repositories"></a>
+
+### Useful Links Working with Large git Repositories
+- [**bitbucket**](https://confluence.atlassian.com/bitbucket/reduce-repository-size-321848262.html)
+
 <a name="git-troubleshooting"></a>
 
 ## git Troubleshooting
