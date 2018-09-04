@@ -558,13 +558,13 @@ brew install openssh --with-libressl
 launchctl stop com.openssh.sshd
 ```
 
-  * To unload the service from launchd
+  - To unload the service from launchd
 
 ```fish
 sudo -E launchctl unload /System/Library/LaunchDaemons/ssh.plist
 ```
 
-  * To verify the service is stopped
+  - To verify the service is stopped
 
 ```fish
 lsof -i | grep "sshd"
@@ -990,6 +990,32 @@ periodic daily weekly monthly
 <a href="macos-automating-tasks-on-sierra"></a>
 
 #### macOS Automating tasks on macOS >= Sierra
+
+<a href="general-launchd-commands"></a>
+
+##### General launchd commands
+
+The preferred way to load a launchd services
+
+```
+launchctl bootstrap gui/[USER_ID] ~/Library/LaunchAgents/com.domain.service-name.plist
+```
+
+The preferred way to unload a launchd service
+
+```
+launchctl bootout gui/[USER_ID] ~/Library/LaunchAgents/com.domain.service-name.plist
+```
+
+To find the user id for a the current `$USER` operating the `$SHELL`
+
+```
+id -u
+```
+
+<a href="setting-up-a-launchd-service"></a>
+
+##### Setting up a launchd service
 
 > macOS does not support automating tasking using `cron` anymore.  The preferred way is to use `launchd` to load a `.plist` file.
 
@@ -1899,8 +1925,8 @@ plutil -lint $HOME/Library/LaunchAgents/com.mr-fancy.plist
 
 To manually / arbitrarily start a launchd service / .plist
 
-```fish
-launchd start $HOME/Library/LaunchAgents/com.mr-fancy.plist
+```diff
+- launchd start $HOME/Library/LaunchAgents/com.mr-fancy.plist
 ```
 
 To start a launchd service as a specific user via a `.plist` file
@@ -1916,13 +1942,33 @@ To start a launchd service as a specific user via a `.plist` file
 
 To create an environment variable in launchd add the below to the respected **.plist** file.
 
+```diff
+-<array>
+-  <string>/bin/launchctl</string>
+-  <string>setenv</string>
+-  <string>MR_FANCY</string>
+-  <string>42</string>
+-</array>
++<key>EnvironmentVariables</key>
+<dict>
+  <key>PATH</key>
+  <string>/usr/local/bin:/usr/bin:/bin</string>
+</dict>
 ```
-<array>
-  <string>/bin/launchctl</string>
-  <string>setenv</string>
-  <string>MR_FANCY</string>
-  <string>42</string>
-</array>
+
+To create a launchd variable from the command line
+
+```
+launchctl setenv FOO "BAR"
+```
+
+> `echo $FOO` will output **BAR**
+
+To create a environment variable in a **.plist**
+
+```
+<string>launchctl setenv FOO "BAR"</string>
+<string>launchctl setenv USER "${USER}";</string>
 ```
 
 <a href="launchd-gotchas"></a>
