@@ -36,6 +36,20 @@
 
 ## General
 
+To set the syntax highlighting for a specific file, using a specific formatting
+
+```
+:set syntax=[LANGUAGE]
+```
+
+**Ex**
+
+To set the stynax for a **.babelrc** file
+
+```
+:set syntax=json
+```
+
 > `has()` checks for **features**
 
 To get a list of features supported by Vim or Neovim
