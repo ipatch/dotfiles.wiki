@@ -1,3 +1,19 @@
+<a href="contents"></a>
+
+## Contents
+- [Awesome Wikis](#awesome-wikis)
+- [Useful Links](#useful-links)
+  - [Randoms](#randoms)
+  - [Machine Learning](#machine-learning)
+  - [Computer Science](#computer-science)
+  - [Shells](#shells)
+  - [Social](#social)
+  - [Humor](#humor)
+  - [Working with dotfiles](#working-with-dotfiles)
+  - [For your eyes only](#for-your-eyes-only)
+
+<a href="awesome-wikis"></a>
+
 ## Awesome Wikis 🙈
 
 For information pertaining to Ruby, rails, Elixir, Phoenix framework & friends 👫
@@ -13,6 +29,8 @@ For information pertaining to Apple AirPort devices, ie. routers and NAS's
 
 ## Useful Links
 - [zeef.com  _Find info through people_](zeef.com)
+
+<a href="randoms"></a>
 
 ### Randoms
 - [Hammerspoon and iTerm](https://blog.theodo.fr/2018/03/making-runtime-funtime-hammerspoon/)
@@ -35,16 +53,24 @@ For information pertaining to Apple AirPort devices, ie. routers and NAS's
 ### Shells
 - [**Rosetta Stone of shells** hyperployglot.org](http://hyperpolyglot.org/unix-shells)
 
+<a href="social"></a>
+
 ### Social
 - [neoAIM](http://iwarg.ddns.net/aim/index.php?action=main)
+
+<a href="humor"></a>
 
 ### Humor
 - [**reddit** PHP Humor](https://www.reddit.com/r/ProgrammerHumor/comments/7uugy8/id_rather_javascript/)
 - [**Wikipedia** List of Emoticons](https://en.wikipedia.org/wiki/List_of_emoticons)
 - [**Imgur** Program in **C** gifv](https://i.imgur.com/Yd00GWf.gifv)
 
+<a href="working-with-dotfiles"></a>
+
 ### Working with dotfiles
 - [**GitHub** fresh](https://github.com/freshshell/fresh)
+
+<a href="for-your-eyes-only"></a>
 
 ### For your eyes only
 - [🙈](http://www.marvelarchive.com/cards/action_card.php?action=2_029&id=2)
