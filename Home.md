@@ -22,6 +22,9 @@ For information pertaining to Ruby, rails, Elixir, Phoenix framework & friends �
 For information pertaining to Apple AirPort devices, ie. routers and NAS's
 - [GitHub **theairportwiki**](https://github.com/ipatch/theairportwiki/wiki)
 
+For a pile of poop notes about homebrewing 🍺, ie. **analog** not package management.
+- [GitHub **awesome-homebrewing**](https://github.com/ipatch/awesome-homebrewing)
+
 > ⚠  Language specific notes, ie. documents that were perviously stored within this wiki submodule repo have been moved to **README.md** files in the respected [lang](https://github.com/ipatch/dotfiles/tree/master/lang) directory of my dotfiles repo. **Ex.** To see notes about working with the python 🐍 programming language, [click here](https://github.com/ipatch/dotfiles/tree/master/lang/python)
 
 
