@@ -420,6 +420,13 @@ To undo a `git pull`
 git reset --hard
 ```
 
+To reset a repo from its upstream counterpart
+
+```
+git remote update
+git reset --hard upstream/master --
+```
+
 <a href="git-push"></a>
 
 ## git push
