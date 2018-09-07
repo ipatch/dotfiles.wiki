@@ -160,13 +160,13 @@ apropos editor
 
 To delete all files within a particular folder / directory and preserve the folder / directory itself.
 
-```fish
+```
 find . -path ['*/mr_fancy_pants_dir/*'] -delete
 ```
 
 A practical example
 
-```fish
+```
 find . -path '*/node_modules/*' -delete
 ```
 
@@ -174,19 +174,19 @@ will delete all files and directories within the `node_modules` directory.
 
 To find all directories on a file system with a particular name
 
-```fish
+```
 find / -type d -name "mr-fancy-dir" -ls
 ```
 
 To find all directories on a local file system with the word `.kext` in the directory name
 
-```fish
+```
 find / -type d -name "*.kext"
 ```
 
 > VirtualBox stores its custom kernel extensions within,
 
-```fish
+```
 /Library/Application Support/VirtualBox/
 ```
 
@@ -223,14 +223,14 @@ find /path/to/directory -type f | wc -l
 
 <a href="useful-links-find"></a> 
 
-#### Useful Links **find** [🔝](#contents)
+#### Useful Links find [🔝](#contents)
 
 - [superuser.com **question**](https://superuser.com/questions/1299649)
 - [cyberciti.biz **using find**](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
 
 <a href="working-with-grep"></a> 
 
-### Working with `grep` [🔝](#contents)
+### Working with grep [🔝](#contents)
 
 To search for expression from STDOUT, ie. searching for **nerd** and **plex** from the output of `fc-list` on macOS
 
@@ -263,7 +263,7 @@ grep -rnw . -e 'mrs-fancy-pattern'
 
 To search and print all markdown documents recursively for the word **linux**
 
-```fish
+```
 find . -name "*.md" | xargs grep -i "linux"
 ```
 
@@ -279,7 +279,7 @@ When searching for the phrase **set showmode** grep will not return any results 
 
 To iterate over all files in a directory and search for a pattern and remove all occurrences of the pattern within the files.
 
-```fish
+```
 for i in *.rb
   sed -i -e 's/<<<<<<< HEAD//g' $i
 end
@@ -289,13 +289,29 @@ end
 
 To verify the pattern has been erased
 
-```fish
+```
 pt "<<<<<<< HEAD"
 ```
 
 <a href="working-with-gnu-coreutils"></a>
 
 ### Working with GNU Core Utilities [🔝](#contents)
+
+<a href="working-with-gnu-core-utilities-split"></a>
+
+#### Working with GNU Core Utitilites split
+
+To split a large file on a system that has **split** installed which is like 💁 99.9% all *nix systems.
+
+```
+split -b [SIZE_OF_SPLIT_FILE] "/path/to/large_file.ext" "/path/to/split_files.ext."
+```
+
+To join the split files back together
+
+```
+cat /path/to/split_files.ext.\* > /path/to/large_file.join.ext
+```
 
 To flash broken symlinks on macOS, GNU Core Utilities will need be installed, and setup for the shell environment.
 
