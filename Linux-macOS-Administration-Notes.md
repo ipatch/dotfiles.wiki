@@ -1836,13 +1836,23 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 
 #### Useful `rsync` commands
 
-```fish
+To update all files on a backup volume with it's source counter parts,
+- timestamps
+- permissions
+- remove files from destination that no longer correspond to the source
+
+```
+rsync -APSXh --links -times --stats -del --delete-excluded --no-i-r -r --info=name0 --info=progress2 /path/to/source_dir /path/to/dest_dir/
+```
+
+
+```
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
 ```
 
 To update files that have already been backed up using rsync and **not** overwrite the destinations files with the source files if there has been no changes made to the source files, use the `--ignore-existing` ie.
 
-```fish
+```
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --ignore-existing /path/to/source/files /path/to/destination/files
 ```
 
