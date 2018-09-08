@@ -1840,11 +1840,11 @@ To update all files on a backup volume with it's source counter parts,
 - timestamps
 - permissions
 - remove files from destination that no longer correspond to the source
+- delete all files that are contained in the exclude list
 
 ```diff
-+ rsync -APSXh --links -times --stats -del --delete-excluded --no-i-r -r --info=name0 --info=progress2 /path/to/source_dir /path/to/dest_dir/
++ rsync -APSXh --links -times --stats -del --delete-excluded --no-i-r -r --info=name0 --info=progress2 --exclude-from=/path/to/excludes_file  /path/to/source_dir /path/to/dest_dir/
 ```
-
 
 ```
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
