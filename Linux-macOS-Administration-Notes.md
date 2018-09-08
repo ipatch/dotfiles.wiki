@@ -1769,7 +1769,7 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 
 #### Backing up a root partition using rsync
 
-> The below write up will demonstrate how to back a SD card that contains Raspbian on it.
+> The below write up will demonstrate how to backup an SD card that contains Raspbian on it.
 
 To perform a full system backup of a root file system using **rsync**
 
