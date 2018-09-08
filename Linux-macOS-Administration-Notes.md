@@ -1841,8 +1841,8 @@ To update all files on a backup volume with it's source counter parts,
 - permissions
 - remove files from destination that no longer correspond to the source
 
-```
-rsync -APSXh --links -times --stats -del --delete-excluded --no-i-r -r --info=name0 --info=progress2 /path/to/source_dir /path/to/dest_dir/
+```diff
++ rsync -APSXh --links -times --stats -del --delete-excluded --no-i-r -r --info=name0 --info=progress2 /path/to/source_dir /path/to/dest_dir/
 ```
 
 
