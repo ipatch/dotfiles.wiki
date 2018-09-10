@@ -1,7 +1,7 @@
 <details open>
 <summary><strong>Contents for Linux & macOS Administration Notes</strong></summary><a name="contents"></a>
   <details>
-    <summary><a href="#nix-bsd-macos-universal-tooling">*nix, BSD, or macOS <strong>Universal Tooling</strong></a></summary>
+    <summary><a href="#nix-bsd-macos-universal-tooling">*nix, BSD, & macOS <strong>Universal Tooling</strong></a></summary>
     <ul>
       <li><a href="#working-with-find">Working with <code>find</code></a>
         <ul>
@@ -142,9 +142,19 @@
 
 <a name="nix-bsd-macos-universal-tooling"></a>
 
-## *nix, BSD, or macOS **Universal Tooling** [🔝](#contents)
+## *nix, BSD, & macOS **Universal Tooling** [🔝](#contents)
 
 > The concepts outlined in this section should be applicable to most if not all modern OS's derived from a UNIX platform.
+
+<a name="universal-tooling-security"></a>
+
+### Security
+
+To calculate the **SHA1** of a file
+
+```
+sha1sum /path/to/file.tar.bz
+```
 
 <a name="working-with-find"></a>
 
@@ -346,7 +356,7 @@ tree -a -I "tmux_resurrect_*|.git|undo|swap|target|tmp|*.pyc|*.vader|tests|.vsco
 
 <a href="working-with-du"></a>
 
-### Working with `du`
+### Working with du
 
 To display the to 10 largest files and directories within a given directory
 
@@ -2086,6 +2096,20 @@ To manually kernel boot arguments for the Darwin kernel on macOS, edit the below
 ```
 /Library/Preferences/SystemConfiguration/com.apple.Boot.plist
 ```
+
+<a href="working-with-graphics-programming-on-macos"></a>
+
+### Working with Graphics Programming on macOS
+
+<a href="working-with-opengl-on-macos"></a>
+
+#### Working with OpenGL on macOS
+
+macOS does not ship with OpenGL header files for building programs against OpenGL, however Xcode can be installed to build against some of the OpenGL header files.
+
+To the best of my knowledge Apple stopped pulling in upstream features of OpenGL as of v3.2.
+
+<!-- insert image -->
 
 <a href="working-with-postgres"></a>
 
