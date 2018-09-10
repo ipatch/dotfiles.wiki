@@ -2111,6 +2111,10 @@ To the best of my knowledge Apple stopped pulling in upstream features of OpenGL
 
 <!-- insert image -->
 
+![macos-opengl](https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/macos-opengl-support.png)
+
+That said, certain apps that use Vulkan, ie. the successor to OpenGL run on macOS.
+
 <a href="working-with-postgres"></a>
 
 ### Working with Postgres
