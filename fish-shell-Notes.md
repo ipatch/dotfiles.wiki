@@ -24,6 +24,14 @@
 
 ## General Usage
 
+To compile fish shell from source using homebrew
+
+```
+cd $HOME/Library/Caches/Homebrew/fish--git \
+git pull origin master
+brew reinstall fish --verbose --HEAD
+```
+
 ### Working a pseudo brace expansion in fish, using _index range expansion_
 
 Contrast BASH fish does not play well with using brace expansion when working with ranges.  That said, fish provides **index range expasion** which works well as a substitue to BASH's brace expansion. 👍
