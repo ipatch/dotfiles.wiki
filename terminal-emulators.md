@@ -20,7 +20,7 @@
 
 When messing around with locale settings make sure,
 
- [x] Set locale variables automatically
+- [x] Set locale variables automatically
 
 is set, within the `Terminal` under the `Profiles` tab.
 
@@ -58,17 +58,34 @@ Alacritty does not provide any scrollback support out of the box, a useful work 
 
 Alacritty does not provide a way to create a new window.
 
+If a connection to a remote server is broken due to network loss, ie. a SSH session is terminated unexpectedly, the hung SSH session can be terminated gracefully with,
+<kbd>⌘</kbd> + <kbd>shift</kbd> + <kbd>.</kbd>
+
+> However running the above key sequence could render the terminal unusable due to mouse clicks not properly being sent to the terminal emulator, thus try reseting the terminal
+
+```
+tset
+```
+
+or
+
+```
+reset
+```
+
+> **reset** does not play nice with **Alacritty**
+
 <a href="alacritty-gotchas"></a>
 
 ### Alacritty **Gotchas**
 
-If the correct font is not properly set within the `alacritty.yml` file within the `$XDG_CONFIG_HOME` Alacritty will fail to launch.
+If the correct font is not properly set in the **alacritty.yml** file within the **$XDG_CONFIG_HOME** Alacritty will fail to launch.
 
 To use a font family with spaces in the name, ie. **IBM Plex** make sure to quote the name of the font family, ie. `"IBM Plex"`
 
 To list and search for a particular font on macOS
 
-```fish
+```
 fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 ```
 
