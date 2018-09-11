@@ -3225,9 +3225,9 @@ To list all enabled services from systemctl
 systemctl list-unit-files | grep enabled
 ```
 
-To analyze system boot performance
+To analyze system boot time, ie. measure startup time of GNU+Linux using **systemd** performance
 
-```fish
+```
 systemd-analyze
 ```
 
