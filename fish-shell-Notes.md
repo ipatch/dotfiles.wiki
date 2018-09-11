@@ -28,9 +28,13 @@ To compile fish shell from source using homebrew
 
 ```
 cd $HOME/Library/Caches/Homebrew/fish--git \
-git pull origin master
-brew reinstall fish --verbose --HEAD
+git pull origin master \
+brew reinstall fish --verbose --HEAD \
+brew upgrade fish --verbose --HEAD \
+brew link -f fish
 ```
+
+> use either **reinstall** or **upgrade**, but not **both**
 
 ### Working a pseudo brace expansion in fish, using _index range expansion_
 
