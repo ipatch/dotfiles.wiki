@@ -1,4 +1,6 @@
-# Contents
+<a href="contents"></a>
+
+## Contents
 - [Working with Google Chrome](#working-with-google-chrome)
 - [Working with Brave Browser](#working-with-brave-browser)
   - [Settings / Preferences _Brave Browser_](#settings-preferences)
@@ -9,6 +11,12 @@
 <a href="working-with-google-chrome"></a>
 
 ## Working with Google Chrome
+
+A good starting point for customizing Chromium based browsers is to put the below location in the URL bar
+
+```
+chrome://about
+```
 
 To launch Google Chrome with the ___Developer Tools___ persistentaly open through windows and tabs and on startup.
 

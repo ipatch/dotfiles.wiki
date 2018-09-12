@@ -1,3 +1,5 @@
+<a href="contents"></a>
+
 ## Contents
 - [General Usage](#general-usage)
 - [Scripting](#scripting)
