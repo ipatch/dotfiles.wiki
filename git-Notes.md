@@ -145,7 +145,7 @@ git push origin master
 
 `git rebase` is useful for working on a forked project from GitHub, and one wants to condence all their local / remote commits to one **substantial** commit for easy PR's to the maintainers of the main repo of the locally forked project.
 
-### Use case
+### git rebase Use case
 
 You have forked a project on GitHub, and your project is ~ 35 commits ahead of it's forked counterpart.  You want to **squash** all local 35 commits into one.
 
@@ -1000,6 +1000,10 @@ git reflog expire --expire=now --all && git gc --prune=now --agressive
 ```
 git for-each-ref --format 'delete %(refname)' refs/pull | git update-ref --stdin
 ```
+
+> The above **git** command removes references to pull requests which will prevent the newly refloged repo from being pushed to GitHub.
+
+[**Credit**](https://stackoverflow.com/a/47778529) 
 
 6. Push the newly refactored repo to GitHub
 
