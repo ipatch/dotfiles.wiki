@@ -770,6 +770,33 @@ To take a screen capture using a GUI on macOS use **Grab**
 - [**StackExchange** combine images](https://apple.stackexchange.com/a/52882/43460)
 - [**StackExchange** VLC media user](https://apple.stackexchange.com/a/317474/43460)
 
+<a href="working-with-x11-on-macos"></a>
+
+### Working with X11 on macOS
+
+To install **X11** windowing manager on macOS using brew
+
+```
+brew cask install xquartz
+```
+
+To prevent **X11**, ie. **XQuartz.app** from polluting the $HOME dir with **.serverauth.\*** files
+
+1. Edit **/opt/X11/bin/startx**
+2. Change
+
+```
+xserverauthfile=$HOME/.serverauth.$$
+```
+
+to
+
+```
+xserverauthfile=$XAUTHORITY
+```
+
+[**Credit**](https://unix.stackexchange.com/a/199171/33002)
+
 <a href="xcode"></a>
 
 ### Xcode
