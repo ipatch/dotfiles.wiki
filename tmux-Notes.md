@@ -240,6 +240,10 @@ To maximize a pane within a tmux window
 To restore the pane to the previous size
 <kbd>prefix</kbd> + <kbd>z</kbd>
 
+To kill a pane within a window
+
+<kbd>prefix</kbd> + <kbd>x</kbd>
+
 <a href="plugins"></a>
 
 ## Plugins
