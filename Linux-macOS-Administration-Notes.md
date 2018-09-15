@@ -1951,11 +1951,14 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 **TL;DR**
 
 - working with launchd / launchctl is a total pain the ass, that said, tip 💵 your dev ops engineers next time you see them.
-- when loading or unloading a launchd service, ie. a `.plist` file within `$HOME/Library/LaunchAgents` refer to the `.plist` file, ie.
-    ```fish
-    launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
-    ```
-    ...and **NOT** the `<key>Label</key>` in the `.plist` file.
+- when loading or unloading a launchd service, ie. a `.plist` file within **$HOME/Library/LaunchAgents** refer to the **.plist** file, ie.
+
+```sh
+launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
+```
+
+...and **NOT** the **<key>Label</key>** in the **.plist** file.
+
 - when testing a launchd service refer to the value in `<string>` defined below the `<key>Label</key>` within the `.plist`, ie.
     ```fish
     launchctl list com.example.mr-fancy-42-service
