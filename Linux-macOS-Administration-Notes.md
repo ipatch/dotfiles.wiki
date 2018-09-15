@@ -1951,7 +1951,7 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 **TL;DR**
 
 - working with launchd / launchctl is a total pain the ass, that said, tip 💵 your dev ops engineers next time you see them.
-- when loading or unloading a launchd service, ie. a `.plist` file within **$HOME/Library/LaunchAgents** refer to the **.plist** file, ie.
+- when loading or unloading a launchd service, ie. a **.plist** file within **$HOME/Library/LaunchAgents** refer to the **.plist** file, ie.
 
   ```sh
   launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
@@ -1963,7 +1963,7 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
     launchctl list com.example.mr-fancy-42-service
     ```
 - if **StandardErrorPath** & **StandardOutPath** or defined in the **.plist** file / service, launchd should create the files if not created yet, _NOTE_ double check permissions of directory where files will be written.
-- launchd should append to the files defined by `StandardErrorPath` & `StandardOutPath` and not overwrite them each time the service is started. 👌
+- launchd should append to the files defined by **StandardErrorPath** & **StandardOutPath** and not overwrite them each time the service is started. 👌
 
 To get a frame of reference on how launchd service files, ie. **.plist** files can be written, see **/System/Library/Launch{Angents,Daemons}**
 
