@@ -1967,6 +1967,8 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 
 To get a frame of reference on how launchd service files, ie. **.plist** files can be written, see **/System/Library/Launch{Angents,Daemons}**
 
+> From all my empirical evidence, environment variables can not be set within the **StandardOutPath** or the **StandardErrorPath**
+
 <a href="launchd-general-notes"></a>
 
 #### launchd **General Notes**
