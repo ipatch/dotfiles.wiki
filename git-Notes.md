@@ -660,7 +660,7 @@ git rm -r --cached node_modules
 To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line to your `.gitignore`, [💳](https://stackoverflow.com/a/26454988/708807)
 
 ```
-\**/.DS_Store
+**/.DS_Store
 ```
 
 > The above line in a `.gitignore` file will recursively ignore all `.DS_Store` files from a git repo or in a git project.
