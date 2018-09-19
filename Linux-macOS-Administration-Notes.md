@@ -233,7 +233,7 @@ find /path/to/directory -type f | wc -l
 
 <a href="useful-examples-using-find"></a>
 
-### Useful Examples using find
+### Useful Examples using `find` command
 
 To find all **.DS_Store** files on a file sytem without printing errors to **STDERR**
 
@@ -249,6 +249,7 @@ find / 2>/dev/null -type f -name ".DS_Store"
 
 - [superuser.com **question**](https://superuser.com/questions/1299649)
 - [cyberciti.biz **using find**](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
+- [GitHub.com **fd** an alt find utility written in Rust ⚙️](https://github.com/sharkdp/fd)
 
 <a href="working-with-grep"></a> 
 
