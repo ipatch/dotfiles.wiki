@@ -231,6 +231,18 @@ find /path/to/directory -type f | wc -l
 
 > An alternative, but much more verbose solution is to use the **tree** command with the **a** flag. Personally, 🙋‍♂️ I would not recommend this solution.
 
+<a href="useful-examples-using-find"></a>
+
+### Useful Examples using find
+
+To find all **.DS_Store** files on a file sytem without printing errors to **STDERR**
+
+```
+find / 2>/dev/null -type f -name ".DS_Store"
+```
+
+> The above command will redirect all error output ie. **Permission denied** messages to **/dev/null** and NOT to the screen or console, thus making **STDOUT** more terse.
+
 <a href="useful-links-find"></a> 
 
 #### Useful Links find [🔝](#contents)
