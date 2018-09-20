@@ -1896,7 +1896,7 @@ To update all files on a backup volume with it's source counter parts,
 + rsync -APSXh --links --times --stats --del --delete-excluded --no-i-r -r --info=name0 --info=progress2 --exclude-from=/path/to/excludes_file  /path/to/source_dir /path/to/dest_dir/
 ```
 
-```
+```shell
 rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
 ```
 
