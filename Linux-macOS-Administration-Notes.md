@@ -237,7 +237,7 @@ find /path/to/directory -type f | wc -l
 
 To find all **.DS_Store** files on a file sytem without printing errors to **STDERR**
 
-```
+```shell
 find / 2>/dev/null -type f -name ".DS_Store"
 ```
 
