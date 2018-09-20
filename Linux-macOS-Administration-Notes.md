@@ -1893,7 +1893,7 @@ To update all files on a backup volume with it's source counter parts,
 - delete all files that are contained in the exclude list
 
 ```diff
-+ rsync -APSXh --links -times --stats -del --delete-excluded --no-i-r -r --info=name0 --info=progress2 --exclude-from=/path/to/excludes_file  /path/to/source_dir /path/to/dest_dir/
++ rsync -APSXh --links --times --stats --del --delete-excluded --no-i-r -r --info=name0 --info=progress2 --exclude-from=/path/to/excludes_file  /path/to/source_dir /path/to/dest_dir/
 ```
 
 ```
