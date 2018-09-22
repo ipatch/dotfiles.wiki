@@ -40,6 +40,12 @@ To install [chocolately](https://chocolatey.org/) on Windows 10 see the chocolat
 
 > chocolately can be installed via `cmd.exe` or powershell.exe just make sure the `cmd.exe` is run with elevated priviliges.
 
+```shell
+@"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -InputFormat None -ExecutionPolicy Bypass -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
+```
+
+> The above command is for **cmd.exe**
+
 To paste the above command into either powershell or cmd.exe
 
 <kbd>alt</kbd> + <kbd>␣</kbd> + <kbd>e</kbd> + <kbd>p</kbd>

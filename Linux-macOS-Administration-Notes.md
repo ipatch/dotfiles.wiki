@@ -142,13 +142,13 @@
 
 <a name="nix-bsd-macos-universal-tooling"></a>
 
-## *nix, BSD, & macOS **Universal Tooling** [🔝](#contents)
+## *nix, BSD, & macOS Universal Tooling [🔝](#contents)
 
 > The concepts outlined in this section should be applicable to most if not all modern OS's derived from a UNIX platform.
 
 <a name="universal-tooling-security"></a>
 
-### Security
+### Security [🔝](#contents)
 
 To calculate the **SHA1** of a file
 
@@ -369,11 +369,11 @@ tree -a -I "tmux_resurrect_*|.git|undo|swap|target|tmp|*.pyc|*.vader|tests|.vsco
 
 <a href="working-with-du"></a>
 
-### Working with du
+### Working with du [🔝](#contents)
 
 To display the to 10 largest files and directories within a given directory
 
-```
+```shell
 \du -a $HOME | sort -n -r | head -n 10
 ```
 
@@ -381,7 +381,7 @@ To display the to 10 largest files and directories within a given directory
 
 To get a recursive size of a directory and all files and directories within that directory
 
-```
+```shell
 du -sh /path/to/mr-fancy-dir
 ```
 
@@ -393,11 +393,77 @@ du -sh /path/to/mr-fancy-dir
 
 To write a message to another user on the system
 
-```fish
+```shell
 write <user>
 My friendly message 8)
 EOF
 ```
+
+<a href="working-with-different-search-utilities"></a>
+
+### Working with different search utilities [🔝](#contents)
+
+<a href="searching-for-files-in-a-directory-with-a-specific-file-extension"></a>
+
+#### Searching for files in a directory with a specific file extension
+
+<a href="using-mdfind"></a>
+
+To search for all files in **/opt/Code/dotfiles** with a **fish** extension using one of the below search tools, and print an integer of all files contained within the search.
+
+##### Using mdfind
+
+> **mdfind** is a CLI utility that interfaces with **Spotlight**, ie. macOS search
+
+```shell
+mdfind -onlyin /opt/Code/dotfiles -name .fish -count
+```
+
+> The above command can report false positives, ie. a file with the name of `mr-fancy.fish=`
+
+<a href="using-gnu-find"></a>
+
+##### Using GNU find
+
+```shell
+find -name "*.fish" | wc -l
+```
+
+<a href="using-bsd-locate"></a>
+
+##### Using BSD locate
+
+```shell
+sudo /usr/libexec/locate.updatedb
+locate '/opt/Code/dotfiles/**.fish' | wc -l
+```
+
+<a href="using-gnu-locate"></a>
+
+##### Using GNU locate
+
+```shell
+/usr/local/bin/locate --version
+```
+
+<a href="using-the-platinum-searcher"></a>
+
+##### Using the_platinum_searcher `pt`
+
+```shell
+
+```
+
+<a href="using-ripgrep"></a>
+
+##### Using ripgrep `rg`
+
+```shell
+
+```
+
+
+
 
 <a name="macOS"></a>
 
