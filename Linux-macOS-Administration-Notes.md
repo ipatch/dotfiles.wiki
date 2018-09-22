@@ -446,6 +446,21 @@ locate '/opt/Code/dotfiles/**.fish' | wc -l
 /usr/local/bin/locate --version
 ```
 
+> GNU locate allows specifying a path to a database file that can be queried from the CLI, also GNU locate supports using the `$LOCATE_PATH` env var.  However, the macOS version of BSD locate DB, ie. **/var/db/locate.database** is **NOT** compatible with the version of GNU locate installed by brew.
+
+To create or update the **locate** database using **updatedb** provided by GNU **locate**
+
+```shell
+sudo /usr/local/bin/updatedb --localpaths='/' --output='/path/to/glocatedb-file'
+```
+
+To search for all files with a **fish** extension using GNU **locate**
+
+```shell
+/usr/local/bin/locate -c '/opt/Code/dotfiles/*ME.md' --database=/path/to/gnu-locate-database-file
+```
+
+
 <a href="using-the-platinum-searcher"></a>
 
 ##### Using the_platinum_searcher `pt`
