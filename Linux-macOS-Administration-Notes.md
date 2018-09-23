@@ -451,15 +451,16 @@ locate '/opt/Code/dotfiles/**.fish' | wc -l
 To create or update the **locate** database using **updatedb** provided by GNU **locate**
 
 ```shell
-sudo /usr/local/bin/updatedb --localpaths='/' --output='/path/to/glocatedb-file'
+sudo /usr/local/bin/updatedb --localpaths='/' --output='/path/to/gnu-locate-database-file'
 ```
+
+> The database file will be created by the super user on the system, 
 
 To search for all files with a **fish** extension using GNU **locate**
 
 ```shell
 /usr/local/bin/locate -c '/opt/Code/dotfiles/*ME.md' --database=/path/to/gnu-locate-database-file
 ```
-
 
 <a href="using-the-platinum-searcher"></a>
 
