@@ -18,69 +18,69 @@
 
 To status if Homebrew analytics is enabled
 
-```fish
+```shell
 brew analytics
 ```
 
 To **disable** Homebrew Linuxbrew analytics
 
-```fish
+```shell
 brew analytics off
 ```
 
 To remove soure tarballs and downloaded `.DMGs` for homebrew and cask
 
-```fish
+```shell
 brew cleanup
 brew cask cleanup
 ```
 
 ...will remove downloaded tarballs and image files stored within the below directory on macOS.
 
-```fish
+```shell
 $HOME/Library/Caches/Homebrew
 ```
 
 To print the location / directory where homebrew is storing tarballs for downloaded / installed apps.
 
-```fish
+```shell
 brew --cache
 ```
 
 The above command should print the output of the location of the tarballs, ie.
 
-```fish
+```shell
 /home/$USER/.cache/Homebrew
 ```
 
 To show outdated formula for homebrew
 
-```fish
+```shell
 brew outdated
 brew cask outdated --greedy
 ```
 
 > A lot of formula installed with `cask` update themeselves, but can also be updated with the `--greedy` flag.
 
-```fish
+```shell
 brew cask upgrade --greedy
 ```
 
 To print a list of **taps** sourced for homebrew usage
 
-```fish
+```shell
 brew tap
 ```
 
 To print a pretty 💋 list of installed Homebrew formula and their dependencies in a graphical format
 
-```fish
+```shell
 brew deps --tree --installed
 ```
 
 To (re)compile a program from source, ie. Vim
 
-```fish
+```shell
 brew -v reinstall --build-from-source vim
 ```
 
@@ -95,16 +95,15 @@ brew -v reinstall --build-from-source vim
 ### Installing Linuxbrew on a Raspberry Pi running Raspbian
 
 
-
 ## Generating a list of installed packages, ie. formula and casks
 
-```fish
+```shell
 brew bundle
 ```
 
 To overwrite an existing `Brewfile`
 
-```fish
+```shell
 brew bundle --force dump
 ```
 
@@ -114,24 +113,46 @@ brew bundle --force dump
 
 To install Homebrew-Cask via [Homebrew](http://brew.sh)
 
-```fish
+```shell
 brew tap caskroom/cask
 ```
 
 > **Homebrew-Cask** has recently been migrated to the **Homebrew** umbrella on github, ie. `Homebrew/homebrew-cask` whereas the "main" formula are located at `Homebrew/homebrew-core` on github.
 
-### [Homebrew-Cask Versions](https://github.com/caskroom/homebrew-versions) **Installation**
+### [Homebrew-Cask Versions](https://github.com/caskroom/homebrew-versions) Installation
 
 To install the above mentioned repo
 
-```fish
+```shell
 brew tap caskroom/versions
 ```
 
 To install a cask from caskroom/versions/hyper-canary
 
-```fish
+```shell
 brew cask install hyper-canary
+```
+
+## To setup a mulit user brew environment on macOS
+
+1. Determine the path of the brew prefix, ie. the path that will be used to store files related to working with homebrew
+2. Check that all users on the system who need access to `brew` are in the **admin** group
+3. **Optional** Add a user to the admin group _if a user needs access to brew_
+> Will require access / privileges to use the **sudo** command
+4. Set the brew prefix path to be recursively owned by the **admin** group
+5. Set the brew prefix path to be recursively writable by all users who are in the **admin** group
+6. Verify the permissions of the brew prefix
+7. brew 
+
+---
+
+```shell
+echo $(brew --prefix)
+echo $(groups whoami)
+sudo dseditgroup -o edit -a $(whoami) -t user admin
+sudo chgrp -R admin $(brew --prefix) 
+sudo chmod -R g+w (brew --prefix)
+ls -lah $(brew --prefix)
 ```
 
 <a href="working-with-python-2-3"></a>
@@ -142,11 +163,11 @@ brew cask install hyper-canary
 
 > After installing python via homebrew and is properly configured in the `PATH`
 
-```fish
+```shell
 python -m pip install --upgrade setuptools
 ```
 
-```fish
+```shell
 python -m pip install --upgrade pip
 ```
 
@@ -157,24 +178,24 @@ Homebrew can install concurrent Pythons on the local system.
 Homebrew seperates its pythons by creating seperate binaries, ie.
 python 2.x is located at
 
-```fish
+```shell
 /usr/local/opt/python/libexec/bin/python
 ```
 and python 3.x is located at
 
-```fish
+```shell
 /usr/local/bin/python3
 ```
 
 Both pythons use seperate `pip` packagemanagers to manage python dependencies, ie. python 2.x uses
 
-```fish
+```shell
 /usr/local/opt/python/libexec/bin/pip
 ```
 
 and python 3.x uses
 
-```fish
+```shell
 /usr/local/bin/pip3
 ```
 
@@ -189,7 +210,7 @@ and python 3.x uses
 
 To show build time options for a homebrew formula
 
-```fish
+```shell
 brew info [mr_fancy_pants_formula]
 ```
 
@@ -201,13 +222,13 @@ brew info [mr_fancy_pants_formula]
 
 To search for a brew formula from a cask, ie. `kodi`
 
-```fish
+```shell
 brew search kodi
 ```
 
 Output:
 
-```fish
+```shell
 brew search kodi                                                                    0 < 14:24:28
 ==> Searching local taps...
 ==> Searching taps on GitHub...
@@ -217,7 +238,7 @@ caskroom/cask/kodi                                 caskroom/versions/kodi-develo
 
 Then to install kodi
 
-```fish
+```shell
 brew cask install kodi
 ```
 
@@ -277,6 +298,5 @@ shasum -a 256 <name_of_file> | awk '{printf $1}' | pbcopy
 <a href="todos"></a>
 
 ## TODOs
-
 - [x] add entries to table of contents for this .md file
 - [ ] figure out which binaries belong to which packages, ie. which package installed `locate`
