@@ -26,6 +26,8 @@
 
 ## General Usage
 
+> Presently, Sep 23, 2018, fish does not support loading with no configuration, or disabling configuration files or directories.  To get a status of when this might be possible see [this](https://github.com/fish-shell/fish-shell/issues/1256)
+
 To compile fish shell from source using homebrew
 
 ```
