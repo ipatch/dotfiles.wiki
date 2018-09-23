@@ -151,7 +151,7 @@ echo $(brew --prefix)
 echo $(groups whoami)
 sudo dseditgroup -o edit -a $(whoami) -t user admin
 sudo chgrp -R admin $(brew --prefix) 
-sudo chmod -R g+w $(brew --prefix)
+sudo chmod -R g+rwX $(brew --prefix)
 ls -lah $(brew --prefix)
 ```
 

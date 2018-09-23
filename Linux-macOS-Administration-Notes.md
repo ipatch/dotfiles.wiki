@@ -478,9 +478,6 @@ To search for all files with a **fish** extension using GNU **locate**
 
 ```
 
-
-
-
 <a name="macOS"></a>
 
 ## macOS [🔝](#contents)
@@ -621,7 +618,7 @@ For an incompetent guide comparing LibreSSL to OpenSSL, see [this](https://githu
 To set up password less login, ie. public key authentication
 
 ```fish
-cat ~/.ssh/id_rsa.pub | ssh <user>@<hostname> 'cat >> .ssh/authorized_keys && echo "Key copied"'
+cat ~/.ssh/id_rsa.pub | ssh -vvv -p [PORT_NUM] [user@[hostname] 'cat >> $HOME.ssh/authorized_keys && echo "Key copied"'
 ```
 
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
