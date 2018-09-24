@@ -391,11 +391,37 @@ The above command is quite useful for finding syntax errors that are scattered t
 
 Vim can create horizontal vertical splits within a Vim session.
 
-To a create vertical split within Vim
+To create a vertical split within Vim
 
 ```vim
 :vsplit
 ```
+
+To create a horizontal split using a Vim command
+
+```vim
+:split
+```
+
+> The above split commands will create a split with the same buffers in the new split, ie. think of a split as a pseudo window that contains a list of **buffers**, and the above commands will create a new window based on the buffers in the previous window.
+
+To create a split to **NOT** use the previous open buffers from the prior window
+
+```vim
+:sp 0
+```
+
+> The above command will create a split with a buffer named **0** however the previously open buffer in the previos window will not be shown in the new split.
+
+> A split can also be created by specifying a path to a different file.
+
+**Ex**
+
+```vim
+:sp ./path/to/README.md
+```
+
+> With my current Vim configuration a horizontal split be created below the current buffer with the **README.md** file contained within the split.
 
 To create a **vertical** split using key bindings
 
