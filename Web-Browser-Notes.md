@@ -8,6 +8,30 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
+<a href="working-with-chromium-based-browsers"></a>
+
+## Working with Chromium based browsers
+
+Chromium based browsers, ie. **Brave-Browser-Dev.app**, **Google Chrome.app**, and **Chromium.app** have a plethora of settings accessible by going to
+
+```
+chrome://settings
+```
+
+To get verbose settings, ie. version of browser, command line flags to start the browser, the version of V8, and flash version used by the browser, etc, etc
+
+```
+chrome://version
+```
+
+To find the **Profile Path** for a Chromium based browser
+
+```
+chrome://version
+```
+
+search for `Profile Path`
+
 <a href="working-with-google-chrome"></a>
 
 ## Working with Google Chrome
