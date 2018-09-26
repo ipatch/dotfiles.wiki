@@ -49,6 +49,18 @@ To print or list the total number of bookmarks in Firefox
 3. In the search input, put a `/` **forward slash** and then Firefox should list all bookmarks.
 4. Within the main pane of the Bookmarks window, select all bookmarks, <kbd>⌘</kbd>+<kbd>A</kbd>, and at the bottom of the window, ie. something like **1100 items** should be displayed if all bookmarks have been selected in the Bookmarks window.
 
+<a href="working-with-settings-in-firefox"></a>
+
+### Working with settings in Firefox
+
+The Firefox **Bookmarks Toolbar** can be customized by editing **userChrome.css** in
+
+```shell
+$HOME/Library/Application Support/Firefox/Profiles/[HASH.default]/chrome/userChrome.css
+```
+
+For my particular use case I remove the bookmark folders icon associated with folders, and use different emojis to represent content stored within the folder to save space on the **Bookmarks Toolbar**.  The settings I use to do this can be found [here](https://github.com/ipatch/dotfiles/blob/master/config/firefox/chrome/userChrome.css)
+
 <a href="useful-links"></a>
 
 ## Useful Links
