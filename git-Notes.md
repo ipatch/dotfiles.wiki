@@ -248,8 +248,14 @@ git submodule add [mr-fancy-42-submodule-repo] /path/to/initialize/submodule/rep
 
 To clone a repository with a specified history use the `--depth` flag, ie. 50 specifies the last number of commits to be cloned into the local git repo.
 
-```fish
+```shell
 git clone --depth 50 git@github.com:ipatch/dotfiles.git
+```
+
+To clone a specific branch from a particular repo
+
+```shell
+git clone -b [branch-name] [remote-repo.git]
 ```
 
 ## git clean
