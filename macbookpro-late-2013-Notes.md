@@ -450,7 +450,6 @@ If the computer beeps 3x _three_ times from the internal system speaker with no 
 <a href="useful-links"></a>
 
 ## Useful Links 🔗
-
 - [Arch wiki covering MacBook 11,x](https://wiki.archlinux.org/index.php/MacBookPro11,x)
 - [**GitHub** wiki for broadcom webcam driver](https://github.com/patjak/bcwc_pcie/wiki)
 - [How to mount a Time Capsule volume under GNU/Linux](https://ineed.coffee/418/how-to-automatically-mount-and-umount-apple-time-capsule-on-linux/)
