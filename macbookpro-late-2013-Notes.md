@@ -437,6 +437,16 @@ Where is `xorg.conf` on an Arch Linux system?
 
 - [blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/](https://blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/)
 
+<a href="zombie-macbooks"></a>
+
+## Zombie MacBooks 🧟‍♂️
+
+<a href="troubleshooting-zombie-macbooks"></a>
+
+### Troubleshooting Zombie MacBooks
+
+If the computer beeps 3x _three_ times from the internal system speaker with no output on the display, and the computer has removable system RAM, then more than likely the system RAM has not been properly inserted into the system, thus the three beeps.
+
 <a href="useful-links"></a>
 
 ## Useful Links 🔗
