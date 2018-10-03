@@ -447,6 +447,10 @@ Where is `xorg.conf` on an Arch Linux system?
 
 If the computer beeps 3x _three_ times from the internal system speaker with no output on the display, and the computer has removable system RAM, then more than likely the system RAM has not been properly inserted into the system, thus the three beeps.
 
+To boot a MacBook into **macOS Recovery** mode
+
+<kbd>⌘</kbd> + <kbd>R</kbd>
+
 <a href="useful-links"></a>
 
 ## Useful Links 🔗
