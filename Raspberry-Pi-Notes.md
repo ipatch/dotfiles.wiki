@@ -78,7 +78,7 @@ sudo raspi-config
 
 ### Raspberry Pi GPIO UART Pins
 
-![raspi-gpio-uart-pins](https://i.imgur.com/p9R2fnX.png)
+![raspi-gpio-uart-pins](https://i.imgur.com/p9R2fnXm.png)
 
 > The UART interface on a Raspberry Pi needs be enabled first before being able to use it as a serial console.  The interface can be enabled using **raspi-config**
 
