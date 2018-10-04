@@ -2,6 +2,7 @@
 
 ## Contents
 - [ffmpeg](#ffmpeg)
+- [Gimp](#gimp)
 - [ImageMagick](#imagemagick)
   - [ImageMagick **Useful Links**](#imagemagick-useful-links)
 - [Useful Links](#useful-links)
@@ -13,31 +14,31 @@
 
 To install ffmpeg with all the goodies 🍩 🥃 🍪
 
-```fish
+```shell
 brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 ```
 
 To transcode a x265 HEV1 encoded video file
 
-```fish
+```shell
 ffmpeg -i input.MOV -filter:v scale=1280:-1 -r 30 -c:v libx265 -crf 21 -c:a aac -b:a 128k -f mp4 -pix_fmt yuv420p -tag:v hvc1 -movflags faststart output.mp4
 ```
 
 To transcode a video from container format to another, ie. from `.mkv` to `.mp4`
 
-```fish
+```shell
 ffmpeg -i input.mkv -codec copy output.mp4
 ```
 
 To transcode an audio file from codec to another, ie. Microsoft WAV to mp3
 
-```fish
+```shell
 ffmpeg -i input.wav -vn -ar 44100 -ac 2 -ab 192k -f mp3 output.mp3
 ```
 
 To extract an audio stream from a audio video interlieved file
 
-```fish
+```shell
 ffmpeg -i input.avi -vn -acoded copy output.mp3
 ```
 
@@ -45,7 +46,7 @@ ffmpeg -i input.avi -vn -acoded copy output.mp3
 
 To combine seperate audio / video files into one output file
 
-```fish
+```shell
 echo file file1.mp4 > list.txt
 echo file file2.mp4 >> list.txt
 echo file file3.mp4 >> list.txt
@@ -54,8 +55,24 @@ echo file file4.mp4 >> list.txt
 
 Concatenate the files in one continuos file
 
-```fish
+```shell
 ffmpeg -f concat -i list.txt -c copy output.mp4
+```
+
+<a href="gimp"></a>
+
+## GIMP
+
+Per the GIMP documentation on the **gimp.org** website, GIMP supports a per user configuration file, ie. a RC file in
+
+```
+$HOME/.gimp-2.[MINOR_VERSION]/gimprc
+```
+
+**Ex**
+
+```
+$HOME/.gimpr-2.10/gimprc
 ```
 
 <a href="imagemagick"></a>
