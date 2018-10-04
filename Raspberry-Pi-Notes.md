@@ -1,8 +1,11 @@
+<a href="contents"></a>
+
 ## Contents
 - [SD Card Setup](#sd-card-setup)
   - [SD Card Setup **SSH**](#sd-card-setup-ssh)
 - [First Login](#first-login)
 - [Change the hostname on a Raspberry Pi](#change-the-hostname-of-a-raspberry-pi)
+- [Resizing Partitions on a SD card running Raspbian](#raspbian-resize-partitions)
 - [Build a Cross-Compile Toolchain for Raspi using docker](#cross-compile-using-docker)
 - [Setup an additional `apt` source](#setup-an-additional-apt-source)
 - [Using Raspberry Pi as a DVR](#using-raspi-as-a-dvr)
@@ -128,9 +131,77 @@ To kill a screen session
 
 To attach to a dettached **screen** session
 
-```
+```shell
 screen -r
 ```
+
+<a href="raspbian-resize-partitions"></a>
+
+## Resizing partitions on a SD caard running Raspbian
+
+> This is extremely useful when building custom Linux kernels for Raspbian
+
+The default Raspbian Stretch image has a 50MB **boot** partition, which inadequate for building custom Linux kernels for Raspbian.
+
+> **Disclaimer** resizing the **boot** partition is a total pain the ass, that said, here is my shitty explanations on to get it done.
+
+1. After setting up Raspbian on an microSD card the default size for the boot partition is **50MB**
+> This _guide_ will attempt to explain on how to resize the **root** and **boot** partitions for Raspbian Stretch.
+
+2. Start Raspbian on a Raspberry Pi of some sort then edit the following two files.
+
+```
+/boot/cmdline.txt
+/etc/fstab
+```
+> **/etc/fstab** can not be accessed from the root partition on macOS out of the box, ie. macOS will need to have support for ext partitions.  That said, macOS does support writing to ext* file systems.
+
+3. Change **/etc/cmdline.txt** entry from **root=PARTUUID=[HASH]-02** to
+```
+root=/dev/mmcblk0p
+```
+4. Change **/etc/fstab** _PARTUUID_ entries to reflect the **/dev/mmcblk0[1-2]** entries
+
+5. After the saves have been made, attempt to boot the Raspbian system on a Pi to make sure the changes are working properly, ie. the Pi can boot.
+
+> If the Pi can boot then resize the root partition using GParted
+
+```shell
+sudo apt-get update
+sudo apt-get install gparted
+```
+
+6. Resize the **root** partition to the desired size.
+
+> Personally I changed the default **boot** partition from 50MB to 1GB
+
+7. Shrink the **root** partition using GParted
+
+8. Mount the **boot** partition
+
+```
+mount /dev/sd[X]1 /path/to/some/mount/point
+```
+
+9. Copy the contents of the **boot** partiton to a place on the local file sytem.
+
+```shell
+cp -riv /media/boot ~/tmp/boot.update
+```
+
+> Make certain to **unmount** the **boot** partiton after copying the contents of the **boot** partition.
+
+10. Delete the original **boot** partition.
+
+11. Create a new boot partition to fill the free space using GParted
+
+12. Copy the contents of **~/tmp/boot.update** to the _new_ **boot** partition. 
+
+```shell
+cp -irv ~/tmp/boot.update/* /media/boot/
+```
+
+13. Cross fingers and power off pi, and swap out micro SD cards, and see if new Raspbian OS will boot.
 
 <a href="raspi-soft-blocking"></a>
 
