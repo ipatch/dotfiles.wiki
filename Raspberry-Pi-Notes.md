@@ -74,6 +74,12 @@ sudo raspi-config
 
 ## Connecting to a UART interface on a Raspberry Pi running Raspbian from macOS
 
+Make sure the below line is in the **config.txt**
+
+```
+enable_uart=1
+```
+
 <a href="gpio-uart-pins"></a>
 
 ### Raspberry Pi GPIO UART Pins
