@@ -31,9 +31,27 @@
 
 <a href="sd-card-setup-ssh"></a>
 
-### SD card Setup **SSH**
+### SD card Setup _OpenSSH_
 
-1. Place a file named `ssh` on the smaller **boot** partition after using **Etcher** to write the OS to the SD card. [see](https://www.raspberrypi.org/documentation/remote-access/ssh/) for more info. 
+1. Place an empty file named `ssh` on the smaller **boot** partition after using **Etcher** to write the OS to the SD card. [see](https://www.raspberrypi.org/documentation/remote-access/ssh/) for more info.
+
+```shell
+touch /path/to/boot/volume/boot/ssh
+```
+
+### OpenSHH superuser login
+
+To permit or allow superuser login for ssh
+
+```shell
+vim /etc/ssh/sshd_config
+```
+
+Add the below line to the above mentioned file
+
+```
+PermitRootLogin
+```
 
 <a href="first-login"></a>
 
@@ -54,7 +72,7 @@ The default user for Raspbian is `pi` and the password is `raspberry`.
 
 An alternative way to change the hostname on a Raspberry Pi running Raspbian is to use **raspi-config**
 
-```
+```shell
 sudo raspi-config
 ```
 
@@ -64,7 +82,7 @@ sudo raspi-config
 
 If the Raspberry Pi is connected to active internet connection
 
-```
+```shell
 sudo raspi-config
 ```
 
