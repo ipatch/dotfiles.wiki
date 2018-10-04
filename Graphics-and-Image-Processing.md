@@ -65,7 +65,7 @@ ffmpeg -f concat -i list.txt -c copy output.mp4
 
 GIMP supports custom paths for scripts
 
-![gimp-script-path](https://i.imgur.com/9ZX0FXXm.png)
+![gimp-script-path](https://i.imgur.com/9ZX0FXX.png)
 
 Per the GIMP documentation on the **gimp.org** website, GIMP supports a per user configuration file, ie. a RC file in
 
