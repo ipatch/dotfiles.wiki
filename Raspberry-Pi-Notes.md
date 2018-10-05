@@ -13,9 +13,6 @@
   - [Enable read & write support for ext filesystems in macOS](#enable-read-write-ext-macos)
 - [Firefox](#firefox)
   - [Installing firefox quantum](#install-firefox-quantum)
-  - [Unified Remote](#unified-remote)
-  - [Unified Remote Install on Raspberry Pi](#ur-installation-on-raspi)
-      - [Unified Remote **Troubleshooting**](#unified-remote-troubleshooting)
   - [apt-get](#apt-get)
   - [X11 Forwarding](#x11-forwarding)
 - [VNC Server Setup](#vnc-server-setup)
@@ -41,6 +38,8 @@
 ```shell
 touch /path/to/boot/volume/boot/ssh
 ```
+
+<a href="openssh-superuser-login"></a>
 
 ### OpenSHH superuser login
 
@@ -113,7 +112,7 @@ If a properly configured **FTDI** board is connected to a macOS system, and jump
 
 To connect to a Raspberry Pi UART using **screen** on macOS
 
-```
+```shell
 screen /dev/tty.usbserial-[SERIAL_NUMBER] 115200
 ```
 
@@ -137,7 +136,7 @@ screen -r
 
 <a href="raspbian-resize-partitions"></a>
 
-## Resizing partitions on a SD caard running Raspbian
+## Resizing partitions on a SD card running Raspbian
 
 > This is extremely useful when building custom Linux kernels for Raspbian
 
@@ -179,7 +178,7 @@ sudo apt-get install gparted
 
 8. Mount the **boot** partition
 
-```
+```shell
 mount /dev/sd[X]1 /path/to/some/mount/point
 ```
 
@@ -209,19 +208,19 @@ cp -irv ~/tmp/boot.update/* /media/boot/
 
 To get a list of **soft-blocked** devices on a Raspberry Pi
 
-```
+```shell
 sudo rfkill list
 ```
 
 To unblock all **soft-blocked** radio devices
 
-```
+```shell
 sudo rfkill unblock all
 ```
 
 To **soft-block** a radio, ie. Bluetooth or Wi-Fi on a Raspberry Pi
 
-```
+```shell
 sudo iwconfig wlan0 txpower off
 ```
 
@@ -240,17 +239,19 @@ blacklist btbcm
 blacklist hci_uart
 ```
 
+<a href="raspbian-wireless-networking"></a>
+
 ## Raspberry Pi wireless networking
 
 To bring up a wireless interface on Raspbian Linux
 
-```
+```shell
 sudo ifconfig wlan0 up
 ```
 
 To bring down a wireless interface on Raspbian
 
-```
+```shell
 sudo ifconfig wlan0 down
 ```
 
@@ -262,7 +263,6 @@ sudo ifconfig wlan0 down
 
 ### **Useful Links** for building a Cross-Compile toolchain
 - [raspberrypi.org **kernel building**](https://www.raspberrypi.org/documentation/linux/kernel/building.md)
-
 
 <a href="setting-up-an-additional-apt-source"></a>
 
@@ -293,43 +293,46 @@ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 379CE192D
 **Software**
 - [tvheadend](https://github.com/tvheadend/tvheadend)
 
+<a href="raspbian-tvheadend"></a>
+
 ### Tvheadend **Installation**
 
 To install the bintray version Tvheadend on Raspbian **stretch** running on a Raspberry Pi
 
-```fish
+```shell
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 379CE192D401AB61
 ```
 
-```fish
+```shell
 sudo apt-get install dirmngr
 ```
 
-```fish
+```shell
 echo "deb https://dl.bintray.com/tvheadend/deb DISTRO REPO-COMPONENT" | sudo tee /etc/apt/sources.list.d/tvheadend.list
 ```
 
-```fish
+```shell
 sudo apt-get update
 sudo apt-get install tvheadend
 ```
 
 For more info on installing a binary version of Tvheadend [see](https://tvheadend.org/projects/tvheadend/wiki/AptRepository)
 
+<a href="raspbian-tvheadend-post-installation"></a>
+
 ### Tvheadend **Post Installation**
 
 To access the *tvheadend* server and configure the app
 
-```fish
+```shell
 http://localhost:9981
 ```
 
 or
 
-```fish
+```shell
 http://hostname-of-raspi.local:9981
 ```
-
 
 <a href="working-with-ext-filesystems-on-macos"></a>
 
@@ -338,57 +341,57 @@ http://hostname-of-raspi.local:9981
 <a href="enable-read-write-ext-macos"></a>
 
 ### To enable read / write support ext filesystems in macOS
-
 - [GitHub - great repo for building ext tools](https://github.com/alperakcan/fuse-ext2)
 
 To mount an ext filesystem with the newly built tools
 
-```fish
+```shell
 sudo mount -t fuse-ext2 /dev/disk2s2 ~/mnt/ext4
 ```
+
 Now the filesystem should be available for reading and writing ✧*｡٩(ˊᗜˋ*)و✧*｡
 
 To umount the filesystem
 
-```fish
+```shell
 sudo unmount ~/mnt/ext4
 ``` 
 
-```fish
+```shell
 brew cask install osxfuse
-brew install ext4fuse
-brew install ext2fuse
+brew tap ipatch/homebrew-us-05
+brew install ipatch/homebrew-us-05/fuse-ext2 --verbose
 ```
 
 To list the available ext filesystems on macOS
 
-```fish
+```shell
 diskutil list
 ```
 
 Make sure a mount point is created for the filesystem, ie. `~/mnt/ext4`
 Then mount the filesystem
 
-```fish
+```shell
 mount -t fuse-ext2 /dev/disk2s2 ~/mnt/ext4
 ext4fuse /dev/disk2s2 ~/mnt/ext4
 ```
 
 To unmount the previously mounted filesystem
 
-```fish
+```shell
 umount /Users/capin/mnt/ext4
 ```
 
-<a href="firefox"></a>
+<a href="raspbian-firefox"></a>
 
-## Firefox
+## Firefox on Raspbian
 
 <a href="install-firefox-quantum"></a>
 
 ### Installing firefox quantum
 
-```fish
+```shell
 echo "deb http://ppa.launchpad.net/ubuntu-mozilla-security/ppa/ubuntu trusty main" | sudo tee /etc/apt/sources.list.d/firefox.list
 echo "deb-src http://ppa.launchpad.net/ubuntu-mozilla-security/ppa/ubuntu trusty main" | sudo tee /etc/apt/sources.list.d/firefox-source.list
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys A6DCF7707EBC211F
@@ -396,41 +399,33 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 9BDB3D89CE49EC21
 sudo apt update && sudo apt install firefox
 ```
 
-<a href="unified-remote"></a>
+<a href="raspbian-apt-get"></a>
 
-## 👎 Unified Remote 👎
-
-<a href="ur-installation-on-raspi"></a>
-
-### Installation on Raspberry Pi
-- To install go [here](https://www.unifiedremote.com/tutorials/how-to-install-unified-remote-server-deb-via-terminal)
-- To start Unified Remote as a background service go here [👉](https://github.com/qbwaggle/vpnkillswitch/tree/master/urserver)
-
-
-<a href="unified-remote-troubleshooting"></a>
-
-## Troubleshooting
-
-<a href="apt-get"></a>
-
-### apt-get
+## raspbian apt-get
 
 If `apt-get update` errors out
 
-```fish
+```
 rm /var/lib/apt/lists/* -vf
 apt-get update
 ```
 
-<a href="x11-forwarding"></a>
+<a href="raspbian-apt-get-setup"></a>
 
-### X11 Forwarding
+### Raspbian apt-get setup
+
+
+
+<a href="raspbian-openssh-x11-forwarding"></a>
+
+### Raspbian OpenSSH X11 Forwarding
 
 To troubleshoot a `Gtk-WARNING **: cannot open display: localhost:10.0`
 
-```fish
+```shell
 export DISPLAY='IP:0.0'
 ```
+
 > may not fix the above issue, but [see](https://superuser.com/a/392263/148584)
 
 <a href="vnc-server-setup"></a>
@@ -439,13 +434,13 @@ export DISPLAY='IP:0.0'
 
 To setup a VNC server [see](https://stackoverflow.com/a/32361133/708807)
 
-<a href="gotchas"></a>
+<a href="vnc-server-setup-gotchas"></a>
 
-## Gotchas
+## VNC Server Setup Gotchas
 
 If a physical USB keyboard is not present install
 
-```
+```shell
 apt-get install matchbox-keyboard
 ```
 
@@ -460,7 +455,7 @@ The matchbox-keyboard can be started from the GUI,
 
 <a href="useful-links-kodi"></a>
 
-### Kodi
+### Useful Links Kodi
 - [kodi.wiki - Raspberry Pi](https://kodi.wiki/view/Raspberry_Pi)
 
 <a href="articles-kodi"></a>
