@@ -2851,7 +2851,7 @@ aptitude purge ~ilinux-image-\[0-9\]\(\!`uname -r`\)
 To purge / remove unneeded packages from the system
 
 ```fish
-apt-get remove purge
+apt-get remove --purge
 ```
 
 <a href="working-with-cron"></a>
