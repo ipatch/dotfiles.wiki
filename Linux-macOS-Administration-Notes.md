@@ -3257,10 +3257,8 @@ To see if Google Analytics is installed within mediawiki
 <a href="useful-links-mediawiki"></a>
 
 #### **Useful Links** MediaWiki
-
 - [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
 - [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
-
 - [setting per user `Xauthority`](https://stackoverflow.com/questions/22168626)
 
 <a href="working-with-ssh"></a>
