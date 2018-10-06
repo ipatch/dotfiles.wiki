@@ -1,6 +1,6 @@
 <a name="contents"></a>
 
-## git Notes **Contents** 
+## git Notes Contents
 - [Gotchas](#gotchas)
   - [Working with remote branches](#gotchas-working-with-remote-branches)
 - [GitHub Notes](#github-notes)
@@ -11,6 +11,7 @@
 - [git clone](#git-clone)
 - [git merge](#git-merge)
 - [git branch](#git-branch)
+  - [git branch shallow clone](#git-branch-shallow-clone)
 - [git pull](#git-pull)
 - [git push](#git-push)
 - [git stash](#git-stash)
@@ -415,6 +416,19 @@ git branch -r | awk '{print $1}' | egrep -v -f /dev/fd/0 <(git branch -vv | grep
 2. push new branch name to remote repository
 2. delete old-branch locally
 3. delete old-branch remotely
+
+<a href="git-branch-shallow-clone"></a>
+
+### git branch shallow clone
+
+When working with a shallow clone of a git repo, remote branches can not be checked out using standard methods.  The procedure for checking out a remote branch from a shallow clone is as follows.
+
+```shell
+git clone --depth 1 git@github.com:user/repo.git
+git remote set-branches origin 'remote_branch_name'
+git fetch --depth 1 origin remote_branch_name
+git checkout remote_branch_name
+```
 
 <a name="git-pull"></a>
 
