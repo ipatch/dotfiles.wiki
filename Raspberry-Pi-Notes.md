@@ -414,7 +414,19 @@ apt-get update
 
 ### Raspbian apt-get setup
 
+> These steps are optional but help free up some space on the **root** partition
 
+```shell
+sudo apt-get remove --purge wolfram-engine
+sudo apt-get clean
+sudo apt-get autoremove
+```
+
+```shell
+sudo apt-get remove --purge libreoffice*
+sudo apt-get clean
+sudo apt-get autoremove
+```
 
 <a href="raspbian-openssh-x11-forwarding"></a>
 
