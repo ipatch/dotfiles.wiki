@@ -405,9 +405,15 @@ sudo apt update && sudo apt install firefox
 
 If `apt-get update` errors out
 
-```
+```shell
 rm /var/lib/apt/lists/* -vf
 apt-get update
+```
+
+To get a detailed package description about an **apt** package
+
+```shell
+sudo apt-get show [PACKAGE_NAME]
 ```
 
 <a href="raspbian-apt-get-setup"></a>
