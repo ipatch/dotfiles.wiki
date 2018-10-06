@@ -617,11 +617,17 @@ For an incompetent guide comparing LibreSSL to OpenSSL, see [this](https://githu
 
 To set up password less login, ie. public key authentication
 
-```fish
+```shell
 cat ~/.ssh/id_rsa.pub | ssh -vvv -p [PORT_NUM] [user@[hostname] 'cat >> $HOME.ssh/authorized_keys && echo "Key copied"'
 ```
 
 > If the `id_rsa.pub` file doesn't exists one can be generated using `ssh-keygen`
+
+An alternative way to copy a public key from one host to another is using **ssh-copy-id**
+
+```shell
+ssh-copy-id -l [USER] [USER]@[HOSTNAME/IP].local
+```
 
 <a name="working-with-ssh-agent"></a>
 
