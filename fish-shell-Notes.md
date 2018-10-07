@@ -251,18 +251,31 @@ To display a list of PATHs on the system
 pretty-path
 ```
 
+> The above command is dependent on the **prett-path** fish function being setup in the fish shell environment
+
 To erase a path from the outputted list
 
-```
+```shell
 set -e PATH[<the_number_of_the_path_entry_to_delete>]
 ```
 
 Example
 
-```
+```shell
 set -e PATH[3]
 ```
+
 Credit [💳](https://github.com/fish-shell/fish-shell/issues/2639#issuecomment-301896209)
+
+### Custom PATH workflow
+
+If modifying PATH entries in stored in **001_load_paths.fish** then a couple of steps will be required to update all interactive fish shell instances.
+
+1. Remove unecessary PATH entries from **001_load_paths.fish**
+2. Remove paths from fish using the **path_remove** fish function
+> **path_remove** only needs to be invoked once in a single interactive fish shell.
+3. If running a bunch of different interactive fish shell instances within tmux, save the configuration, then detach from tmux, and kill the detached session.
+4. Start a new tmux session, restore tmux from saved session, all interactive fish shells have the updated path entries.
 
 <a href="working-with-aliases"></a>
 
