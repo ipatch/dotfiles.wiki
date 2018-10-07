@@ -2364,13 +2364,13 @@ find . -name "*.rar" -exec unrar x -o+ {} \;
 
 To list the default options that will be applied when creating a new user on the system
 
-```fish
+```shell
 useradd -D
 ```
 
 To delete a user from the system, for more info [see](https://www.cyberciti.biz/faq/linux-remove-user-command/)
 
-```fish
+```shell
 userdel mr_fancy_user
 ```
 
@@ -2378,13 +2378,13 @@ To create a new user with a specified shell, home directory, and user name
 
 > [see](https://www.thegeekstuff.com/2009/06/useradd-adduser-newuser-how-to-create-linux-users/)
 
-```
+```shell
 useradd -s /bin/bash -m -d /home/vanilla vanilla
 ```
 
-To print a users home directory, ie. **/home/mr-fancy-42-user**
+To print a users home directory, ie. `/home/mr-fancy-42-user`
 
-```
+```shell
 grep mr-fancy-42-user /etc/passwd | cut -d ":" -f6
 ```
 
@@ -2393,54 +2393,56 @@ grep mr-fancy-42-user /etc/passwd | cut -d ":" -f6
 #### Setting new files in a directory to belong to a particular group
 
 1. Set the directory to have a **umask** of 007
-```
+
+```shell
 umask 007
 ```
 
 > The above command will make all newly created files to
-```
+
+```shell
 u=rwx,g=rwx,o=
 ```
 
 To verify the above setting
 
-```
+```shell
 umask -S
-```
-
-To print **all** groups on a Linux system
-
-```fish
-cut -d: -f1 /etc/group
-```
-
-To create a new group on a Linux system
-
-```
-groupadd [mr-fancy-42-group]
 ```
 
 To print **all** users on a Linux box
 
-```
+```shell
 cut -d: -f1 /etc/passwd
+```
+
+To print **all** groups on a Linux system
+
+```shell
+cut -d: -f1 /etc/group
 ```
 
 To print user and groups values of a particular user
 
-```fish
+```shell
 id [user_name]
 ```
 
 To print the group memberships for a particular user
 
-```fish
+```shell
 groups [mr_fancy_user_name]
+```
+
+To create a new group on a Linux system
+
+```shell
+groupadd [mr-fancy-42-group]
 ```
 
 To add an existing Linux system user to an existing group
 
-```fish
+```shell
 usermod -a -G [name_of_group] [name_of_user]
 ```
 
@@ -2448,7 +2450,7 @@ usermod -a -G [name_of_group] [name_of_user]
 
 **Ex**
 
-```fish
+```shell
 usermod -a -G prettyladies diana
 ```
 

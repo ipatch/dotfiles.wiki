@@ -267,6 +267,12 @@ set -e PATH[3]
 
 Credit [💳](https://github.com/fish-shell/fish-shell/issues/2639#issuecomment-301896209)
 
+An alternative way to remove a path entry from `$PATH`
+
+```shell
+set PATH (string match -v /some/path/entry $PATH)
+```
+
 ### Custom PATH workflow
 
 If modifying PATH entries in stored in **001_load_paths.fish** then a couple of steps will be required to update all interactive fish shell instances.
