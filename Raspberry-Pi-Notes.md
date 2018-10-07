@@ -255,6 +255,21 @@ To bring down a wireless interface on Raspbian
 sudo ifconfig wlan0 down
 ```
 
+<a href="macos-xtools-raspbian"></a>
+
+## Building a cross compile toolchain for Raspbian on macOS
+
+> A sparse bundle disk image label can be renamed, but the image must first be mounted.
+
+```shell
+hdiutil attach /path/to/my.sparseimage
+diskutil rename old_label new_label
+hdiutil detach new_label
+```
+
+Then the sparseimage can be mounted or attached using the new label name.
+
+
 
 <a href="cross-compile-using-docker"></a>
 
