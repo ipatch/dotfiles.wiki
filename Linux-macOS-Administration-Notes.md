@@ -2738,9 +2738,14 @@ apt-get install selinux-basics selinux-policy-default auditd
 
 To remove / purge old packages `.deb` files on a Debian system
 
-```fish
-aptitude clean
+```shell
+sudo aptitude clean
 ```
+
+<a href="linux-apt-reseach-missing-packages"></a>
+
+##### Research missing packages with apt
+
 
 
 <a href="working-with-source-code-using-apt-get"></a>
