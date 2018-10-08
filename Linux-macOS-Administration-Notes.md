@@ -2746,6 +2746,21 @@ sudo aptitude clean
 
 ##### Research missing packages with apt
 
+To get a list of files a package can provide install **apt-file**, generate a DB for **apt-file** and then query **apt-file** with search strings.  Also, **apt-file** can take a `list` argument to see what files a package provides, ie.
+
+```shell
+apt-file list libglib2.0-dev | grep '.m4$'
+```
+
+```shell
+sudo apt-get update; \
+sudo apt-get sudo apt-get install apt-file \
+# Generate a list for apt-file
+sudo apt-file update
+apt-file search [string]
+```
+
+[**Credit**](https://unix.stackexchange.com/a/456459/33002)
 
 
 <a href="working-with-source-code-using-apt-get"></a>
