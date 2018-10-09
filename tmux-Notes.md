@@ -1,9 +1,13 @@
 ## Contents
 - [Gotchas](#gotchas)
   - [truecolor support](#truecolor-support)
-- [General Notes](#general-nots)
-- [General tmux Usage](#general-usage)
+  - [Italic font support](#gotchas-italic-font-support")
+  - [Troubleshooting Custom Term Entries](#tshoot-custom-term-entries)
+- [General tmux Usage](#general-tmux-usage)
+  - [Working with Windows](#working-with-windows)
+  - [Working with Panes](#working-with-panes)
 - [Plugins](#plugins)
+- [Pair Programming with tmux](#pair-programming-with-tmux)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -13,7 +17,7 @@
 
 <a href="truecolor-support"></a>
 
-### **Gotchas** truecolor support
+### Gotchas Truecolor support
 
 > 🚨  Getting truecolor _24 bit_ color support working in tmux is a total pain in the ass.
 
@@ -30,7 +34,9 @@ set-option -ga terminal-overrides ",xterm-256color:Tc"
 
 > `screen256-color` handles italic font a little better within tmux as opposed to using `xterm-256color` but truecolor support is lost when setting tmux `TERM` to `screen256-color` within tmux.
 
-### **Gotchas** italic font support
+<a href="gotchas-italic-font-support"></a>
+
+### Gotchas Italic font support
 
 To get _italic_ font working within tmux, [click here](https://medium.com/@dubistkomisch/how-to-actually-get-italics-and-true-colour-to-work-in-iterm-tmux-vim-9ebe55ebc2be)
 
@@ -38,7 +44,7 @@ To get _italic_ font working within tmux, [click here](https://medium.com/@dubis
 
 To add an italic terminfo entry for a particular user
 
-```fish
+```shell
 mkdir ~/.terminfo
 ```
 
@@ -52,33 +58,33 @@ xterm-256color-italic|xterm with 256 colors and italic,
 
 or
 
-```fish
+```shell
 pbpaste > /path/to/xterm-256color-italic.terminfo
 ```
 
 Then create a `xterm-256color-italic.terminfo` file and put the below contents within it or paste the contents from the system clipboard into the file.
 
-```fish
+```conf
 tmux-256color|tmux with 256 colors,
   ritm=\E[23m, rmso=\E[27m, sitm=\E[3m, smso=\E[7m, Ms@,
   khome=\E[1~, kend=\E[4~,
   use=xterm-256color, use=screen-256color,
 ```
 
-```fish
+```shell
 pbpaste > $dots/terms/tmux/tmux-256color.terminfo
 ```
 
 To install the newly created **terminfo** entries for this particular user.
 
-```fish
+```shell
 tic -x -o ~/.terminfo $dots/terms/tmux/xterm-256color-italic.terminfo
 tic -x -o ~/.terminfo $dots/terms/tmux/tmux-256color.terminfo
 ```
 
 **tmux.conf**
 
-```
+```conf
 set -g default-terminal 'tmux-256color'
 set -as terminal-overrides ',xterm*:Tc'
 ```
@@ -87,7 +93,7 @@ And finally for the icing on the 🎂
 
 **.vimrc**
 
-```
+```vim
 highlight Comment gui=italic
 let &t_8f="\<Esc>[38;2;%lu;%lu;%lum"
 let &t_8b="\<Esc>[48;2;%lu;%lu;%lum"
@@ -96,16 +102,17 @@ set termguicolors
 
 <a href="general-notes"></a>
 
+## General Notes
 
-<a href="troubleshooting-custom-term-entries"></a>
+<a href="tshooting-custom-term-entries"></a>
 
-### **Troubleshooting** Custom term entries
+### Troubleshooting Custom term entries
 
 When using `tic` to install custom term entries to get 24 bit **truecolor** support along with italics working a Linux box, and within tmux the below settings may need to be set.
 
 > When opening a `ncurses` based application, ie. `mutt` on a Linux box the below error will more than likely be presented when trying to launch mutt.
 
-```fish
+```shell
 Error opening terminal: xterm-256color-italic
 ```
 
@@ -113,52 +120,52 @@ To resolve the above error message, make sure `ncurses-term` has been installed 
 
 > tmux is short for terminal multiplexer
 
-* By default all tmux key bindings will require a **_prefix_** key sequence before they are active.  The **_prefix_** is initially set as <kbd>control</kbd>+<kbd>b</kbd>
+- By default all tmux key bindings will require a **_prefix_** key sequence before they are active.  The **_prefix_** is initially set as <kbd>control</kbd>+<kbd>b</kbd>
 
-* tmux can be used for a  paired programming session, ie. two people can login to the same tmux session and edit the same files.
+- tmux can be used for a  paired programming session, ie. two people can login to the same tmux session and edit the same files.
 
-<a href="general-usage"></a>
+<a href="general-tmux-usage"></a>
 
 ## General tmux Usage
 
 To start a new tmux session with a particular name
 
-```fish
+```shell
 tmux new-session -s [session_name]
 ```
 or
 
-```fish
+```shell
 tmux new -s [session-name]
 ```
 
 To create a new tmux session in a **detached** state
 
-```fish
+```shell
 tmux new -s [session-name] -d
 ```
 
 To list all the tmux commands
 
-```fish
+```shell
 tmux list-commands
 ```
 
 To list all the current key-bindings
 
-```fish
+```shell
 tmux list-keys
 ```
 
 To list available tmux sessions
 
-```fish
+```shell
 tmux list-sessions
 ```
 
 or
 
-```fish
+```shell
 tmux ls
 ```
 
@@ -170,13 +177,13 @@ To display a list of sessions known to the local box
 
 To attach to a tmux session using its name
 
-```fish
+```shell
 tmux attach -t [session-name]
 ```
 
 To kill a tmux session using its name
 
-```fish
+```shell
 tmux kill-session -t [session-name]
 ```
 
@@ -187,10 +194,12 @@ To cycle through various pane layouts in tmux
 <kbd>prefix</kbd> then <kbd>spacebar</kbd>
 
 
-To detach from a tmux session<br />
+To detach from a tmux session
+
 <kbd>prefix</kbd> + <kbd>d</kbd>
 
 To get a list of all keybindings and associated commands that trigger these bindings
+
 <kbd>prefix</kbd> + <kbd>?</kbd>
 
 > When using the `-r` flag in conjunction with the `bind` keyword in the `.tmux.conf` file it allows one to repeat a command without having to repeatedly input the <kbd>prefix</kbd>
@@ -203,7 +212,7 @@ To clear scroll back history for a tmux pane
 
 <kbd>prefix</kbd> + <kbd>:</kbd>
 
-```
+```shell
 :clear-history
 ```
 
@@ -212,13 +221,15 @@ To clear scroll back history for a tmux pane
 ### Working with Windows
 
 To rename a tmux window
+
 <kbd>prefix</kbd>+<kbd>,</kbd>
 
 To move the current window to alternate position, ie. move window 10 to window 1 in the index of tmux windows
 1. Enter into tmux command mode
 <kbd>prefix</kbd>+<kbd>:</kbd>
 2. Enter the below command
-```
+
+```shell
 swap-window -t 1
 ```
 
@@ -226,7 +237,7 @@ swap-window -t 1
 
 To move the current window to the left by 1
 
-```
+```shell
 :swap-window -t -1
 ```
 
@@ -235,34 +246,46 @@ To move the current window to the left by 1
 ### Working with Panes
 
 To maximize a pane within a tmux window
+
 <kbd>prefix</kbd> + <kbd>z</kbd>
 
 To restore the pane to the previous size
+
 <kbd>prefix</kbd> + <kbd>z</kbd>
 
 To kill a pane within a window
 
 <kbd>prefix</kbd> + <kbd>x</kbd>
 
+To create a vertical split from the current pane
+
+<kbd>prefix</kbd> + <kbd>%</kbd>
+
+To create a horizontal split from the current pane
+
+<kbd>prefix</kbd> + <kbd>"</kbd>
+
 <a href="plugins"></a>
 
 ## Plugins
+
 To manage tmux plugins check out [tpm](https://github.com/tmux-plugins/tpm)
 
 To manage sessions, windows, panes (including pane layouts), [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect)
 
 <a href="pair-programming-with-tmux"></a>
 
-
 ## Pair Programmming with tmux
 
 1. The first user on the system can start a tmux session
-```fish
+
+```shell
 tmux new-session -s apples-and-oranges
 ```
 
 2. The second user on the system can connect to the existing session
-```fish
+
+```shell
 tmux new-session -t apples-and-oranges -s user2session
 ```
 
