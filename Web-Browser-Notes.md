@@ -1,6 +1,7 @@
 <a href="contents"></a>
 
 ## Contents
+- [Working with Chromium based browsers](#working-with-chromium-based-browsers)
 - [Working with Google Chrome](#working-with-google-chrome)
 - [Working with Brave Browser](#working-with-brave-browser)
   - [Settings / Preferences _Brave Browser_](#settings-preferences)
@@ -16,6 +17,12 @@ Chromium based browsers, ie. **Brave-Browser-Dev.app**, **Google Chrome.app**, a
 
 ```
 chrome://settings
+```
+
+and
+
+```
+chrome://components
 ```
 
 To get verbose settings, ie. version of browser, command line flags to start the browser, the version of V8, and flash version used by the browser, etc, etc
