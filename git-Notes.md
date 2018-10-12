@@ -1,6 +1,6 @@
 <a name="contents"></a>
 
-## git Notes Contents
+## Contents
 - [Gotchas](#gotchas)
 - [Working with remote branches](#gotchas-working-with-remote-branches)
 - [GitHub Notes](#github-notes)
@@ -19,7 +19,7 @@
 - [git tag](#git-tag)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
-## Tooling
+### Tooling
 - [Working with `git-crypt`](#working-with-git-crypt)
   - [`git-crypt` workflow](#git-crypt-workflow)
 - [git GPG](#git-gpg)
