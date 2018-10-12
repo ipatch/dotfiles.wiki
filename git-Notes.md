@@ -2,12 +2,16 @@
 
 ## git Notes Contents
 - [Gotchas](#gotchas)
-  - [Working with remote branches](#gotchas-working-with-remote-branches)
+- [Working with remote branches](#gotchas-working-with-remote-branches)
 - [GitHub Notes](#github-notes)
-  - [Working with other repos](#working-with-other-repos)
-  - [GitHub Useful Links](#github-useful-links)
-- [git rebase](#git-rebase)
+- [Working with other repos](#working-with-other-repos)
+- [GitHub Useful Links](#github-useful-links)
 - [git Submodules](#git-submodules)
+
+<a href="git-sub-commands"></a>
+
+### Sub commands
+- [git rebase](#git-rebase)
 - [git clone](#git-clone)
 - [git merge](#git-merge)
 - [git branch](#git-branch)
@@ -18,6 +22,10 @@
 - [git tag](#git-tag)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
+
+<a href="git-tooling"></a>
+
+## Tooling
 - [Working with `git-crypt`](#working-with-git-crypt)
   - [`git-crypt` workflow](#git-crypt-workflow)
 - [git GPG](#git-gpg)
@@ -990,7 +998,7 @@ To remove unecessary objects from a git repository, ie. the **DerivedData** and 
 
 1. Install [**bfg**](https://github.com/rtyley/bfg-repo-cleaner)
 
-```
+```shell
 brew install bfg
 ```
 
@@ -998,26 +1006,26 @@ brew install bfg
 
 2. Clone and mirror the repo in question
 
-```
+```shell
 git clone --mirror --recursive git@github.com:[USER]/repo.git
 ```
 
 3. Remove the **Pods** and **DerviedData** objects from the repo
 
-```
+```shell
 bfg --delete-folders 'DerivedData,Pods' repo
 ```
 
 4. Reflog the repo and do a git garbage collection
 
-```
+```shell
 cd repo.git
 git reflog expire --expire=now --all && git gc --prune=now --agressive
 ```
 
 5. Remove references to pull requests for the repo, specific to GitHub
 
-```
+```shell
 git for-each-ref --format 'delete %(refname)' refs/pull | git update-ref --stdin
 ```
 
@@ -1027,7 +1035,7 @@ git for-each-ref --format 'delete %(refname)' refs/pull | git update-ref --stdin
 
 6. Push the newly refactored repo to GitHub
 
-```
+```shell
 git push origin master
 ```
 
@@ -1037,13 +1045,13 @@ git push origin master
 
 7. Fetch the remote changes from GitHub
 
-```
+```shell
 git fetch origin master
 ```
 
 8. Merge the changes into the **HEAD** of the already cloned repo in question.
 
-```
+```shell
 git reset --hard origin
 ```
 
@@ -1062,7 +1070,7 @@ If a repo is showing / registering commits as **unverified** but other repos are
 
 To print the files that were changed for a specific commit
 
-```
+```shell
 git show --pretty="" --name-only [123456f]
 ```
 
@@ -1090,21 +1098,21 @@ To fix the dreaded **This branch is 12800 commits ahead of MrFancyRepo:master**
 
 1. Pull upstream changes
 
-```fish
+```shell
 git reset --hard upstream/master
 ```
 
 To sync a local origin with it's upstream counterpart
 
-```fish
+```shell
 git remote update
-git reset --hard upstream master --
+git reset --hard upstream/master --
 git push -f origin master
 ```
 
 2. Push local upstream changes to remote origin
 
-```fish
+```shell
 git push -f origin master
 ```
 
@@ -1117,19 +1125,19 @@ To fix `error: insufficient permission for adding an object to repository databa
 
 To fix `(shallow update not allowed)`
 
-```fish
+```shell
 git fetch --unshallow
 ```
 
 git fatal The current branch master has multiple upstream branches, refusing to push
 
-```fish
+```shell
 git config remote.origin.push HEAD
 ```
 
 To restore from a detached head
 
-```fish
+```shell
 git checkout master
 ```
 
@@ -1137,20 +1145,20 @@ git checkout master
 
 To remove a file from source control tracking
 
-```fish
+```shell
 git rm --cached /path/to/file/to/be/removed.js
 ```
 
 To test, and make sure you can properly authenticate with a git server such as github.com or bitbucket.org
 
-```fish
+```shell
 ssh -T git@bitbucket.org
 ssh -T git@github.com
 ```
 
 To undo the currently staged commits
 
-```fish
+```shell
 git reset
 ```
 
