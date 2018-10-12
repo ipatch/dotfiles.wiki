@@ -7,9 +7,6 @@
 - [Working with other repos](#working-with-other-repos)
 - [GitHub Useful Links](#github-useful-links)
 - [git Submodules](#git-submodules)
-
-<a href="git-sub-commands"></a>
-
 ### Sub commands
 - [git rebase](#git-rebase)
 - [git clone](#git-clone)
@@ -22,9 +19,6 @@
 - [git tag](#git-tag)
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
-
-<a href="git-tooling"></a>
-
 ## Tooling
 - [Working with `git-crypt`](#working-with-git-crypt)
   - [`git-crypt` workflow](#git-crypt-workflow)
