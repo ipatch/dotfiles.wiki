@@ -2326,7 +2326,7 @@ To instert a newline or line break using Messages
 
 To find the `/dev` node asosciated with a removable storage device, ie. a USB flash drive.
 
-```fish
+```shell
 dmesg
 ```
 
@@ -2336,25 +2336,25 @@ Run the above mentioned command after attaching a USB disk to see what the `/dev
 
 To print the major & minor release version of a Debian system
 
-```fish
+```shell
 lsb_release -a
 ```
 
 To mount a partition with an ext2 filesytem
 
-```fish
+```shell
 mount -t ext2 /dev/sda1 /opt
 ```
 
 To change the hostname of the system
 
-```fish
+```shell
 hostnamectl set-hostname mr-fancy-pants-hostname-here
 ```
 
 To extract a directory of rar files
 
-```
+```shell
 find . -name "*.rar" -exec unrar x -o+ {} \;
 ```
 
@@ -2460,7 +2460,7 @@ usermod -a -G prettyladies diana
 
 To list all the partitions for block devices, ie. disks on a Linux system
 
-```
+```shell
 lsblk
 ```
 
@@ -2470,38 +2470,38 @@ To create, modify, delete a partition on Linux system, **gparted** is a popular 
 
 To display the **free space** on a disk using **gparted**
 
-```
+```shell
 gparted /dev/disk
 (parted) print free
 ```
 
 To display the partition lables for a particular device, ie. disk
 
-```
+```shell
 e2label /dev/disk
 ```
 
 To display a parttion label for a particular volume / partition
 
-```
+```shell
 e2label /dev/disk[Partiton#]
 ```
 
 To set a label for a partition which can referenced ie in a **/etc/fstab** file for auto mounting a file system when present.
 
-```
+```shell
 e2label /dev/disk[Parttion#] [mr-fancy-partition-label]
 ```
 
 To remove a partition label
 
-```
+```shell
 e2label /dev/disk[Parttion#] ""
 ```
 
 To create **FAT-32** file system on a removable USB device on the **3rd** partition / volume of the device
 
-```
+```shell
 mkdosfs -F 32 -I /dev/sda3
 ```
 
@@ -2509,13 +2509,22 @@ mkdosfs -F 32 -I /dev/sda3
 
 To remove a removable USB disk from a Linux system, make sure all partitions have been umounted, then use **udisksctl**
 
-```
+```shell
 udiskctl power-off -b /dev/sd[A,B,C]
 ```
 
 > **[A,B,C]** referes to the disk that one would like to unmount.
 
 
+<a href="working-with-udev"></a>
+
+### Working with udev
+
+To setup a custom network interface name using **udev** for a standard interface name, ie. **eth0** or **wlan0** create a **70-persistent-net.rules** within `/etc/udev/rules.d`
+
+```conf
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="01:23:45:ab:cd:ef", NAME="eth-pi"
+```
 
 <a href="selinux"></a>
 
@@ -2525,13 +2534,13 @@ udiskctl power-off -b /dev/sd[A,B,C]
 
 To check whether **SELinux** is enabled / disabled on Stretch
 
-```
+```shell
 grep FSC /etc/default/rcS
 ```
 
 If the output from the above command returns
 
-```
+```shell
 FSCKFIX=no
 ```
 
@@ -2539,7 +2548,7 @@ then **SELinux** has not been enabled on the box.
 
 Another way to check if **SELinux** is enabled / disabled on a Debian 9.x box.
 
-```
+```shell
 sestatus
 ```
 
@@ -2556,13 +2565,13 @@ To setup Debian Stretch 9.x to work with a **backports-repo**
 
 1. Edit `/etc/apt/sources.list` file or add a `.list` file, ie. a `debian-strech-backports.list` file within the `/etc/apt/sources.list.d/` directory and add the below entry.
 
-```
+```shell
 deb http://ftp.debian.org/debian stretch-backports main
 ```
 
 To install a package from a backports repo
 
-```
+```shell
 apt-get update
 apt-get -t stretch-backports install [mr-fancy-backport-package]
 ```
@@ -2571,7 +2580,7 @@ For more info on working with **backports** [see](https://backports.debian.org/I
 
 To generate a list of all packages installed with `apt` / `apt-get`
 
-```
+```shell
 dpkg --get-selection
 ```
 
@@ -2579,37 +2588,37 @@ dpkg --get-selection
 
 To generate a list of all manually installed packages by a user, and **not** their dependencies
 
-```
+```shell
 apt-mark showmanual > [mr-fancy-42-package.list.txt]
 ```
 
 To reinstall all the **manually** installed packages provided by **apt** / **apt-get**
 
-```
+```shell
 xargs < [mr-fancy-42-package.list.txt] apt-get install
 ```
 
 To print a list of files associated with a package
 
-```
+```shell
 dpkg -L [mr-fancy-42-package]
 ```
 
 To show package records for a particular package 
 
-```fish
+```shell
 apt-cache show postgresql
 ```
 
 To remove a specific version from the list
 
-```fish
+```shell
 apt-get remove postgresql=9.6+181+deb9u1
 ```
 
 To list all packages related to particular string, ie. [postgres]
 
-```fish
+```shell
 dpkg --get-selections | grep postgres
 ```
 
@@ -2617,43 +2626,43 @@ Adding a key signature to apt-get, [see](https://github.com/yarnpkg/yarn/issues/
 
 To remove artifacts from `apt-get` installed packages
 
-```fish
+```shell
 rm -rf /var/lib/apt/lists/*
 ```
 
 then rerun the below command.
 
-```fish
+```shell
 apt-get update
 ```
 
 To see what packages can be upgraded
 
-```fish
+```shell
 apt-get upgrade --dry-run
 ```
 
 To **search** for a particular package from the `apt-get` sources
 
-```fish
+```shell
 apt-cache search [mr-fancy-apt-package]
 ```
 
 To **show** or list the dependencies a package requires using `apt`
 
-```fish
+```shell
 apt-cache depends [mr-fancy-package]
 ```
 
 ie.
 
-```fish
+```shell
 apt-cache depends xsel
 ```
 
 or
 
-```fish
+```shell
 apt-cache depends xclip
 ```
 
@@ -2663,13 +2672,13 @@ See the following [issue](https://github.com/fish-shell/fish-shell/issues/4753) 
 
 To reinstall an _app_ on Debian using `apt-get`
 
-```fish
+```shell
 apt-get install --reinstall postgresql
 ```
 
 To download the source for a particular package that would installed using **apt-get** command
 
-```
+```shell
 apt-get source [packagename]
 ```
 
@@ -2681,13 +2690,13 @@ To add a **path** for every user on the system edit `/etc/login.defs` add the re
 
 The quickest way to setup the proper time + date, and correct timezone is to install **ntp** if a network connection is present.
 
-```
+```shell
 apt-get install ntp
 ```
 
 To configure the Debian system for a specific timezone, ie. US Centeral TZ
 
-```
+```shell
 sudo dpkg-reconfigure tzdata
 ```
 
@@ -2705,7 +2714,7 @@ sudo dpkg-reconfigure tzdata
 
 #### Setting up SELinux on Debian
 
-```
+```shell
 apt-get install selinux-basics selinux-policy-default auditd
 ```
 
@@ -2729,8 +2738,6 @@ apt-get install selinux-basics selinux-policy-default auditd
 #### SELinux Useful Links
 - [**Debian wiki** SELinux](https://wiki.debian.org/SELinux/Setup)
 - [**Debian wiki** SELinux Prereqs](https://wiki.debian.org/SELinux/Setup#kernel)
-
-
 
 <a name="working-with-apt"></a>
 
@@ -2778,7 +2785,7 @@ To clone a package from **salsa.debian.org**
 
 To build a debian package from source using a git clone
 
-```
+```shell
 cd [mr-fancy-42-package]/
 gbp buildpackage --git-pbuilder
 ```
@@ -2805,13 +2812,13 @@ If `apt-get` is having difficulty finding scripts to run, ie. `/usr/sbin/update-
 
 > Make sure all Jessie updates have been applied to the system first.  To make sure no updates need to be applied
 
-```fish
+```shell
 apt-get update upgrade --dry-run
 ```
 
 Then run the two below commands to make sure there are no issues pending
 
-```fish
+```shell
 dpkg --audit
 dpkg --get-selection | grep hold
 ```
@@ -2820,26 +2827,26 @@ dpkg --get-selection | grep hold
 
 To stop the postgres service on Debian jessie
 
-```fish
+```shell
 /etc/init.d/postgresql-[version] stop
 ```
 
 If postgres has been setup to work with systemd then the postgres server can be halted with the below command.
 
-```fish
+```shell
 systemctl stop postgres
 ```
 
 Then edit `sources.list`
 
-```fish
+```shell
 nvim /etc/apt/sources.list
 ```
 
 Remove or comment out source entries related to jessie and add the below entries related for stretch
 <!-- NOTE: make sure to add a newline before and after fenced code blocks -->
 
-```
+```shell
 deb http://mirrors.digitalocean.com/debian stretch main
 deb-src http://mirrors.digitalocean.com/debian stretch main
 
@@ -2852,33 +2859,33 @@ deb-src http://mirrors.digitalocean.com/debian stretch-updates main
 
 Then run the below commands again
 
-```fish
+```shell
 apt-get update
 apt-get upgrade
 ```
 
 Then run the below command
 
-```fish
+```shell
 apt-get dist-upgrade
 ```
 
 If the upgrade process halts for whatever reason it can be resumed using the below command
 
-```fish
+```shell
 apt-get -f dist-upgrade
 ```
 
 After everything has been installed, and the system has been rebooted, the old kernels can be purged.
 
-```fish
+```shell
 dpkg --list | grep linux-image
 aptitude purge ~ilinux-image-\[0-9\]\(\!`uname -r`\)
 ```
 
 To purge / remove unneeded packages from the system
 
-```fish
+```shell
 apt-get remove --purge
 ```
 
@@ -2890,7 +2897,7 @@ apt-get remove --purge
 
 To test the various cron tasks on a Debian system
 
-```fish
+```shell
 run-parts /etc/cron.daily
 run-parts /etc/cron.weekly
 run-parts /etc/cron.monthly
@@ -2901,13 +2908,13 @@ To arbitrarily run a cron job with the _bare metal_ cron setup see
 
 To display the particular cron jobs for a user on a Debian box.
 
-```fish
+```shell
 crontab -l
 ```
 
 > The file printed from the above command is stored in the following in the following location on the system.
 
-```fish
+```shell
 /var/spool/cron/cron/crontabs/
 ```
 
@@ -2923,7 +2930,7 @@ See [this](https://askubuntu.com/questions/173924) for more details.
 
 To restart the **pam.d** service
 
-```fish
+```shell
 /usr/sbin/pam-auth-update
 ```
 
@@ -2933,13 +2940,13 @@ To restart the **pam.d** service
 
 To list the locales on a system
 
-```fish
+```shell
 locale -a
 ```
 
 To configure locales on a Debian based distro, ie. Raspbian
 
-```
+```shell
 dpkg-reconfigure locales
 ```
 
@@ -2957,7 +2964,7 @@ To fix a broken locale system on a Debian box, [see](https://unix.stackexchange.
 
 To remove unused / extra locales on a Debian box
 
-```fish
+```shell
 sudo apt-get install localepurge
 ```
 
@@ -2969,15 +2976,15 @@ Unselect all the locales that aren't being used.
 
 #### Useful Commands for Working with locales
 
-```fish
+```shell
 apt-get install localepurge
 ```
 
-```fish
+```shell
 bass . /etc/default/locale
 ```
 
-```fish
+```shell
 dpkg-reconfigure localepurge
 ```
 
@@ -2989,22 +2996,21 @@ dpkg-reconfigure localepurge
 
 To check the server version of PostgreSQL if it has been installed
 
-```
+```shell
 postgres -V
 ```
 
 To check the installed version the PostgreSQL client
 
-```
+```shell
 psql -V
 ```
-
 
 **TL;DR**
 
 To restart PostgreSQL on Debian 8.x & 9.x
 
-```fish
+```shell
 /usr/lib/postgresql/10/bin/pg_ctl -D /path/to/where/DBs/are/located -l /path/to/server/log/file.log start
 ```
 
@@ -3012,7 +3018,7 @@ To restart PostgreSQL on Debian 8.x & 9.x
 
 For my particular Digtal Ocean droplet the below command works 👍
 
-```fish
+```shell
 /usr/lib/postgresql/10/bin/pg_ctl -D /var/lib/postgresql/10_3_1 -l /usr/local/var/postgres/server.log start
 ```
 
@@ -3020,31 +3026,31 @@ For my particular Digtal Ocean droplet the below command works 👍
 
 > If the [postgresql.service](https://github.com/ipatch/dotfiles/blob/master/jobs/Linux/systemd/postgresql.service) is being used in conjuction with PostgreSQL then the postgres can be controlled via Systemd
 
-```fish
+```shell
 systemctl start postgresql.service
 ```
 
 To check and see if postgresql server is running on the system
 
-```fish
+```shell
 ps -ef | grep postgre
 ```
 
 To reload postgresql
 
-```fish
+```shell
 /etc/init.d/postgresql reload
 ```
 
 To create a user for Postgres
 
-```
+```shell
 createdb [mr-fancy-42-user]
 ```
 
 > The above command helps alleviate the common below error message
 
-```
+```shell
 psql: FATAL: database [user] does not exist
 ```
 
@@ -3058,13 +3064,13 @@ To setup a `cron` job to run the backup scripts daily copy or symlink `pg_back*`
 
 To test a daily cron job on Debain Linux
 
-```fish
+```shell
 run-parts -v /etc/cron.daily -v
 ```
 
 To back a Postgresql database, [see](https://www.digitalocean.com/community/tutorials/how-to-backup-postgresql-databases-on-an-ubuntu-vps) for more details.
 
-```fish
+```shell
 pg_dump [name_of_database] > name_of_backup_file.sql
 ```
 
@@ -3074,7 +3080,7 @@ pg_dump [name_of_database] > name_of_backup_file.sql
 
 To restore a Postgres database from a snapshot using the `.custom` file, use the following,
 
-```
+```shell
 pg_restore --dbname=mr-fancy-42-db --verbose --host=localhost --username=mr-fancy-username --password ~/path/to/mr-fancy-42-db.custom
 ```
 
@@ -3088,19 +3094,19 @@ If the `schema.rb` file is affected from importing data, and migrations are reru
 
 > `pg_ctlcluster` supersedes `pg_ctl` and in practice `pg_ctlcluster` should be used in favor of using `pg_ctl` when possible.  That said, `pg_ctl` can be found at the below location
 
-```fish
+```shell
 /usr/lib/postgresql/[MAJOR.MINOR]/bin/pg_ctl
 ```
 
 The PostgreSQL configuration files, ie. `pg_hba.con` are located in the below location
 
-```fish
+```shell
 /var/lib/postgresql/10_3_1/
 ```
 
 The postgres binaries, ie. commands are located in the below location
 
-```fish
+```shell
 /usr/lib/postgresql/10/bin
 ```
 
@@ -3114,13 +3120,13 @@ The postgres binaries, ie. commands are located in the below location
 
 The units file that interacts with Postgres server is,
 
-```fish
+```shell
 /lib/systemd/system/postgresql.service
 ```
 
 As of March 21, 2018, all database records / data are stored in the below location
 
-```fish
+```shell
 /var/lib/postgresql/10_3_1
 ```
 
@@ -3130,33 +3136,33 @@ As of March 21, 2018, all database records / data are stored in the below locati
 
 1. Installed Postgresql 10.4.x using **apt-get**
 2. Dumped all existing data from 10.3.x
-```fish
+```shell
 pg_dumpall > backup-may-30-2018
 ```
 3. Stop the current database server, ie. Postgresql 10.3.x
-```fish
+```shell
 pg_ctl stop
 ```
 if using **systemd**
-```fish
+```shell
 systemctl stop postgresql
 ```
 4. Create a new **database cluster**
-```fish
+```shell
 initdb -D /var/lib/postgresql/10_4_1
 ```
 5. Start the new database server
-```fish
+```shell
 postgres -D /var/lib/postgresql/10_4_1
 ```
 
 > systemd
-```fish
+```shell
 systemctl start postgresql
 ```
 
 6. Restore the data from 10_3_1
-```fish
+```shell
 psql -d postgres -f m backup-may-30-2018
 ```
 
@@ -3199,7 +3205,7 @@ postgres=# ALTER DATABASE [mr_fancy_database] OWNER TO [mr_fancy_owner_name];
 
 To restart the PHP service / process
 
-```fish
+```shell
 /etc/init.d/php5-fpm restart
 ```
 
@@ -3221,7 +3227,7 @@ Then look for a heading of **Environment** in the rendered output from the snipp
 
 To restart nginx web server
 
-```fish
+```shell
 service nginx restart
 ```
 
@@ -3233,19 +3239,19 @@ service nginx restart
 
 To install MySQL on a Debian based distro
 
-```fish
+```shell
 apt-get install mysql-server
 ```
 
 To complete the MySQL installation
 
-```fish
+```shell
 mysql_secure_installation
 ```
 
 To access the MySQL shell as the root user
 
-```fish
+```shell
 mysql -u root -p
 ```
 
@@ -3304,7 +3310,7 @@ Some useful settings for setting up SSH permissions
 
 A useful command for **debugging** an SSH session, ie. debugging X11 Forwarding
 
-```fish
+```shell
 ssh -v -X -l [mr_fancy_user_name] -p [mr_fancy_port] [hostname]
 ```
 
@@ -3352,7 +3358,7 @@ On Debian 9.x **systemd** stores system services in the below location
 
 To start a systemd service for a particular `$USER`
 
-```
+```shell
 systemctl --user start [service-name]
 ```
 
@@ -3364,7 +3370,7 @@ The unit files located in the `/etc/systemd/system` will take precedence over th
 
 To install libpam-systemd
 
-```fish
+```shell
 apt-get install libpam-systemd
 ```
 
@@ -3372,19 +3378,19 @@ apt-get install libpam-systemd
 
 To list all enabled services from systemctl
 
-```fish
+```shell
 systemctl list-unit-files | grep enabled
 ```
 
 To analyze system boot time, ie. measure startup time of GNU+Linux using **systemd** performance
 
-```
+```shell
 systemd-analyze
 ```
 
 > When modifying a systemd `.service` file, the below command will need to be executed in order for systemd to pick up on the changes.
 
-```fish
+```shell
 systemctl daemon-reload
 ```
 
