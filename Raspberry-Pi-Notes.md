@@ -100,6 +100,14 @@ Make sure the below line is in the **config.txt**
 enable_uart=1
 ```
 
+or use the **raspi-config** utility to enable UART from GPIO.
+
+Edit the **/boot/cmdline.txt** and add or change
+
+```
+console=serial0,115200
+```
+
 <a href="gpio-uart-pins"></a>
 
 ### Raspberry Pi GPIO UART Pins
