@@ -302,7 +302,7 @@ When searching for the phrase **set showmode** grep will not return any results 
 
 To iterate over all files in a directory and search for a pattern and remove all occurrences of the pattern within the files.
 
-```
+```shell
 for i in *.rb
   sed -i -e 's/<<<<<<< HEAD//g' $i
 end
@@ -312,7 +312,7 @@ end
 
 To verify the pattern has been erased
 
-```
+```shell
 pt "<<<<<<< HEAD"
 ```
 
@@ -326,13 +326,13 @@ pt "<<<<<<< HEAD"
 
 To split a large file on a system that has **split** installed which is like 💁 99.9% all *nix systems.
 
-```
+```shell
 split -b [SIZE_OF_SPLIT_FILE] "/path/to/large_file.ext" "/path/to/split_files.ext."
 ```
 
 To join the split files back together
 
-```
+```shell
 cat /path/to/split_files.ext.\* > /path/to/large_file.join.ext
 ```
 
@@ -345,7 +345,7 @@ To flash broken symlinks on macOS, GNU Core Utilities will need be installed, an
 
 </details>
 
-```fish
+```shell
 brew install coreutils
 ```
 
@@ -385,7 +385,19 @@ To get a recursive size of a directory and all files and directories within that
 du -sh /path/to/mr-fancy-dir
 ```
 
-> The above command should output a single line and **not** the typical du outputshit.
+> The above command should output a single line and **not** the typical du output shit.
+
+<a href="working-with-watch"></a>
+
+### Working with the `watch` command
+
+To continously monitor a directory for file changes, ie. display the newest files at the top of the listing while continously listing results in real time.
+
+```shell
+watch -n 1 -d 'ls -lt /dev'
+```
+
+> The above command is useful for monitoring when devices are connected / added to a system.
 
 <a href="legacy-communcation"></a>
 
