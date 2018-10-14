@@ -100,13 +100,13 @@ Make sure the below line is in the **config.txt**
 enable_uart=1
 ```
 
-or use the **raspi-config** utility to enable UART from GPIO.
-
 Edit the **/boot/cmdline.txt** and add or change
 
 ```
-console=serial0,115200
+console=serial0,115200 console=tty1
 ```
+
+To see kernel boot messages through the console, ie. a verbose boot sequence when booting the pi, remove `quiet` from `/boot/cmdline.txt`
 
 <a href="gpio-uart-pins"></a>
 
