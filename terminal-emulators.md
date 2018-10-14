@@ -35,19 +35,21 @@ defaults read -g AppleLocale
 ```
 <a href="iterm2-useful-links"></a>
 
-### iTerm2 **Useful Links**
+### iTerm2 useful Links
 
 - Cursor color tricks, see [🙈](http://ass.kameli.org/cursor_tricks.html)
 
 <a href="iterm2-todos"></a>
 
-### iTerm2 **TODOs**
+### iTerm2 TODOs
 
 <a href="working-with-hyper"></a>
 
 ## Working with Hyper
 
-### Hyper **Useful Links**
+<a href="hyper-useful-links"></a>
+
+### Hyper Useful Links
 - [GitHub - An awesome 👌 guide to setting up hyper](https://github.com/bnb/awesome-hyper)
 
 <a href="working-with-alacritty"></a>
@@ -63,21 +65,45 @@ If a connection to a remote server is broken due to network loss, ie. a SSH sess
 
 > However running the above key sequence could render the terminal unusable due to mouse clicks not properly being sent to the terminal emulator, thus try reseting the terminal
 
-```
+```shell
 tset
 ```
 
 or
 
-```
+```shell
 reset
 ```
 
 > **reset** does not play nice with **Alacritty**
 
+<a href="alacritty-key-bindings"></a>
+
+### Alacritty Key Bindings
+
+To setup a _meta_ key binding, ie. <kbd>alt</kbd> + <kbd>[ALPHA_KEY]</kbd>, as far as I can tell, any of the alpha keys on the keyboard can be used, i.e **A** through **z**.  All that is required is to do something like,
+
+**alacritty.yml**
+
+```conf
+key_bindings:
+- { key: [ALPHA_KEY],        mods: Alt,     chars: "\x1b[ALPHA_KEY]"                       }
+```
+
+> Substitute `[ALPHA_KEY]` with a key of **A** through **z** on the keyboard. 
+
+**Ex**
+
+```conf
+key_bindings:
+- { key: Q,        mods: Alt,     chars: "\x1bq"                       }
+```
+
+The example above adds a keybinding for <kbd>alt</kbd> + <kbd>q</kbd>
+
 <a href="alacritty-gotchas"></a>
 
-### Alacritty **Gotchas**
+### Alacritty Gotchas
 
 If the correct font is not properly set in the **alacritty.yml** file within the **$XDG_CONFIG_HOME** Alacritty will fail to launch.
 
@@ -85,7 +111,7 @@ To use a font family with spaces in the name, ie. **IBM Plex** make sure to quot
 
 To list and search for a particular font on macOS
 
-```
+```shell
 fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 ```
 
@@ -101,7 +127,7 @@ fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 
 <a href="useful-links-dotfiles-wiki"></a>
 
-### Useful Links **dotfiles wiki**
+### Useful Links _my dotfiles wiki_
 - [tmux Notes](tmux-Notes)
 
 <a href="todos"></a>
