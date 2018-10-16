@@ -2,6 +2,7 @@
 
 ## Contents
 - [General homebrew usage](#general-homebrew-usage)
+- [Troubleshooting brew](#troubleshooting-brew)
 - [Installing homebrew or Linuxbrew](#brew-install-linuxbrew)
   - [Installing Linuxbrew on Raspbian](#brew-install-linuxbrew-on-raspbian)
 - [Generating a list of installed packages](#brew-generate-install-package-list)
@@ -98,6 +99,28 @@ brew -v reinstall --build-from-source vim
 ```
 
 [More information](https://docs.brew.sh/Taps) for working with taps
+
+<a href="brew-troubleshooting"></a>
+
+## Troubleshooting brew
+
+To post a log to **gist.github.com**
+
+```shell
+brew gist-logs [FORMULA_NAME]
+```
+
+To manually view install and test logs accompanied with a brew formula
+
+```shell
+cd ~/Library/Logs/Homebrew/[FORMULA]
+```
+
+On a box with linuxbrew install and test logs are located in
+
+```
+~/.cache/Homebrew/Logs/[FORMULA]
+```
 
 <a href="brew-install-linuxbrew"></a>
 
