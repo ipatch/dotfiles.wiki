@@ -2,15 +2,28 @@
 
 ## Contents
 - [General homebrew usage](#general-homebrew-usage)
+- [Installing homebrew or Linuxbrew](#brew-install-linuxbrew)
+  - [Installing Linuxbrew on Raspbian](#brew-install-linuxbrew-on-raspbian)
+- [Generating a list of installed packages](#brew-generate-install-package-list)
+- [Homebrew Cask Installation](#brew-cask-installation)
+  - [Homebrew Cask Versions](#homebrew-cask-versions)
+- [Setup a multi user brew environment on macOS](#brew-multi-user-brew-environment-on-macos)
+  - [Troubleshooting multi user brew environment](#brew-tshoot-multi-user-env)
+- [Working with Python 2 or 3](#brew-working-with-python-2-3)
+  - [Initial Setup](#brew-python-initial-setup)
+  - [Python Useful Links](#brew-python-useful-links)
+- [Build time options / parameters](#brew-build-time-options)
+- [Working with homebrew casks](#working-with-homebrew-casks)
 - [Homebrew Cask](#homebrew-cask)
   - [Homebrew Cask **Installation**](#homebrew-cask-installation)
 - [Working with Python **2.x / 3.x**](#working-with-python-2-3)
   - [Python **Useful Links**](#python-useful-links)
 - [Build time options / parameters](#build-time-options)
-- [Useful Links](#useful-links)
-- [TODOs](#todos)
+- [Working with Homebrew or Linuxbrew formula](#homebrew-linuxbrew-working-with-formula)
+- [Useful Links](#brew-useful-links)
+- [TODOs](#brew-todos)
 
-<a href="general-homebrew-usage"></a>
+<a href="brew-general-usage"></a>
 
 ## General homebrew `brew` & `cask` usage
 
@@ -86,14 +99,17 @@ brew -v reinstall --build-from-source vim
 
 [More information](https://docs.brew.sh/Taps) for working with taps
 
-<a href="installing-homebrew-linuxbrew"></a>
+<a href="brew-install-linuxbrew"></a>
 
 ## Installing Homebrew Linuxbrew
 
-<a href="installing-linuxbrew-on-raspi-raspbian"></a>
+<a href="brew-install-linuxbrew-on-raspbian"></a>
 
-### Installing Linuxbrew on a Raspberry Pi running Raspbian
+### Installing Linuxbrew on Raspbian
 
+- [ ] TODO Complete instructions on installing Linuxbrew on Raspbian
+
+<a href="brew-generate-install-package-list"></a>
 
 ## Generating a list of installed packages, ie. formula and casks
 
@@ -107,9 +123,9 @@ To overwrite an existing `Brewfile`
 brew bundle --force dump
 ```
 
-<a href="homebrew-cask-installation"></a>
+<a href="brew-cask-installation"></a>
 
-### Homebrew-Cask **Installation**
+## Homebrew Cask Installation
 
 To install Homebrew-Cask via [Homebrew](http://brew.sh)
 
@@ -118,6 +134,8 @@ brew tap caskroom/cask
 ```
 
 > **Homebrew-Cask** has recently been migrated to the **Homebrew** umbrella on github, ie. `Homebrew/homebrew-cask` whereas the "main" formula are located at `Homebrew/homebrew-core` on github.
+
+<a href="homebrew-cask-versions"></a>
 
 ### [Homebrew-Cask Versions](https://github.com/caskroom/homebrew-versions) Installation
 
@@ -133,7 +151,9 @@ To install a cask from caskroom/versions/hyper-canary
 brew cask install hyper-canary
 ```
 
-## To setup a mulit user brew environment on macOS
+<a href="brew-multi-user-environment-on-macos"></a>
+
+## Setup a multi user brew environment on macOS
 
 1. Determine the path of the brew prefix, ie. the path that will be used to store files related to working with homebrew
 2. Check that all users on the system who need access to `brew` are in the **admin** group
@@ -155,9 +175,17 @@ sudo chmod -R g+rwX $(brew --prefix)
 ls -lah $(brew --prefix)
 ```
 
-<a href="working-with-python-2-3"></a>
+<a href="brew-tshoot-multi-user-env"></a>
+
+### Troubleshooting multi user brew environment
+
+Homebrew can create lock files in a `Locks` directory within the `brew --prefix` path.  These lock files are Formula_name.brewing and can be removed.  That said, make sure all users who use `brew` have read and write access to the `Locks` directory.
+
+<a href="brew-working-with-python-2-3"></a>
 
 ## Working with Pythons - 2.x 3.x
+
+<a href="brew-python-initial-setup"></a>
 
 ### Initial Setup
 
@@ -171,11 +199,11 @@ python -m pip install --upgrade setuptools
 python -m pip install --upgrade pip
 ```
 
-> ⚠️   When using the `--user` flag with `pip` on macOS packages, ie. `virtualenv` will be placed in `$HOME/Library/Python/[major.minor]/bin/
+> ⚠️ When using the `--user` flag with `pip` on macOS packages, ie. `virtualenv` will be placed in `$HOME/Library/Python/[major.minor]/bin/
 
 Homebrew can install concurrent Pythons on the local system.
 
-Homebrew seperates its pythons by creating seperate binaries, ie.
+Homebrew separates its pythons by creating separate binaries, ie.
 python 2.x is located at
 
 ```shell
@@ -187,7 +215,7 @@ and python 3.x is located at
 /usr/local/bin/python3
 ```
 
-Both pythons use seperate `pip` packagemanagers to manage python dependencies, ie. python 2.x uses
+Both pythons use separate `pip` package managers to manage python dependencies, ie. python 2.x uses
 
 ```shell
 /usr/local/opt/python/libexec/bin/pip
@@ -199,12 +227,12 @@ and python 3.x uses
 /usr/local/bin/pip3
 ```
 
-<a href="python-useful-links"></a>
+<a href="brew-python-useful-links"></a>
 
-### Python **Useful Links**
+### Python Useful Links
 [Homebrew documentation - Python](https://docs.brew.sh/Homebrew-and-Python.html)
 
-<a href="build-time-options"></a>
+<a href="brew-build-time-options"></a>
 
 ## Build time options / parameters
 
@@ -248,7 +276,9 @@ To edit a formula, make sure the `$EDITOR` environment variable is set to your f
 set -x EDITOR /path/to/your/favorite/editor
 ```
 
-Example
+> `set -x` is fish shell specific, and will not with BASH
+
+**Ex**
 
 ```shell
 set -x EDITOR /home/linuxbrew/.linuxbrew/bin/nvim
@@ -260,7 +290,7 @@ Then one can edit the formula of choosing with the below command,
 brew edit <name_of_formula.rb>
 ```
 
-Example
+**Ex**
 
 ```shell
 brew edit weechat.rb
@@ -273,29 +303,28 @@ brew list
 brew cask list
 ```
 
-To get the SHA 256 hash of a file
+To get the SHA 256 hash of a file and put the hash in a clipboard on macOS
 
 ```fish
 shasum -a 256 <name_of_file> | awk '{printf $1}' | pbcopy
 ```
 
-<a href="working-with-homebrew-linuxbrew-formula"></a>
+<a href="homebrew-linuxbrew-working-with-formula"></a>
 
-## Working with Homebrew / Linuxbrew formula
-
+## Working with Homebrew or Linuxbrew formula
 - [Instructions for modifying an existing 🍻 homebrew formula](https://github.com/Homebrew/brew/blob/master/docs/How-To-Open-a-Homebrew-Pull-Request.md#formulae-related-pull-request)
 - [more instructions](https://github.com/Homebrew/brew/blob/master/docs/Formula-Cookbook.md#commit)
 
-<a href="useful-links"></a>
+<a href="brew-useful-links"></a>
 
-## Useful Links 🔗
+## Useful Links
 - [Official - search for formula](http://formulae.brew.sh/)
 - [How to Create and Maintain a Tap](https://github.com/Homebrew/brew/blob/master/docs/How-to-Create-and-Maintain-a-Tap.md)<br />
 - [Formula Cookbook for developers](https://github.com/Homebrew/brew/blob/master/docs/Formula-Cookbook.md)<br />
 - [Python for Formula Authors](https://github.com/Homebrew/brew/blob/master/docs/Python-for-Formula-Authors.md)<br />
 - [A deep dive 🏊 into homebrew dependencies](http://blog.jpalardy.com/posts/untangling-your-homebrew-dependencies/)
 
-<a href="todos"></a>
+<a href="brew-todos"></a>
 
 ## TODOs
 - [x] add entries to table of contents for this .md file
