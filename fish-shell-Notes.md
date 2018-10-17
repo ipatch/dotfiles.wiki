@@ -62,6 +62,18 @@ rm -rif (ls /path/to/mr-fancy-dir)[1..42]
 
 ## Scripting
 
+<a href="fish-working-with-for-loops"></a>
+
+To iterate over all the files in a directory and make a change to all files, ie. change all files ending in `.jpg` to `.jpeg`
+
+```shell
+for i in *.jpg; mv -iv $i (basename $i .jpg).jpeg; end
+```
+
+The above command will change all `.jpg` files to `.jpgeg` in the current working directory.
+
+### Working with for loops
+
 ### Iterating files with fish
 
 To prepend a sequential numerical value to a directory of files based on their creation date using fish shell.
