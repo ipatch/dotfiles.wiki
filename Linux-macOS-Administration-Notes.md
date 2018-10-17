@@ -146,6 +146,133 @@
 
 > The concepts outlined in this section should be applicable to most if not all modern OS's derived from a UNIX platform.
 
+<a href="universal-backing-up-with-rsync"></a>
+
+### Backing up with rsync
+
+To display a progress meter when transferring a file to a remote box, use `rsync` and not `scp`
+
+```fish
+rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
+```
+
+> One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
+
+#### Backing up a root partition using rsync
+
+> The below write up will demonstrate how to backup an SD card that contains Raspbian on it.
+
+To perform a full system backup of a root file system using **rsync**
+
+```
+rsync -aAXh --exclude=/path/to/rsync-exclude-file --info=progress2 /path/to/source/directory/or/file /path/to/destination/directory/or/file
+```
+
+To restore from an **rsync** backup reverse the **source** and **destination** paths.
+
+A typical rsync excludes file, ie. **rsync-excludes**  will contain
+
+```
+/.fseventsd/*
+/boot/*
+/dev/*
+/lib/modules/*
+/media/*
+/mnt/*
+/proc/*
+/run/*
+/sys/*
+/tmp/*
+/var/log/*
+/lost+found
+/etc/fstab
+/etc/mtab
+/etc/modules
+/etc/network/interfaces
+```
+
+<a href="useful-rsync-flags"></a>
+
+#### Useful `rsync` flags
+
+- `-a`, `--archive` archive mode; files should be archived, meaning most characteristics are preserved
+
+> the `-a` flag implies `--recursive` and also implies `--links`.
+
+- `-A`, `--acls` preserve ACLs and update the destination ACLs with the source ACLs.
+
+- `--exclude` exclude the directories contained within curly braces.
+
+- `--info=[FLAGS]` control over the output rsync displays to **STDOUT**.
+  - `--info=help` to display a list of flags that can be used with `--info`.
+    - **Ex** `--info=progress2`
+
+- `-h`, `--human-readable` print output in friendly human-readable format.
+
+- `-l`, `--links` symlinks are recreated on the destination.
+
+- `--no-i-r`, `--no-inc-recurssive` disable incremental recursion
+
+- `-P`, `--partial --progress` keeps partially transferred files
+
+- `-r`, `--recursive` to recurse into directories
+
+- `-S`, `--sparse` handle sparse files efficiently, ie. this is useful when backing up files such as Docker images or virtual hard disks for emulators such as QEMU.
+
+- `--stats` record a verbose set of statistics of the file transfer.
+
+- `-X` update the destination with extended attributes to be the same as the source.
+
+- `-x`, `--one-file-system` prohibits `rsync` from going beyond the local file system.
+
+- `-u`, `--update` update destination file with source files if the destination file already exists.
+
+<a href="useful-rsync-commands"></a>
+
+#### Useful `rsync` commands
+
+To backup a directory of files from a local disk to an external volume on macOS
+
+```shell
+rsync \
+--archive \
+--acls \
+--info=progress2 \
+--human-readable \
+--stats  \
+-X \
+--one-file-system \
+--sparse \
+--delete \
+--exclude-from=/path/to/rsync-excludes-file \
+/path/to/src \ 
+/Volumes/external-disk/path/to/bkp/dir/
+```
+
+> The above command should create a 1:1 backup the source directory to destination volume, and also delete files on the destination that are no longer present on the source, and should also update file attributes and files in modifications have occurred since last backup.
+
+To copy files using **rsync** and **ssh** across a network
+
+```
+rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnowHostsFile=/devnull" --progress [user]@[hostname.local]:/path/to/remote/file_or_directory /path/to/local/file_or_directory
+```
+
+> The above command will copy a remote file or directory using ssh authorization and using rsync for the copying / transfer process, and copy a remote file from a remote box on the local network to the computer that the rsync command was issued from.
+
+To do a simple file / directory transfer using **rsync** and have it display a progress bar for each file transferred
+
+```
+rsync -ah --progress /path/to/src/file_or_dir[/] /path/to/dest/file_or_dir
+```
+
+> The above command is useful for displaying a progress bar when copying large files or directories.
+
+<a href="useful-links-rsync"></a>
+
+#### **Useful Links** rsync
+- [**wiki.archlinux** rsync](https://wiki.archlinux.org/index.php/Rsync)
+- [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
+
 <a name="universal-tooling-security"></a>
 
 ### Security [🔝](#contents)
@@ -1890,7 +2017,7 @@ sudo -E fuse-ext2 /path/to/disk/s[num] /path/to/mount/point -o rw+,allow_other,u
 
 **Ex.**
 
-```
+```shell
 sudo -E fuse-ext2 /dev/disk2s2 ~/mnt/ext-m2-1tb -o rw+,allow_other,uid=501,gid=20
 ```
 
@@ -1903,136 +2030,6 @@ sudo -E fuse-ext2 /dev/disk2s2 ~/mnt/ext-m2-1tb -o rw+,allow_other,uid=501,gid=2
 - [Linux - automounting a drive](https://linuxconfig.org/automatically-mount-usb-external-drive-with-autofs)
 
 <a name="backing-up-with-rsync"></a>
-
-### Backing up with rsync
-
-To display a progress meter when transferring a file to a remote box, use `rsync` and not `scp`
-
-```fish
-rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
-```
-
-> One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
-
-#### Backing up a root partition using rsync
-
-> The below write up will demonstrate how to backup an SD card that contains Raspbian on it.
-
-To perform a full system backup of a root file system using **rsync**
-
-```
-rsync -aAXh --exclude=/path/to/rsync-exclude-file --info=progress2 /path/to/source/directory/or/file /path/to/destination/directory/or/file
-```
-
-To restore from an **rsync** backup reverse the **source** and **destination** paths.
-
-A typical rsync excludes file, ie. **rsync-excludes**  will contain
-
-```
-/.fseventsd/*
-/boot/*
-/dev/*
-/lib/modules/*
-/media/*
-/mnt/*
-/proc/*
-/run/*
-/sys/*
-/tmp/*
-/var/log/*
-/lost+found
-/etc/fstab
-/etc/mtab
-/etc/modules
-/etc/network/interfaces
-```
-
-<a href="useful-rsync-flags"></a>
-
-#### Useful `rsync` flags
-
-- `-a` files should be archived, meaning most characteristics are preserved
-
-> the `-a` flag implies `--recursive` and also implies `--links`.
-
-- `-A` update the destination ACLs with the source ACLs.
-
-- `--exclude` exclude the directories contained within curly braces.
-
-- `--info=progress2` uses the new verbose output 👌, and the `-v` flag is not required if this flag is used.
-
-- `-h`, `--human-readable` print output in friendly human-readable format.
-
-- `--links` symlinks are recreated on the destination.
-
-- `--no-i-r` scan completely before copying, ie. know how long the entire procedure will take.  Also known as **-no-inc-recursive** or **disable incremental recursion**
-
-- `-P`, `--partial --progress` keeps partially transferred files & show progress bar
-
-- `-r`, `--recursive` to recurse into directories
-
-- `-S`, `--sparse` handle sparse files efficiently, ie. this is useful when backing up files such as Docker images.
-
-- `--status` record a verbose set of statistics of the file transfer.
-
-- `-X` update the destination with extended attributes to be the same as the source.
-
-- `-x` prohibits `rsync` from going beyond the local filesystem.
-
-<a href="useful-rsync-commands"></a>
-
-#### Useful `rsync` commands
-
-To update all files on a backup volume with it's source counter parts,
-- timestamps
-- permissions
-- remove files from destination that no longer correspond to the source
-- delete all files that are contained in the exclude list
-
-```diff
-+ rsync -APSXh --links --times --stats --del --delete-excluded --no-i-r -r --info=name0 --info=progress2 --exclude-from=/path/to/excludes_file  /path/to/source_dir /path/to/dest_dir/
-```
-
-```shell
-rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --exclude {"- node_modules/*"} /opt/Code/. $HOME/mnt/external-samsung-1tb/opt/Code
-```
-
-To update files that have already been backed up using rsync and **not** overwrite the destinations files with the source files if there has been no changes made to the source files, use the `--ignore-existing` ie.
-
-```
-rsync -aAhPSX --stats --delete --no-i-r --info=progress2 --ignore-existing /path/to/source/files /path/to/destination/files
-```
-
-To show an overall progress bar / meter when transferring file using rsync `--info=name0` to the rescue ⛑
-
-**Ex.**
-
-```
-rsync -APSXh --stats --no-i-r --info=name0 --info=progress2 /path/to/source/dir /path/to/dest/dir
-```
-
-To copy files using **rsync** and **ssh** across a local network
-
-```
-rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnowHostsFile=/devnull" --progress [user]@[hostname.local]:/path/to/remote/file_or_directory /path/to/local/file_or_directory
-```
-
-> The above command will copy a remote file or directory using ssh authorization and using rsync for the copying / transfer process, and copy a remote file from a remote box on the local network to the computer that the rsync command was issued from.
-
-To do a simple file / directory transfer using **rsync** and have it display a progress bar for each file transferred
-
-```
-rsync -ah --progress /path/to/src/file_or_dir[/] /path/to/dest/file_or_dir
-```
-
-> The above command is useful for displaying a progress bar when copying large files or directories.
-
-<a href="useful-links-rsync"></a>
-
-#### **Useful Links** rsync
-
-- [**wiki.archlinux** rsync](https://wiki.archlinux.org/index.php/Rsync)
-- [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
 
 <a href="working-with-java"></a>
 
