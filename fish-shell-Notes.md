@@ -64,6 +64,8 @@ rm -rif (ls /path/to/mr-fancy-dir)[1..42]
 
 <a href="fish-working-with-for-loops"></a>
 
+### Working with for loops
+
 To iterate over all the files in a directory and make a change to all files, ie. change all files ending in `.jpg` to `.jpeg`
 
 ```shell
@@ -72,7 +74,7 @@ for i in *.jpg; mv -iv $i (basename $i .jpg).jpeg; end
 
 The above command will change all `.jpg` files to `.jpgeg` in the current working directory.
 
-### Working with for loops
+<a href="fish-iterating-files-with-fish"></a>
 
 ### Iterating files with fish
 
@@ -82,15 +84,15 @@ To prepend a sequential numerical value to a directory of files based on their c
 
 1. To list all the files in a directory from oldest to newest, ie. oldest at the top of the list, and newest at the bottom of the list.
 
-```
+```shell
 ls -tr
 ```
 
 > The above command will list **just** the basename for the files in a directory and put the oldest file at the top of the outputted list, and new file at the bottom of the list.  The **-r** flag reverses the order. 👍
 
-To iterate over the file in a directory a **while** loop can be used.
+To iterate over files in a directory a **while** loop can be used.
 
-```
+```shell
 set n 0
 ls -tr | while read fname
   set n (math $n + 1)
