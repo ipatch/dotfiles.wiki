@@ -65,17 +65,12 @@ If a connection to a remote server is broken due to network loss, ie. a SSH sess
 
 > However running the above key sequence could render the terminal unusable due to mouse clicks not properly being sent to the terminal emulator, thus try reseting the terminal
 
-```shell
-tset
-```
-
-or
+<!-- insert redacted image -->
+![alacritty-broken-pipe-mouse-click](https://i.imgur.com/KPzRwnj.png)
 
 ```shell
 reset
 ```
-
-> **reset** does not play nice with **Alacritty**
 
 <a href="alacritty-key-bindings"></a>
 
