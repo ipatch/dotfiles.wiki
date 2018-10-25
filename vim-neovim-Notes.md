@@ -42,7 +42,7 @@
 
 <a href="general"></a>
 
-## General [🔝](#contents)
+## General
 
 > `has()` checks for **features**
 
