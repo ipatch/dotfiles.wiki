@@ -1,6 +1,6 @@
 <!-- Adding a newline or <CR> in a markdown list, ie. the `#Contents` will double space ALL items in the list. -->
 
-<a name="contents"></a>
+<a id="contents"></a>
 
 ## Contents
 - [General](#vim-general)
@@ -42,7 +42,7 @@
 
 <a id="vim-general"></a>
 
-## General
+## General [top](#contents)
 
 > `has()` checks for **features**
 
