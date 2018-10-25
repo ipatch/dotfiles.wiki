@@ -42,7 +42,7 @@
 
 <a href="vim-general"></a>
 
-## General [🔝][contents]
+## General  [🔝][contents]
 
 > `has()` checks for **features**
 
