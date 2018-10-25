@@ -3,7 +3,9 @@
 <a href="contents"></a>
 
 ## Contents
-- [General](#general)
+- [General](#vim-general)
+- [Install Vim & Neovim via brew](#vim-install-via-brew)
+- [File Structure](#vim-file-structure)
 - [Searching for Patterns](#searching-for-patterns)
 - [Getting Italic font working](#getting-italic-font-working)
 - [Python Support](#python-support)
@@ -34,43 +36,28 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a href="general"></a>
+<a href="vim-general"></a>
 
-## General
-
-To set the syntax highlighting for a specific file, using a specific formatting
-
-```vim
-:set syntax=[LANGUAGE]
-```
-
-**Ex**
-
-To set the stynax for a **.babelrc** file
-
-```
-:set syntax=json
-```
+## General [🔝](#contents)
 
 > `has()` checks for **features**
 
 To get a list of features supported by Vim or Neovim
 
-```
+```vim
 :h feature-list
 ```
-
-That said, `mkview` is a command, and not a feature 🤷.
+That said, `mkview` is a command, and not a feature.
 
 To check if Vim or Neovim suports a command in a Vimscript file, ie. `.vim`
 
-```
+```vim
 exists(':mr42fancy') == 2
 ```
 
 > `2` will do an exact literal string match for `mr42fancy`.
 
-To print a statement to messages
+To print a statement to _messages_
 
 ```vim
 echom 'mr fancy message'
@@ -84,46 +71,60 @@ To clear messages in Vim / Neovim
 :messages clear
 ```
 
-### Installing Vim using Linuxbrew **with clipboard support**
+To set the syntax highlighting for a specific file, using a specific formatting
+
+```vim
+:set syntax=[LANGUAGE]
+```
+
+**Ex**
+
+To set the stynax for a **.babelrc** file
+
+```vim
+:set syntax=json
+```
+
+<a href="vim-install-via-brew"></a>
+
+## Installing Vim using Linuxbrew _clipboard support_ [🔝](#contents) 
 
 > To get clipboard support working with Vim when installing Vim 8.x on Debian, make sure the following dependencies have been installed.
 
 1. `libx11-dev`
 2. `libxtst-dev`
 
-```fish
+```shell
 apt-get install libx11-dev libxtst-dev
 ```
 
 If Vim has already been installed via brew it can be reinstalled,
 
-```fish
+```shell
 brew -v reinstall --build-from-source --with-client-server vim
 ```
 
 To test if `xclip` is working within a remote ssh session
 
-```fish
+```shell
 echo "copy me" | xclip -selection clipboard
 ```
 
-<a href="file-structure-general"></a>
+<a href="vim-file-structure"></a>
 
-### **File Structure** General
+### File Structure _General_ [🔝](#contents)
 
 To override default settings for specific filetypes use the `after` directory located within `$HOME/.vim`, ie. for specific settings related to python
 
-```
+```shell
 $HOME/.vim/after/ftplugin/python.vim
 ```
 
-Vim / Neovim allows one to create a new file / buffer within a directory that does not yet exist, so it can become problematic to save the newly created buffer to disk if the directory doesn't exist within the file system. ¯\\_(ツ)_/¯ 
+Vim and Neovim allow creating a new file / buffer within a directory that does not yet exist, so it can become problematic to save the newly created file / buffer to disk if the containing directory doesn't exist on the file system.
 
-To work around the above mentioned scenario use the command within the `vimrc` file present in the dotfiles repo.
+To work around the above mentioned scenario use the key binding within [**mappings.vim**](https://github.com/ipatch/dotfiles/blob/master/editors/vim/vim/plugin/mappings.vim#L55) file present within this dotfiles repo.
 
-```vim
-:,md
-```
+<kbd>leader mkd</kbd>
 
 To print all the values of all the global or local variables, ie. `python_host_prog` assigned within Vim or Neovim
 

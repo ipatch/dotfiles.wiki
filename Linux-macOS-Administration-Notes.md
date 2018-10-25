@@ -148,23 +148,25 @@
 
 <a href="universal-backing-up-with-rsync"></a>
 
-### Backing up with rsync
+### Backing up with rsync [🔝](#contents)
 
 To display a progress meter when transferring a file to a remote box, use `rsync` and not `scp`
 
-```fish
+```shell
 rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 ```
 
 > One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
 
-#### Backing up a root partition using rsync
+<a href="universal-rsync-backup-root-partition"></a>
+
+#### Backing up a root partition using rsync [🔝](#contents)
 
 > The below write up will demonstrate how to backup an SD card that contains Raspbian on it.
 
 To perform a full system backup of a root file system using **rsync**
 
-```
+```shell
 rsync -aAXh --exclude=/path/to/rsync-exclude-file --info=progress2 /path/to/source/directory/or/file /path/to/destination/directory/or/file
 ```
 
@@ -193,7 +195,7 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 
 <a href="useful-rsync-flags"></a>
 
-#### Useful `rsync` flags
+#### Useful `rsync` flags [🔝](#contents)
 
 - `-a`, `--archive` archive mode; files should be archived, meaning most characteristics are preserved
 
@@ -229,7 +231,7 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 
 <a href="useful-rsync-commands"></a>
 
-#### Useful `rsync` commands
+#### Useful `rsync` commands [🔝](#contents)
 
 To backup a directory of files from a local disk to an external volume on macOS
 
@@ -253,7 +255,7 @@ rsync \
 
 To copy files using **rsync** and **ssh** across a network
 
-```
+```shell
 rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnowHostsFile=/devnull" --progress [user]@[hostname.local]:/path/to/remote/file_or_directory /path/to/local/file_or_directory
 ```
 
@@ -261,7 +263,7 @@ rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnowHostsFile=/devnull" --
 
 To do a simple file / directory transfer using **rsync** and have it display a progress bar for each file transferred
 
-```
+```shell
 rsync -ah --progress /path/to/src/file_or_dir[/] /path/to/dest/file_or_dir
 ```
 
@@ -269,7 +271,7 @@ rsync -ah --progress /path/to/src/file_or_dir[/] /path/to/dest/file_or_dir
 
 <a href="useful-links-rsync"></a>
 
-#### **Useful Links** rsync
+#### Useful Links _rsync_ [🔝](#contents)
 - [**wiki.archlinux** rsync](https://wiki.archlinux.org/index.php/Rsync)
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
 
@@ -2024,7 +2026,6 @@ sudo -E fuse-ext2 /dev/disk2s2 ~/mnt/ext-m2-1tb -o rw+,allow_other,uid=501,gid=2
 <a href="useful-links-disk-management"></a>
 
 #### Useful Links **Disk Management**
-
 - [Using the Mac OS X automounter](https://useyourloaf.com/blog/using-the-mac-os-x-automounter/)
 - [superuser.com - _automount **ext** fs_](https://superuser.com/questions/1299736/how-to-automount-an-ext-filesystem-in-macos)
 - [Linux - automounting a drive](https://linuxconfig.org/automatically-mount-usb-external-drive-with-autofs)
