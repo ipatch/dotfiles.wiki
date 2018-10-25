@@ -1,11 +1,11 @@
-<a name="contents"></a>
+<a id="contents"></a>
 
 ## Contents
-- [Gotchas](#gotchas)
-- [Working with remote branches](#gotchas-working-with-remote-branches)
-- [GitHub Notes](#github-notes)
-- [Working with other repos](#working-with-other-repos)
-- [GitHub Useful Links](#github-useful-links)
+- [Gotchas](#git-gotchas)
+- [Working with remote branches](#git-gotchas-working-with-remote-branches)
+- [GitHub Notes](#git-github-notes)
+- [Working with other repos](#git-working-with-other-repos)
+- [GitHub Useful Links](#git-github-useful-links)
 - [git Submodules](#git-submodules)
 ### Sub commands
 - [git rebase](#git-rebase)
@@ -20,17 +20,17 @@
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
 ### Tooling
-- [Working with `git-crypt`](#working-with-git-crypt)
-  - [`git-crypt` workflow](#git-crypt-workflow)
-- [git GPG](#git-gpg)
-- [Working with **git hooks**](#working-with-git-hooks)
-- [Working with Identities](#working-with-identites)
-- [git Troubleshooting](#git-troubleshooting)
-  - [Troubleshooting GnuPG](#troubleshooting-gnupg)
-- [Useful Links](#useful-links)
-- [TODOs](#todos)
+- [Working with `git-crypt`](#git-tooling-working-with-git-crypt)
+  - [`git-crypt` workflow](#git-tooling-git-crypt-workflow)
+- [git GPG](#git-tooling-gpg)
+- [Working with **git hooks**](#git-tooling-working-with-hooks)
+- [Working with Identities](#git-tooling-working-with-identites)
+- [git Troubleshooting](#git-tooling-troubleshooting)
+  - [Troubleshooting GnuPG](#git-tooling-troubleshooting-gnupg)
+- [Useful Links](#git-useful-links)
+- [TODOs](#git-todos)
 
-<a name="gotchas"></a>
+<a id="git-gotchas"></a>
 
 ## Gotchas 😬 [🔝](#contents)
 
@@ -46,7 +46,7 @@ git rm --cached /path/to/mr-fancy-pants
 
 > Make sure to add /path/to/mr-fancy-pants to `.gitignore` after removing the cached files.
 
-<a name="gotchas-working-with-remote-branches"></a>
+<a id="git-gotchas-working-with-remote-branches"></a>
 
 ### Gotchas _working with remote branches_ [🔝](#contents)
 
@@ -61,7 +61,7 @@ git branch --set-upstream-to=origin/[mr-fancy-branch] [mr-fancy-local-branch]
 > local branches generally have the same name as their remote counterparts.
 
 
-<a name="github-notes"></a>
+<a id="git-github-notes"></a>
 
 ## GitHub Notes [🔝](#contents)
 
@@ -93,7 +93,7 @@ To search for a particular file on GitHub.com
 “tmux.conf” in:path
 ```
 
-<a name="working-with-other-repos"></a>
+<a id="git-working-with-other-repos"></a>
 
 ### Working with other repos [🔝](#contents)
 
@@ -101,7 +101,7 @@ If local fork of a project, ie. my fork of `asdf` is several commits behind the 
 
 1. Fetch the upstream changes
 
-```fish
+```shell
 git fetch upstream master
 ```
 
@@ -109,32 +109,31 @@ git fetch upstream master
 
 To merge remote changes into local fork's master branch
 
-```fish
+```shell
 git pull upstream master
 ```
 
 2. Switch to local fork's master branch
 
-```fish
+```shell
 git checkout master
 ```
 
 3. Merge upstream changes into local fork's master branch
 
-```fish
+```shell
 git merge upstream/master
 ```
 
 To push remote changes merged into local fork from running prior `git` commands
 
-```fish
+```shell
 git push origin master
 ```
 
-<a name="github-useful-links"></a>
+<a id="git-github-useful-links"></a>
 
-### GitHub **Useful Links**
-
+### GitHub _Useful Links_ [🔝](#contents)
 - [performing searches on GitHub.com](https://help.github.com/articles/searching-code/)
 - [hub](https://hub.github.com/)
 - [GitHub - Creating project pages](https://help.github.com/articles/creating-project-pages-using-the-command-line/)
@@ -142,19 +141,19 @@ git push origin master
 - [StackOverflow **push remote changes to local fork**](https://stackoverflow.com/questions/17200158)
 - [Viewing a GitHub's wiki history](https://help.github.com/articles/viewing-a-wiki-s-history-of-changes/)
 
-<a name="git-rebase"></a>
+<a id="git-rebase"></a>
 
-## git rebse
+## git rebse [🔝](#contents)
 
 `git rebase` is useful for working on a forked project from GitHub, and one wants to condence all their local / remote commits to one **substantial** commit for easy PR's to the maintainers of the main repo of the locally forked project.
 
-### git rebase Use case
+### git rebase Use case [🔝](#contents)
 
 You have forked a project on GitHub, and your project is ~ 35 commits ahead of it's forked counterpart.  You want to **squash** all local 35 commits into one.
 
 To start an interactive rebase session.
 
-```fish
+```shell
 git rebase -i
 ```
 
@@ -164,7 +163,7 @@ If the ~ 35 commits have been pushed to GitHub one can push the rebase to a remo
 
 To **force** push a rebase to GitHub
 
-```fish
+```shell
 git push origin +master
 ```
 
@@ -172,35 +171,35 @@ If the **interactive** rebase encouters issues, one will have to handle merge co
 
 To change the commit message after rebasing
 
-```fish
+```shell
 git commit --amend -m "my fancy ammended commit"
 ```
 
 To overwrite all local changes with those of the **upstream master** branch
 
-```
+```shell
 git pull --rebase upstream master
 ```
 
-<a href="git-rebase-troubleshooting"></a>
+<a id="git-rebase-troubleshooting"></a>
 
-### git rebase Troubleshooting
+### git rebase Troubleshooting [🔝](#contents)
 
 To **abort** a rebase
 
-```
+```shell
 git rebase --abort
 ```
 
-<a name="git-submodules"></a>
+<a id="git-submodules"></a>
 
-## git Submodules
+## git Submodules [🔝](#contents)
 
 > When cloning a git repo that contains submodules, the submodule git repos will always clone with `detached HEAD`.  see [this](https://stackoverflow.com/a/20797186/708807)
 
 To add a `.wiki` GitHub repo as submodule to the parent repo
 
-```fish
+```shell
 git submodule add https://github.com/ipatch/theairportwiki.wiki.git .wiki
 ```
 
@@ -220,11 +219,13 @@ git rm --cached config/config/base16-shell
 
 To push all git repos including submodules with staged commits
 
-```fish
+```shell
 git push --recurse-submodules=on-demand
 ```
 
-### Troubleshooting git submodules
+<a id="git-troubleshooting-submodules"></a>
+
+### Troubleshooting git submodules [🔝](#contents)
 
 If you run into the below error when working git submodules
 
@@ -236,16 +237,16 @@ mr-fancy-42-repo already exists in the index
 2. Remove the **git cache** for the folder / directory
 3. Then reinitialize submodule
 
-```
+```shell
 rm -rf /path/to/mr-fancy-42-repo
 git rm -r /path/to/mr-fancy-42-repo
 git submodule add [mr-fancy-42-submodule-repo] /path/to/initialize/submodule/repo
 ```
 
 
-<a name="git-clone"></a>
+<a id="git-clone"></a>
 
-## git clone
+## git clone [🔝](#contents)
 
 > ⚠️  When performing a **git clone** git defaults to cloning all **meta data** related to the **master** branch.
 
@@ -261,11 +262,13 @@ To clone a specific branch from a particular repo
 git clone -b [branch-name] [remote-repo.git]
 ```
 
-## git clean
+<a id="git-clean"></a>
+
+## git clean [🔝](#contents)
 
 To **clean** artifacts when **configuring** and **building** projects from within the git project root
 
-```fish
+```shell
 git clean
 ```
 
@@ -274,21 +277,21 @@ git clean
 - `./configure`
 - `make`
 
-<a href="git-rm"></a>
+<a id="git-rm"></a>
 
-## git rm
+## git rm [🔝](#contents)
 
 To remove a file from a git repository, and stop tracking the file with git
 
-```fish
+```shell
 git rm mr-fancy-file.txt
 ```
 
-### git rm **use case**
+### git rm _use case_
 
 You have accidently pushed local files to a remote repository, and now you do not want the files on the remote repository
 
-```fish
+```shell
 git rm --cached -r .
 ```
 
@@ -296,13 +299,13 @@ git rm --cached -r .
 
 > ⚠️  Remember to update the `.gitignore` for the repo to reflect the new changes.
 
-<a name="git-merge"></a>
+<a id="git-merge"></a>
 
-## git merge
+## git merge [🔝](#contents)
 
 To merge two git repos with unrelated histories
 
-```fish
+```shell
 git merge --allow-unrelated-histories
 ```
 
@@ -310,7 +313,7 @@ To resolve changes that can not be auto merged, use **the_platinum_searcher** al
 
 ie. to remove all lines where the first char begins with `=` and ends with `=`
 
-```fish
+```shell
 for i in *.rb
   sed -i -e 's/^==$//g' $i
 end
@@ -318,7 +321,7 @@ end
 
 ie. to remove all lines that start with `>>>>>>> [followed-by-a-41-char-hash]`
 
-```fish
+```shell
 for i in *.rb
   sed -i -e 's/>>>>>>>.*//g' $i
 end
@@ -326,7 +329,7 @@ end
 
 ie. to remove all occurences of `<<<<<<< HEAD`
 
-```fish
+```shell
 for i in *.rb
   sed -i -e 's/<<<<<<< HEAD//g' $i
 end
@@ -334,71 +337,73 @@ end
 
 <a name="git-branch"></a>
 
-## git branch
+## git branch [🔝](#contents)
 
 To create a new branch and switch to it after creating it with one command _to rule them all_
 
-```fish
+```shell
 git checkout -b "mr-fancy-pants-branch"
 ```
 
 To get a list of _remote_ branches for the current _git_ repo / project
 
-```fish
+```shell
 git branch -r
 ```
 
 > As of June 26 2018, I don't think git provides a facility to checkout all remote branches from a remote repo. 🤷  That said, the below two commands pair well 🍷 🧀  with each other.
 
-```
+```shell
 git branch --all
 ```
 
-```
+```shell
 git checkout "mr-fancy-42-remote-branch"
 ```
 
 To list all branches of a git repository
 
-```
+```shell
 git branch -a
 ```
 
 To checkout a remote branch that presently isn't available locally
 
-```
+```shell
 git co mr-fancy-42-branch/develop
 ```
 
 To delete a local git branch
 
-```fish
+```shell
 git branch -d mr-fancy-pants
 ```
 
 To delete a remote branch
 
-```fish
+```shell
 git push origin --delete mr-fancy-pants
 ```
 
 To push a locally created branch to its remote counterpart
 
-```fish
+```shell
 git push -u origin [mr-fancy-branch]
 ```
 
 To rename a branch locally and remotely
 
-```
+```shell
 git branch -m [old-branch-name] [new-branch-name]
 ```
 
-### git branch Advanced Usage 🙄
+<a id="git-branch-advanced-usag"></a>
+
+### git branch Advanced Usage 🙄 [🔝](#contents)
 
 To remove a reference from a local repo to a remote branch that no longer exists
 
-```
+```shell
 git fetch --prune
 ```
 
@@ -406,22 +411,24 @@ git fetch --prune
 
 To delete all local tracking branches that don't exist on the remote
 
-```
+```shell
 git branch -r | awk '{print $1}' | egrep -v -f /dev/fd/0 <(git branch -vv | grep origin) | awk '{print $1}' | xargs git branch -d
 ```
 
 > The above command will need to be run bash
 
-### git branch rename workflow
+<a id="git-branch-rename-workflow"></a>
+
+### git branch rename workflow [🔝](#contents)
 
 1. rename the branch locally
 2. push new branch name to remote repository
 2. delete old-branch locally
 3. delete old-branch remotely
 
-<a href="git-branch-shallow-clone"></a>
+<a id="git-branch-shallow-clone"></a>
 
-### git branch shallow clone
+### git branch shallow clone [🔝](#contents)
 
 When working with a shallow clone of a git repo, remote branches can not be checked out using standard methods.  The procedure for checking out a remote branch from a shallow clone is as follows.
 
@@ -432,30 +439,30 @@ git fetch --depth 1 origin remote_branch_name
 git checkout remote_branch_name
 ```
 
-<a name="git-pull"></a>
+<a id="git-pull"></a>
 
-## git pull
+## git pull [🔝](#contents)
 
 To undo a `git pull`
 
-```fish
+```shell
 git reset --hard
 ```
 
 To reset a repo from its upstream counterpart
 
-```
+```shell
 git remote update
 git reset --hard upstream/master --
 ```
 
-<a href="git-push"></a>
+<a id="git-push"></a>
 
-## git push
+## git push [🔝](#contents)
 
 To push a submodule repo, ie. the repo that houses this wiki 🙋 to a specific remote repo, ie. [notabug.org](https://notabug.org)
 
-```
+```shell
 git push notabug.org master
 ```
 
@@ -463,76 +470,78 @@ git push notabug.org master
 
 To push local changes to a remote repo and overwrite the remote changes
 
-```
+```shell
 git push -f [remote-repo-name] [branch]
 ```
 
 **Ex**
 
-```
+```shell
 git push -f notabug.org master
 ```
 
 > **-f** flag force local changes to overwrite remote counterparts.
 
-<a name="git-stash"></a>
+<a id="git-stash"></a>
 
-## git stash
+## git stash [🔝](#contents)
 
 To create a stash with a specific **name**
 
-```
+```shell
 git stash save [mr-fancy-42-stash-name]
 ```
 
 To blow up 💣 local changes and overwrite with the remote counterparts
 
-```fish
+```shell
 git stash --include-untracked
 git pull
 ```
 
 To remove all local entries from the local stash
 
-```fish
+```shell
 git stash clear
 ```
 
 To list all local entries in the local stash
 
-```
+```shell
 git stash list
 ```
 
-<a name="git-tag"></a>
+<a id="git-tag"></a>
 
 ## git tag [🔝](#contents)
 
 To create a git tag for a particular commit
 
-```fish
+```shell
 git tag v0.1.0
 ```
-To print / show all the tags for a git repo
 
-```fish
+To print or show all the tags for a git repo
+
+```shell
 git tags
 ```
+
 To push git tags to a remote repo
 
-```
+```shell
 git push origin master --tags
 ```
 
 To checkout and work with a specific tag release of a git repository
 
-```fish
+```shell
 git checkout tags/[mr-fancy-tag-name] -b [mr-fancy-branch]
 ```
 
 To check out all tags for a particular repo
 
-```fish
+```shell
 git fetch --all --tags
 ```
 
@@ -544,7 +553,7 @@ git tag -d [mr-fancy-tag-name]
 
 **Example**
 
-```fish
+```shell
 git checkout tags/v0.0.8
 ```
 
@@ -552,39 +561,39 @@ git checkout tags/v0.0.8
 
 To verify GPG signed tag release
 
-```
+```shell
 git tag --verify [v[MAJOR.MINOR.PATCH]]
 ```
 
-<a href="git-tag-troubleshooting"></a>
+<a id="git-tag-troubleshooting"></a>
 
-### git tag **troubleshooting**
+### git tag _troubleshooting_ [🔝](#contents)
 
 To delete a remote tag stored a git repository somewhere
 
-```fish
+```shell
 git push --delete origin [mr-fancy-tag]
 ```
 
 To delete a local tag
 
-```fish
+```shell
 git tag --delete [mr-fancy-tag]
 ```
 
-To make a tag point / reference a particular commit
+To make a tag point or reference a particular commit
 
-```fish
+```shell
 git tag -a [mr-fancy-tag] [commit-hash-bdeb92d] -m "mr-fancy-tag-message-here"
 ```
 
 To push the newly created tag to a remote repository
 
-```fish
+```shell
 git push --tags origin master
 ```
 
-<a name="git-remote"></a>
+<a id="git-remote"></a>
 
 ## git remote
 
@@ -592,31 +601,31 @@ To set the **origin** URL / remote for a git repo
 
 **Ex**
 
-```
+```shell
 git remote set-url origin git@github.com:<user_name>/<repo_name>.git
 ```
 
 Example
 
-```fish
+```shell
 git remote set-url origin git@github.com:ipatch/neomutt.git
 ```
 
 To add an additional **origin** to existing git repo
 
-```fish
+```shell
 git remote set-url --add origin git@gitlab.com:truckmonth/dotfiles.git
 ```
 
 To add an additional remote with a **different** name
 
-```fish
+```shell
 git remote add gitlab git@gitlab.com:truckmonth/dotfiles.git
 ```
 
 To add an upstream repo that Pull Requests can be set to from a local fork
 
-```
+```shell
 git remote add upstream git@github.com:GitOrg/mr_fancy_42_project.git
 ```
 
@@ -624,7 +633,7 @@ git remote add upstream git@github.com:GitOrg/mr_fancy_42_project.git
 
 To verify the new upstream repo has been added
 
-```
+```shell
 git remotes
 ```
 
@@ -633,31 +642,32 @@ To manually modify the remotes for a git repo
 1. Edit `.git/config`
 2. Look for the **[remote "origin"]** heading and edit accordingly.
 
-<a name="configuring-a-remote-fork"></a>
+<a id="configuring-a-remote-fork"></a>
 
-### configuring a remote fork
+### configuring a remote fork [🔝](#contents)
+- [**GitHub** Configuring a remote fork](https://help.github.com/articles/configuring-a-remote-for-a-fork/)
 
-- [GitHub - Configuring a remote fork](https://help.github.com/articles/configuring-a-remote-for-a-fork/)
+<a id="gitignore"></a>
 
-<a name="gitignore"></a>
-
-## .gitignore
+## .gitignore [🔝](#contents)
 
 To see the value, ie. the file for handling `USER` specific ignores
 
-```fish
+```shell
 git config --list --show-origin
 ```
 
 To set a **global** ignore file for a particular user
 
-```fish
+```shell
 git config --global core.excludesfile "$XDG_CONFIG_HOME/git/ignore"
 ```
 
 > To get the above command to work properly on both a macOS environment and a Linux box, link the `/home` dir on macOS to the `/Users` dir, and put `/home/[username]/.config/git/ignore` in the `gitconfig` file, and everything should be kosher ✡️
 
-### Troubleshooting .gitignore
+<a id="troubleshooting-gitignore"></a>
+
+### Troubleshooting .gitignore [🔝](#contents)
 
 As of git >= 1.8.2 git supports `**` in a **.gitignore** file.
 
@@ -673,11 +683,13 @@ If the files are already being tracked 🚐 by git, then they will have be remov
 
 **Ex**
 
-```
+```shell
 git rm -r --cached node_modules
 ```
 
-### macOS
+<a id="git-macos"></a>
+
+### macOS [🔝](#contents)
 
 To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line to your `.gitignore`, [💳](https://stackoverflow.com/a/26454988/708807)
 
@@ -687,44 +699,44 @@ To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line
 
 > The above line in a `.gitignore` file will recursively ignore all `.DS_Store` files from a git repo or in a git project.
 
-<a name="diff-patch"></a>
+<a name="git-diff-patch"></a>
 
-## Working with `diff` and `patch`
+## Working with `diff` and `patch` [🔝](#contents)
 
 [A great 👌 write up for working with `diff` and `patch`](https://code.tutsplus.com/articles/10-terminal-commands-that-will-boost-your-productivity--net-14105)
 The diff command can be used to update an old file against a new file.
 
-```fish
+```shell
 diff originalFile newFile > changes.patch
 ```
 
 To update the original file
 
-```fish
+```shell
 patch originalFile changes.patch
 ```
 
-<a name="working-with-git-crypt"></a>
+<a id="working-with-git-crypt"></a>
 
-## Working with `git-crypt`
+## Working with `git-crypt` [🔝](#contents)
 
 ⚠️ When working with **git-crypt** and the repo is in a **unlocked** state, my prompt, [theme-neolambda](https://github.com/ipatch/theme-neolambda) will display a dirty working tree, ie. a **+1** in the git prompt, even though there are no files that need to be added or commited.
 
 To unlock a repo using **git-crypt**
 
-```
+```shell
 git-crypt unlock
 ```
 
 To lock a repo with **git-crypt**
 
-```
+```shell
 git-crypt lock
 ```
 
-<a name="git-crypt-workflow"></a>
+<a id="git-crypt-workflow"></a>
 
-### `git-crypt` workflow
+### `git-crypt` workflow [🔝](#contents)
 
 1. Update `.gitattributes` to include the file that you want encrypted
 **Ex**
@@ -734,20 +746,22 @@ mr-fancy-42-secret filter=git-crypt diff=git-crypt
 2. Run, `git-crypt init` to update the keys for the repo, because the `.gitattributes` file was updated.
 3. Copy `mr-fancy-42-secret` file to repo, and then use standard git workflow.
 
-## git-crypt Workflow take 2 🎬
+<a id="git-crypt-workflow-take-2"></a>
+
+## git-crypt Workflow take 2 🎬 [🔝](#contents)
 
 ___the git-crypt two step___ goes as follows,
 
 1. Obviously the working repo needs to be initialized using **git-crypt** with the below command.
 
-```
+```shell
 cd /path/to/secret/sauce/git/repo
 git-crypt init
 ```
 
 2. Create a `.gitattributes` file within the repo root.
 
-```
+```shell
 touch .gitattributes
 ```
 
@@ -755,7 +769,7 @@ touch .gitattributes
 
 3. Open the `.gitattributes` file  with preferred text editor.
 
-```
+```shell
 nvim .gitattributes
 ```
 
@@ -773,7 +787,7 @@ nvim .gitattributes
 
 7. Verify files are encrypted
 
-```
+```shell
 git-crypt status | grep -i "shu"
 ```
 
@@ -781,14 +795,14 @@ git-crypt status | grep -i "shu"
 
 7b. Files can be **force** encrypted with the below command
 
-```
+```shell
 git-crypt status -f
 ```
 > The above command will print error messages if there is any issue with staging or committing the encrypted files.
 
 8. Stage, commit, push files as required
 
-```
+```shell
 git add --all
 git commit -m "??"
 git push
@@ -796,7 +810,9 @@ git push
 
 > See **gotcha** section if and when running into issues.
 
-## Gotchas
+<a id="git-git-crypt-gotchas" />
+
+## Gotchas [🔝](#contents)
 
 ### Staging a white listed file in a locked repo state
 
@@ -806,13 +822,13 @@ If a file is created, while **git-crypt** has a repo in a locked state, and even
 
 To get around such mentioned issue, make certain the repo **isn't** in a "locked state" when adding a new file that conforms to the `.gitattributes` file for files being encrypted with `git-crypt`. So before adding a new `.shu` file to the repo make certain the repo is in an unlocked state.
 
-```
+```shell
 git-crypt unlock
 ```
 
 Then stage the file to be committed.
 
-```
+```shell
 git add --all
 git commit -m "add some secret sauce ?? to the repo
 ```
@@ -824,13 +840,13 @@ git commit -m "add some secret sauce ?? to the repo
 
 > The repo still should probably be in a locked state before pushing files to a public repo, so one should lock the repo.  The present [fish prompt](https://github.com/ipatch/theme-neolambda) I'm using will display dirty working tree even if all files have been added and committed, that said to alleviate the dirty working tree prompt, lock the repo using git-crypt. 
 
-```
+```shell
 git-crypt lock
 ```
 
 Now one can push the encrypted files to a public git repository.
 
-```
+```shell
 git push
 ```
 
@@ -846,36 +862,36 @@ The repo will need to be placed back in an unencrypted state in order to modify 
 
 To put the repo back in a state where files can be updated
 
-```
+```shell
 git-crypt unlock
 ```
 
 Then, update white listed encrypted files accordingly.  To the best of my knowledge, the repo can remain in an **unlocked** state if the `.gitattribues` file has not be modified, and the updates to the white listed encrypted files can be **added**, **committed**, and pushed to a public repo, and should remain encrypted on the repo, while the repo is in **unlocked** state locally. Thus, my reasoning for adding a `.shu` extension to files that should be white listed for encryption, ie. only one rule needs to be added to the `.gitattribues` file.
 
-## Homework
+## Homework [🔝](#contents)
 - [ ] write a git hook to unencrypt `.shu` files, copy the `secrect.sause.shu` file to `secret.sause`, ie. without the `.shu` extension within the same directory and add and verify the `secret.sauce` file is in the global `.gitignore` file for the repo.
 
-<a name="git-gpg"></a>
+<a id="git-gpg" />
 
-## git GPG
+## git GPG [🔝](#contents)
 
 To restart / kickstart a **gpg-agent**
 
-```
+```shell
 gpg-connect-agent reloadagent /bye
 ```
 
-### Working with git and GnuPG
+### Working with git and GnuPG [🔝](#contents)
 
 To set the PGP program to GnuPG within a `.gitconfig`
 
-```fish
+```shell
 git config --global gpg.program gpg
 ```
 
 To setup a `.gitconfig` to sign commits for a repo
 
-```
+```shell
 git config commit.gpgsign true
 ```
 
@@ -883,7 +899,7 @@ git config commit.gpgsign true
 
 To setup git to sign all commits from the localhost
 
-```
+```shell
 git config --global commit.gpgsign true
 ```
 
@@ -891,7 +907,7 @@ To setup GnuPG to always sign commits, and to not require a passphrase 🤞, **g
 
 > **gpg-agent** and **gpg** as of July 3 2018 share the same version, ie. **v2.2.8**
 
-```
+```shell
 brew install pinentry
 gpgconf --kill gpg-agent
 gpg -K --keyid-format SHORT
@@ -901,23 +917,23 @@ gpg2 -K --keyid-format SHORT
 
 > sec rsa2048/12345678
 
-```fish
+```shell
 git config --global user.signingkey 12345678
 ```
 
 To sign a commit using GnuPG
 
-```
+```shell
 git commit -S -m "mr fancy commit message"
 ```
 
-### Setting up GitHub to work with GnuPG
+### Setting up GitHub to work with GnuPG [🔝](#contents)
 
-#### Adding a GnuPG public key to GitHub
+#### Adding a GnuPG public key to GitHub [🔝](#contents)
 
 1. List the GnuPG keys for both public and private key pairs.
 
-```
+```shell
 gpg --list-secret-keys --key-id-format LONG
 ```
 
@@ -929,13 +945,13 @@ sec   rsa2048/012345678ABCDEF0 2018-07-02 [SC]
 
 **Ex**
 
-```
+```shell
 echo "012345678ABCDEF0" | pbcopy 
 ```
 
 3. Put the GPG **public key** into the system clipboard.
 
-```
+```shell
 gpg --armor --export 012345678ABCDEF0 | pbcopy
 ```
 
@@ -950,21 +966,21 @@ https://github.com/settings/keys
 
 Edit `config.fish`
 
-```fish
+```shell
  set -gx GPG_TTY (tty)
 ```
 
- > iTerm2 may need to be restarted for gpg to pick up on new passphrase settings, and the passphrase may need to be entered at least once for the gpg-agent to capture the passphrase permanently.
+> iTerm2 may need to be restarted for gpg to pick up on new passphrase settings, and the passphrase may need to be entered at least once for the gpg-agent to capture the passphrase permanently.
 
-<a name="working-with-git-hooks"></a>
+<a name="git-workflow-working-with-hooks"></a>
 
-## Working with git hooks
+## Working with git hooks [🔝](#contents)
 
 > 🚨 When  modifying or editing hooks at a `$USER` scale, I consider it a best practice to run, `git init` in the project repo in order for updates made withint the `hooks` dir to ripple down to the project repo.
 
 <a name="working-with-identities"></a>
 
-## Working with Identities
+## Working with Identities [🔝](#contents)
 
 For a good explanatioin about working with different git `user` accounts in a `.gitconfig` see [this](https://stackoverflow.com/a/43009080/708807)
 
@@ -972,7 +988,7 @@ For a good explanatioin about working with different git `user` accounts in a `.
 
 Within a git repo run
 
-```
+```shell
 git identity github
 ```
 
@@ -982,7 +998,7 @@ to set the identity for a particular git project.
 
 <a href="working-with-large-git-repositories"></a>
 
-## Working with Large git Repositories
+## Working with Large git Repositories [🔝](#contents)
 
 <a href="useful-links-working-with-large-git-repositories"></a>
 
@@ -1049,16 +1065,16 @@ git fetch origin master
 git reset --hard origin
 ```
 
-### Useful Links Working with Large git Repositories
+### Useful Links Working with Large git Repositories [🔝](#contents)
 - [**bitbucket**](https://confluence.atlassian.com/bitbucket/reduce-repository-size-321848262.html)
 
 <a name="git-troubleshooting"></a>
 
-## git Troubleshooting
+## git Troubleshooting [🔝](#contents)
 
 <a href="troubleshooting-gnupg"></a>
 
-### Troubleshooting GnuPG with git
+### Troubleshooting GnuPG with git [🔝](#contents)
 
 If a repo is showing / registering commits as **unverified** but other repos are showing **verified** compare the repo configuration files, ie. `.git/config` of the problematic repo with the working repo.  In my particular use case, my dotfiles repo had `[user]` settings contained within the `.git/config` that were making the commits for that particular repo univerified.  🤷
 
@@ -1080,11 +1096,11 @@ gpg: Note: Use the command "gpgconf --kill all" to restart them.
 
 To restart an outdated gpg service
 
-```
+```shell
 gpgconf --kill all
 ```
 
-### Troubleshooting forking, ie. pushing / pull local with remote and upstreams
+### Troubleshooting forking, ie. pushing / pull local with remote and upstreams [🔝](#contents)
 
 To fix the dreaded **This branch is 12800 commits ahead of MrFancyRepo:master**
 
@@ -1156,20 +1172,18 @@ To undo the currently staged commits
 git reset
 ```
 
-<!-- END troubleshooting -->
+<a name="git-useful-links"></a>
 
-<a name="useful-links"></a>
-
-## Useful Links 🔗
+## Useful Links 🔗 [🔝](#contents)
 - [git-scm.com - working with submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
 - [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
 - [StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
 - [DigitalOcean - Setting Up a `git` server](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-git-server-on-a-vps)
 - [StackOverflow - **git mergetool**](https://stackoverflow.com/a/163659/708807)
 
-<a name="todos"></a>
+<a name="git-todos"></a>
 
-## TODOs
+## TODOs [🔝](#contents)
 - [x] ~~add a Table on Contents to this document.~~
 - [x] ~~figure out how to work with submodules, ie. `add`, `commit`, `push`~~
 - [ ] add a `git lzy` ie. a **git lazy** command to inclusively **add** **commit** and **push** all changes in all repos, submodules included.
