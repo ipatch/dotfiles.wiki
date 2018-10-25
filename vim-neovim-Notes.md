@@ -42,7 +42,7 @@
 
 <a href="general"></a>
 
-## General
+## General [TOC](#contents)
 
 > `has()` checks for **features**
 
