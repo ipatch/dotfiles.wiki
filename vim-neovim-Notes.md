@@ -877,6 +877,12 @@ helptags ALL
 
 > When running **minpac#update()** tag files will be (re)generated.
 
+<a id="vim-working-with-ale"></a>
+
+### Working with [ALE](https://github.com/w0rp/ale) _Asynchronous Lint Engine_
+
+ALE can operate as a linter, and a **Language Server Protocol** client
+
 <a id="vim-working-with-fzf"></a>
 
 ### Working with `fzf` in Vim & Neovim [🔝](#contents)
