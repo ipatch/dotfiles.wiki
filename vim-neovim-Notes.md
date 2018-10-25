@@ -6,7 +6,9 @@
 - [General](#vim-general)
 - [Install Vim & Neovim via brew](#vim-install-via-brew)
 - [File Structure](#vim-file-structure)
-- [Searching for Patterns](#searching-for-patterns)
+- [Working with buffers](#vim-working-with-buffers)
+- [Working with autocommands](#vim-working-with-autocommands)
+- [Searching for Patterns _the platinum searcher_](#searching-for-patterns-pt)
 - [Getting Italic font working](#getting-italic-font-working)
 - [Python Support](#python-support)
 - [Working with Cursor ___color & shape___](#working-with-cursor-color-and-shape)
@@ -110,23 +112,7 @@ To test if `xclip` is working within a remote ssh session
 echo "copy me" | xclip -selection clipboard
 ```
 
-<a href="vim-file-structure"></a>
-
-### File Structure _General_ [🔝](#contents)
-
-To override default settings for specific filetypes use the `after` directory located within `$HOME/.vim`, ie. for specific settings related to python
-
-```shell
-$HOME/.vim/after/ftplugin/python.vim
-```
-
-Vim and Neovim allow creating a new file / buffer within a directory that does not yet exist, so it can become problematic to save the newly created file / buffer to disk if the containing directory doesn't exist on the file system.
-
-To work around the above mentioned scenario use the key binding within [**mappings.vim**](https://github.com/ipatch/dotfiles/blob/master/editors/vim/vim/plugin/mappings.vim#L55) file present within this dotfiles repo.
-
-<kbd>leader mkd</kbd>
-
-To print all the values of all the global or local variables, ie. `python_host_prog` assigned within Vim or Neovim
+To print all variables and variable values ie. `python_host_prog` assigned within Vim or Neovim
 
 ```vim
 :let
@@ -152,7 +138,7 @@ To repeat the previous command or last operation
 
 <kbd>.</kbd>
 
-To show the current running version of vim or Neovim
+To show the current running version of Vim or Neovim
 
 ```vim
 :version
@@ -170,11 +156,34 @@ or
 :source %
 ```
 
-To start Vim / Neovim without loading a `.vimrc` configuration file
+To start Vim or Neovim without loading a `.vimrc` configuration file
 
 ```fish
 vim -u NONE
 ```
+
+<a href="vim-file-structure"></a>
+
+### File Structure _General_ [🔝](#contents)
+
+To override default settings for specific filetypes use the `after` directory located within `$HOME/.vim`, ie. for specific settings related to python
+
+```shell
+$HOME/.vim/after/ftplugin/python.vim
+```
+
+Vim and Neovim allow creating a new file / buffer within a directory that does not yet exist, so it can become problematic to save the newly created file / buffer to disk if the containing directory doesn't exist on the file system.
+
+To work around the above mentioned scenario use the key binding within [**mappings.vim**](https://github.com/ipatch/dotfiles/blob/master/editors/vim/vim/plugin/mappings.vim#L55) file present within this dotfiles repo.
+
+<kbd>leader mkd</kbd>
+
+or run the below command from within Vim
+
+```vim
+!mkdir -p %:p:h
+```
+
 
 To get a high level overview of settings in Vim & Neovim
 
@@ -284,13 +293,13 @@ To print / return the value of a setting
 
 ie.
 
-```
+```vim
 :set autoindent?
 ```
 
 To see where a particular setting is being set ie. which file and line is issuing the setting.
 
-```
+```shell
 :verbose set option?
 ```
 
@@ -305,9 +314,11 @@ To display the current key mappings for **normal**, **visual**, **insert**
 ```vim
 :nmap
 ```
+
 ```vim
 :vmap
 ```
+
 ```vim
 :imap
 ```
@@ -324,19 +335,19 @@ To display a value of an environment variable within a Neovim session
 :echo [$MR_FANCY_ENV_VAR_01, $MR_FANCY_ENV_VAR_02]
 ```
 
-ie. to display the values of the below environment variables with Neovim
+ie. to display the values of the below environment variables within Neovim
 
 ```vim
 :echo [$LANG, $LC_CTYPE, $LC_ALL]
 ```
 
-<a href="working-with-buffers"></a>
+<a href="vim-working-with-buffers"></a>
 
-### Working with buffers
+## Working with buffers [🔝](#contents)
 
 To reload all buffers, ie. will update code folds when new ones are added
 
-```
+```vim
 :bufdo e
 ```
 
@@ -358,29 +369,29 @@ To switch to the new buffer
 :bN
 ``` 
 
-<a href="working-with-autocommands"></a>
+<a href="vim-working-with-autocommands"></a>
 
-### Working with **autocommands**, ie. `autocmd`
+## Working with **autocommands**, ie. `autocmd` [🔝](#contents)
 
-**Protip** when working with autocommands, and expiermenting with new features in `.vimrc` or `init.vim` make certain to enclose `autocmd!` within an `augroup` block or the `autocmd!` will be reloaded, and **NOT** flush out the previously defined `autocmd!`.
+**Protip** when working with autocommands, and expiermenting with new features in `.vimrc` or `init.vim` make certain to enclose `autocmd!` within an `augroup` block or the `autocmd!` will be reloaded, and **NOT** flush out the previously defined `autocmd!`, thus slowing Vim & Neovim exponentially with each reload of a configuration file.
 
 A proper way to define autocommands within a `.vimrc`
 
 ```vim
 augroup customColorscheme
   " Clear the group
-autocmd!
-autocmd ColorScheme * call CustomHighlights()
+  autocmd!
+  autocmd ColorScheme * call CustomHighlights()
 augroup END
 ```
 
-<a href="searching-for-patterns"></a>
+<a href="vim-searching-for-patterns-pt"></a>
 
-## Searching For Patterns with **[the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher)**
+## Searching For Patterns [_the_platinum_searcher_](https://github.com/monochromegane/the_platinum_searcher)
 
-To search for a pattern within all text / source code files within the current working directory
+To search for a pattern within all text or source code files within the current working directory
 
-```fish
+```shell
 pt [mr-fancy-expression-to-search-for]
 ```
 
