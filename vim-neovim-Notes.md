@@ -42,7 +42,7 @@
 
 <a href="vim-general"></a>
 
-## General [🔝][#contents]
+## General [🔝][contents]
 
 > `has()` checks for **features**
 
@@ -1032,3 +1032,5 @@ To see an example of bad or good startup time & performance
 <a href="vim-todos"></a>
 ## TODOs
 - [x] ~~~do some research on `vim-projectionist`~~~
+
+[contents]: https://github.com/ipatch/dotfiles/wiki/vim-neovim-Notes#contents
