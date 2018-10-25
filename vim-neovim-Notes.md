@@ -3,7 +3,7 @@
 <a name="contents"></a>
 
 ## Contents
-- [General](#general)
+- [General](#vim-general)
 - [Install Vim & Neovim via brew](#vim-install-via-brew)
 - [File Structure](#vim-file-structure)
 - [Working with buffers](#vim-working-with-buffers)
@@ -40,7 +40,7 @@
 - [Useful Links](#vim-useful-links)
 - [TODOs](#vim-todos)
 
-<a href="general"></a>
+<a href="vim-general"></a>
 
 ## General
 
