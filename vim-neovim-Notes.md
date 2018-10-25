@@ -1,5 +1,7 @@
 <!-- Adding a newline or <CR> in a markdown list, ie. the `#Contents` will double space ALL items in the list. -->
 
+<a href="contents"></a>
+
 ## Contents
 - [General](#general)
 - [Searching for Patterns](#searching-for-patterns)
@@ -38,7 +40,7 @@
 
 To set the syntax highlighting for a specific file, using a specific formatting
 
-```
+```vim
 :set syntax=[LANGUAGE]
 ```
 
