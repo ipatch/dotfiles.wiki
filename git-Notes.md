@@ -30,7 +30,7 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a href="gotchas"></a>
+<a name="gotchas"></a>
 
 ## Gotchas 😬 [🔝](#contents)
 
@@ -46,15 +46,15 @@ git rm --cached /path/to/mr-fancy-pants
 
 > Make sure to add /path/to/mr-fancy-pants to `.gitignore` after removing the cached files.
 
-<a href="gotchas-working-with-remote-branches"></a>
+<a name="gotchas-working-with-remote-branches"></a>
 
-### Gotchas **working with remote branches** [🔝](#contents)
+### Gotchas _working with remote branches_ [🔝](#contents)
 
 🚨 make sure there is a **tracking information** setup for the branch if trying to fetch remote counterparts without merging them, ie. `git remote update` will not print any warnings or errors when run on a local branch without a remote counterpart. _true story_
 
 To setup a remote tracking branch for the local working branch for a git project
 
-```fish
+```shell
 git branch --set-upstream-to=origin/[mr-fancy-branch] [mr-fancy-local-branch]
 ```
 
@@ -63,7 +63,7 @@ git branch --set-upstream-to=origin/[mr-fancy-branch] [mr-fancy-local-branch]
 
 <a name="github-notes"></a>
 
-## GitHub Notes
+## GitHub Notes [🔝](#contents)
 
 To view the history / log of a GitHub wiki
 
@@ -93,9 +93,9 @@ To search for a particular file on GitHub.com
 “tmux.conf” in:path
 ```
 
-<a href="working-with-other-repos"></a>
+<a name="working-with-other-repos"></a>
 
-### Working with other repos
+### Working with other repos [🔝](#contents)
 
 If local fork of a project, ie. my fork of `asdf` is several commits behind the upstream counterpart, upstream commits can be merged into the master branch of the local fork.
 
