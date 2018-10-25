@@ -42,7 +42,7 @@
 
 <a href="vim-general"></a>
 
-## General  [🔝][contents]
+## General
 
 > `has()` checks for **features**
 
@@ -110,6 +110,8 @@ To paste code from the clipboard with indentation
 ```vim
 :set paste
 ```
+
+[🔝](#contents)
 
 <a href="vim-install-via-brew"></a>
 
