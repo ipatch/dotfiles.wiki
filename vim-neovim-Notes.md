@@ -11,7 +11,7 @@
 - [Searching for Patterns _the platinum searcher_](#vim-searching-for-patterns-pt)
 - [Working with Cursor color and shape](#vim-working-with-cursor-color-and-shape)
 - [Working with Splits](#vim-working-with-splits)
-- [Getting Italic font working](#vim-getting-italic-font-working)
+- [Working with Italic Fonts](#vim-working-with-italic-fonts)
 - [Working with Sessions and Views](#vim-working-with-sessions-and-views)
   - [Manually creating sessions and views](#vim-manually-creating-sessions-and-views)
 - [Python Support](#vim-python-support)
@@ -411,7 +411,7 @@ augroup END
 
 <a id="vim-searching-for-patterns-pt"></a>
 
-## Searching For Patterns [_the_platinum_searcher_](https://github.com/monochromegane/the_platinum_searcher)
+## Searching For Patterns [_the_platinum_searcher_](https://github.com/monochromegane/the_platinum_searcher) [🔝](#contents)
 
 To search for a pattern within all text or source code files within the current working directory
 
@@ -490,9 +490,9 @@ To learn more about using splits within Vim
 ```
 
 
-<a id="getting-italic-font-working"></a>
+<a id="working-with-italic-fonts"></a>
 
-## Getting Italic font working [🔝](#contents)
+## Working with Italic fonts [🔝](#contents)
 
 - First, make sure the terminal can support _italics_
 
@@ -526,7 +526,7 @@ ___TL;DR___
 
 <a id="vim-manually-creating-sessions-and-views"></a>
 
-### Working with Sessions and Views _Manually Invoking_
+### Working with Sessions and Views _Manually Invoking_ [🔝](#contents)
 
 To manually create a session file for the current Vim session
 
@@ -796,7 +796,7 @@ To generate documentation for installed plugins
 
 <a id="nvim-profiling"></a>
 
-## Neovim profiling
+## Neovim Profiling [🔝](#contents)
 
 To record verbose startup time of Vim or Neovim into a file 
 
@@ -879,7 +879,7 @@ helptags ALL
 
 <a id="vim-working-with-fzf"></a>
 
-### Working with `fzf` in Vim & Neovim
+### Working with `fzf` in Vim & Neovim [🔝](#contents)
 
 ___TODO___ flesh out commands that can be used with `fzf` and Vim to search for specific contents within a project, ie. the source files that comprise a project.
 
@@ -996,9 +996,9 @@ To expand all _code folds_
 To collapse all _code folds_
 <kbd>z</kbd>+<kbd>shift</kbd> then <kbd>m</kbd>
 
-<a id="useful-links-code-folding"></a>
+<a id="vim-vimscript-useful-links-code-folds"></a>
 
-#### Useful Links _Code Folding_
+#### Useful Links _Code Folds_ [🔝](#contents)
 - [**vimcasts.org** setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
 - [**YouTube** wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
 - [**stackexchange.com** code folding](https://unix.stackexchange.com/a/336537/33002)
@@ -1030,6 +1030,7 @@ To see an example of bad or good startup time & performance
 - [**Viemo** Vim Videos](http://derekwyatt.org/vim/tutorials/)
 
 <a id="vim-todos"></a>
+
 ## TODOs
 - [x] ~~~do some research on `vim-projectionist`~~~
 
