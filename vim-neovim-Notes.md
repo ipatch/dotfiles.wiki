@@ -1,6 +1,6 @@
 <!-- Adding a newline or <CR> in a markdown list, ie. the `#Contents` will double space ALL items in the list. -->
 
-<a href="contents"></a>
+<a name="contents"></a>
 
 ## Contents
 - [General](#general)
@@ -42,7 +42,7 @@
 
 <a href="general"></a>
 
-## General
+## General [🔝](#contents)
 
 > `has()` checks for **features**
 
