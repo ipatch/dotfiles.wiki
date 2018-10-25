@@ -111,9 +111,7 @@ To paste code from the clipboard with indentation
 :set paste
 ```
 
-[🔝](#contents)
-
-<a href="vim-install-via-brew"></a>
+<a id="vim-install-via-brew"></a>
 
 ## Installing Vim using Linuxbrew _clipboard support_ [🔝](#contents) 
 
@@ -188,9 +186,9 @@ To start Vim or Neovim without loading a `.vimrc` configuration file
 vim -u NONE
 ```
 
-<a href="vim-file-structure"></a>
+<a id="vim-file-structure"></a>
 
-### File Structure _General_ [🔝](#contents)
+## File Structure _General_ [🔝](#contents)
 
 To override default settings for specific filetypes use the `after` directory located within `$HOME/.vim`, ie. for specific settings related to python
 
@@ -367,7 +365,7 @@ ie. to display the values of the below environment variables within Neovim
 :echo [$LANG, $LC_CTYPE, $LC_ALL]
 ```
 
-<a href="vim-working-with-buffers"></a>
+<a id="vim-working-with-buffers"></a>
 
 ## Working with buffers [🔝](#contents)
 
@@ -395,9 +393,9 @@ To switch to the new buffer
 :bN
 ``` 
 
-<a href="vim-working-with-autocommands"></a>
+<a id="vim-working-with-autocommands"></a>
 
-## Working with **autocommands**, ie. `autocmd` [🔝](#contents)
+## Working with _autocommands_, ie. `autocmd` [🔝](#contents)
 
 **Protip** when working with autocommands, and expiermenting with new features in `.vimrc` or `init.vim` make certain to enclose `autocmd!` within an `augroup` block or the `autocmd!` will be reloaded, and **NOT** flush out the previously defined `autocmd!`, thus slowing Vim & Neovim exponentially with each reload of a configuration file.
 
@@ -411,7 +409,7 @@ augroup customColorscheme
 augroup END
 ```
 
-<a href="vim-searching-for-patterns-pt"></a>
+<a id="vim-searching-for-patterns-pt"></a>
 
 ## Searching For Patterns [_the_platinum_searcher_](https://github.com/monochromegane/the_platinum_searcher)
 
@@ -423,11 +421,11 @@ pt [mr-fancy-expression-to-search-for]
 
 The above command is quite useful for finding syntax errors that are scattered through a directory structure, and the specific file / line is not specified within standard error output.
 
-<a href="vim-working-with-cursor-color-and-shape"></a>
+<a id="vim-working-with-cursor-color-and-shape"></a>
 
 ## Working with Cursor color and shape [🔝](#contents)
 
-<a href="vim-working-with-splits"></a>
+<a id="vim-working-with-splits"></a>
 
 ## Working with Splits [🔝](#contents)
 
@@ -492,7 +490,7 @@ To learn more about using splits within Vim
 ```
 
 
-<a href="getting-italic-font-working"></a>
+<a id="getting-italic-font-working"></a>
 
 ## Getting Italic font working [🔝](#contents)
 
@@ -510,7 +508,7 @@ highlight Comment gui=italic
 
 - Credit: [**StackOverflow** _Franey's_ comment](https://stackoverflow.com/a/21077380/708807)
 
-<a href="vim-working-with-sessions-and-views"></a>
+<a id="vim-working-with-sessions-and-views"></a>
 
 ## Working with Sessions and Views [🔝](#contents)
 
@@ -526,7 +524,7 @@ ___TL;DR___
 :h viewoptions
 ```
 
-<a href="vim-manually-creating-sessions-and-views"></a>
+<a id="vim-manually-creating-sessions-and-views"></a>
 
 ### Working with Sessions and Views _Manually Invoking_
 
@@ -552,18 +550,18 @@ To update a session file
 :mks! ~/.vim/tmp/sessions/[mr-fancy-session.vim]
 ```
 
-<a href="vim-python-support"></a>
+<a id="vim-python-support"></a>
 
 ## Python Support [🔝](#contents)
 
-<a href="vim-python-support-anaconda"></a>
+<a id="vim-python-support-anaconda"></a>
 
 ### Python Support _anaconda_ [🔝](#contents)
 
 To uninstall anaconda on macOS follow the instructions provided by the below link.
 [Official _anaconda uninstall_](https://docs.anaconda.com/anaconda/install/uninstall)
 
-<a href="vim-python-support-setup"></a>
+<a id="vim-python-support-setup"></a>
 
 ### Python Support _Setting Up Python 2/3_ [🔝](#contents)
 
@@ -672,13 +670,13 @@ To check and see if Neovim supports Python 3
 :py3 print('hello')
 ```
 
-<a href="vim-useful-links-python-support"></a>
+<a id="vim-useful-links-python-support"></a>
 
 ### Useful Links Python Support [🔝](#contents)
 
 - [blog _getting Neovim setup to work with python {2,3}_](https://sk1u.com/blog/2018/04/16/pyenv-neovim)
 
-<a href="vim-working-with-tabs"></a>
+<a id="vim-working-with-tabs"></a>
 
 ## Working with Tabs [🔝](#contents)
 
@@ -706,13 +704,13 @@ To move to the previous tab
 
 <kbd>g</kbd>+<kbd>T</kbd>
 
-<a href="vim-working-with-wildmenu"></a>
+<a id="vim-working-with-wildmenu"></a>
 
 ## Working with wildmenu [🔝](#contents)
 
 When the wildmenu is present for navigating between files and one wants to `cd` into a directory use the <kbd>↓</kbd> _down arrow_ on the keypad to go into the selected directory.
 
-<a href="vim-working-with-netrw"></a>
+<a id="vim-working-with-netrw"></a>
 
 ## Working with `netrw` ie. file explorer [🔝](#contents)
 
@@ -736,7 +734,7 @@ To close a `netrw` buffer,
 1. find the buffer number with `:ls`
 2. close the buffer with `:bd[#]`, ie. `:bd42`
 
-<a href="vim-spell-checking"></a>
+<a id="vim-spell-checking"></a>
 
 ## Spell Checking [🔝](#contents)
 
@@ -762,7 +760,7 @@ To correct a misspelled word
 
 > The above commands must be run from **command** or **normal** mode
 
-<a href="vim-visual-block-mode"></a>
+<a id="vim-visual-block-mode"></a>
 
 ## Visual Block Mode [🔝](#contents)
 
@@ -780,7 +778,7 @@ When working in `visual block mode` to toggle between opposing corners when draw
 
 <kbd>o</kbd>
 
-<a href="vim-documentation"></a>
+<a id="vim-documentation"></a>
 
 ## Working with Documentation in Vim [🔝](#contents)
 
@@ -796,7 +794,7 @@ To generate documentation for installed plugins
 :helptags ALL
 ```
 
-<a href="nvim-profiling"></a>
+<a id="nvim-profiling"></a>
 
 ## Neovim profiling
 
@@ -806,7 +804,7 @@ To record verbose startup time of Vim or Neovim into a file
 nvim --startuptime /tmp/nvim.log 
 ```
 
-<a href="vim-plugins"></a>
+<a id="vim-plugins"></a>
 
 ## Vim & Neovim Plugins [🔝](#contents)
 
@@ -816,7 +814,7 @@ To print all loaded vim scripts on a separate line
 :scriptnames
 ```
 
-<a href="vim-plugin-definitions"></a>
+<a id="vim-plugin-definitions"></a>
 
 ### Vim & Neovim Plugin Definitions [🔝](#contents)
 
@@ -828,7 +826,7 @@ To print all loaded vim scripts on a separate line
 - **Deoplete** inline completion for Neovim.
 - **vim-markdown-composer** preview the current `.md` document in the default browser.
 
-<a href="vim-working-with-minpac"></a>
+<a id="vim-working-with-minpac"></a>
 
 ### Working with [minpac](https://github.com/k-takata/minpac) [🔝](#contents)
 
@@ -879,7 +877,7 @@ helptags ALL
 
 > When running **minpac#update()** tag files will be (re)generated.
 
-<a href="vim-working-with-fzf"></a>
+<a id="vim-working-with-fzf"></a>
 
 ### Working with `fzf` in Vim & Neovim
 
@@ -895,12 +893,12 @@ pt ProTypes
 
 The above command will search through the entire project for the syntax error and print the offending file along with the line the error occurs on to STDOUT.
 
-<a href="vim-working-with-airline"></a>
+<a id="vim-working-with-airline"></a>
 
 ### Working with Airline [🔝](#contents)
 - [**StackExchange** fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
 
-<a href="vim-working-with-deoplete"></a>
+<a id="vim-working-with-deoplete"></a>
 
 ### Working with Deoplete [🔝](#contents)
 
@@ -912,7 +910,7 @@ If Deoplete whines about missing `neovim` python module / plugin, run the below 
 pip3 install --upgrade neovim
 ```
 
-<a href="vim-working-with-vimscript"></a>
+<a id="vim-working-with-vimscript"></a>
 
 ## Working with Vimscript [🔝](#contents)
 
@@ -947,7 +945,7 @@ function MrFancyFucntion()
 endfunction
 ```
 
-<a href="vim-find-and-replace"></a>
+<a id="vim-find-and-replace"></a>
 
 ### Find and Replace [🔝](#contents)
 
@@ -963,12 +961,12 @@ To replace ___all occurrences___ of `mr-fancy` with `mr-fancy-pants`
 :s/mr-fancy/mr-fancy-pants/g
 ```
 
-<a href="vim-useful-links-vimscript"></a>
+<a id="vim-useful-links-vimscript"></a>
 
 ### Useful Links _Vimscript_ [🔝](#contents)
 - [**IBM** Scripting Vim](https://www.ibm.com/developerworks/library/l-vim-script-1/) 
 
-<a href="vim-vimscript-custom-code-folds"></a>
+<a id="vim-vimscript-custom-code-folds"></a>
 
 ### Writing Custom Code Folds [🔝](#contents)
 
@@ -998,7 +996,7 @@ To expand all _code folds_
 To collapse all _code folds_
 <kbd>z</kbd>+<kbd>shift</kbd> then <kbd>m</kbd>
 
-<a href="useful-links-code-folding"></a>
+<a id="useful-links-code-folding"></a>
 
 #### Useful Links _Code Folding_
 - [**vimcasts.org** setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
@@ -1006,7 +1004,7 @@ To collapse all _code folds_
 - [**stackexchange.com** code folding](https://unix.stackexchange.com/a/336537/33002)
 - [learnvimscriptthehardway _Advanced Folding_](http://learnvimscriptthehardway.stevelosh.com/chapters/49.html)
 
-<a href="vim-troubleshooting"></a>
+<a id="vim-troubleshooting"></a>
 
 ## Troubleshooting [🔝](#contents)
 
@@ -1025,14 +1023,13 @@ To see an example of bad or good startup time & performance
 
 </details>
 
-<a href="vim-useful-links"></a>
+<a id="vim-useful-links"></a>
 
 ## Useful Links
 - [nice 👍 little write up about your 👩‍⚕️ brain on vim](http://kevinw.github.io/2010/12/15/this-is-your-brain-on-vim/)
 - [**Viemo** Vim Videos](http://derekwyatt.org/vim/tutorials/)
 
-<a href="vim-todos"></a>
+<a id="vim-todos"></a>
 ## TODOs
 - [x] ~~~do some research on `vim-projectionist`~~~
 
-[contents]: https://github.com/ipatch/dotfiles/wiki/vim-neovim-Notes#contents
