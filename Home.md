@@ -1,4 +1,4 @@
-# ipatch's ⚓️dotfiles wiki
+# ipatch's ⚓️ dotfiles wiki
 
 <a id="contents"></a>
 
