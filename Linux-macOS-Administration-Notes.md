@@ -1,5 +1,5 @@
 <details open>
-<summary><strong>Contents for Linux & macOS Administration Notes</strong></summary><a name="contents"></a>
+<summary><strong>Contents for Linux & macOS Administration Notes</strong></summary><a id="contents"></a>
   <details>
     <summary><a href="#nix-bsd-macos-universal-tooling">*nix, BSD, & macOS <strong>Universal Tooling</strong></a></summary>
     <ul>
@@ -140,13 +140,13 @@
 </details>
 </details>
 
-<a name="nix-bsd-macos-universal-tooling"></a>
+<a id="nix-bsd-macos-universal-tooling"></a>
 
 ## *nix, BSD, & macOS Universal Tooling [🔝](#contents)
 
 > The concepts outlined in this section should be applicable to most if not all modern OS's derived from a UNIX platform.
 
-<a href="universal-backing-up-with-rsync"></a>
+<a id="universal-backing-up-with-rsync"></a>
 
 ### Backing up with rsync [🔝](#contents)
 
@@ -158,7 +158,7 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 
 > One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
 
-<a href="universal-rsync-backup-root-partition"></a>
+<a id="universal-rsync-backup-root-partition"></a>
 
 #### Backing up a root partition using rsync [🔝](#contents)
 
@@ -174,7 +174,7 @@ To restore from an **rsync** backup reverse the **source** and **destination** p
 
 A typical rsync excludes file, ie. **rsync-excludes**  will contain
 
-```
+```conf
 /.fseventsd/*
 /boot/*
 /dev/*
@@ -193,7 +193,7 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 /etc/network/interfaces
 ```
 
-<a href="useful-rsync-flags"></a>
+<a id="useful-rsync-flags"></a>
 
 #### Useful `rsync` flags [🔝](#contents)
 
@@ -229,7 +229,7 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 
 - `-u`, `--update` update destination file with source files if the destination file already exists.
 
-<a href="useful-rsync-commands"></a>
+<a id="useful-rsync-commands"></a>
 
 #### Useful `rsync` commands [🔝](#contents)
 
@@ -247,7 +247,7 @@ rsync \
 --sparse \
 --delete \
 --exclude-from=/path/to/rsync-excludes-file \
-/path/to/src \ 
+/path/to/src \
 /Volumes/external-disk/path/to/bkp/dir/
 ```
 
@@ -269,29 +269,30 @@ rsync -ah --progress /path/to/src/file_or_dir[/] /path/to/dest/file_or_dir
 
 > The above command is useful for displaying a progress bar when copying large files or directories.
 
-<a href="useful-links-rsync"></a>
+<a id="useful-links-rsync"></a>
 
 #### Useful Links _rsync_ [🔝](#contents)
+
 - [**wiki.archlinux** rsync](https://wiki.archlinux.org/index.php/Rsync)
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
 
-<a name="universal-tooling-security"></a>
+<a id="universal-tooling-security"></a>
 
 ### Security [🔝](#contents)
 
 To calculate the **SHA1** of a file
 
-```
+```shell
 sha1sum /path/to/file.tar.bz
 ```
 
-<a name="working-with-find"></a>
+<a id="working-with-find"></a>
 
 ### Working with find [🔝](#contents)
 
 To find / search for particular information on a topic through the system man pages, ie. `editor`
 
-```fish
+```shell
 apropos editor
 ```
 
@@ -299,13 +300,13 @@ apropos editor
 
 To delete all files within a particular folder / directory and preserve the folder / directory itself.
 
-```
+```shell
 find . -path ['*/mr_fancy_pants_dir/*'] -delete
 ```
 
 A practical example
 
-```
+```shell
 find . -path '*/node_modules/*' -delete
 ```
 
@@ -313,31 +314,31 @@ will delete all files and directories within the `node_modules` directory.
 
 To find all directories on a file system with a particular name
 
-```
+```shell
 find / -type d -name "mr-fancy-dir" -ls
 ```
 
 To find all directories on a local file system with the word `.kext` in the directory name
 
-```
+```shell
 find / -type d -name "*.kext"
 ```
 
 > VirtualBox stores its custom kernel extensions within,
 
-```
+```conf
 /Library/Application Support/VirtualBox/
 ```
 
 To find all regular files with a specific criteria on a system using `find`
 
-```
+```shell
 find / -name '[mr-fancy-pants]' -type f
 ```
 
 To replace all spaces <kbd>␣</kbd> with a hyphen `-` for files and directories
 
-```
+```shell
 find -name "* *" -print0 | sort -rz | \
 while read -d $'\0' f; do mv -v "$f" "$(dirname "$f")/$(basename "${f// /_}")"; done
 ```
@@ -346,23 +347,21 @@ while read -d $'\0' f; do mv -v "$f" "$(dirname "$f")/$(basename "${f// /_}")"; 
 
 To change permissions of files and **not** folders recursively
 
-```
+```shell
 find . -name '*.jpg' -type f | xargs chmod -x
 ```
 
 To **count** the total number of files and directories within a path
 
-```
+```shell
 find /path/to/directory -type f | wc -l
 ```
 
-> The above command will output the total count of the files and directories within the path specified.
+> The above command will output the total count of the files and directories within the path specified.  An alternative, but much more verbose solution is to use the **tree** command with the **a** flag. Personally, 🙋‍♂️ I would not recommend this solution.
 
-> An alternative, but much more verbose solution is to use the **tree** command with the **a** flag. Personally, 🙋‍♂️ I would not recommend this solution.
+<a id="useful-examples-using-find"></a>
 
-<a href="useful-examples-using-find"></a>
-
-### Useful Examples using `find` command
+### Useful Examples using `find` command [🔝](#contents)
 
 To find all **.DS_Store** files on a file sytem without printing errors to **STDERR**
 
@@ -372,7 +371,7 @@ find / 2>/dev/null -type f -name ".DS_Store"
 
 > The above command will redirect all error output ie. **Permission denied** messages to **/dev/null** and NOT to the screen or console, thus making **STDOUT** more terse.
 
-<a href="useful-links-find"></a> 
+<a id="useful-links-find"></a>
 
 #### Useful Links find [🔝](#contents)
 
@@ -380,31 +379,31 @@ find / 2>/dev/null -type f -name ".DS_Store"
 - [cyberciti.biz **using find**](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
 - [GitHub.com **fd** an alt find utility written in Rust ⚙️](https://github.com/sharkdp/fd)
 
-<a href="working-with-grep"></a> 
+<a id="working-with-grep"></a>
 
 ### Working with grep [🔝](#contents)
 
 To search for expression from STDOUT, ie. searching for **nerd** and **plex** from the output of `fc-list` on macOS
 
-```fish
+```shell
 grep -iP '^(?=.*nerd)(?=.*plex)'
 ```
 
 To invert the matching using grep
 
-```fish
+```shell
 grep -v
 ```
 
 To search for a pattern within all text files through a directory and sub directories.
 
-```fish
+```shell
 grep -r [mr-fancy-search-pattern] .
 ```
 
 To recursively search for a pattern in all text files, ie. source code files within the current directory
 
-```
+```shell
 grep -rnw '/path/to/mr/fancy/dir' -e 'mr-fancy-pattern'
 grep -rnw . -e 'mrs-fancy-pattern'
 ```
@@ -415,17 +414,17 @@ grep -rnw . -e 'mrs-fancy-pattern'
 
 To search and print all markdown documents recursively for the word **linux**
 
-```
+```shell
 find . -name "*.md" | xargs grep -i "linux"
 ```
 
-<a href="grep-gotchas"></a>
+<a id="grep-gotchas"></a>
 
 #### `grep` Gotchas [🔝](#contents)
 
 When searching for the phrase **set showmode** grep will not return any results because the search string will explicitly search for **set showmode** even though the config line within the `.vimrc` is **set noshowmode**
 
-<a href="working-with-gnu-sed"></a>
+<a id="working-with-gnu-sed"></a>
 
 ### Working with GNU sed [🔝](#contents)
 
@@ -445,13 +444,13 @@ To verify the pattern has been erased
 pt "<<<<<<< HEAD"
 ```
 
-<a href="working-with-gnu-coreutils"></a>
+<a id="working-with-gnu-coreutils"></a>
 
 ### Working with GNU Core Utilities [🔝](#contents)
 
-<a href="working-with-gnu-core-utilities-split"></a>
+<a id="working-with-gnu-core-utilities-split"></a>
 
-#### Working with GNU Core Utitilites split
+#### Working with GNU Core Utitilites split [🔝](#contents)
 
 To split a large file on a system that has **split** installed which is like 💁 99.9% all *nix systems.
 
@@ -484,7 +483,7 @@ To configure BSD based `$LSCOLORS` online, [see](https://geoff.greer.fm/lscolors
 
 Core Utilities uses a user directive for `$LS_COLORS` that is generated by running the `dircolors` command provided by Core Utilities.
 
-<a href="working-with-tree"></a>
+<a id="working-with-tree"></a>
 
 ### Working with tree [🔝](#contents)
 
@@ -492,11 +491,11 @@ The **tree** command can be used to list a hierarchical structure of a directory
 
 The command I use to generate file structure for this git project / repo and the accompanying submodules, I run the below,
 
-```
+```shell
 tree -a -I "tmux_resurrect_*|.git|undo|swap|target|tmp|*.pyc|*.vader|tests|.vscode|.netrwhist|*.weechatlog|*.gpg"
 ```
 
-<a href="working-with-du"></a>
+<a id="working-with-du"></a>
 
 ### Working with du [🔝](#contents)
 
@@ -506,7 +505,7 @@ To display the to 10 largest files and directories within a given directory
 \du -a $HOME | sort -n -r | head -n 10
 ```
 
-> Applying the `-h` flag jacks 💪 shit up 
+> Applying the `-h` flag jacks 💪 shit up
 
 To get a recursive size of a directory and all files and directories within that directory
 
@@ -516,9 +515,9 @@ du -sh /path/to/mr-fancy-dir
 
 > The above command should output a single line and **not** the typical du output shit.
 
-<a href="working-with-watch"></a>
+<a id="working-with-watch"></a>
 
-### Working with the `watch` command
+### Working with the `watch` command [🔝](#contents)
 
 To continously monitor a directory for file changes, ie. display the newest files at the top of the listing while continously listing results in real time.
 
@@ -528,7 +527,7 @@ watch -n 1 -d 'ls -lt /dev'
 
 > The above command is useful for monitoring when devices are connected / added to a system.
 
-<a href="legacy-communcation"></a>
+<a id="legacy-communcation"></a>
 
 ### Legacy communication [🔝](#contents)
 
@@ -540,19 +539,19 @@ My friendly message 8)
 EOF
 ```
 
-<a href="working-with-different-search-utilities"></a>
+<a id="working-with-different-search-utilities"></a>
 
 ### Working with different search utilities [🔝](#contents)
 
-<a href="searching-for-files-in-a-directory-with-a-specific-file-extension"></a>
+<a id="searching-for-files-in-a-directory-with-a-specific-file-extension"></a>
 
-#### Searching for files in a directory with a specific file extension
+#### Searching for files in a directory with a specific file extension [🔝](#contents)
 
-<a href="using-mdfind"></a>
-
-To search for all files in **/opt/Code/dotfiles** with a **fish** extension using one of the below search tools, and print an integer of all files contained within the search.
+<a id="using-mdfind"></a>
 
 ##### Using mdfind
+
+To search for all files in **/opt/Code/dotfiles** with a **fish** extension using one of the below search tools, and print an integer of all files contained within the search.
 
 > **mdfind** is a CLI utility that interfaces with **Spotlight**, ie. macOS search
 
@@ -562,26 +561,26 @@ mdfind -onlyin /opt/Code/dotfiles -name .fish -count
 
 > The above command can report false positives, ie. a file with the name of `mr-fancy.fish=`
 
-<a href="using-gnu-find"></a>
+<a id="using-gnu-find"></a>
 
-##### Using GNU find
+##### Using GNU find [🔝](#contents)
 
 ```shell
 find -name "*.fish" | wc -l
 ```
 
-<a href="using-bsd-locate"></a>
+<a id="using-bsd-locate"></a>
 
-##### Using BSD locate
+##### Using BSD locate [🔝](#contents)
 
 ```shell
 sudo /usr/libexec/locate.updatedb
 locate '/opt/Code/dotfiles/**.fish' | wc -l
 ```
 
-<a href="using-gnu-locate"></a>
+<a id="using-gnu-locate"></a>
 
-##### Using GNU locate
+##### Using GNU locate [🔝](#contents)
 
 ```shell
 /usr/local/bin/locate --version
@@ -595,7 +594,7 @@ To create or update the **locate** database using **updatedb** provided by GNU *
 sudo /usr/local/bin/updatedb --localpaths='/' --output='/path/to/gnu-locate-database-file'
 ```
 
-> The database file will be created by the super user on the system, 
+> The database file will be created by the super user on the system,
 
 To search for all files with a **fish** extension using GNU **locate**
 
@@ -603,27 +602,27 @@ To search for all files with a **fish** extension using GNU **locate**
 /usr/local/bin/locate -c '/opt/Code/dotfiles/*ME.md' --database=/path/to/gnu-locate-database-file
 ```
 
-<a href="using-the-platinum-searcher"></a>
+<a id="using-the-platinum-searcher"></a>
 
-##### Using the_platinum_searcher `pt`
-
-```shell
-
-```
-
-<a href="using-ripgrep"></a>
-
-##### Using ripgrep `rg`
+##### Using the_platinum_searcher `pt` [🔝](#contents)
 
 ```shell
-
+TODO
 ```
 
-<a name="macOS"></a>
+<a id="using-ripgrep"></a>
+
+##### Using ripgrep `rg` [🔝](#contents)
+
+```shell
+TODO
+```
+
+<a id="macOS"></a>
 
 ## macOS [🔝](#contents)
 
-<a href="useful-links-macos"></a>
+<a id="useful-links-macos"></a>
 
 ### Useful Links macOS [🔝](#contents)
 
@@ -633,64 +632,67 @@ To download old versions of Apple Software, ie. iMovie
 
 [support.apple.com/downloads](https://support.apple.com/downloads)
 
-<a name="searching-for-files-using-find"></a>
+<a id="searching-for-files-using-find"></a>
 
 ### searching for files using `find` [🔝](#contents)
 
 To `find` files from the current working directory
 
-```fish
+```shell
 find . -name '.DS_Store'
 ```
 
-<a name="searching-for-files-using-locate"></a>
+<a id="searching-for-files-using-locate"></a>
 
-### searching for files using `locate` [  🔝](#contents)
+### searching for files using `locate` [🔝](#contents)
 
 To `locate` a file with a particular extension
 
-```fish
+```shell
 locate "*.csv"
 ```
 
 > Make sure the locate database has been updated recently before running the `locate` command, ie. `/usr/libexec/locate.updatedb`
 
-<a name="networking-in-macos"></a>
+<a id="networking-in-macos"></a>
 
-### Networking in macOS
+### Networking in macOS [🔝](#contents)
 
-#### Setting up a NFS Server / Share in macOS High Sierra
+#### Setting up a NFS Server / Share in macOS High Sierra [🔝](#contents)
 
 By default macOS has the NFS daemon disabled by default, but it can be enabled.
 
 1. Make certain that SIP, ie. System Integrity Protection has been disabled.
 2. Edit `/System/Library/LaunchDaemons/com.apple.nfsd.plist` to include the `-N` flag, so that non root users can mount **nfs** shares hosted on macOS.
 3. Edit `/etc/exports` and include a path to a directory to be shared.
-**Ex**
-```
+
+<strong>Ex</strong>
+
+```conf
 /Users/mr-fany/Movies/42 -ro -mapall=mr-fancy:mr-fancy -alldirs
 ```
 
 The above example presently works on macOS 10.13.6 🤞
 
-4. With super user privileges load the above mentioned plist using **launchctl**
-```
+- With super user privileges load the above mentioned plist using **launchctl**
+
+```shell
 sudo -E launchctl -load /System/Library/LaunchDaemons/com.apple.nfsd.plist
 ````
 
 To verify if the service was successfully loaded into launchd service manager with launchctl
 
-```
+```shell
 sudo -E launchctl list | grep -i "nfsd"
 ```
 
 The above command should list the process ID of **nfsd**
 
-##### Troubleshooting nfsd, ie. a NFS Server on macOS
+##### Troubleshooting nfsd, ie. a NFS Server on macOS [🔝](#contents)
 
 To verify if the `/etc/exports` has properly been configured
 
-```
+```shell
 nfsd checkexports
 ```
 
@@ -698,57 +700,56 @@ If there is an error the above mentioned file, nfsd will print the errors to STD
 
 If **nfsd** needs to restarted, it can be restarted directly ie. launchctl is not required. 👍
 
-```
+```shell
 nfsd restart
 ```
 
 To get the status of **nfsd**
 
-```
+```shell
 nfsd status
 ```
 
 To display locally served file shares
 
-```
+```shell
 showmount -e
 ```
 
 To verify there are no syntax errors in the above mentioned **.plist** file
 
-```
+```shell
 plutil -lint /System/Library/LaunchDaemons/com.apple.nfsd.plist
 ```
 
-##### Useful Resources for working with nfsd
+<a id="useful-resources-working-with-nfsd"></a>
 
-```
+##### Useful Resources for working with nfsd [🔝](#contents)
+
+```shell
 man nfs
 man nfs.conf
 man nfsd
 man exports
 ```
 
-
-
 ```fish
 ifconfig en0
 ```
 
-#### Setting up a NFS Server on macOS 10.13 High Sierra
+#### Setting up a NFS Server on macOS 10.13 High Sierra [🔝](#contents)
 
-
-<a name="ncurses"></a>
+<a id="ncurses"></a>
 
 ### ncures [🔝](#contents)
 
 To print / show the current version of ncures installed on a system, ie. macOS
 
-```fish
+```shell
 cat /usr/include/ncurses.h | grep -i "version"
 ```
 
-<a name="working-with-openssh"></a>
+<a id="working-with-openssh"></a>
 
 ### Working with OpenSSH [🔝](#contents)
 
@@ -770,15 +771,15 @@ An alternative way to copy a public key from one host to another is using **ssh-
 ssh-copy-id -l [USER] [USER]@[HOSTNAME/IP].local
 ```
 
-<a name="working-with-ssh-agent"></a>
+<a id="working-with-ssh-agent"></a>
 
-#### Working with ssh-agent
+#### Working with ssh-agent [🔝](#contents)
 
 **ssh-agent** is a utility app that allows the OS / user session to store unencrypted SSH keys in memory.
 
 > The safest place to store unencrypted keys for SSH sessions would be in memory and **NOT** on disk.
 
-<a name="working-with-brewed-openssh"></a>
+<a id="working-with-brewed-openssh"></a>
 
 ### Working with brewed OpenSSH [🔝](#contents)
 
@@ -786,7 +787,7 @@ ssh-copy-id -l [USER] [USER]@[HOSTNAME/IP].local
 
 1. Download and install OpenSSH using homebrew
 
-```fish
+```shell
 brew install openssh
 ```
 
@@ -794,7 +795,7 @@ brew install openssh
 
 1. _1.1_ **optional**
 
-```fish
+```shell
 brew install openssh --with-libressl
 ```
 
@@ -802,77 +803,80 @@ brew install openssh --with-libressl
 > `ssh -V`
 >
 > The output from the above command is
->
-> `OpenSSH_7.7p1, LibreSSL 2.7.3`
+
+```shell
+OpenSSH_7.7p1, LibreSSL 2.7.3
+```
 
 > However, the `sshd` service will need to be stopped and started because launchd doesn't have a "restart" feature per se on macOS in order for OpenSSH to load the new version of LibreSSL.
-> ```
+
+```shell
 > launchctl unload homebrew.mxcl.sshd
 > launchctl load homebrew.mxcl.sshd
-> ```
+```
 
 > If using the Apple provided service of OpenSSH _which happens to be compiled with LibreSSL as well ...hmmm 🤔 wonder why that is_ then your first gunna wanna stop that launchd service, and unload it from launchd.
 
-> ⚠️  Recent version of macOS provide a nice little feature known as [SIP](https://en.wikipedia.org/wiki/System_Integrity_Protection) that supposedly prevents third parties 🙋  from modfying certain files and services. _thanks Obama_
+ Recent version of macOS provide a nice little feature known as [SIP](https://en.wikipedia.org/wiki/System_Integrity_Protection) that supposedly prevents third parties 🙋  from modfying certain files and services. _thanks Obama_
 
 > Personally, I disabled SIP on my local box a while ago because I like to pretend that I know what I'm doing when using "apps" such as DTrace.
 
-2. To stop the Apple provided OpenSSH daemon if it is currently running, and prevent it from launching in the [future](https://www.youtube.com/watch?v=Vm8S331kUPQ)
+- To stop the Apple provided OpenSSH daemon if it is currently running, and prevent it from launching in the [future](https://www.youtube.com/watch?v=Vm8S331kUPQ)
 
-```fish
+```shell
 launchctl stop com.openssh.sshd
 ```
 
-  - To unload the service from launchd
+- To unload the service from launchd
 
-```fish
+```shell
 sudo -E launchctl unload /System/Library/LaunchDaemons/ssh.plist
 ```
 
-  - To verify the service is stopped
+- To verify the service is stopped
 
-```fish
+```shell
 lsof -i | grep "sshd"
 ```
 
 ...and you shouldn't 🙈 see anything printed to STDOUT if `sshd` isn't running.
 
-3. Copy or download my provided `sshd_config` along with my `com.chrisrjones.sshd.plist` from [this repo](https://github.com/ipatch/dotfiles/)
+- Copy or download my provided `sshd_config` along with my `com.chrisrjones.sshd.plist` from [this repo](https://github.com/ipatch/dotfiles/)
 
 > Personally I keep those two files checked into my dotfiles repo, and symlink them to their respected locations on macOS, so I can preserve a copy of the files, and not have to modify / keep track of two seperate files. 👍
 
-```fish
+```shell
 curl https://raw.githubusercontent.com/ipatch/dotfiles/master/config/brew/macOS/Sierra/etc/ssh/sshd_config --output /usr/local/etc/ssh/sshd_config
 ```
 
-```fish
+```shell
 curl https://raw.githubusercontent.com/ipatch/dotfiles/master/config/brew/macOS/Sierra/Library/LaunchDaemons/homebrew.mxcl.sshd.plist --output /Library/LaunchDaemons/com.chrisrjones.sshd.plist
 ```
 
-4. Create the respected log files and the PID for the OpenSSH service.
+- Create the respected log files and the PID for the OpenSSH service.
 
-```fish
+```shell
 touch /usr/local/var/log/{sshd-error.log,sshd-out.log,sshd.log}
 touch /usr/local/var/run/ssh/sshd.pid
 ```
 
-5. Next load the newly created `com.chrisrjones.sshd.plist` into launchd
+- Next load the newly created `com.chrisrjones.sshd.plist` into launchd
 
-```fish
+```shell
 sudo -E launchctl load -w /Library/LaunchDaemons/com.chrisrjones.sshd.plist
 ```
 
-6. **Cross fingers** 🤞 and if everything goes well you should be able to see your newly built and configured **sshd** server running with
+- **Cross fingers** 🤞 and if everything goes well you should be able to see your newly built and configured **sshd** server running with
 
-```
+```shell
 ps aux | grep -i "sshd"
 ```
 
 Pat yourself on the back if you made this far and your server is up and running, and make sure to tip your DevOps engineer.
 
-> because developers need heros too. 
+> because developers need heros too.
 
-<a href="gotchas-working-with-brewed-openssh"></a>
+<a id="gotchas-working-with-brewed-openssh"></a>
 
 #### Gotchas Working with brewed OpenSSH [🔝](#contents)
 
@@ -880,23 +884,19 @@ Pat yourself on the back if you made this far and your server is up and running,
 
 The access list for allowing users who can login remotely using SSH is still maintained via **System Preferences...** > **Sharing** > **Remote Login** and toggling the users by adding their name to the **Only theses users:** list.
 
-> In order to get **password** auth working with OpenSSH Server `UsePAM yes` must be set within the respected `sshd_config` file.
+> In order to get **password** auth working with OpenSSH Server `UsePAM yes` must be set within the respected `sshd_config` file.  Most recent build of OpenSSH 7.x > do not allow running `sshd` as a standard user, in short `sshd` needs to be run as the super user on the system, ie. `root` if on a UNIX based system.  To aviod permission issues make sure the respected `ssh_host_{dsa_key,ecdsa_key,ed25519_key,rsa_key} files have a *root/wheel* ownership to avoid
 
-> Most recent build of OpenSSH 7.x > do not allow running `sshd` as a standard user, in short `sshd` needs to be run as the super user on the system, ie. `root` if on a UNIX based system.
-
-> To aviod permission issues make sure the respected `ssh_host_{dsa_key,ecdsa_key,ed25519_key,rsa_key} files have a *root/wheel* ownership to avoid
-
-```
+```conf
 debug1: setgroups() failed: Operation not permitted
 ```
 
-```fish
+```shell
 launchctl list | grep "chrisrjones"
 ```
 
 presently does not display the sshd service 🤷‍♂️
 
-<a href="tshooting-working-with-brewed-openssh"></a>
+<a id="tshooting-working-with-brewed-openssh"></a>
 
 #### Troubleshooting Working with brewed OpenSSH [🔝](#contents)
 
@@ -908,11 +908,9 @@ If there is an issue with the OpenSSH server itself, ie. a bad configuration set
 
 Uncomment the `-d` flag in the above mentioned `.plist` file to start **sshd** in debug mode for more versobe troubleshooting.
 
-> `-d` support the use of `-d` `-d` `-d`, ie. 3 levels of d's.
+> `-d` support the use of `-d` `-d` `-d`, ie. 3 levels of d's.  When **sshd** is run in **debug** mode the server will stop running after the first disconnection.
 
-> When **sshd** is run in **debug** mode the server will stop running after the first disconnection.
-
-<a href="todos-working-with-brewed-openssh"></a>
+<a id="todos-working-with-brewed-openssh"></a>
 
 #### TODOs Working with brewed OpenSSH [🔝](#contents)
 
@@ -921,9 +919,9 @@ Uncomment the `-d` flag in the above mentioned `.plist` file to start **sshd** i
 - [x] ~~~Setup ssh-agent to work with newly built OpenSSH server~~~
 - [ ] See if it's possible if the homebrewed version of OpenSSH server can play nice 👨 👧 👦 with macOS System Preferences. 🤔
 
-<a name="working-with-homebrew-sshd"></a>
+<a id="working-with-homebrew-sshd"></a>
 
-<a name="setup-x11-forwarding-through-ssh"></a>
+<a id="setup-x11-forwarding-through-ssh"></a>
 
 #### Setting Up X11 Forwarding through SSH [🔝](#contents)
 
@@ -931,91 +929,93 @@ Uncomment the `-d` flag in the above mentioned `.plist` file to start **sshd** i
 
 To allow for X11 forwarding through SSH, edit `sshd_config`
 
-```
+```conf
 X11Forwarding yes
 ```
 
-<a name="connecting-to-x11-server"></a>
+<a id="connecting-to-x11-server"></a>
 
-##### Connecting to a X11 Server with X11 forwarding enabled
+##### Connecting to a X11 Server with X11 forwarding enabled [🔝](#contents)
 
-```fish
+```shell
 ssh -Y [user]@[host]
 ```
 
-<a href="useful-links-openssh"></a>
+<a id="useful-links-openssh"></a>
 
-#### Useful Links OpenSSH
+#### Useful Links OpenSSH [🔝](#contents)
+
 - [coderwall.com _using SSH provided by homebrew_](https://coderwall.com/p/qdwcpg/using-the-latest-ssh-from-homebrew-on-osx)
 
-<a name="working-with-locales-on-macOS"></a>
+<a id="working-with-locales-on-macOS"></a>
 
-### Working with Locales on macOS
+### Working with Locales on macOS [🔝](#contents)
 
 To print the set locales on macOS
 
-```fish
+```shell
 locale
 ```
 
-<a name="working-with-users-and-groups"></a>
+<a id="working-with-users-and-groups"></a>
 
-### Working with users and groups
+### Working with users and groups [🔝](#contents)
 
 To list all users on a macOS 📦
 
-```fish
+```shell
 dscl . list /Users
 ```
 
 To list all groups on a macOS 📦
 
-```fish
+```shell
 dscl . list /groups
 ```
 
 To add a user to a group, ie,
 
-```fish
+```shell
 sudo dseditgroup -o edit -a ipatch -t user wheel
 ```
 
 To add a user to the system
 
-```fish
+```shell
 sysadminctl -addUser [ipatch]
 ```
 
 To rename a user from the **System Preferences** using the Cocoa GUI [see](https://support.apple.com/en-us/HT201548)
 
-<a name="useful-links-working-with-users-and-groups"></a>
+<a id="useful-links-working-with-users-and-groups"></a>
 
-#### Useful Links working with users and groups
+#### Useful Links working with users and groups [🔝](#contents)
 
 - [macOS add user via CLI](http://smallbusiness.chron.com/add-user-terminal-mac-os-x-screen-sharing-31846.html)
 - [StackOverflow - set up `/home`](https://stackoverflow.com/a/25558272/708807)
 
-<a href="image-processing"></a>
+<a id="image-processing"></a>
 
-### Image Processing
+### Image Processing [🔝](#contents)
 
 To take a screen capture using a GUI on macOS use **Grab**
 
 > **Grab** is able to take a screen capture including the mouse cursor.
 
-<a href="useful-links-image-processing"></a>
+<a id="useful-links-image-processing"></a>
 
-#### Useful Links Image Processing
+#### Useful Links Image Processing [🔝](#contents)
+
 - [**StackExchange** combine images](https://apple.stackexchange.com/a/52882/43460)
 - [**StackExchange** VLC media user](https://apple.stackexchange.com/a/317474/43460)
 
-<a href="working-with-x11-on-macos"></a>
+<a id="working-with-x11-on-macos"></a>
 
-### Working with X11 on macOS
+### Working with X11 on macOS [🔝](#contents)
 
 To install **X11** windowing manager on macOS using brew
 
-```
+```shell
 brew cask install xquartz
 ```
 
@@ -1024,25 +1024,25 @@ To prevent **X11**, ie. **XQuartz.app** from polluting the $HOME dir with **.ser
 1. Edit **/opt/X11/bin/startx**
 2. Change
 
-```
+```conf
 xserverauthfile=$HOME/.serverauth.$$
 ```
 
 to
 
-```
+```config
 xserverauthfile=$XAUTHORITY
 ```
 
 [**Credit**](https://unix.stackexchange.com/a/199171/33002)
 
-<a href="xcode"></a>
+<a name="xcode"></a>
 
-### Xcode
+### Xcode [🔝](#contents)
 
 To install Xcode Command Line Tools
 
-```fish
+```shell
 xcode-select --install
 ```
 
@@ -1050,27 +1050,27 @@ xcode-select --install
 
 The command line developer tools, ie. `clang` are located in as of macOS 10.13.x with Xcode 9.4 installed.
 
-```fish
+```shell
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/
 ```
 
 To display all the Xcode SDKs installed on a system
 
-```fish
+```shell
 xcodebuild -showsdks
 ```
 
 To purge old symbol files for unused versions iOS used by Xcode iOS version [X.X.X] can be deleted from
 
-```
+```conf
 $USER/Developer/Xcode/iOS DeviceSupport/[MAJOR.MINOR.PATCH]
 ```
 
-#### Working with Xcode from the command line
+#### Working with Xcode from the command line [🔝](#contents)
 
 To compile an [Objective-C](https://en.wikipedia.org/wiki/Objective-C) file from the CLI on macOS, use **xcrun**
 
-```
+```shell
 xcrun clang /path/to/mr-fancy-42.m -c
 ```
 
@@ -1078,29 +1078,27 @@ xcrun clang /path/to/mr-fancy-42.m -c
 
 To compile a Swift source file using the Xcode toolchain from the CLI on macOS, use **xcrun**
 
-```
+```shell
 xcrun swiftc -c /path/to/mr-fancy-42.swift
 ```
 
 To compile a binary that can be run from the CLI using **./path/to/hello-world-objc**
 
-```
+```shell
 clang -x objective-c -framework Foundation hello-world.m
 ```
 
-> The above command will create an intermediate object file within the directory that the source file, ie. `hello-world.m` resides.
-
-> The **-x** flag explicity tells **clang** the source file is an **Objective-C** source file.
+> The above command will create an intermediate object file within the directory that the source file, ie. `hello-world.m` resides.  The **-x** flag explicity tells **clang** the source file is an **Objective-C** source file.
 
 To syntax check a source file that can be compiled with **clang** use the **-fsyntax-only** flag
 
-```
+```conf
 -fsyntax-only
 ```
 
-<a name="working-with-files-in-finder"></a>
+<a id="working-with-files-in-finder"></a>
 
-### Working with files in Finder
+### Working with files in Finder [🔝](#contents)
 
 To toggle the visibility 🙈 of hidden files in macOS >= Sierra
 
@@ -1108,14 +1106,14 @@ To toggle the visibility 🙈 of hidden files in macOS >= Sierra
 
 To hide all icons on the desktop
 
-```fish
+```shell
 defaults write com.apple.finder CreateDesktop -bool false
 killall Finder
 ```
 
 To show all files & folders including hidden files and folders in macOS Finder
 
-```fish
+```shell
 defualts wirte com.apple.finder AppleShowAllFiles TRUE
 killall Finder
 ```
@@ -1124,150 +1122,146 @@ killall Finder
 
 To show Finder command variables
 
-```fish
+```shell
 defaults read com.apple.Finder
 ```
 
 To prevent writing `.DS_Store` files to network shares
 
-```fish
+```shell
 defaults write com.apple.desktopservices DSDontWriteNetworkStores TRUE
 ```
 
 To show a specific setting for a Finder variable
 
-```fish
+```shell
 defaults read com.apple.Finder AppleShowAllFiles
 ```
 
 To show full path in Finder windows
 
-```fish
+```shell
 defaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder
 ```
 
 To allow text selection in Quick Look
 
-```fish
+```shell
 defaults write com.apple.finder QLEnableTextSelection -bool true
 ```
 
-<a href="working-with-prefrencepances"></a>
+<a id="working-with-prefrencepances"></a>
 
-### Working with PreferencePanes
+### Working with PreferencePanes [🔝](#contents)
 
 Custom installed **Preference Panes** on macOS 10.13.x are located within `/Library/PrefrencePanes/`
 
-> Try and avoid putting custom **Preference Panes** within `/System/Library/PreferencePanes` because macOS does not like 3rd party files in that location.
-
-> The above mentioned directory is `755` with `root` owner and `wheel` group perms by default.
+> Try and avoid putting custom **Preference Panes** within `/System/Library/PreferencePanes` because macOS does not like 3rd party files in that location.  The above mentioned directory is `755` with `root` owner and `wheel` group perms by default.
 
 **IMHO** I put my daily driver user `echo (whoami)` in the **wheel** group and set the permissions to `775`, so my `$USER` could create custom `PreferencePanes` if needed.
 
-<a href="working-with-files-via-cli"></a>
+<a id="working-with-files-via-cli"></a>
 
-### Working with files via CLI
+### Working with files via CLI [🔝](#contents)
 
 To delete all `.DS_Store` files in the current working directory & and all sub directories recursively
 
-```fish
+```shell
 find . -name '.DS_Store' -delete
 ```
 
-<a href="tweaking-macos-settings"></a>
+<a id="tweaking-macos-settings"></a>
 
-### Tweaking macOS settings
+### Tweaking macOS settings [🔝](#contents)
 
 macOS menu bar icon entries located in the following path
 
-```
+```conf
 /System/Library/CoreServices/Menu Extras
 ```
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```conf
 /System/Library/CoreServices/Menu Extras/Volume.menu
 ```
 
-
 To automatically reopen windows for an application after it has been closed on macOS
 
-```
+```conf
  → System Preferences... → General
 ```
 
 ![restore-app-windows-macOS](https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/restore-app-windows.png)
 
+<a id="tweaking-macOS-settings-from-the-cli"></a>
 
-<a href="tweaking-macOS-settings-from-the-cli"></a>
-
-#### Tweaking macOS settings from the CLI
+#### Tweaking macOS settings from the CLI [🔝](#contents)
 
 To check and verify if **[SIP](https://en.wikipedia.org/wiki/System_Integrity_Protection)** is enabled
 
-```fish
+```shell
 csrutil status
 ```
 
 To disable the macOS boot chime
 
-```fish
+```shell
 nvram SystemAudioVolume=" "
 ```
 
 To always boot macOS in verbose mode, ie. typically how a GNU/Linux displays boot messages when booting
 
-```
+```shell
 sudo nvram boot-args="-v"
 ```
 
 To disable **boot-args** ie. change macOS from booting verbosely
 
-```
+```shell
 sudo nvram boot-args=
 ```
 
 To check and see if verbose booting is enabled on macOS
 
-```
+```shell
 nvram -p | grep -i "boot-args"
 ```
 
 To always have the save dialog / panel expanded
 
-```fish
+```shell
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
 ```
 
 To automatically illuminate built-in MacBook keyboard in low light
 
-```fish
+```shell
 defaults write com.apple.BezelServices kDim -bool true
 ```
 
 To turn off keyboard illumination when computer is not used for 5 minutes
 
-```fish
+```shell
 defaults write com.apple.BezelServices kDimTime -int 300
 ```
 
 To disable shadow in screenshots
 
-```fish
+```shell
 defaults write com.apple.screencapture disable-shadow -bool true
 ```
 
 > When editing system settings using **defaults write** settings for $USER are stored in /Users/$USER/Library/Preferences as a Apple binary Plist file.
 
-<a href="macos-automating-cli-tasks"></a>
+<a id="macos-automating-cli-tasks"></a>
 
-### macOS Automating CLI tasks
+### macOS Automating CLI tasks [🔝](#contents)
 
 The below directories run commands automatically
 
-```fish
+```conf
 /etc/periodic/daily
 /etc/periodic/weekly
 /etc/periodic/monthly
@@ -1275,79 +1269,79 @@ The below directories run commands automatically
 
 To run the **periodic** scripts in macOS
 
-```fish
+```shell
 periodic daily weekly monthly
 ```
 
-<a href="macos-automating-tasks-on-sierra"></a>
+<a id="macos-automating-tasks-on-sierra"></a>
 
-#### macOS Automating tasks on macOS >= Sierra
+#### macOS Automating tasks on macOS >= Sierra [🔝](#contents)
 
-<a href="general-launchd-commands"></a>
+<a id="general-launchd-commands"></a>
 
-##### General launchd commands
+##### General launchd commands [🔝](#contents)
 
 The preferred way to load a launchd services
 
-```
+```shell
 launchctl bootstrap gui/[USER_ID] ~/Library/LaunchAgents/com.domain.service-name.plist
 ```
 
 The preferred way to unload a launchd service
 
-```
+```shell
 launchctl bootout gui/[USER_ID] ~/Library/LaunchAgents/com.domain.service-name.plist
 ```
 
 To find the user id for a the current `$USER` operating the `$SHELL`
 
-```
+```shell
 id -u
 ```
 
-<a href="setting-up-a-launchd-service"></a>
+<a id="setting-up-a-launchd-service"></a>
 
-##### Setting up a launchd service
+##### Setting up a launchd service [🔝](#contents)
 
 > macOS does not support automating tasking using `cron` anymore.  The preferred way is to use `launchd` to load a `.plist` file.
 
-1. Create a `com.chrisrjones.mr-fancy-task.plist` file within,
+- Create a `com.chrisrjones.mr-fancy-task.plist` file within,
 
-```fish
+```conf
 $HOME/Library/LaunchAgents/
 ```
 
-2. Generate a `.plist` file via [this](http://launched.zerowidth.com)
+- Generate a `.plist` file via [this](http://launched.zerowidth.com)
 
-3. Load the `.plist` file via
+- Load the `.plist` file via
 
-```fish
+```shell
 launchctl load -w ~/Library/LaunchAgents/com.chrisrjones.mr-fancy-task.plist
 ```
 
-<a href="useful-links-macos-automating-tasks"></a>
+<a id="useful-links-macos-automating-tasks"></a>
 
-##### **Useful Links** macOS Automating tasks
+##### Useful Links macOS Automating tasks [🔝](#contents)
 
 - [Web Interface for generating `.plist` launchd tasks](http://launched.zerowidth.com/)
 
-<a href="working-with-audio-on-macOS"></a>
+<a id="working-with-audio-on-macOS"></a>
 
-### Working with Audio on macOS
+### Working with Audio on macOS [🔝](#contents)
 
 To determine the value of `SystemAudioVolume`
 
-```fish
+```shell
 nvram SystemAudioVolume
 ```
 
-<a href="working-with-power-management-on-macos"></a>
+<a id="working-with-power-management-on-macos"></a>
 
-### Working with Power Management on macOS
+### Working with Power Management on macOS [🔝](#contents)
 
 To check the remaining time the system can run on battery power
 
-```
+```shell
 pmset -g batt
 ```
 
@@ -1355,47 +1349,47 @@ To get an approximate time of how long a macOS system has been running on batter
 
 To display all settings related to power management on macOS
 
-```
+```shell
 pmset -g
 ```
 
-#### Experimenting power management settings on macOS
+#### Experimenting power management settings on macOS [🔝](#contents)
 
 To change the **standbydelay** time on macOS using **pmset**
 
-```
+```shell
 sudo pmset -a standbydelay [INTEGER]
 ```
 
-> The above integer is in **milliseconds** 
+The above integer is in **milliseconds**
 
-**Ex**
+<strong>Ex</strong>
 
 To set the **standbydelay** time on macOS for 12 hours
 
-```
+```shell
 sudo pmset -a standbydelay 43200000
 ```
 
 To disable **standby** ie. deep sleep on macOS
 
-```
+```shell
 sudo pmset -a standby 0
 ```
 
-<a href="working-with-disk-images"></a>
+<a id="working-with-disk-images"></a>
 
-### Working with Disk Images
+### Working with Disk Images [🔝](#contents)
 
 To convert an ISO file system to a macOS image file
 
-```fish
+```shell
 hdiutil convert /path/to/ISO -format UDRW -o /path/to/destination
 ```
 
 To create an ISO to be burnt as a data DVD for PC and MAC
 
-```fish
+```shell
 mkisofs -J -r -o myimage.iso data_dir
 ```
 
@@ -1403,21 +1397,19 @@ mkisofs -J -r -o myimage.iso data_dir
 
 To copy the contents of an ISO to a USB drive
 
-```fish
+```shell
 dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 ```
 
-#### Creating a Bootable Windows 10 USB Install Drive for Intel Macs
+#### Creating a Bootable Windows 10 USB Install Drive for Intel Macs [🔝](#contents)
 
 The quickest and most painless way of creating a bootable Windows 10 USB drive on macOS is to use **Boot Camp Assistant** provided by Apple.
 
-> 🚨 A bootable Windows 10 USB Install drive created with **Boot Camp Assistant** will only work with a Intel Mac, ie. modern MacBook Pro, and **will not** work with other UEFI laptops!
+> 🚨 A bootable Windows 10 USB Install drive created with **Boot Camp Assistant** will only work with a Intel Mac, ie. modern MacBook Pro, and **will not** work with other UEFI laptops!  **Etcher.app** will NOT be able to create a bootable Windows 10 USB drive. 😩
 
-> **Etcher.app** will NOT be able to create a bootable Windows 10 USB drive. 😩
+<a id="troubleshooting-modern-intel-mac-hardware"></a>
 
-<a href="troubleshooting-modern-intel-mac-hardware"></a>
-
-### Troubleshooting modern Intel Mac hardware
+### Troubleshooting modern Intel Mac hardware [🔝](#contents)
 
 > **SMC** a Intel Mac controls the the power management features of a Mac.
 
@@ -1430,7 +1422,7 @@ To reset **SMC** on an Intel Mac without a touch bar
 
 To check and see if the EFI on a Intel Mac is 32bit or 64 bit
 
-```
+```shell
 ioreg -l -p IODeviceTree | grep firmware-abi
 ```
 
@@ -1446,7 +1438,7 @@ To reset the NVRAM on a modern MacBook
 
 To check and see if an Intel Mac is using a 32 or 64 bit UEFI system
 
-```
+```shell
 ioreg -l -p IODeviceTree | grep firmware-abi
 ```
 
@@ -1463,25 +1455,25 @@ To boot an Intel Mac into **Apple Diagnostic/Hardware Test** mode
 
 > Apple changed the **Apple Diagnostic/Hardware Test** program some time around 2013, and Macs prior to 2013 user an older blue GUI version of the test.
 
-<a href="working-with-filesystems"></a>
+<a id="working-with-filesystems"></a>
 
-### Working with file systems and disks, ie. storage devices
+### Working with file systems and disks, ie. storage devices [🔝](#contents)
 
 A quick way to list the file system, ie. **HFS+** for a particular mount point
 
-```fish
+```shell
 diskutil info -all
 ```
 
 or
 
-```fish
+```shell
 diskutil list
 ```
 
 To display / show all file systems accessible to a macOS system
 
-```
+```shell
 mount
 ```
 
@@ -1489,60 +1481,60 @@ mount
 
 To unmount a file system on macOS
 
-```
+```shell
 diskutil unmountDisk /path/to/disk
 ```
 
 > The above command will unmount all volumes associated with a disk.
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```shell
 diskutil unmountDisk /dev/disk2
 ```
 
 To quick and dirty way to see the type of partition table a disk using on macOS
 
-```
+```shell
 diskutil list
 ```
 
 > The above command should 99% of the time list volume 0 as either **GUID_partition_scheme** or **FDISK_partition_scheme**
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```conf
 /dev/disk3 (external, physical):
 0: GUID_partition_shceme
 ```
 
 To format a file system on macOS with a specific format
 
-```
+```shell
 newfs_* -F /path/to/device
 ```
 
 To format a USB disk with a MSDOS FAT 16 file system on macOS
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```shell
 newfs_msdos -v "MR_FANCY_VOLUME" -F 16 /dev/disk2
 ```
 
-> BSD derivatives of UNIX use  **newfs_[FS_TYPE]** to where as GNU derivatives use **mkfs.[FS_TYPE]** 
+> BSD derivatives of UNIX use  **newfs_[FS_TYPE]** to where as GNU derivatives use **mkfs.[FS_TYPE]**
 
 On macOS an alternative way to format a disk is to use **diskutil**
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```shell
 diskutil eraseDisk "MS-DOS FAT16" MR_FANCY_DISK_NAME /dev/disk2
 ```
 
 To copy / _burn_ the contents of an ISO image to a USB drive or other removable storage
 
-```
+```shell
 sudo dd if=/path/to/mr-fancy-42.iso of=/dev/disk[NUMBER]
 ```
 
@@ -1554,25 +1546,25 @@ sudo dd if=/path/to/mr-fancy-42.iso of=/dev/disk[NUMBER]
 
 To display an active progress bar when using a command such as **dd** use **pv**
 
-```
+```shell
 pv /path/to/mr-fancy-42.iso | sudo dd of=/dev/disk[NUMBER]
 ```
 
-<a href="working-with-fat32-file-systems"></a>
+<a id="working-with-fat32-file-systems"></a>
 
-#### Working with FAT-32 file systems
+#### Working with FAT-32 file systems [🔝](#contents)
 
 To the best of my knowledge the largest file a FAT-32 file system can store is  4GB.
 
 To mount a FAT[16-32] file system on macOS using **diskutility**
 
-```
+```shell
 diskutil mount /path/to/blockDevice
 ```
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```shell
 diskutil mount /dev/disk3s2
 ```
 
@@ -1580,33 +1572,33 @@ diskutil mount /dev/disk3s2
 
 To unmount a volume / partition on macOS with FAT[16-32] file system.
 
-```
+```shell
 diskutil umount /path/to/mount/point
 ```
 
 > The path to the block device can also be specified.
 
-##### Working with large files on a FAT-32 file system
+##### Working with large files on a FAT-32 file system [🔝](#contents)
 
 To split a **really** large file into chunks 🤮 that can be copied to a **FAT-32** file system
 
-```
+```shell
 rar a -v4G /path/to/mr-fancy-42-universe.rar /path/to/mr-fancy-42-universe.qcow2
 ```
 
 An alternative to using **rar** is using **GNU Core Utilites** to split the file using the aptly named **split** command.
 
-```
+```shell
 split --bytes=3500M /path/to/mr-fancy-42-universe.qcow2 /path/to/output/splits/mr-fancy-42-universe.qcow2
 ```
 
 > When using the **split** command, specifying **-bytes=4G** will create files too large for a FAT32 file system.
 
-###### Transferring large files to a FAT-32 file system
+###### Transferring large files to a FAT-32 file system [🔝](#contents)
 
 **cp** is great for copying files, however it lacks any sort of progress bar, but there are various bolt-on 🔩 solutions, ie. piping through **pv** or using some form of python, but from my personal expierence **rsync** is the best solution for transferring large files.
 
-```
+```shell
 rsync -ah --progress /path/to/mr-fancy-42-universe.qcow2 /path/to/external/media/fat32/mr-fancy-42-universe.qcow2
 ```
 
@@ -1614,126 +1606,153 @@ rsync -ah --progress /path/to/mr-fancy-42-universe.qcow2 /path/to/external/media
 > **-h** will make the progres bar in human readable output
 > **--progress** will transfer the file will outputting the progress to STDOUT
 
-<a href="building-grub-on-macos-from-source"></a>
+<a id="building-grub-on-macos-from-source"></a>
 
-### Building GNU GRUB v2 on macOS from source
+### Building GNU GRUB v2 on macOS from source [🔝](#contents)
 
-1. Clone the grub source
-```
+- Clone the grub source
+
+```shell
 git clone git://git.savannah.gnu.org/grub.git
 ```
-2. Clone **objconv** from GitHub
-```
+
+- Clone **objconv** from GitHub
+
+```shell
 git clone git@github.com:vertis/objconv.git
 ```
+
 > GRUB will not compile using Xcode tooling out of the box, thus the dependency for **objconv**
-3. Build **objconv**
-```
+
+- Build **objconv**
+
+```shell
 g++ -o objconv -O2 src/*.cpp
 ```
-4. Put **objconv** in the `$PATH`
-5. Build GRUB to support **x86_64** and **efi**
-```
+
+- Put **objconv** in the `$PATH`
+- Build GRUB to support **x86_64** and **efi**
+
+```shell
 cd /path/to/src/grub
 mkdir grub-build
 ../configure --prefix=/path/to/put/the/grub/binary --target=x86_64 --with-platform=efi
 make
 make install
 ```
+
 > **make** should be run the **grub-build** dir and **NOT** the grub git source project root.
 
-6. **Optional** Specify a font to use with GRUB, on macOS most system fonts can be found in **/Library/Fonts**, that said, choose a **.ttf** font for the below command.
-```
+- **Optional** Specify a font to use with GRUB, on macOS most system fonts can be found in **/Library/Fonts**, that said, choose a **.ttf** font for the below command.
+
+```shell
 /path/to/grub-mkfont -o share/grub/unicode.pf2 /Library/Fonts/Times\ New\ Roman.ttf
 ```
-7. Create a **build** dir preferably in the git source root for building a self contained GRUB binary to work with a UEFI system, ie. a MacBook
-```
+
+- Create a **build** dir preferably in the git source root for building a self contained GRUB binary to work with a UEFI system, ie. a MacBook
+
+```shell
 cd /path/to/grub/git/src
 mkdir build
 ```
-8. Create a **grub.cfg** file, and put the following lines within the file
-```
+
+- Create a **grub.cfg** file, and put the following lines within the file
+
+```shell
 insmod part_msdos
 set root=(hd0,msdos1)
 ```
-9. Build a standalone GRUB binary to bootstrap an ISO, ie. an install media from a USB drive.
-```
+
+- Build a standalone GRUB binary to bootstrap an ISO, ie. an install media from a USB drive.
+
+```shell
 /path/to/bin/grub-mkstandalone -O x86_64-efi -o BOOTX64.EFI "boot/grub/grub.cfg=build/grub.cfg"
 ```
+
 If all goes well there should be a **BOOTX64.EFI** file within the **build/** directory.
 
-<a href="install-grub-on-a-removable-usb-drive"></a>
+<a id="install-grub-on-a-removable-usb-drive"></a>
 
-#### Install GRUB on a removable USB drive
+#### Install GRUB on a removable USB drive [🔝](#contents)
 
 To install the GRUB bootloader on a removable USB drive using macOS
 
-```
+```shell
 grub-install -v --target=x86_64-efi --efi-directory=/mnt/[USB-DRIVE-LABEL] --boot-directory=/Volumes/[USB-DRIVE-LABEL]/boot --removable --bootloader-id=grub
 ```
 
-> The above command will not succeed on a removable USB drive if **--removable** is omitted from the command.
+> The above command will not succeed on a removable USB drive if **--removable** is omitted from the command.  If the above command succeeds the following message will output to STDOUT
 
-> If the above command succeeds the following message will output to STDOUT
-
-```
+```conf
 Installation finished. No error reported
 ```
 
-##### grub-install alternative
+##### grub-install alternative [🔝](#contents)
 
 To install grub on a GPT formatted removable USB disk using macOS a couple of steps will need to be performed
-0. Verify the disk has been formatted with a GPT parititon table, and **not** an MBR partition table.
-```
+- Verify the disk has been formatted with a GPT parititon table, and **not** an MBR partition table.
+
+```shell
 diskutil list
 ```
-1. set a path to where the EFI partition can be mounted, and you have read/write access to the path.
-**Ex**
-```
+
+- set a path to where the EFI partition can be mounted, and you have read/write access to the path.
+
+<strong>Ex</strong>
+
+```shell
 mkdir /mnt/usb-gpt-efi
 sudo chown -R $USER:wheel /mnt/usb-gpt-efi
 ```
+
 > If the above directory is created within the `/Volumes` directory then the mount point, ie. directory that holds the mounted file system will be deleted.
-2. mount the **EFI** partition of the USB disk
-```
+
+- mount the **EFI** partition of the USB disk
+
+```shell
 sudo mount -t msdos /dev/disk3s1 /Volumes/usb-gpt-efi
 ```
-3. Verify the partition has properly been mounted.
-```
+
+- Verify the partition has properly been mounted.
+
+```shell
 mount
 ```
-4. Install GRUB boot loader to the USB drive to work with a **UEFI** system / boot rom.
-```
+
+- Install GRUB boot loader to the USB drive to work with a **UEFI** system / boot rom.
+
+```shell
 grub-install -v --target=x86_64-efi --efi-directory=/Volumes/usb-gpt-efi --boot-directory=/Volumes/grub-for-mac/boot --removable --bootloader-id=grub
 ```
 
-<a href="macos-and-grub-useful-links"></a>
+<a id="macos-and-grub-useful-links"></a>
 
-#### macOS and GRUB Useful Links
+#### macOS and GRUB Useful Links [🔝](#contents)
+
 - [refind](http://www.rodsbooks.com/refind/)
 > **refind** is the successor to [refit](http://refit.sourceforge.net/)
 
-<a href="working-with-the-bless-command-on-macos"></a>
+<a id="working-with-the-bless-command-on-macos"></a>
 
-#### Working with the bless command on macOS
+#### Working with the bless command on macOS [🔝](#contents)
 
 In order to boot from a removable media, ie. a USB flash drive on macOS a drive or Volume needs to blessed, using the native **bless** command from macOS or using the **hfs-bless** provided by mactel linux.
 
 To see / print the currently **blessed** disk that will boot macOS
 
-```
+```shell
 bless -getBoot
 ```
 
-<a href="working-with-automountd"></a>
+<a id="working-with-automountd"></a>
 
-#### Working with automountd
+#### Working with automountd [🔝](#contents)
 
 **automountd** is a service provided by macOS that can automount file systems, disks, local & remote, ie. across the network.
 
 The configuration files for **automountd**
 
-```
+```conf
 /etc/autofs.conf
 /etc/auto_master
 /etc/auto_resources
@@ -1741,40 +1760,40 @@ The configuration files for **automountd**
 
 To show the file systems / partitions that have been automatically mounted
 
-```
+```shell
 automount -v
 ```
 
 If a change is made to one of the above files, the cache needs to be flushed
 
-```
+```shell
 automount -cv
 ```
 
 Some useful man pages include
 
-```
+```shell
 man automount
 man automountd
 man auto_master
 man autofs.conf
 ```
 
-<a href="benchmarking-hdd-performance"></a>
+<a id="benchmarking-hdd-performance"></a>
 
-#### Benchmarking HDD performance
+#### Benchmarking HDD performance [🔝](#contents)
 
 To test HDD performance on a macOS / Linux system, [see](https://www.cyberciti.biz/faq/howto-linux-unix-test-disk-performance-with-dd-command/)
 
 A general universal command to test read / write performance to a storage media
 
-```fish
+```shell
 time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
 ```
 
 > Results running macOS 10.12.6 with a HFS+ filesystem on a 1TB Samsung SSD
 
-```fish
+```conf
 ╭─capin at rogue in /opt/Code/dotfiles (master ✔)
 ╰─λ time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
 1024+0 records in
@@ -1800,29 +1819,29 @@ time sh -c "dd if=/dev/zero of=/tmp/testfile bs=100k count=1k && sync"
         0.49 real         0.00 user         0.18 sys
 ```
 
-<a name="building-macos-install-boot-media"></a>
+<a id="building-macos-install-boot-media"></a>
 
-### Building macOS install / boot media
+### Building macOS install / boot media [🔝](#contents)
 
 To create a bootable macOS High Sierra install media on a removable USB disk drive.
 
 > Make sure `Install macOS High Sierra.app` has been downloaded from the App Store.
 
-```fish
+```shell
 sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstall --volume /Volumes/Install-macOS-High-Sierra --applicationpath /Application/Install\ macOS\ High\ Sierra.app
 ```
 
 To create a bootable macOS Mavericks install media _USB_
 
-```fish
+```shell
 sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
 ```
 
-### Building a USB drive / install media for an Intel Mac with GRUB
+### Building a USB drive / install media for an Intel Mac with GRUB [🔝](#contents)
 
-**directory layout**
+<strong>directory layout</strong>
 
-```
+```conf
 EFI
   debian
     grubx64.ef
@@ -1837,7 +1856,7 @@ System
 
 The contents of the **SystemVersion.plist** file will roughly look like the following
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
 "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -1853,13 +1872,13 @@ The contents of the **SystemVersion.plist** file will roughly look like the foll
 </plist>
 ```
 
-<a href="disk-management"></a>
+<a id="disk-management"></a>
 
-### Disk Management
+### Disk Management [🔝](#contents)
 
 To enable **Debug** mode for **Disk Utility.app**
 
-```fish
+```shell
 defaults write com.apple.DiskUtility DUDebugMenuEnabled 1
 ```
 
@@ -1867,19 +1886,19 @@ defaults write com.apple.DiskUtility DUDebugMenuEnabled 1
 
 To list the supported file systems a disk can formatted with
 
-```fish
+```shell
 diskutil listFilesystems
 ```
 
 To list the available disks attached to the system
 
-```fish
+```shell
 diskutil list
 ```
 
 To erase a **Volume** using `diskutil` and not allocate the _free space_ with a partition.
 
-```fish
+```shell
 diskutil eraseVolume free %noformat% [IDENTIFIER]
 ```
 
@@ -1887,21 +1906,21 @@ diskutil eraseVolume free %noformat% [IDENTIFIER]
 
 To erase an entire disk and not just a partition / volume on a disk and allocate with _free space_
 
-```
+```shell
 diskutil eraseDisk free %noformat% [IDENTIFIER]
 ```
 
 > The [IDENTIFIER] can be obtained with `diskutil list`, and verified with the **/dev/disk[NUMBER]**, also using the above command will format the disk with a GUID partition map, ie. known as a **Scheme** in the macOS world.
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```shell
 diskutil list
 ```
 
-**Output**
+<strong>Output</strong>
 
-```
+```conf
 /dev/disk3 (external, physical):
 ...
 ```
@@ -1911,25 +1930,34 @@ To resize a partition for a particular disk, ie. a USB flash drive using **disku
 > From my empirical evidence (could be wrong on this assessment) using diskUtil on macOS it's not possible to create a partition with a specific size from a **free space** drive using **diskUtil** on macOS. The reason for this is because there are **no** logical volumes, ie. partitions on the disk, that said, that's why the simplest solution I found was to create a **JHFS+** partition that can be resized at later date and time.
 
 1. Create a JHFS+ partition that occupies all free / empty space for a disk.
-```
+
+```shell
 diskutil eraseDisk JHFS+ grub-for-mac /dev/disk3
 ```
+
 > About the above command, **eraseDisk** will nuke 🤯 the entire disk ie. removing all data from it, **grub-for-mac** will be the **volume label** for the disk, and **/dev/disk3** specifies the path to the disk to put the **JHFS** file system and partition on.
-2. Validate the disk is properly partitioned and formatted.
-```
+
+- Validate the disk is properly partitioned and formatted.
+
+```shell
 diskutil list
 ```
-> Should see ~ 3 partitions indexed at 0
-- 0. GUID_partition_scheme
-- 1. EFI
-- 2. Apple_HFS
 
-3. Next resize the JHFS+ partition to a smaller size
-```
+> Should see ~ 3 partitions indexed at 0
+
+1. GUID_partition_scheme
+2. EFI
+3. Apple_HFS
+
+- Next resize the JHFS+ partition to a smaller size
+
+```shell
 diskutil resizeVolume /dev/disk3s2 512M
 ```
+
 > To get an idea of what size a file system on a partition / logical volume can be
-```
+
+```shell
 diskutil resizeVolume /dev/disk3s2 limits
 ```
 
@@ -1938,23 +1966,31 @@ There now should be a partition on the removable USB disk that is ~ 512MB in siz
 To create an additional partition on the above mentioned disk with a 512MB JHFS+ partition use an external program named **gdisk**.
 
 1. **gdisk** can be easily obtained if [Homebrew](brew.sh) is installed.
-```
+
+```shell
 brew cask install gdisk
 ```
-> ⚠ To modify any attributes associated with a disk **gdisk** needs be launched with super user privileges. 
 
-2. Launch **gdisk**
-```
+> ⚠ To modify any attributes associated with a disk **gdisk** needs be launched with super user privileges.
+
+- Launch **gdisk**
+
+```shell
 sudo gdisk
 ```
-3. Specify path to disk
-```
+
+- Specify path to disk
+
+```conf
 /dev/disk[NUMBER]
 ```
-4. Create a partition with they type hex code of **0700** so a FAT file system can be formatted to the partition.
+
+- Create a partition with they type hex code of **0700** so a FAT file system can be formatted to the partition.
 > To create a partition with a specific size using **gdisk** ie. create a 5GB on a 32GB disk use `+5G`
-5. Format the newly created partition with a **FAT-32** file system
-```
+
+- Format the newly created partition with a **FAT-32** file system
+
+```shell
 diskutil eraseVolume FAT32 [VOLUME_NAME] /dev/disk[ID_PARTITION_NUMBER]
 ```
 
@@ -1962,23 +1998,23 @@ To erase a disk and format with a particular file system
 
 > diskutil eraseDisk [fileSystem] [label / name] [/path/to/disk]
 
-**Ex**
+<strong>Ex</strong>
 
-```fish
+```shell
 diskutil eraseDisk fuse-ext2 samsung-1tb /dev/disk2
 ```
 
 To create Linux compatible file system for a particular partition on a disk
 
-```fish
+```conf
 /opt/gnu/sbin/mkfs.ext2 /dev/disk2s2
 ```
 
 > 🚨 The above mentioned command will create a **ext2** formatted filesystem.  If you'd prefer to use an **ext4** filesystem, use **mkfs.ext4** instead.  Also **mkfs.ext2** requires tools to be properly installed and setup on macOS in order to format a disk with a **ext{2,3,4}** file system.
 
-<a href="working-with-fuse-ext2"></a>
+<a id="working-with-fuse-ext2"></a>
 
-#### Working with [fuse-ext2](https://github.com/alperakcan/fuse-ext2)
+#### Working with [fuse-ext2](https://github.com/alperakcan/fuse-ext2) [🔝](#contents)
 
 To mount an external disk with an ext{2,3,4} file system using **fuse-ext2**
 
@@ -1987,9 +2023,9 @@ To mount an external disk with an ext{2,3,4} file system using **fuse-ext2**
 + sudo fuse-ext2 /path/to/block/device/partition /path/to/mount/point -o rw+,allow_other,uid=[INT],gid=[INT]
 ```
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```shell
 sudo fuse-ext2 /dev/disk2s2 ~/mnt/sdcard -o rw+,allow_other,uid=501,gid=20
 ```
 
@@ -1997,7 +2033,7 @@ sudo fuse-ext2 /dev/disk2s2 ~/mnt/sdcard -o rw+,allow_other,uid=501,gid=20
 
 To verify if the file system successfully mounted using **FUSE for macOS**
 
-```fish
+```shell
 mount
 ```
 
@@ -2005,40 +2041,39 @@ mount
 
 To unmount a fuse-ext2 file system
 
-```fish
+```shell
 sudo -E unmount /full/path/to/mount/point
 ```
 
-#### fuse-ext2 Gotchas
+#### fuse-ext2 Gotchas [🔝](#contents)
 
 When working with fuse-ext2 to mount ext{2,3,4} file systems, presently `sudo` is required to mount a file system _boo_.  In order to mount a file system and to allow access for a particular user on the system
 
-```
+```shell
 sudo -E fuse-ext2 /path/to/disk/s[num] /path/to/mount/point -o rw+,allow_other,uid=[num],gid=[num]
 ```
 
-**Ex.**
+<strong>Ex</strong>
 
 ```shell
 sudo -E fuse-ext2 /dev/disk2s2 ~/mnt/ext-m2-1tb -o rw+,allow_other,uid=501,gid=20
 ```
 
-<a href="useful-links-disk-management"></a>
+<a id="useful-links-disk-management"></a>
 
-#### Useful Links **Disk Management**
+#### Useful Links Disk Management [🔝](#contents)
+
 - [Using the Mac OS X automounter](https://useyourloaf.com/blog/using-the-mac-os-x-automounter/)
 - [superuser.com - _automount **ext** fs_](https://superuser.com/questions/1299736/how-to-automount-an-ext-filesystem-in-macos)
 - [Linux - automounting a drive](https://linuxconfig.org/automatically-mount-usb-external-drive-with-autofs)
 
-<a name="backing-up-with-rsync"></a>
+<a id="working-with-java"></a>
 
-<a href="working-with-java"></a>
-
-### Working with Java
+### Working with Java [🔝](#contents)
 
 To completely remove / uninstall Java JRE and JDK
 
-```fish
+```shell
 rm -rf /Library/Java/JavaVirtualMachines/jdk<version>.jdk
 
 rm -rf /Library/PreferencePanes/JavaControlPanel.prefPane
@@ -2052,24 +2087,27 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 
 <!-- https://git.io/vxpPH -->
 
-<a href="working-with-launchd"></a>
+<a id="working-with-launchd"></a>
 
-### Working with launchd
+### Working with launchd [🔝](#contents)
 
-**TL;DR**
+<strong>TL;DR</strong>
 
 - working with launchd / launchctl is a total pain the ass, that said, tip 💵 your dev ops engineers next time you see them.
 - when loading or unloading a launchd service, ie. a **.plist** file within **$HOME/Library/LaunchAgents** refer to the **.plist** file, ie.
 
-  ```sh
-  launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
-  ```
-  ...and **NOT** the **<key>Label</key>** in the **.plist** file.
+```shell
+launchctl [load/unload] $HOME/Library/LaunchAgents/mr-fancy.plist
+```
+
+...and **NOT** the **<key>Label</key>** in the **.plist** file.
 
 - when testing a launchd service refer to the value in **<string>** defined below the **<key>Label</key>** within the **.plist**, ie.
-    ```
-    launchctl list com.example.mr-fancy-42-service
-    ```
+
+```shell
+launchctl list com.example.mr-fancy-42-service
+```
+
 - if **StandardErrorPath** & **StandardOutPath** or defined in the **.plist** file / service, launchd should create the files if not created yet, _NOTE_ double check permissions of directory where files will be written.
 - launchd should append to the files defined by **StandardErrorPath** & **StandardOutPath** and not overwrite them each time the service is started. 👌
 
@@ -2077,18 +2115,17 @@ To get a frame of reference on how launchd service files, ie. **.plist** files c
 
 > From all my empirical evidence, environment variables can not be set within the **StandardOutPath** or the **StandardErrorPath**
 
-<a href="launchd-general-notes"></a>
+<a id="launchd-general-notes"></a>
 
-#### launchd **General Notes**
+#### launchd General Notes [🔝](#contents)
 
-> A daemon is a program that runs in the background as part of the overall system (that is, it is not tied to a particular user). A daemon cannot display any GUI; more specifically, it is not allowed to connect to the window server. 
+A **daemon** is a program that runs in the background as part of the overall system (that is, it is not tied to a particular user). A daemon cannot display any GUI; more specifically, it is not allowed to connect to the window server.
 
-> An agent is a process that runs in the background on behalf of a particular user. Agents are useful because they can do things that daemons can't, like reliably access the user's home directory or connect to the window server.
-
+ An **agent** is a process that runs in the background on behalf of a particular user. Agents are useful because they can do things that daemons can't, like reliably access the user's home directory or connect to the window server.
 
 > If a launchd service / `.plist` file calls / runs a shell script one can verify the the shell script contains no errors by passing the `-n` flag as an arugument to the shell script, ie.
 
-```
+```shell
 sh -n mr_fancy_shell_script.sh
 ```
 
@@ -2096,7 +2133,7 @@ If the above command does not print any output in the terminal then their aren't
 
 To test / lint a `.plist` file for syntax errors
 
-```fish
+```shell
 plutil -lint $HOME/Library/LaunchAgents/com.mr-fancy.plist
 ```
 
@@ -2113,9 +2150,9 @@ To start a launchd service as a specific user via a `.plist` file
 <string>mr-fancy-user</string>
 ```
 
-<a href="working-with-environment-variables-in-launchd"></a>
+<a id="working-with-environment-variables-in-launchd"></a>
 
-#### Working with Environment Variables in Launchd
+#### Working with Environment Variables in Launchd [🔝](#contents)
 
 To create an environment variable in launchd add the below to the respected **.plist** file.
 
@@ -2135,7 +2172,7 @@ To create an environment variable in launchd add the below to the respected **.p
 
 To create a launchd variable from the command line
 
-```
+```shell
 launchctl setenv FOO "BAR"
 ```
 
@@ -2143,24 +2180,24 @@ launchctl setenv FOO "BAR"
 
 To create a environment variable in a **.plist**
 
-```
+```xml
 <string>launchctl setenv FOO "BAR"</string>
 <string>launchctl setenv USER "${USER}";</string>
 ```
 
-<a href="launchd-gotchas"></a>
+<a id="launchd-gotchas"></a>
 
-#### launchd **Gotchas**
+#### launchd Gotchas [🔝](#contents)
 
 > launchd `.plist` files can contain **spaces** in `<string>` values, ie.
 
-```fish
+```xml
 <string>/Mr Super/fancy/path/to/special.plist</string>
 ```
 
 When working with launchd services, **MAKE** sure to `remove` the service if it is no longer required to use it, ie.
 
-```fish
+```shell
 launchctl remove com.github.asdf-vm.plist
 ```
 
@@ -2174,15 +2211,15 @@ launchctl error 127
 
 When creating a **launchd** service at a system level, ie. putting a service file in `/Library/LaunchDaemons/`, running
 
-```
+```shell
 lc list | grep `chrisrjones`
 ```
 
 ...will not list the service, because it is running a a system level.
 
-<a href="useful-links-launchd"></a>
+<a id="useful-links-launchd"></a>
 
-#### **Useful Links** launchd
+#### Useful Links launchd [🔝](#contents)
 
 - [launchd.info](http://www.launchd.info)
 - [developer.apple.com **Daemons and Services Programming Guide**](https://developer.apple.com/library/content/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-SW7-BCIEDDBJ)
@@ -2190,13 +2227,14 @@ lc list | grep `chrisrjones`
 - [launchd.plist **env vars**](http://www.dowdandassociates.com/blog/content/howto-set-an-environment-variable-in-mac-os-x-launchd-plist/)
 - [Babo D's Corner **Launchctl 2.0 Syntax**](https://babodee.wordpress.com/2016/04/09/launchctl-2-0-syntax)
 
-#### **TODOs** launchd
+#### TODOs launchd
+
 - [ ] see if environment variables can be used in `.sh` associated with launchd.
 - [ ] see if environment variables can be used in `.plist` files associated with launchd.
 
-<a href="working-with-devices-on-macos"></a>
+<a id="working-with-devices-on-macos"></a>
 
-### Working with devices on macOS
+### Working with devices on macOS [🔝](#contents)
 
 To status devices, ie. devices connected via Bluetooth or USB, macOS provides **ioreg** and **system_profiler**
 
@@ -2204,7 +2242,7 @@ Either one of the tools can be used from the CLI to status devices internal or e
 
 To get a crude list of devices attached to a USB bus on macOS
 
-```
+```shell
 ioreg -p IOUSB
 ```
 
@@ -2212,39 +2250,39 @@ ioreg -p IOUSB
 
 To get more verbose / detailed information about USB devices connected to macOS
 
-```
+```shell
 ioreg -p IOUSB -w0 -l
 ```
 
-> **-w0** will not constrain the output to the width of the window ,and the **-l** will add to the verbosity of the **ioreg** command.
+**-w0** will not constrain the output to the width of the window ,and the **-l** will add to the verbosity of the **ioreg** command.
 
-> ⚠️  The **-l** flag is useful for listing the **idProduct** and **idVendor**
+⚠️  The **-l** flag is useful for listing the **idProduct** and **idVendor**
 
 An alternative to **ioreg** is **system_profiler**
 
 To status USB devices connected to macOS using **system_profiler**
 
-```
+```shell
 system_profiler SPUSBDataType
 ```
 
-<a href="working-with-kernel-boot-arguments"></a>
+<a id="working-with-kernel-boot-arguments"></a>
 
-### Working with Kernel, ie. Darwin boot arguments
+### Working with Kernel, ie. Darwin boot arguments [🔝](#contents)
 
 To manually kernel boot arguments for the Darwin kernel on macOS, edit the below file.
 
-```
+```conf
 /Library/Preferences/SystemConfiguration/com.apple.Boot.plist
 ```
 
-<a href="working-with-graphics-programming-on-macos"></a>
+<a id="working-with-graphics-programming-on-macos"></a>
 
-### Working with Graphics Programming on macOS
+### Working with Graphics Programming on macOS [🔝](#contents)
 
-<a href="working-with-opengl-on-macos"></a>
+<a id="working-with-opengl-on-macos"></a>
 
-#### Working with OpenGL on macOS
+#### Working with OpenGL on macOS [🔝](#contents)
 
 macOS does not ship with OpenGL header files for building programs against OpenGL, however Xcode can be installed to build against some of the OpenGL header files.
 
@@ -2256,13 +2294,13 @@ To the best of my knowledge Apple stopped pulling in upstream features of OpenGL
 
 That said, certain apps that use Vulkan, ie. the successor to OpenGL run on macOS.
 
-<a href="working-with-postgres"></a>
+<a id="working-with-postgres"></a>
 
-### Working with Postgres
+### Working with Postgres [🔝](#contents)
 
 To start the homebrew implementation of PostgreSQL
 
-```fish
+```shell
 launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
 ```
 
@@ -2270,69 +2308,71 @@ launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
 
 To verify if the service is running
 
-```
+```shell
 launchctl list | grep -i "homebrew"
 ```
 
 To stop the newly added launchd service
 
-```fish
+```shell
 launchctl stop [com.mr-fancy-service]
 ```
 
 or
 
-```fish
+```shell
 launchctl unload [com.mr-fancy-service]
 ```
 
-<a href="working-with-screen-savers-on-macos"></a>
+<a id="working-with-screen-savers-on-macos"></a>
 
-### Working with Screen Savers on macOS
+### Working with Screen Savers on macOS [🔝](#contents)
 
 The default location for system Screen Savers on macOS
 
-```
+```conf
 /System/Library/Screen Savers/
 ```
 
 The default `$USER` location for screen savers on macOS
 
-```
+```conf
 ~/Library/Screen Savers/
 ```
 
-#### Useful Links
+#### Useful Links [🔝](#contents)
+
 - [**osxdaily.com** default screen saver locations](http://osxdaily.com/2018/06/03/default-screen-saver-locations-mac/)
 - [**StackExchange** setting `asciiquarium` as a screen saver](https://unix.stackexchange.com/questions/395151/how-can-i-install-asciiquarium-as-a-screensaver)
 
-#### TODO
+#### TODO [🔝](#contents)
+
 - [ ] Mess around with Screen Saver project template in Xcode
 
-<a href="working-with-applescript"></a>
+<a id="working-with-applescript"></a>
 
-### Working with AppleScript
+### Working with AppleScript [🔝](#contents)
 
-<a href="useful-links-applescript"></a>
+<a id="useful-links-applescript"></a>
 
-#### **Useful Links** AppleScript
+#### Useful Links AppleScript [🔝](#contents)
 
 - [The language of automation](https://macosxautomation.com/applescript/firsttutorial/11.html)
 - [GitHubGist - upgrading Postgres](https://gist.github.com/olivierlacan/e1bf5c34bc9f82e06bc0)
 
-### Working with **Messages**
+### Working with Messages [🔝](#contents)
 
 To instert a newline or line break using Messages
 
 <kbd>option</kbd> + <kbd>return</kbd>
 
-<a name="linux"></a>
+<a id="linux"></a>
 
-## Linux
+## Linux [🔝](#contents)
 
-<a href="general-commands"></a>
+<a id="linux-general-commands"></a>
 
-### General Commands 
+### General Commands
 
 To find the `/dev` node asosciated with a removable storage device, ie. a USB flash drive.
 
@@ -2368,9 +2408,9 @@ To extract a directory of rar files
 find . -name "*.rar" -exec unrar x -o+ {} \;
 ```
 
-<a href="linux-working-with-users-and-groups"></a>
+<a id="linux-working-with-users-and-groups"></a>
 
-### Working with Users and Groups
+### Working with Users and Groups [🔝](#contents)
 
 To list the default options that will be applied when creating a new user on the system
 
@@ -2398,9 +2438,9 @@ To print a users home directory, ie. `/home/mr-fancy-42-user`
 grep mr-fancy-42-user /etc/passwd | cut -d ":" -f6
 ```
 
-<a href="setting-new-files-in-a-directory-to-belong-to-a-particular-group"></a>
+<a id="setting-new-files-in-a-directory-to-belong-to-a-particular-group"></a>
 
-#### Setting new files in a directory to belong to a particular group
+#### Setting new files in a directory to belong to a particular group [🔝](#contents)
 
 1. Set the directory to have a **umask** of 007
 
@@ -2458,15 +2498,15 @@ usermod -a -G [name_of_group] [name_of_user]
 
 > If adding a $USER to a group on a remote system through ssh more than likely the $USER will have to logout and then log back in after adding the $USER to a group.
 
-**Ex**
+<strong>Ex</strong>
 
 ```shell
 usermod -a -G prettyladies diana
 ```
 
-<a href="working-with-disks-block-devices-and-filesystems-on-linux"></a>
+<a id="working-with-disks-block-devices-and-filesystems-on-linux"></a>
 
-### Working with disks block devices and filesystems on Linux
+### Working with disks block devices and filesystems on Linux [🔝](#contents)
 
 To list all the partitions for block devices, ie. disks on a Linux system
 
@@ -2525,10 +2565,9 @@ udiskctl power-off -b /dev/sd[A,B,C]
 
 > **[A,B,C]** referes to the disk that one would like to unmount.
 
+<a id="working-with-udev"></a>
 
-<a href="working-with-udev"></a>
-
-### Working with udev
+### Working with udev [🔝](#contents)
 
 To setup a custom network interface name using **udev** for a standard interface name, ie. **eth0** or **wlan0** create a **70-persistent-net.rules** within `/etc/udev/rules.d`
 
@@ -2538,7 +2577,7 @@ SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="01:23:45:ab:cd:ef", NAME="eth-p
 
 <a href="selinux"></a>
 
-### SELinux
+### SELinux [🔝](#contents)
 
 > Stretch enabled support for [SELinux](https://en.wikipedia.org/wiki/Security-Enhanced_Linux) on Debian, but is disabled on a default install.
 
@@ -2562,14 +2601,13 @@ Another way to check if **SELinux** is enabled / disabled on a Debian 9.x box.
 sestatus
 ```
 
-
 <a name="debian"></a>
 
-### Debian
+### Debian [🔝](#contents)
 
 <a href="setting-up-backports-on-debian-stretch"></a>
 
-#### Setting up backports on Debian Stretch
+#### Setting up backports on Debian Stretch [🔝](#contents)
 
 To setup Debian Stretch 9.x to work with a **backports-repo**
 
@@ -2614,7 +2652,7 @@ To print a list of files associated with a package
 dpkg -L [mr-fancy-42-package]
 ```
 
-To show package records for a particular package 
+To show package records for a particular package
 
 ```shell
 apt-cache show postgresql
@@ -2694,9 +2732,9 @@ apt-get source [packagename]
 
 To add a **path** for every user on the system edit `/etc/login.defs` add the respected **path** entries for normal users, and the root user.
 
-<a href="debian-date-time-timezone"></a>
+<a id="debian-date-time-timezone"></a>
 
-#### Debian date, time, timezone
+#### Debian date, time, timezone [🔝](#contents)
 
 The quickest way to setup the proper time + date, and correct timezone is to install **ntp** if a network connection is present.
 
@@ -2712,46 +2750,47 @@ sudo dpkg-reconfigure tzdata
 
 > Follow the curses based menus for setting up tz data.
 
-#### Debian Working with KVM
+#### Debian Working with KVM [🔝](#contents)
 
 - [**wiki.debian.org** KVM](https://wiki.debian.org/KVM)
 
-<a href="debian-stretch-9.x"></a>
+<a id="debian-stretch-9.x"></a>
 
-#### Debian Stretch, ie. 9.x
+#### Debian Stretch, ie. 9.x [🔝](#contents)
 
-<a href="setting-up-selinux-on-debian"></a>
+<a id="setting-up-selinux-on-debian"></a>
 
-#### Setting up SELinux on Debian
+#### Setting up SELinux on Debian [🔝](#contents)
 
 ```shell
 apt-get install selinux-basics selinux-policy-default auditd
 ```
 
-3. Download the [**_load_selinux_policy**](https://wiki.debian.org/SELinux/Setup?action=AttachFile&do=view&target=_load_selinux_policy) script.
-  1. Move the script into `/usr/share/initramfs-tools/scripts/init-bottom`
-  2. Run `update-initramfs -u`
+- Download the [**_load_selinux_policy**](https://wiki.debian.org/SELinux/Setup?action=AttachFile&do=view&target=_load_selinux_policy) script.
+- Move the script into `/usr/share/initramfs-tools/scripts/init-bottom`
+- Run `update-initramfs -u`
 
-4. Run `selinux-activate` to configure GRUB and PAM to work with **SELinux**
+- Run `selinux-activate` to configure GRUB and PAM to work with **SELinux**
   1. Create `/.autorelabel`
 
-5. Reboot the system.
+- Reboot the system.
   1. Run `check-selinux-installation` to see the errors / warnings about **SELinux**
 
-6. Finally add `enforcing=1` to `/etc/default/grub`
-7. Reboot, 
+- Finally add `enforcing=1` to `/etc/default/grub`
+- Reboot
 
 > Debian packaged kernels provide support for **SELinux** out the box.
 
-<a href="selinux-useful-links"></a>
+<a id="selinux-useful-links"></a>
 
-#### SELinux Useful Links
+#### SELinux Useful Links [🔝](#contents)
+
 - [**Debian wiki** SELinux](https://wiki.debian.org/SELinux/Setup)
 - [**Debian wiki** SELinux Prereqs](https://wiki.debian.org/SELinux/Setup#kernel)
 
-<a name="working-with-apt"></a>
+<a id="working-with-apt"></a>
 
-#### Working with `apt`
+#### Working with `apt` [🔝](#contents)
 
 To remove / purge old packages `.deb` files on a Debian system
 
@@ -2759,9 +2798,9 @@ To remove / purge old packages `.deb` files on a Debian system
 sudo aptitude clean
 ```
 
-<a href="linux-apt-reseach-missing-packages"></a>
+<a id="linux-apt-reseach-missing-packages"></a>
 
-##### Research missing packages with apt
+##### Research missing packages with apt [🔝](#contents)
 
 To get a list of files a package can provide install **apt-file**, generate a DB for **apt-file** and then query **apt-file** with search strings.  Also, **apt-file** can take a `list` argument to see what files a package provides, ie.
 
@@ -2779,10 +2818,9 @@ apt-file search [string]
 
 [**Credit**](https://unix.stackexchange.com/a/456459/33002)
 
+<a id="working-with-source-code-using-apt-get"></a>
 
-<a href="working-with-source-code-using-apt-get"></a>
-
-##### Working with source code using apt-get
+##### Working with source code using apt-get [🔝](#contents)
 
 > Source code for Debian packages installed via `apt-get` is currently being maintained on [salsa.debian.org](https://salsa.debian.org)
 
@@ -2790,8 +2828,8 @@ An account will need me made on the _GitLab_ clone thingy, ie. server specifical
 
 To clone a package from **salsa.debian.org**
 
-- 1. `sudo apt-get install git-buildpackage`
-- 2. `gbp clone git@salsa.debian.org:[mr-fancy-guest]/[mr-fancy-42-package].git`
+1. `sudo apt-get install git-buildpackage`
+2. `gbp clone git@salsa.debian.org:[mr-fancy-guest]/[mr-fancy-42-package].git`
 
 To build a debian package from source using a git clone
 
@@ -2800,25 +2838,26 @@ cd [mr-fancy-42-package]/
 gbp buildpackage --git-pbuilder
 ```
 
-<a href="pbuilder-howto"></a>
+<a id="pbuilder-howto"></a>
 
-##### Pbuilder Howto
+##### Pbuilder Howto [🔝](#contents)
 
-<a href="apt-get-useful-links"></a>
+<a id="apt-get-useful-links"></a>
 
-##### Working with source using apt-get Useful Links
+##### Working with source using apt-get Useful Links [🔝](#contents)
+
 - [**wiki.ubuntu.com** Pbuilder Howto](https://wiki.ubuntu.com/PbuilderHowto)
 - [**debian.org** Packaging Tutorial](https://www.debian.org/doc/manuals/packaging-tutorial/packaging-tutorial.en.pdf)
 
-<a href="troubleshooting-apt"></a>
+<a id="troubleshooting-apt"></a>
 
-#### Troubleshooting apt
+#### Troubleshooting apt [🔝](#contents)
 
 If `apt-get` is having difficulty finding scripts to run, ie. `/usr/sbin/update-info-dir` make certain that `/usr/sbin` is in the current `$USER`'s `$PATH`
 
-<a name="upgrading-from-jessie-to-stretch"></a>
+<a id="upgrading-from-jessie-to-stretch"></a>
 
-#### Upgrading from Jessie to Stretch
+#### Upgrading from Jessie to Stretch [🔝](#contents)
 
 > Make sure all Jessie updates have been applied to the system first.  To make sure no updates need to be applied
 
@@ -2899,9 +2938,9 @@ To purge / remove unneeded packages from the system
 apt-get remove --purge
 ```
 
-<a href="working-with-cron"></a>
+<a id="working-with-cron"></a>
 
-### Working with `cron`
+### Working with `cron` [🔝](#contents)
 
 - [crontab.guru - generate cron entries](https://crontab.guru/)
 
@@ -2928,15 +2967,13 @@ crontab -l
 /var/spool/cron/cron/crontabs/
 ```
 
-> When running a cron job / shell script make sure the script does not contain any commands being run with `sudo`. Long story short, a password will have to be stored in plain text somewhere on the system. 😬
-
-> When using env vars in a shell script run by cron make sure the env vars are set within the script itself.
+> When running a cron job / shell script make sure the script does not contain any commands being run with `sudo`. Long story short, a password will have to be stored in plain text somewhere on the system. 😬  When using env vars in a shell script run by cron make sure the env vars are set within the script itself.
 
 See [this](https://askubuntu.com/questions/173924) for more details.
 
-<a href="working-with-pamd"></a>
+<a id="working-with-pamd"></a>
 
-### Working with pam.d
+### Working with pam.d [🔝](#contents)
 
 To restart the **pam.d** service
 
@@ -2944,9 +2981,9 @@ To restart the **pam.d** service
 /usr/sbin/pam-auth-update
 ```
 
-<a href="working-with-locales"></a>
+<a id="working-with-locales"></a>
 
-### Working with locales
+### Working with locales [🔝](#contents)
 
 To list the locales on a system
 
@@ -2960,13 +2997,11 @@ To configure locales on a Debian based distro, ie. Raspbian
 dpkg-reconfigure locales
 ```
 
-> Follow the instructions in the curses based menu program.
-
-> ⚠ `dpkg-reconfigure locales` must be run as **root** and not used via **sudo**
+> Follow the instructions in the curses based menu program.  ⚠ `dpkg-reconfigure locales` must be run as **root** and not used via **sudo**
 
 🚨  When generating locales using `locale-gen` run as root do not use `sudo` if you value your sanity 👩‍⚕️
 
-To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales. 
+To remove erronous locales from a system edit `/etc/locale.gen` and comment out the unnecessary locales.
 
 The [following](https://askubuntu.com/a/144448/134740) link appears to have resolved the locale / perl warnings
 
@@ -2980,11 +3015,11 @@ sudo apt-get install localepurge
 
 Unselect all the locales that aren't being used.
 
-> When changing *locale* for a particular user, sometimes reloading the shell, ie. `exec bash` will not pick up on the *locale* change, so it's important to "logout" and "log" back in. 
+> When changing *locale* for a particular user, sometimes reloading the shell, ie. `exec bash` will not pick up on the *locale* change, so it's important to "logout" and "log" back in.
 
-<a href="useful-commands-for-working-with-locales"></a>
+<a id="useful-commands-for-working-with-locales"></a>
 
-#### Useful Commands for Working with locales
+#### Useful Commands for Working with locales [🔝](#contents)
 
 ```shell
 apt-get install localepurge
@@ -2998,11 +3033,11 @@ bass . /etc/default/locale
 dpkg-reconfigure localepurge
 ```
 
-<a href="postgresql"></a>
+<a id="postgresql"></a>
 
-### Postgresql
+### Postgresql [🔝](#contents)
 
-#### General Notes about working with PostgreSQL
+#### General Notes about working with PostgreSQL [🔝](#contents)
 
 To check the server version of PostgreSQL if it has been installed
 
@@ -3016,7 +3051,7 @@ To check the installed version the PostgreSQL client
 psql -V
 ```
 
-**TL;DR**
+<strong>TL;DR</strong>
 
 To restart PostgreSQL on Debian 8.x & 9.x
 
@@ -3032,9 +3067,7 @@ For my particular Digtal Ocean droplet the below command works 👍
 /usr/lib/postgresql/10/bin/pg_ctl -D /var/lib/postgresql/10_3_1 -l /usr/local/var/postgres/server.log start
 ```
 
-> The above command should be run as the `postgres` user on the system, DO NOT USE `sudo` or `root` to start the daemon unless you like headaches 🤕
-
-> If the [postgresql.service](https://github.com/ipatch/dotfiles/blob/master/jobs/Linux/systemd/postgresql.service) is being used in conjuction with PostgreSQL then the postgres can be controlled via Systemd
+> The above command should be run as the `postgres` user on the system, DO NOT USE `sudo` or `root` to start the daemon unless you like headaches 🤕  If the [postgresql.service](https://github.com/ipatch/dotfiles/blob/master/jobs/Linux/systemd/postgresql.service) is being used in conjuction with PostgreSQL then the postgres can be controlled via Systemd
 
 ```shell
 systemctl start postgresql.service
@@ -3064,9 +3097,9 @@ createdb [mr-fancy-42-user]
 psql: FATAL: database [user] does not exist
 ```
 
-<a href="postgres-backing-up-databases"></a>
+<a id="postgres-backing-up-databases"></a>
 
-#### Postgres Backing up databases
+#### Postgres Backing up databases [🔝](#contents)
 
 To implement a backup solution for postgres, [see](https://wiki.postgresql.org/wiki/Automated_Backup_on_Linux)
 
@@ -3084,7 +3117,7 @@ To back a Postgresql database, [see](https://www.digitalocean.com/community/tuto
 pg_dump [name_of_database] > name_of_backup_file.sql
 ```
 
-#### Postgres Restoring a database
+#### Postgres Restoring a database [🔝](#contents)
 
 > As of June 30 2018 I have a couple of shell scripts running to automate the process of taking daily snapshots of my Postgres databases. That said the scripts produce two back up files, ie. a **.gz** and a **.custom**
 
@@ -3098,9 +3131,9 @@ pg_restore --dbname=mr-fancy-42-db --verbose --host=localhost --username=mr-fanc
 
 If the `schema.rb` file is affected from importing data, and migrations are rerun, more than likely puma will need to be restarted after intitial deploy with new data in the database.
 
-<a href="working-with-postgres-on-debian"></a>
+<a id="working-with-postgres-on-debian"></a>
 
-#### Working with Postgres on Debian
+#### Working with Postgres on Debian [🔝](#contents)
 
 > `pg_ctlcluster` supersedes `pg_ctl` and in practice `pg_ctlcluster` should be used in favor of using `pg_ctl` when possible.  That said, `pg_ctl` can be found at the below location
 
@@ -3122,7 +3155,7 @@ The postgres binaries, ie. commands are located in the below location
 
 > `psql` is located in both `/usr/bin/psql` and `/usr/lib/postgresql/10/bin`
 
-<a href="getting-postgres-to-work-with-systemd"></a>
+<a id="getting-postgres-to-work-with-systemd"></a>
 
 ##### Getting postgres to work with systemd
 
@@ -3140,47 +3173,58 @@ As of March 21, 2018, all database records / data are stored in the below locati
 /var/lib/postgresql/10_3_1
 ```
 
-<a href="upgrading-postgres-from-10-3-to-10-4"></a>
+<a id="upgrading-postgres-from-10-3-to-10-4"></a>
 
-#### Upgrading Postgres from 10.3.x to 10.4.x
+#### Upgrading Postgres from 10.3.x to 10.4.x [🔝](#contents)
 
 1. Installed Postgresql 10.4.x using **apt-get**
 2. Dumped all existing data from 10.3.x
+
 ```shell
 pg_dumpall > backup-may-30-2018
 ```
+
 3. Stop the current database server, ie. Postgresql 10.3.x
+
 ```shell
 pg_ctl stop
 ```
+
 if using **systemd**
+
 ```shell
 systemctl stop postgresql
 ```
+
 4. Create a new **database cluster**
+
 ```shell
 initdb -D /var/lib/postgresql/10_4_1
 ```
+
 5. Start the new database server
+
 ```shell
 postgres -D /var/lib/postgresql/10_4_1
 ```
 
 > systemd
+
 ```shell
 systemctl start postgresql
 ```
 
 6. Restore the data from 10_3_1
+
 ```shell
 psql -d postgres -f m backup-may-30-2018
 ```
 
 > For more detailed instructions [see](https://www.postgresql.org/docs/10/static/upgrading.html)
 
-<a href="working-with-psql"></a>
+<a id="working-with-psql"></a>
 
-#### Working with `psql`
+#### Working with `psql` [🔝](#contents)
 
 To connect to a particular database using `psql`
 
@@ -3206,12 +3250,13 @@ To change the owner of a particular database
 postgres=# ALTER DATABASE [mr_fancy_database] OWNER TO [mr_fancy_owner_name];
 ```
 
-#### PostgreSQL Useful Links
+#### PostgreSQL Useful Links [🔝](#contents)
+
 - [the PostgreSQL Wiki](https://wiki.postgresql.org/wiki/Main_Page)
 
-<a href="working-with-php"></a>
+<a id="working-with-php"></a>
 
-### Working with PHP
+### Working with PHP [🔝](#contents)
 
 To restart the PHP service / process
 
@@ -3231,9 +3276,9 @@ phpinfo();
 
 Then look for a heading of **Environment** in the rendered output from the snippet.
 
-<a href="working-with-nginx"></a>
+<a id="working-with-nginx"></a>
 
-### Nginx
+### Nginx [🔝](#contents)
 
 To restart nginx web server
 
@@ -3243,9 +3288,9 @@ service nginx restart
 
 > The above command won't work on Debian 9.4 out of the box because it does not contain the `service` binary, instead use `systemd`, ie. `systemctl`
 
-<a href="working-with-mysql"></a>
+<a id="working-with-mysql"></a>
 
-### Working with MySQL
+### Working with MySQL [🔝](#contents)
 
 To install MySQL on a Debian based distro
 
@@ -3283,31 +3328,32 @@ Sometimes the below command will need to be run after making permission changes
 flush privileges;
 ```
 
-<a href="useful-links-mysql"></a>
+<a id="useful-links-mysql"></a>
 
-#### **Useful Links** MySQL
+#### Useful Links MySQL [🔝](#contents)
 
 - [Official _MySQL_ reset root password](https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html)
 
-<a href="mediawiki"></a>
+<a id="mediawiki"></a>
 
-### MediaWiki
+### MediaWiki [🔝](#contents)
 
 > Make sure the proper user ie, the php user associated with the system has write permissions to the `images` directory
 
 To see if Google Analytics is installed within mediawiki
 > Special:Version
 
-<a href="useful-links-mediawiki"></a>
+<a id="useful-links-mediawiki"></a>
 
-#### **Useful Links** MediaWiki
+#### Useful Links MediaWiki
+
 - [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
 - [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
 - [setting per user `Xauthority`](https://stackoverflow.com/questions/22168626)
 
-<a href="working-with-ssh"></a>
+<a id="working-with-ssh"></a>
 
-### Working with SSH
+### Working with SSH [🔝](#contents)
 
 To properly set permissions of SSH directories and files, see [🙈](https://superuser.com/questions/215504)
 
@@ -3324,21 +3370,21 @@ A useful command for **debugging** an SSH session, ie. debugging X11 Forwarding
 ssh -v -X -l [mr_fancy_user_name] -p [mr_fancy_port] [hostname]
 ```
 
-<a name="working-with-systemd"></a>
+<a id="working-with-systemd"></a>
 
-### Working with systemd
+### Working with systemd [🔝](#contents)
 
 <a href="systemd-history"></a>
 
-#### systemd History
+#### systemd History [🔝](#contents)
 
 Systemd was introduced by RedHat to replace / compliment SYSV for Linux distrobutions.  Traditionally SYSV used syslogd or rsyslogd to log errors and output to log files for services and daemons running on the system.  However systemd provides own logging facility which interacts for special journal files.
 
-#### Systemd Working with journaling
+#### Systemd Working with journaling [🔝](#contents)
 
 To control the journaling settings for **systemd** edit the below
 
-```
+```conf
 /etc/systemd/journald.conf
 ```
 
@@ -3356,13 +3402,13 @@ To **rotate** logs generated by systemd, one can use the **--vacuum-time=2weeks*
 
 On Debian 9.x **systemd** stores system services in the below location
 
-```
+```conf
 /lib/systemd/system/[mr-fancy-system.service]
 ```
 
 **systemd** also stores `$USER` services in the below location
 
-```
+```conf
 /usr/lib/systemd/user/[mr-fancy-user.service]
 ```
 
@@ -3404,13 +3450,13 @@ systemd-analyze
 systemctl daemon-reload
 ```
 
-<a name="working-with-man-pages">
+<a id="working-with-man-pages">
 
-### Working with man pages
+### Working with man pages [🔝](#contents)
 
 **man** pages are divided into various groups, ie. man pages about using a specific command, ie. `uname` will be located within **Section 1** where as getting a understanding of how the programming works for the `uname` command will be located within **Section 2**
 
-#### `man` page directory layout
+#### `man` page directory layout [🔝](#contents)
 
 | Directory | Section | Name |
 | --------- | ------- | ---- |
@@ -3426,30 +3472,30 @@ systemctl daemon-reload
 | mann      | (n)     | New |
 | mano      | (o)     | Old |
 
-
 When working with man pages on macOS user added CLI commands can store their man page in `/usr/local/share/man/man1`.  The `man1` directory is reserved for user added CLI commands, but **make certain** the man page has a `.1` or a `.1.gz` unless you don't want to read 📖 the man page ಠ_ಠ
 
-<a href="useful-links-man-pages"></a>
+<a id="useful-links-man-pages"></a>
 
-#### **Useful Links** man pages
+#### Useful Links man pages [🔝](#contents)
 
 - [cyberciti.biz - HowTo: Linux / UNIX Create a Manpage](https://www.cyberciti.biz/faq/linux-unix-creating-a-manpage/)
 
-<a href="working-with-ld"></a>
+<a id="working-with-ld"></a>
 
-### Working with `ld`
+### Working with `ld` [🔝](#contents)
 
 To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922949/)
 
-<a name="all-useful-links"></a>
+<a id="all-useful-links"></a>
 
-## Useful Links [🔝](#contents)
+## All Useful Links [🔝](#contents)
 
 - [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
 - [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
 - [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
 
-<a name="todos"></a>
+<a id="todos"></a>
 
 ## TODOs [🔝](#contents)
+
 - [x] ~~~Add Table of Contents to this document.~~~
