@@ -92,10 +92,12 @@ $HOME/Library/Application Support/Firefox/Profiles/[HASH.default]/chrome/userChr
 
 For my particular use case I remove the bookmark folders icon associated with folders, and use different emojis to represent content stored within the folder to save space on the **Bookmarks Toolbar**.  The settings I use to do this can be found [here](https://github.com/ipatch/dotfiles/blob/master/config/firefox/chrome/userChrome.css)
 
-<a href="useful-links"></a>
+<a id="useful-links"></a>
 
 ## Useful Links
 
-<a href="todos"></a>
+- [**firefox** | allow non standard ports](https://support.mozilla.org/en-US/questions/1083282)
+
+<a id="todos"></a>
 
 ## TODOs
