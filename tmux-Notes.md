@@ -1,4 +1,7 @@
+<a id="contents"></a>
+
 ## Contents
+
 - [Gotchas](#gotchas)
   - [truecolor support](#truecolor-support)
   - [Italic font support](#gotchas-italic-font-support")
@@ -11,17 +14,15 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a href="gotchas"></a>
+<a id="gotchas"></a>
 
 ## Gotchas
 
-<a href="truecolor-support"></a>
+<a id="truecolor-support"></a>
 
 ### Gotchas Truecolor support
 
-> 🚨  Getting truecolor _24 bit_ color support working in tmux is a total pain in the ass.
-
-> ⚠️  The tmux server **MUST** be restarted when adjusting the below settings.  Reloading the configuration is not enough!
+> 🚨  Getting truecolor _24 bit_ color support working in tmux is a total pain in the ass.  The tmux server **MUST** be restarted when adjusting the below settings.  Reloading the configuration is not enough!
 
 Add the below lines to the `tmux.conf` file to get truecolor working. 🤞
 
@@ -30,11 +31,9 @@ set -g default-terminal "xterm-256color"
 set-option -ga terminal-overrides ",xterm-256color:Tc"
 ```
 
-> Neovim will whine 😭 about the terminal being explicitly set to **xterm-256color**
+> Neovim will whine 😭 about the terminal being explicitly set to **xterm-256color**   `screen256-color` handles italic font a little better within tmux as opposed to using `xterm-256color` but truecolor support is lost when setting tmux `TERM` to `screen256-color` within tmux.
 
-> `screen256-color` handles italic font a little better within tmux as opposed to using `xterm-256color` but truecolor support is lost when setting tmux `TERM` to `screen256-color` within tmux.
-
-<a href="gotchas-italic-font-support"></a>
+<a id="gotchas-italic-font-support"></a>
 
 ### Gotchas Italic font support
 
@@ -82,7 +81,7 @@ tic -x -o ~/.terminfo $dots/terms/tmux/xterm-256color-italic.terminfo
 tic -x -o ~/.terminfo $dots/terms/tmux/tmux-256color.terminfo
 ```
 
-**tmux.conf**
+<strong>tmux.conf</strong>
 
 ```conf
 set -g default-terminal 'tmux-256color'
@@ -91,7 +90,7 @@ set -as terminal-overrides ',xterm*:Tc'
 
 And finally for the icing on the 🎂
 
-**.vimrc**
+<strong>.vimrc</strong>
 
 ```vim
 highlight Comment gui=italic
@@ -100,11 +99,21 @@ let &t_8b="\<Esc>[48;2;%lu;%lu;%lum"
 set termguicolors
 ```
 
-<a href="general-notes"></a>
+<a id="general-notes"></a>
 
 ## General Notes
 
-<a href="tshooting-custom-term-entries"></a>
+To manually reload a tmux configuration file, ie. `~/.tmux.conf`
+
+<kbd>prefix + :</kbd>
+
+```tmux
+:source-file ~/.tmux.conf
+```
+
+> The above command is useful when there is not key binding set for reloading a tmux configuration file.
+
+<a id="tshooting-custom-term-entries"></a>
 
 ### Troubleshooting Custom term entries
 
@@ -124,7 +133,7 @@ To resolve the above error message, make sure `ncurses-term` has been installed 
 
 - tmux can be used for a  paired programming session, ie. two people can login to the same tmux session and edit the same files.
 
-<a href="general-tmux-usage"></a>
+<a id="general-tmux-usage"></a>
 
 ## General tmux Usage
 
@@ -133,6 +142,7 @@ To start a new tmux session with a particular name
 ```shell
 tmux new-session -s [session_name]
 ```
+
 or
 
 ```shell
@@ -193,7 +203,6 @@ To cycle through various pane layouts in tmux
 
 <kbd>prefix</kbd> then <kbd>spacebar</kbd>
 
-
 To detach from a tmux session
 
 <kbd>prefix</kbd> + <kbd>d</kbd>
@@ -210,9 +219,9 @@ To clear scroll back history for a tmux pane
 
 > Get into tmux **command mode**
 
-<kbd>prefix</kbd> + <kbd>:</kbd>
+<kbd>prefix + :</kbd>
 
-```shell
+```tmux
 :clear-history
 ```
 
@@ -225,8 +234,11 @@ To rename a tmux window
 <kbd>prefix</kbd>+<kbd>,</kbd>
 
 To move the current window to alternate position, ie. move window 10 to window 1 in the index of tmux windows
+
 1. Enter into tmux command mode
+
 <kbd>prefix</kbd>+<kbd>:</kbd>
+
 2. Enter the below command
 
 ```shell
@@ -241,7 +253,7 @@ To move the current window to the left by 1
 :swap-window -t -1
 ```
 
-<a href="working-with-panes"></a>
+<a id="working-with-panes"></a>
 
 ### Working with Panes
 
@@ -265,7 +277,7 @@ To create a horizontal split from the current pane
 
 <kbd>prefix</kbd> + <kbd>"</kbd>
 
-<a href="plugins"></a>
+<a id="plugins"></a>
 
 ## Plugins
 
@@ -273,7 +285,7 @@ To manage tmux plugins check out [tpm](https://github.com/tmux-plugins/tpm)
 
 To manage sessions, windows, panes (including pane layouts), [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect)
 
-<a href="pair-programming-with-tmux"></a>
+<a id="pair-programming-with-tmux"></a>
 
 ## Pair Programmming with tmux
 
@@ -289,13 +301,14 @@ tmux new-session -s apples-and-oranges
 tmux new-session -t apples-and-oranges -s user2session
 ```
 
-<a href="useful-links"></a>
+<a id="useful-links"></a>
 
 ## Useful Links 🔗
+
 - [How to fix mouse breakage in tmux](https://gist.github.com/subfuzion/814b3360e9f0b2d89c08)
 - [hackernoon.com - Gentle Intro to tmux](https://codeburst.io/all-about-node-js-you-wanted-to-know-25f3374e0be7)
 
-<a href="todos"></a>
+<a id="todos"></a>
 
 ## TODOs
 
