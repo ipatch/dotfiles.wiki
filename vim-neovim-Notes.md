@@ -814,20 +814,6 @@ To print all loaded vim scripts on a separate line
 :scriptnames
 ```
 
-<a id="vim-plugin-definitions"></a>
-
-### Vim & Neovim Plugin Definitions [🔝](#contents)
-
-- **minpac** is a lightweight plugin manager written around the new **packages** and **jobs** features introduced in Vim 8.x and Neovim 0.2.x
-- **vim-projectionist** a handy plugin for opening a source file's counterpart.
-- **vim-multiple-cursors** name says it all.
-- **limelight.vim** grey out code blocks that don't have focus
-- **ALE** a useful plugin for linting various source code files 
-- **Deoplete** inline completion for Neovim.
-- **vim-markdown-composer** preview the current `.md` document in the default browser.
-
-<a id="vim-working-with-minpac"></a>
-
 ### Working with [minpac](https://github.com/k-takata/minpac) [🔝](#contents)
 
 minpac builds on top Vim's job-control features introduced in Vim 8.
@@ -839,12 +825,17 @@ To print or view a log of messages from running `PackUpdate`
 ```
 
 To remove a plugin installed with minpac
+
 1. Remove the `call minpac#add('author/plugin-name')` from your `.vimrc`
+
 2. Save the `.vimrc`
-3. 
+
+3. Source the file
+
 ```vim
 source %
 ```
+
 4. Then invoke the `clean` function from minpac
 
 ```vim
@@ -877,6 +868,28 @@ helptags ALL
 
 > When running **minpac#update()** tag files will be (re)generated.
 
+<a id="vim-working-with-coc"></a>
+
+### Working with [Conqure of Completion](https://github.com/neoclide/coc.nvim)
+
+**coc** is a great Neovim plugin for managing language support for code completion.  See my **vimrc** file for how I setup **coc**.  I also installed [**denite.nvim**](https://github.com/Shougo/denite.nvim) for managing extensions installed via **coc**.
+
+To list installed **coc** extensions using **denite**
+
+```vim
+Denite coc-extension
+```
+
+**coc** extensions can be installed, uninstalled, and toggled using **denite**
+
+Personally I use _coc-html_, _coc-css_, _coc-json_, and _coc-tsserver_ for doing web development with Neovim.
+
+Another way to list installed coc extensions
+
+```shell
+cat ~/.config/coc/extions/package.json
+```
+
 <a id="vim-working-with-ale"></a>
 
 ### Working with [ALE](https://github.com/w0rp/ale) _Asynchronous Lint Engine_
@@ -898,23 +911,6 @@ pt ProTypes
 ```
 
 The above command will search through the entire project for the syntax error and print the offending file along with the line the error occurs on to STDOUT.
-
-<a id="vim-working-with-airline"></a>
-
-### Working with Airline [🔝](#contents)
-- [**StackExchange** fix status bar symbols](https://vi.stackexchange.com/questions/3359/how-do-i-fix-the-status-bar-symbols-in-the-airline-plugin)
-
-<a id="vim-working-with-deoplete"></a>
-
-### Working with Deoplete [🔝](#contents)
-
-> The below no longer applies to my setup because I switched to `pyenv` to manage pythons.
-
-If Deoplete whines about missing `neovim` python module / plugin, run the below command
-
-```shell
-pip3 install --upgrade neovim
-```
 
 <a id="vim-working-with-vimscript"></a>
 
@@ -970,7 +966,8 @@ To replace ___all occurrences___ of `mr-fancy` with `mr-fancy-pants`
 <a id="vim-useful-links-vimscript"></a>
 
 ### Useful Links _Vimscript_ [🔝](#contents)
-- [**IBM** Scripting Vim](https://www.ibm.com/developerworks/library/l-vim-script-1/) 
+
+- [**IBM** Scripting Vim](https://www.ibm.com/developerworks/library/l-vim-script-1/)
 
 <a id="vim-vimscript-custom-code-folds"></a>
 
@@ -1005,6 +1002,7 @@ To collapse all _code folds_
 <a id="vim-vimscript-useful-links-code-folds"></a>
 
 #### Useful Links _Code Folds_ [🔝](#contents)
+
 - [**vimcasts.org** setup custom markdown code folding expr](http://vimcasts.org/episodes/writing-a-custom-fold-expression/)
 - [**YouTube** wincent](https://www.youtube.com/watch?v=oqYQ7IeDs0E&list=PLwJS-G75vM7kFO-yUkyNphxSIdbi_1NKX&index=2)
 - [**stackexchange.com** code folding](https://unix.stackexchange.com/a/336537/33002)
@@ -1032,11 +1030,10 @@ To see an example of bad or good startup time & performance
 <a id="vim-useful-links"></a>
 
 ## Useful Links
+
 - [nice 👍 little write up about your 👩‍⚕️ brain on vim](http://kevinw.github.io/2010/12/15/this-is-your-brain-on-vim/)
 - [**Viemo** Vim Videos](http://derekwyatt.org/vim/tutorials/)
 
 <a id="vim-todos"></a>
 
 ## TODOs
-- [x] ~~~do some research on `vim-projectionist`~~~
-
