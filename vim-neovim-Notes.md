@@ -890,6 +890,8 @@ Another way to list installed coc extensions
 cat ~/.config/coc/extions/package.json
 ```
 
+Packages can me added and removed by manually editing the above **package.json** file using yarn if using denite is not preferred.
+
 <a id="vim-working-with-ale"></a>
 
 ### Working with [ALE](https://github.com/w0rp/ale) _Asynchronous Lint Engine_
