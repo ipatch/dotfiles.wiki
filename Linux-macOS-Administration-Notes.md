@@ -1540,7 +1540,7 @@ sudo dd if=/path/to/mr-fancy-42.iso of=/dev/disk[NUMBER]
 
 > **sudo** will be required to write to block level device
 
-**Pro Tip** to see get status of the transfer on macOS
+**Protip** to print a status of the transfer on macOS
 
 <kbd>control</kbd>+<kbd>shift</kbd>+<kbd>T</kbd>
 
@@ -2215,7 +2215,7 @@ When creating a **launchd** service at a system level, ie. putting a service fil
 lc list | grep `chrisrjones`
 ```
 
-...will not list the service, because it is running a a system level.
+...will not list the service, because it is running at system level.
 
 <a id="useful-links-launchd"></a>
 
@@ -2229,8 +2229,8 @@ lc list | grep `chrisrjones`
 
 #### TODOs launchd
 
-- [ ] see if environment variables can be used in `.sh` associated with launchd.
-- [ ] see if environment variables can be used in `.plist` files associated with launchd.
+- [x] ~~see if environment variables can be used in `.sh` associated with launchd.~~
+- [x] ~~see if environment variables can be used in `.plist` files associated with launchd.~~
 
 <a id="working-with-devices-on-macos"></a>
 
@@ -2811,7 +2811,6 @@ apt-file list libglib2.0-dev | grep '.m4$'
 ```shell
 sudo apt-get update; \
 sudo apt-get sudo apt-get install apt-file \
-# Generate a list for apt-file
 sudo apt-file update
 apt-file search [string]
 ```
