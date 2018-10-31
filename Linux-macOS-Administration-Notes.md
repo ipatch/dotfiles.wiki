@@ -515,6 +515,42 @@ du -sh /path/to/mr-fancy-dir
 
 > The above command should output a single line and **not** the typical du output shit.
 
+<a id="working-with-df"></a>
+
+### Working with `df`
+
+<a id="working-with-df-on-macos"></a>
+
+#### Working with `df` _display free disk space_ on macOS
+
+macOS can perform some heavy caching of files, ie. **Spotlight.app** indexes and what not, ie. local library caches for applications, `~/Library/Caches`  That said, rebuilding the spotlight index from time to time can free up a substantial amount of disk space. Also, note that **df** uses a different blocksize than does **Finder.app** and **Disk Utility.app**
+
+<strong>Example</strong>
+
+##### Finder.app
+
+![Finder.app-free-space](https://i.imgur.com/9HSCIXw.png)
+
+##### `df -h`
+
+![df](https://i.imgur.com/6rYlZId.png)
+
+To compare the `df -k` to the free space calculated from **Finder.app** multiply the _Available_ free space, ie. in my case 572163364 by 1024 _the side of a 1K block_ which is what **Finder.app** **Disk Utility.app** appear to be using.
+
+```math
+572163364 * 1024  = 585895284736
+```
+
+Convert 585895284736 to Gigabyte notation
+
+```math
+585895284736 ÷ 1,073,741,824 = Gigabytes ~ 545.65GB
+```
+
+##### TODO
+
+- [ ] figure out where the 40GB of discrepency is coming from
+
 <a id="working-with-watch"></a>
 
 ### Working with the `watch` command [🔝](#contents)
