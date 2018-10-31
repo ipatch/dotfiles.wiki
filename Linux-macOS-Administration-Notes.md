@@ -549,7 +549,7 @@ Convert 585895284736 to Gigabyte notation
 
 ##### TODO
 
-- [ ] figure out where the 40GB of discrepency is coming from
+- [ ] figure out where the 40GB of discrepency space is coming from
 
 <a id="working-with-watch"></a>
 
