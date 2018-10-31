@@ -529,7 +529,7 @@ macOS can perform some heavy caching of files, ie. **Spotlight.app** indexes and
 
 ##### Finder.app
 
-![Finder.app-free-space](https://i.imgur.com/9HSCIXw.png)
+![Finder.app-free-space](https://i.imgur.com/9HSCIXwm.png)
 
 ##### `df -h`
 
