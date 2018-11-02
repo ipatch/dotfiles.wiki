@@ -654,6 +654,26 @@ TODO
 TODO
 ```
 
+<a id="working-with-x11"></a>
+
+### Working with X11
+
+<a id="working-with-x11-on-macos"></a>
+
+#### Working with X11 on macOS
+
+To print a list of available resolutions supported by X11
+
+```shell
+xrandr
+```
+
+To print the dots per inch, ie. **DPI**
+
+```shell
+xdpyinfo | grep -i resolution
+```
+
 <a id="macOS"></a>
 
 ## macOS [🔝](#contents)
