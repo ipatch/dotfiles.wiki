@@ -1,6 +1,7 @@
-<a href="contents"></a>
+<a id="contents"></a>
 
 ## Contents
+
 - [ffmpeg](#ffmpeg)
 - [Gimp](#gimp)
 - [ImageMagick](#imagemagick)
@@ -8,7 +9,7 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a href="ffmpeg"></a>
+<a id="ffmpeg"></a>
 
 ## ffmpeg
 
@@ -24,7 +25,7 @@ To transcode a x265 HEV1 encoded video file
 ffmpeg -i input.MOV -filter:v scale=1280:-1 -r 30 -c:v libx265 -crf 21 -c:a aac -b:a 128k -f mp4 -pix_fmt yuv420p -tag:v hvc1 -movflags faststart output.mp4
 ```
 
-To transcode a video from container format to another, ie. from `.mkv` to `.mp4`
+To transcode a video from one container format to another, ie. from `.mkv` to `.mp4`
 
 ```shell
 ffmpeg -i input.mkv -codec copy output.mp4
@@ -44,7 +45,7 @@ ffmpeg -i input.avi -vn -acoded copy output.mp3
 
 > The above command will NOT transcode the stream and keep the audio stream in the same codec.
 
-To combine seperate audio / video files into one output file
+To combine multiple video files into one output file
 
 ```shell
 echo file file1.mp4 > list.txt
@@ -53,13 +54,13 @@ echo file file3.mp4 >> list.txt
 echo file file4.mp4 >> list.txt
 ```
 
-Concatenate the files in one continuos file
+Concatenate the files into one continuos file
 
 ```shell
 ffmpeg -f concat -i list.txt -c copy output.mp4
 ```
 
-<a href="gimp"></a>
+<a id="gimp"></a>
 
 ## GIMP
 
@@ -69,29 +70,32 @@ GIMP supports custom paths for scripts
 
 Per the GIMP documentation on the **gimp.org** website, GIMP supports a per user configuration file, ie. a RC file in
 
-```
+```conf
 $HOME/.gimp-2.[MINOR_VERSION]/gimprc
 ```
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```conf
 $HOME/.gimpr-2.10/gimprc
 ```
 
-<a href="imagemagick"></a>
+The GIMP scripts, **.scm** contained within this dotfiles repo are contained within `$HOME/.config/GIMP/2.10/scripts/`
+
+<a id="imagemagick"></a>
 
 ## ImageMagick
 
-<a href="imagemagick-useful-links"></a>
+<a id="imagemagick-useful-links"></a>
 
 ### ImageMagick Useful Links
 
 - [Creating a round image from a rectangle](https://stackoverflow.com/a/999563/708807)
 
-<a href="useful-links"></a>
+<a id="imagemagick-useful-links"></a>
 
-## Useful Links
+## Image Magick Useful Links
+
 - [scotch.io - Animating Elements Along SVG Paths](https://scotch.io/tutorials/animating-elements-along-svg-paths-introducing-pathslider)
 - [codepen.io - Animated SVG Avatar](https://codepen.io/dsenneff/pen/QajVxO)
 - [codesandbox.io - Animated Hamburger menu](https://codesandbox.io/s/k2x7l5jy27?from-embed)
@@ -102,7 +106,8 @@ $HOME/.gimpr-2.10/gimprc
 - [20 best sites to download vectors](https://dcrazed.com/websites-download-free-vector/)
 - [flaticon.com](https://www.flaticon.com/)
 
-<a href="todos"></a>
+<a id="todos"></a>
 
 ## TODOs
+
 - [ ] review useful links
