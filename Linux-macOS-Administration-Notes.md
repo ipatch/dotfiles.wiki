@@ -4,11 +4,13 @@
     <summary><a href="#nix-bsd-macos-universal-tooling">*nix, BSD, & macOS <strong>Universal Tooling</strong></a></summary>
     <ul>
       <li><a href="#universal-backing-up-with-rsync">Backing up with rsync</a>
-      <li><a href="#universal-rsync-backup-root-partition">Backing up a root partition using rsync</a>
-      <li><a href="#useful-rsync-flags">Useful <code>rsync</code>flags</a>
-      <li><a href="#useful-rsync-commands"></a>
-      <li><a href="#useful-links-rsync"></a>
-      <li><a href="#security"></a>
+      <ul>
+        <li><a href="#universal-rsync-backup-root-partition">Backing up a root partition using rsync</a>
+        <li><a href="#useful-rsync-flags">Useful <code>rsync</code> flags</a>
+        <li><a href="#useful-rsync-commands">Useful <code>rsync</code> commands</a>
+        <li><a href="#useful-links-rsync">Usefl Links rsync</a>
+      </ul>
+      <li><a href="#security">Security</a>
       <li><a href="#working-with-find">Working with <code>find</code></a>
         <ul>
           <li><a href="#useful-examples-using-find">Useful Examples using <code>find</code>command</a></li>
