@@ -674,6 +674,18 @@ To print the dots per inch, ie. **DPI**
 xdpyinfo | grep -i resolution
 ```
 
+To print the current keymap table
+
+```shell
+xmodmap -pke
+```
+
+To print the current keyboard layout configuration
+
+```shell
+setxkbmap -query
+```
+
 <a id="macOS"></a>
 
 ## macOS [🔝](#contents)

@@ -892,6 +892,12 @@ cat ~/.config/coc/extions/package.json
 
 Packages can me added and removed by manually editing the above **package.json** file using yarn if using denite is not preferred.
 
+Another alternative way to remove a COC extension is to call **CocAction**
+
+```vim
+:call CocAction('uninstallExtension', 'EXTENSION_NAME')
+```
+
 <a id="vim-working-with-ale"></a>
 
 ### Working with [ALE](https://github.com/w0rp/ale) _Asynchronous Lint Engine_
