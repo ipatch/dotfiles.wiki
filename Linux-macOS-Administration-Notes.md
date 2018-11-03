@@ -33,7 +33,7 @@
       <ul>
         <li><a href="#working-with-df-on-macos">Working with df on macOS</a></li>
       </ul>
-      <li><a href="#working-with-the-watch">orking with the <code>watch</code></a></li>
+      <li><a href="#working-with-the-watch">Working with the <code>watch</code></a></li>
       <li><a href="#legacy-communication">Legacy Communication</a></li>
       <li><a href="#working-with-different-search-utilities">Working with different search utilities</a>
       <ul>
@@ -42,11 +42,11 @@
         <li><a href="#using-bsd-locate">Using BSD locate</a></li>
         <li><a href="#using-gnu-locate">Using GNU locate</a></li>
         <li><a href="#using-the-platinum-searcher">Using the_platinum_searcher <code>pt</code></a></li>
-        <li><a href="#using-ripgrep"></a></li>
+        <li><a href="#using-ripgrep">Using ripgrep</a></li>
       </ul>
-      <li><a href="#working-with-x11"></a></li>
+      <li><a href="#working-with-x11">Working with X11</a></li>
       <ul>
-        <li><a href="#working-with-x11-on-macos"></a></li>
+        <li><a href="#working-with-x11-on-macos">Working with X11 on macOS</a></li>
       </ul>
     </ul>
   </details>
