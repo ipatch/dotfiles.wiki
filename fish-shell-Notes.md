@@ -1,31 +1,47 @@
-<a href="contents"></a>
+<a id="contents"></a>
 
 ## Contents
 
 - [General Usage](#general-usage)
+  - [Working with brace expansion](#working-with-brace-expansion)
 - [Scripting](#scripting)
+  - [Working with for loops](#working-with-for-loops)
+  - [Iterating files with fish](#fish-iterating-files-with-fish)
 - [Working with find](#working-with-find)
+- [Working with lambda theme](#working-with-lambda-theme)
+  - [Lambda theme _sub shells_](#lambda-theme-sub-shells)
+    - [Character encoding rabbit hole](#character-encoding-rabbit-hole)
+    - [Character encoding rabbit hole _Useful Links_](#character-encoding-rabbit-hole-useful-links)
+    - [Character Encoding on macOS](#character-encoding-on-macos)
+- [Working with jobs](#working-with-jobs)
+  - [Moving a job / process from foreground and running it in the background](#moving-jobs-fg-bg)
 - [Searching For Patterns **the_platinum_searcher**](#the-platinum-searcher)
 - [Working with lambda theme](#working-with-lambda-theme)
 - [Working with jobs](#working-with-jobs)
   - [Moving a jobs _to_ and _from_ foreground to background](#moving-jobs-fg-bg)
 - [Working with PATHs](#working-with-paths)
+  - [Custom PATH workflow](#custom-path-workflow)
 - [Working with aliases](#working-with-aliases)
 - [Random Hacky shit](#random-hacky-shit)
 - [Working with Functions](#working-with-functions)
 - [Working with abbreviations](#working-with-abbreviations)
 - [Frameworks](#frameworks)
   - [omf](#omf)
+  - [OMF Creating Packages](#omf-creating-packages)
 - [fzf](#fzf)
-- [Profiling _Benchmarking_ Performance](#prfiling)
+- [Profiling](#profiling)
+- [Profiling _Benchmarking_ Performance](#profiling)
 - [BASH Notes](#bash-notes)
+  - [BASH Working with environment variables](#bash-working-with-env-vars)
+  - [Advanced BASH Usage](#advanced-bash-usage)
+  - [bass](#bass)
 - [Useful Links](#useful-links)
 - [Troubleshooting](#troubleshooting)
 - [TODOs](#todos)
 
 <a id="general-usage"></a>
 
-## General Usage
+## General Usage [🔝](#contents)
 
 > Presently, Sep 23, 2018, fish does not support loading with no configuration, or disabling configuration files or directories.  To get a status of when this might be possible see [this](https://github.com/fish-shell/fish-shell/issues/1256)
 
@@ -41,29 +57,31 @@ brew link -f fish
 
 > use either **reinstall** or **upgrade**, but not **both**
 
+<a id="working-with-brace-expansion"></a>
+
 ### Working a pseudo brace expansion in fish, using _index range expansion_
 
 Contrast BASH fish does not play well with using brace expansion when working with ranges.  That said, fish provides **index range expasion** which works well as a substitue to BASH's brace expansion. 👍
 
 To perform an action in BASH on a range of values
 
-```
+```shell
 rm -rf /path/to/mr-fancy-dir-{1..42}
 ```
 
 To perform the above expression in fish, ie. remove a range of directories or values
 
-```
+```shell
 rm -rif (ls /path/to/mr-fancy-dir)[1..42]
 ```
 
 > The above expression should get the same mileage as bash. 🚗
 
-<a href="scripting"></a>
+<a id="scripting"></a>
 
-## Scripting
+## Scripting [🔝](#contents)
 
-<a href="fish-working-with-for-loops"></a>
+<a id="fish-working-with-for-loops"></a>
 
 ### Working with for loops
 
@@ -105,13 +123,13 @@ end
 
 Putting the below line at the top of a script file will exit the script if there are any errors.
 
-```
+```shell
 set -e
 ```
 
 ☣️  Highly opinionated statement below
 
-> Fish follows a philsophy of avoding special syntax for _things_ that can be expressed as a command, ie. the difference in BASH and fish handle process substitution. 
+> Fish follows a philsophy of avoding special syntax for _things_ that can be expressed as a command, ie. the difference in BASH and fish handle process substitution.
 
 To record a terminal session that **doesn't** record time between key presses or commands but rather records, ie waits for input, but **doesn't** record the time between input, thus allowing for terse terminal session recordings. 👍 there is the `script` command.
 
@@ -119,27 +137,27 @@ To record a terminal session that **doesn't** record time between key presses or
 
 To record a terminal session using script on macOS
 
-```
+```shell
 script -r /path/to/mr-fancy-script-recording.log
 ```
 
 To playback the script recording using `script`
 
-```
+```shell
 script -p /path/to/mr-fancy-script-recording.log
 ```
 
-To debug and direct **all** output from a command run via a fish shell 
+To debug and direct **all** output from a command run via a fish shell
 
-```fish
+```shell
 fish -d 3 /path/to/mr_buggy.fish > /path/to/all/output ^&1
 ```
 
 More detailed info on redirection with the fish shell [see](https://fishshell.com/docs/current/index.html#redirects)
 
-To create four new files using _**brace**_ expansion
+To create four new files using ___brace___ expansion
 
-```fish
+```shell
 touch {macOS,windows,linux,freebsd}
 ```
 
@@ -149,9 +167,7 @@ To display the know <kbd>tab</kbd> completions for a command within fish shell.
 fish_update_completions
 ```
 
-> The above command, `fish_update_completions` requires Python >= 3.x
-
-> `fish_update_completions` should be run periodically ie. with a cron job to stay current with completions.
+> The above command, `fish_update_completions` requires Python >= 3.x `fish_update_completions` should be run periodically ie. with a cron job to stay current with completions.
 
 then to display a list of completions for a command, ie.
 
@@ -173,7 +189,7 @@ To prevent **fish** from _stair stepping emojis_ when using a prompt that has th
 <img src="https://i.imgur.com/Gv1auas.png" alt="fish-shell-stairway-to-hell">
 </details>
 
-```fish
+```shell
 set -gx fish_emoji_width 2
 ```
 
@@ -181,47 +197,51 @@ To reload the fish shell environment without closing the current shell session, 
 
 > The below command is useful when editing files such as `config.fish` and want to see the changes applied in the current session.
 
-```fish
+```shell
 exec fish
 ```
 
 To see if the current shell / terminal combination can support _italics_
 
-```fish
+```shell
 echo -e "\e[3m foo \e[23m"
 ```
 
 The above command should print _foo_
 
-<a href="working-with-find"></a>
+<a id="working-with-find"></a>
 
 ## Working with find
 
 To remove the executable bits from files with various extensions
 
-```fish
+```shell
 find . \( -iname '*.png' -o -iname '*.jpg' \) -exec chmod 644 '{}' \;
 ```
 
-<a href="the-platinum-searcher"></a>
+<a id="the-platinum-searcher"></a>
 
-## Searching For Patterns **[the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher)**
+## Searching For Patterns [_the_platinum_searcher_](https://github.com/monochromegane/the_platinum_searcher)
 
 To search for a pattern within all text / source code files within the current working directory
 
-```fish
+```shell
 pt [mr-fancy-expression-to-search-for]
 ```
 
 The above command is quite useful for finding syntax errors that are scattered through a directory structure, and the specific file / line is not specified within standard error output.
 
-<a href="working-with-lambda-theme"></a>
+<a id="working-with-lambda-theme"></a>
 
 ## working with [lambda theme](https://github.com/hasanozgan/theme-lambda)
+
+<a href="lambda-theme-sub-shells"></a>
 
 ### lambda theme _sub shells_
 
 > The idea 💡  display a "number in exponential notation" when a subshell is invoked, ie. provide some form / sort of feedback to let the user know if their within a nested shell.
+
+<a id="character-encoding-rabbit-hole"></a>
 
 #### Going back down the character encoding 🐇🕳
 
@@ -229,10 +249,15 @@ How to display a number to a power, ie. 2 to the 2^2 power?
 
 Numbers represented as exponents on a computer screen are referred to as _superscript_.
 
+<a href="character-encoding-rabbit-hole-useful-links"></a>
+
 #### Character Encoding _Useful Links_
-- [Mapping codepoints to Unicode encoding form](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=iws-appendixa) 
+
+- [Mapping codepoints to Unicode encoding form](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=iws-appendixa)
 - [Unicode.org _Unicode Subscripts & Superscripts_](https://unicode.org/charts/PDF/U2070.pdf)
 - [console codes](http://man7.org/linux/man-pages/man4/console_codes.4.html)
+
+<a id="character-encoding-on-macos"></a>
 
 #### Character Encoding _macOS_
 
@@ -240,25 +265,24 @@ To input a specific Unicode character by its four digit sequence using the `Emoj
 
 1. Bring up the **Emoji & Symbols** macOS native contextual menu, and to input a-_superscript 2_ input <kbd>u+00b2</kbd> into the menu, and a superscript ² should become selectable within the context menu.
 
-<a href="working-with-jobs"></a>
+<a id="working-with-jobs"></a>
 
 ## Working with jobs
 
-<a href="moving-jobs-fg-bg"></a>
+<a id="moving-jobs-fg-bg"></a>
 
 ### Moving a job / process from foreground and running it in the background
-1. If a job is running the foreground of an interactive shell, thus not allowing
-the user to interact with the shell, the process can be suspended with
-<kbd>control</kbd>+<kbd>z</kbd>
+
+1. If a job is running the foreground of an interactive shell, thus not allowing the user to interact with the shell, the process can be suspended with <kbd>control</kbd>+<kbd>z</kbd>
 2. Then the process can be moved to the _background_ with `bg` command.
 > The above `bg` command will unsuspend the process and resume its operation.
-3. To keep the process running after the interactive shell session has been
-   exited from, run `disown`
+3. To keep the process running after the interactive shell session has been exited from, run `disown`
+
 > If the process is running the background and needs to be moved to the foreground of an interactive shell session use the `fg` command.
 
-<a href="working-with-paths"></a>
+<a id="working-with-paths"></a>
 
-### Working with PATHs
+## Working with PATHs
 
 To display a list of PATHs on the system
 
@@ -288,6 +312,8 @@ An alternative way to remove a path entry from `$PATH`
 set PATH (string match -v /some/path/entry $PATH)
 ```
 
+<a id="custom-path-workflow"></a>
+
 ### Custom PATH workflow
 
 If modifying PATH entries in stored in **001_load_paths.fish** then a couple of steps will be required to update all interactive fish shell instances.
@@ -298,52 +324,52 @@ If modifying PATH entries in stored in **001_load_paths.fish** then a couple of 
 3. If running a bunch of different interactive fish shell instances within tmux, save the configuration, then detach from tmux, and kill the detached session.
 4. Start a new tmux session, restore tmux from saved session, all interactive fish shells have the updated path entries.
 
-<a href="working-with-aliases"></a>
+<a id="working-with-aliases"></a> [🔝](#contents)
 
-### Working with aliases
+## Working with aliases
 
 To print a list of aliases for the current fish session
 
-```fish
+```shell
 alias
 ```
 
 To remove an alias [💳](https://stackoverflow.com/a/22538401/708807)
 
-```fish
+```shell
 functions -e <name_of_alias>
 ```
 
 Example,
 
-```fish
+```shell
 functions -e less
 ```
 
-<a href="random-hacky-shit"></a>
+<a id="random-hacky-shit"></a>
 
-### Random hacky shit
+## Random hacky shit
 
 Created the below alias on both *nix and macOS to allow tmux to find fish stored
 in a centeral location.
 
-```fish
+```shell
 ln -sf (which fish) /bin/fish
 ```
 
-<a href="working-with-functions"></a>
+<a id="working-with-functions"></a>
 
-## Working with Functions
+## Working with Functions [🔝](#contents)
 
 To print the description for a custom function
 
-```fish
+```shell
 functions --details -v <name_of_custom_function>
 ```
 
 Example
 
-```fish
+```conf
 ╭─capin at rogue in /opt/Code/dotfiles (master ✔)
 ╰─λ functions --details -v toggle_homebrew_python_path                                121 < 14:18:21
 /Users/capin/.config/fish/functions/toggle_homebrew_python_path.fish
@@ -353,45 +379,45 @@ scope-shadowing
 toggle homebrew python 🐍
 ```
 
-<a href="working-with-abbreviations"></a>
+<a id="working-with-abbreviations"></a>
 
 ## Working with abbreviations
 
 > ⚠️  With recent version of fish abbreviations are stored as universal variables, that said all universal variables can be edited by modifying `~/config/fish/fish_universal_variables` file, as opposed to removing manually using `abbr -e [mr-fancy-abbr]`.
 
-<a href="frameworks"></a>
+<a id="frameworks"></a>
 
 ## Frameworks
 
-<a href="omf"></a>
+<a id="omf"></a>
 
 ### OMF [_oh-my-fish_](https://github.com/oh-my-fish/oh-my-fish)
 
 To list installed packages / themes
 
-```fish
+```shell
 omf list
 ```
 
 To update a package or theme, ie. [neolambda](https://github.com/ipatch/theme-neolambda)
 
-```fish
+```shell
 omf update neolambda
 ```
 
 To update the oh-my-fish framework itself
 
-```fish
+```shell
 omf update omf
 ```
 
 OMF _oh-my-fish_ stores the contents of a plugin / package in
 
-```fish
+```conf
 $HOME/.local/share/omf/pkg
 ```
 
-<a href="omf-creating-packages"></a>
+<a id="omf-creating-packages"></a>
 
 ### OMF _Creating Packages_
 
@@ -400,7 +426,8 @@ A guide for creating a theme / plugin for omf can be found [here](https://github
 <a href="fzf"></a>
 
 ## [fzf](https://github.com/junegunn/fzf)
-- **fzf** - is command line fuzzy finder that be used from the CLI or from within a text editor such as `vim` to quickly find files, a la spotlight search.
+
+- **fzf** is command line fuzzy finder that be used from the CLI or from within a text editor such as `vim` to quickly find files, a la spotlight search.
 
 > _fzf_ is written in **go** and is asynchronous out of the box.
 
@@ -409,22 +436,24 @@ To search through the command history
 
 To search from files from within the current directory
 <kbd>control</kbd> + <kbd>t</kbd>
- 
+
 > 🚨 The below is a hacky solution to get fzf working with different brew prefixes
 
 To get the brew prefix
-```fish
+
+```shell
 echo (brew --prefix)
 ```
 
 - Create the below directory structure with a symlink on *nix to mimic that of macOS
-```
+
+```conf
 /usr/local/opt/fzf/shell/key-bindings.fish
 ```
-- Then symlink `/usr/local/opt/fzf/shell/key-bindings.fish` to
-    `~/.config/fish/functions/key-bindings.fish`
 
-<a href="profiling"></a>
+- Then symlink `/usr/local/opt/fzf/shell/key-bindings.fish` to `~/.config/fish/functions/key-bindings.fish`
+
+<a id="profiling"></a>
 
 ## Profiling
 
@@ -432,13 +461,13 @@ echo (brew --prefix)
 
 To get a ballpark figure of how long a process takes to launch on a *nix system
 
-```fish
+```shell
 /usr/bin/time -v fish exit
 ```
 
 on macOS
 
-```fish
+```shell
 /usr/bin/time -l fish -c exit
 ```
 
@@ -448,23 +477,29 @@ Fish also has a builtin command flag of `-p` or `--profile` that writes profilin
 
 A useful command for profiling fish
 
-```fish
+```shell
 fish --profile /tmp/fish.prof -c 'true'; sort -nk1 /tmp/fish.prof | tail -n 20
 ```
 
 A more verbose profiling solution for measure launch time of fish
 
-```fish
+```shell
 fish -p /path/to/mr-fancy-profile.txt -c exit
 ```
 
 > The unit of measurement in mr-fancy-profile.txt are microseconds.
 
-
-
-<a href="bash-notes"></a>
+<a id="bash-notes"></a>
 
 ## BASH Notes
+
+To test / print / log the entire BASH login process
+
+```shell
+env -i bash --login -xv
+```
+
+<a id="bash-working-with-env-vars"></a>
 
 ### BASH Working with environment variables
 
@@ -474,7 +509,7 @@ To unset an environment variable in BASH
 unset [env-var]
 ```
 
-**Ex**
+<strong>Ex</strong>
 
 ```shell
 unset HOST_CC
@@ -482,7 +517,7 @@ unset HOST_CC
 
 To list all exported variables and functions
 
-```bash
+```shell
 export -p
 ```
 
@@ -494,19 +529,19 @@ To add an alias for BASH place the custom shell alias within the `~/.bashrc` fil
 
 To add a custom PATH to the BASH environment, ie. `/mr/fancy/pants/path/` add it to `$HOME/.bashrc` ie.
 
-```bash
+```conf
 PATH=/mr/fancy/pants/path:$PATH
 ```
 
 To lint, ie. check a bash script for syntax errors
 
-```sh
+```shell
 bash -n mr-fancy-bash-script.sh
 ```
 
 To use a **no-op** instruction with BASH
 
-```bash
+```shell
 if [ `id -un` = capin ] ; then
   echo "yup its me"
 elif [ `id -un` = root ] ; then
@@ -526,7 +561,7 @@ To pad a directory of files with `000` etc, so listing the files, will print the
 
 1. pad all existing files with a set of zeros
 
-```
+```shell
 for f in mr-fancy-file[0-9]*; do mv $f `printf mr-fancy-file%05d ${f#mr-fancy-file}`; done
 ```
 
@@ -534,7 +569,7 @@ for f in mr-fancy-file[0-9]*; do mv $f `printf mr-fancy-file%05d ${f#mr-fancy-fi
 
 2. reapply extension
 
-```
+```shell
 for f in *; do mv "$f" "f.mr-fancy-file-extension"; done
 ```
 
@@ -544,14 +579,15 @@ for f in *; do mv "$f" "f.mr-fancy-file-extension"; done
 
 If bass is installed using a fish plugin manager, simple BASH scripts be run from within fish, ie.
 
-```fish
+```shell
 bash export X=3
 ```
+
 will properly set the env var using fish grammar. 👍
 
 Executing a programs through BASH as a fish shell function, use
 
-```fish
+```shell
 bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 ```
 
@@ -560,6 +596,7 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 <a href="useful-links"></a>
 
 ## Useful Links 🔗 _in no particular order_
+
 - [Hyperpolyglot - comparing shell syntax](http://hyperpolyglot.org/unix-shells)
 - [Useful nuggets about fish shell from the Arch 🏹 wiki](https://wiki.archlinux.org/index.php/Fish)
 - [My personal journey to troubleshooting a busted `config.fish`](https://serverfault.com/questions/888936/)
@@ -568,7 +605,7 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 - [StackOverflow - Comparing fish-shell to BASH](https://stackoverflow.com/a/29671880/708807)
 - [Great 👍 explanation of **bracketed paste**](https://cirw.in/blog/bracketed-paste)
 
-<a href="troubleshooting"></a>
+<a id="troubleshooting"></a>
 
 ## Troubleshooting
 
@@ -584,14 +621,13 @@ bind -L
 
 should output something like
 
-```
+```conf
 default
 paste
 ```
 
-
-
 <a href="todos"></a>
 
 ## TODOs
+
 - [ ] better organize the notes about using `bass` with fish shell, ie. don't put them in with `BASH Notes`

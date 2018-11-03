@@ -734,6 +734,46 @@ To print a list of directories that can be searched for man pages
 man -d man
 ```
 
+To print the directory where `man` would look for the MANPATH for a binary
+
+```shell
+man -d
+```
+
+<a id="my-man-page-breathrough"></a>
+
+##### My `man` page breakthrough
+
+On macOS if binaries, ie. `rvm`, `who`, and `mv` etc etc, are contained within a `bin` directory, then if a sibling level `man` directory exists macOS will be able to find the accompanying man page that corresponds to the command.
+
+```conf
+./
+bin/
+man/
+```
+
+The parent paths aren't important, and editing of system level files contained with the `/etc` is not required.
+
+<a id="working-with-gnu-coreutils-on-macos"></a>
+
+##### Working with GNU Coreutils on macOS
+
+If GNU Coreutils are installed with default names on macOS the binaries are located within
+
+```conf
+$brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/gnubin
+$brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/gnuman
+```
+
+Copy the **gnubin** and **gnuman** to **bin** and **man** within the same **libexec** directory.
+
+```shell
+cp -r $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/gnubin $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/bin
+cp -r $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/gnuman $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/man
+```
+
+After the above directories have been copied the **man** command should be able to read the accomponying man pages for the commands.
+
 <a id="macOS"></a>
 
 ## macOS [🔝](#contents)
