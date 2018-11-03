@@ -1,6 +1,7 @@
 <a href="contents"></a>
 
 ## Contents
+
 - [General Usage](#general-usage)
 - [Scripting](#scripting)
 - [Working with find](#working-with-find)
@@ -22,7 +23,7 @@
 - [Troubleshooting](#troubleshooting)
 - [TODOs](#todos)
 
-<a href="general-usage"></a>
+<a id="general-usage"></a>
 
 ## General Usage
 
@@ -30,7 +31,7 @@
 
 To compile fish shell from source using homebrew
 
-```
+```shell
 cd $HOME/Library/Caches/Homebrew/fish--git \
 git pull origin master \
 brew reinstall fish --verbose --HEAD \

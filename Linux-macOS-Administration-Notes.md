@@ -720,6 +720,20 @@ To print the current keyboard layout configuration
 setxkbmap -query
 ```
 
+<a href="working-with-man-and-man-pages"></a>
+
+### Working with man and man pages
+
+<a href="working-with-man-pages-on-macos"></a>
+
+#### Working with man pages on macOS
+
+To print a list of directories that can be searched for man pages
+
+```shell
+man -d man
+```
+
 <a id="macOS"></a>
 
 ## macOS [🔝](#contents)
