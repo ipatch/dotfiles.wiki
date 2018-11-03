@@ -724,6 +724,12 @@ setxkbmap -query
 
 ### Working with man and man pages
 
+To print a list of paths that will be searched for man pages
+
+```shell
+manpath
+```
+
 <a href="working-with-man-pages-on-macos"></a>
 
 #### Working with man pages on macOS
