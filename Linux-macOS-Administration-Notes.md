@@ -14,6 +14,7 @@
       <li><a href="#working-with-find">Working with <code>find</code></a>
         <ul>
           <li><a href="#useful-examples-using-find">Useful Examples using <code>find</code>command</a></li>
+          <li><a href="#useful-links-find">Useful Links find</a></li>
         </ul>
       </li>
       <li><a href="#working-with-grep">Working with <code>grep</code></a>
@@ -21,7 +22,32 @@
           <li><a href="#grep-gotchas"><code>grep</code> Gotchas</a></li>
         </ul>
       </li>
+      <li><a href="#working-with-gnu-sed">Working with GNU Sed</a></li>
+      <li><a href="#working-with-gnu-core-utilities">Working with GNU Core Utilities</a></li>
+      <ul>
+        <li><a href="#working-with-gnu-core-utilities-split">Working with GNU Core Utilites split</a></li>
+      </ul>
+      <li><a href="#working-with-tree">Working with <code>tree</code> </a>
+      <li><a href="#working-with-du">Working with <code>du</code> </a>
+      <li><a href="#working-with-df">Working with <code>df</code> </a>
+      <ul>
+        <li><a href="#working-with-df-on-macos">Working with df on macOS</a></li>
+      </ul>
+      <li><a href="#working-with-the-watch">orking with the <code>watch</code></a></li>
       <li><a href="#legacy-communication">Legacy Communication</a></li>
+      <li><a href="#working-with-different-search-utilities">Working with different search utilities</a>
+      <ul>
+        <li><a href="#using-mdfind">Using mdfind</a></li>
+        <li><a href="#using-gnu-find">Using GNU find</a></li>
+        <li><a href="#using-bsd-locate">Using BSD locate</a></li>
+        <li><a href="#using-gnu-locate">Using GNU locate</a></li>
+        <li><a href="#using-the-platinum-searcher">Using the_platinum_searcher <code>pt</code></a></li>
+        <li><a href="#using-ripgrep"></a></li>
+      </ul>
+      <li><a href="#working-with-x11"></a></li>
+      <ul>
+        <li><a href="#working-with-x11-on-macos"></a></li>
+      </ul>
     </ul>
   </details>
   <details>
