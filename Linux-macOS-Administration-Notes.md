@@ -768,8 +768,9 @@ $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/gnuman
 Copy the **gnubin** and **gnuman** to **bin** and **man** within the same **libexec** directory.
 
 ```shell
-cp -r $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/gnubin $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/bin
-cp -r $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/gnuman $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec/man
+cd $brew_prefix/Cellar/coreutils/[MAJOR.MINOR]/libexec
+ln -sf ./gnubin ./bin
+ln -sf ./gnuman ./man
 ```
 
 After the above directories have been copied the **man** command should be able to read the accomponying man pages for the commands.
