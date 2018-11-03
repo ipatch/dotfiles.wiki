@@ -791,6 +791,12 @@ After the above directories have been copied the **man** command should be able 
 
 For a comprehensive list of changes of macOS between releases [see](https://developer.apple.com/library/content/releasenotes/MacOSX/WhatsNewInOSX/WhatsNewInOSX.html)
 
+To download macOS High Sierra officially using **App Store.app** via macOS
+
+```conf
+https://itunes.apple.com/us/app/macos-high-sierra/id1246284741?mt=12
+```
+
 To download old versions of Apple Software, ie. iMovie
 
 [support.apple.com/downloads](https://support.apple.com/downloads)
