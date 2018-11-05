@@ -76,7 +76,9 @@ sysctl -n machdep.cpu.microcode_version
 
 For complete write-up of how I upgraded my 1TB SSD to a 2TB OWC Aura SSD, click [here](https://medium.com/@ipatch/macbook-pro-2tb-ssd-upgrade-793d2a1be596)
 
-MacBook Pro 11,3 uses a non standard M.2 connector for attaching an SSD drive to the system.
+MacBook Pro 11,3 uses a non standard M.2 connector for attaching an SSD drive to the system, that said an adapter can be purchased to attach a more generic / standard interface M.2 keyed NVMe SSD to the system.
+
+Late 2013 MacBook Pro M.2 SSD adapter, [**amazon**](https://www.amazon.com/gp/product/B01CWWAENG/)
 
 ![macbook-pro-m.2-keying](https://i.imgur.com/nUNAJZ7.png)
 
