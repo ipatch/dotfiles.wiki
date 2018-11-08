@@ -269,6 +269,12 @@ To clone a specific branch from a particular repo
 git clone -b [branch-name] [remote-repo.git]
 ```
 
+To clone repo submodules after a repo has already been cloned.
+
+```shell
+git submodule update --init --recursive
+```
+
 <a id="git-clean"></a>
 
 ## git clean [🔝](#contents)
