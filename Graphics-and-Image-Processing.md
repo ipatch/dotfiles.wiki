@@ -13,7 +13,11 @@
 
 ## Working with Inkscape
 
+<a id="working-with-layers-in-inkscape"></a>
 
+### Working with Layers in Inkscape
+
+The easiest way I know to send the selected objects to a specific layer in Inkscape is to _cut_ ✂️ the  current selection  <kbd>ctrl+x</kbd> then select the desired layer and paste in the selection.
 
 <a id="gimp"></a>
 
