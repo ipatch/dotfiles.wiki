@@ -1,4 +1,7 @@
+<a id="contents"></a>
+
 # Table of Contents
+
 - [Useful links](#useful-links)
 - [TODOs](#todos)
 
