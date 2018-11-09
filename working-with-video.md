@@ -2,10 +2,33 @@
 
 ## Contents
 
+- [Working with Aspect Ratios](#working-with-aspect-ratios)
 - [ffmpeg](#ffmpeg)
 - [Working with mpv](#working-with-mpv)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
+
+<a id="working-with-aspect-ratios"></a>
+
+## Working with Aspect Ratios
+
+To calculate the aspect ratio of a screen given the resolution of a screen, ie. my MacBook Pro 2013; width = 1440 _pixels_ @ 2x | height = 900 _pixels_ @ 2x
+
+1. Divide the width by the height
+
+<strong>Ex</strong>
+
+```conf
+1440 / 900 = 1.6
+```
+
+```conf
+16 / 10 = 1.6
+```
+
+Another way of saying the aspect ratio is that the screen is **16 by 10**
+
+A decent video for calculating aspect ratios [here](https://www.youtube.com/watch?v=gl_8dYHR5H4)
 
 <a id="ffmpeg"></a>
 
