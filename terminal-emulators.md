@@ -1,22 +1,25 @@
+<a id="contents"></a>
+
 ## Contents
+
 - [Working with iTerm2](#working-with-iterm2)
-	- [iTerm2 **Gotchas**](#iterm2-gotchas)
-	- [iTerm2 **Useful Links**](#iterm2-useful-links)
-	- [iTerm2 **TODOs**](#iterm2-todos)
+  - [iTerm2 **Gotchas**](#iterm2-gotchas)
+  - [iTerm2 **Useful Links**](#iterm2-useful-links)
+  - [iTerm2 **TODOs**](#iterm2-todos)
 - [Working with Hyper](#working-with-hyper)
-	- [Hyper **Useful Links**](#hyper-useful-links)
+  - [Hyper **Useful Links**](#hyper-useful-links)
 - [Working with Alacritty](#working-with-alacritty)
-    - [Alacritty **Gotchas**](#alacritty-gotchas)
+  - [Alacritty **Gotchas**](#alacritty-gotchas)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a href="working-with-iterm2"></a>
+<a id="working-with-iterm2"></a>
 
 ## Working with iTerm2
 
-<a href="iterm2-gotchas"></a>
+<a id="iterm2-gotchas"></a>
 
-### iTerm2 **Gotchas**
+### iTerm2 Gotchas
 
 When messing around with locale settings make sure,
 
@@ -30,29 +33,31 @@ If the above setting isn't set within iTerm2 locale settings have been know to g
 
 The `AppleLocale` setting can be statused with
 
-```fish
+```shell
 defaults read -g AppleLocale
 ```
-<a href="iterm2-useful-links"></a>
+
+<a id="iterm2-useful-links"></a>
 
 ### iTerm2 useful Links
 
 - Cursor color tricks, see [🙈](http://ass.kameli.org/cursor_tricks.html)
 
-<a href="iterm2-todos"></a>
+<a id="iterm2-todos"></a>
 
 ### iTerm2 TODOs
 
-<a href="working-with-hyper"></a>
+<a id="working-with-hyper"></a>
 
 ## Working with Hyper
 
-<a href="hyper-useful-links"></a>
+<a id="hyper-useful-links"></a>
 
 ### Hyper Useful Links
-- [GitHub - An awesome 👌 guide to setting up hyper](https://github.com/bnb/awesome-hyper)
 
-<a href="working-with-alacritty"></a>
+- [**GitHub** | An awesome 👌 guide to setting up hyper](https://github.com/bnb/awesome-hyper)
+
+<a id="working-with-alacritty"></a>
 
 ## Working with Alacritty
 
@@ -65,29 +70,34 @@ If a connection to a remote server is broken due to network loss, ie. a SSH sess
 
 > However running the above key sequence could render the terminal unusable due to mouse clicks not properly being sent to the terminal emulator, thus try reseting the terminal
 
-<!-- insert redacted image -->
 ![alacritty-broken-pipe-mouse-click](https://i.imgur.com/KPzRwnj.png)
 
 ```shell
 reset
 ```
 
-<a href="alacritty-key-bindings"></a>
+To update Alacritty using **cargo**
+
+```shell
+cargo install --git https://github.com/jwilm/alacritty
+```
+
+<a id="alacritty-key-bindings"></a>
 
 ### Alacritty Key Bindings
 
 To setup a _meta_ key binding, ie. <kbd>alt</kbd> + <kbd>[ALPHA_KEY]</kbd>, as far as I can tell, any of the alpha keys on the keyboard can be used, i.e **A** through **z**.  All that is required is to do something like,
 
-**alacritty.yml**
+<strong>alacritty.yml</strong>
 
 ```conf
 key_bindings:
 - { key: [ALPHA_KEY],        mods: Alt,     chars: "\x1b[ALPHA_KEY]"                       }
 ```
 
-> Substitute `[ALPHA_KEY]` with a key of **A** through **z** on the keyboard. 
+> Substitute `[ALPHA_KEY]` with a key of **A** through **z** on the keyboard.
 
-**Ex**
+<strong>Ex</strong>
 
 ```conf
 key_bindings:
@@ -96,7 +106,7 @@ key_bindings:
 
 The example above adds a keybinding for <kbd>alt</kbd> + <kbd>q</kbd>
 
-<a href="alacritty-gotchas"></a>
+<a id="alacritty-gotchas"></a>
 
 ### Alacritty Gotchas
 
@@ -112,20 +122,23 @@ fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 
 > The font family name is listed with double quotes when outputted to STDOUT with the above command.
 
-<a href="useful-links"></a>
+<a id="useful-links"></a>
 
 ## Useful Links
+
 - [iTerm2](https://iterm2.com/)
 - [kitty](https://github.com/kovidgoyal/kitty)
 - [alacritty](https://github.com/jwilm/alacritty)
 - [alacritty **install & setup**](https://arslan.io/2018/02/05/gpu-accelerated-terminal-alacritty/)
 
-<a href="useful-links-dotfiles-wiki"></a>
+<a id="useful-links-dotfiles-wiki"></a>
 
 ### Useful Links _my dotfiles wiki_
+
 - [tmux Notes](tmux-Notes)
 
-<a href="todos"></a>
+<a id="todos"></a>
 
 ## TODOs
+
 - [ ] _time permitting_ do some research on auto resizing termnial windows based on the width of the output
