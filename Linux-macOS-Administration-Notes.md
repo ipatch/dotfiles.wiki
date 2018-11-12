@@ -648,6 +648,12 @@ sudo /usr/libexec/locate.updatedb
 locate '/opt/Code/dotfiles/**.fish' | wc -l
 ```
 
+To update the native locate database on macOS
+
+```shell
+sudo /usr/libexec/locate.updatedb
+```
+
 <a id="using-gnu-locate"></a>
 
 ##### Using GNU locate [🔝](#contents)
@@ -822,6 +828,12 @@ locate "*.csv"
 ```
 
 > Make sure the locate database has been updated recently before running the `locate` command, ie. `/usr/libexec/locate.updatedb`
+
+To update the BSD native locate database on macOS, ie. the non brew provided locate database
+
+```shell
+sudo /usr/libexec/locate.updatedb
+```
 
 <a id="networking-in-macos"></a>
 
