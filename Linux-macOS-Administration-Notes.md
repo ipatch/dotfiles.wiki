@@ -2274,6 +2274,12 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 
 <!-- https://git.io/vxpPH -->
 
+<a id="microsft-silverlight-on-macos"></a>
+
+### Microsoft Silverlight on macOS
+
+To remove / uninstall Silverlight on macOS, perform a search using GNU **find** or **locate** and manually remove all files.
+
 <a id="working-with-launchd"></a>
 
 ### Working with launchd [🔝](#contents)
