@@ -332,6 +332,14 @@ apropos editor
 
 > `apropos` searches man pages reading the description for a particular program and then printing it to STDOUT within the terminal.
 
+To find all regular files related to a particular search query
+
+```shell
+find / -iname "*silverlight*" -type f 2>/dev/null
+```
+
+> The above command will perform a case insensitive search of all files on the local system with the text **silverlight** contained anywhere within a file name, and suppress any errors to STDOUT, ie. the dreaded _permission denied errors_ and what not.
+
 To delete all files within a particular folder / directory and preserve the folder / directory itself.
 
 ```shell
@@ -2279,6 +2287,12 @@ To completely remove Android Studio, see [this](https://stackoverflow.com/a/1845
 ### Microsoft Silverlight on macOS
 
 To remove / uninstall Silverlight on macOS, perform a search using GNU **find** or **locate** and manually remove all files.
+
+<strong>Ex</strong>
+
+```shell
+find / -iname "*silverlight*" -type f 2>/dev/null
+```
 
 <a id="working-with-launchd"></a>
 
