@@ -1628,6 +1628,12 @@ To boot an Intel Mac into **Apple Diagnostic/Hardware Test** mode
 
 ### Working with file systems and disks, ie. storage devices [🔝](#contents)
 
+To securely wipe a partition on a disk, ie. storage medium
+
+```shell
+/path/to/shred --verbose --random-source=/dev/urandom -n1 /dev/disk[Number]s[Partition]
+```
+
 A quick way to list the file system, ie. **HFS+** for a particular mount point
 
 ```shell
