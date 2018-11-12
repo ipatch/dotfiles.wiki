@@ -3,6 +3,7 @@
 ## Contents
 
 - [Working with Aspect Ratios](#working-with-aspect-ratios)
+- [Avidemux](#avidemux)
 - [ffmpeg](#ffmpeg)
 - [Working with mpv](#working-with-mpv)
 - [Useful Links](#useful-links)
@@ -29,6 +30,12 @@ To calculate the aspect ratio of a screen given the resolution of a screen, ie. 
 Another way of saying the aspect ratio is that the screen is **16 by 10**
 
 A decent video for calculating aspect ratios [here](https://www.youtube.com/watch?v=gl_8dYHR5H4)
+
+<a id="avidemux"></a>
+
+## Working with Avidemux
+
+In short, avidemux is a great lightweight utility for trimming the beginning and ending of a a video clip / movie, ie. if one has recorded a screencast using OBS, and wants to remove the first and end three seconds of the clip avidemux is a great tool for this task, and does not transcode the video.
 
 <a id="ffmpeg"></a>
 
