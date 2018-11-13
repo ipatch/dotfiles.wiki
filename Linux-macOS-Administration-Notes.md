@@ -3576,6 +3576,26 @@ A useful command for **debugging** an SSH session, ie. debugging X11 Forwarding
 ssh -v -X -l [mr_fancy_user_name] -p [mr_fancy_port] [hostname]
 ```
 
+To suppress the **last login from X.X.X.X IP address**
+
+1. Edit /path/to/sshd_config
+
+Add the below line to the file
+
+```conf
+PrintLastLog no
+```
+
+To suppress the **connection from IP closed**
+
+1. Edit `$HOME/.ssh/config`
+
+Add the below setting
+
+```conf
+LogLevel QUIET
+```
+
 <a id="working-with-systemd"></a>
 
 ### Working with systemd [🔝](#contents)
