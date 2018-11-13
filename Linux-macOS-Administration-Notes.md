@@ -589,9 +589,15 @@ Convert 585895284736 to Gigabyte notation
 585895284736 ÷ 1,073,741,824 = Gigabytes ~ 545.65GB
 ```
 
+##### Understanding _purgeable_ space on macOS
+
+When Apple released macOS 10.13 and the APFS file system for High Sierra, APFS file systems take local snapshots of the local file system, ie. the internal disk that is running macOS.  That said if a large file or directory is deleted **df** will not be able to reflect the new changes to file system because macOS can take a snapshot of the large deletion and supposedly recover the deleted files in a _Recovery Mode_.  These local snapshots features are coupled with **Time Machine.app** ie. **tmutil** which allows several sub commands for working with localsnapshots.  However, presently I can not figure out how to permenently disable local snapshots on a APFS volume.
+
+For a visual understanding of what I am describing, click [here](https://imgur.com/a/h8EhP9Q)
+
 ##### TODO
 
-- [ ] figure out where the 40GB of discrepency space is coming from
+- [x] ~~figure out where the 40GB of discrepency space is coming from~~
 
 <a id="working-with-watch"></a>
 
