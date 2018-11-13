@@ -3580,6 +3580,18 @@ ssh -v -X -l [mr_fancy_user_name] -p [mr_fancy_port] [hostname]
 
 ### Working with systemd [🔝](#contents)
 
+To restart a Systemd service
+
+```shell
+sudo systemctl restart [NAME_OF_SERVICE]
+```
+
+<strong>Ex</strong>
+
+```shell
+sudo systemctl restart sshd
+```
+
 <a href="systemd-history"></a>
 
 #### systemd History [🔝](#contents)
