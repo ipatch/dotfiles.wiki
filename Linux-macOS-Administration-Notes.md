@@ -2839,6 +2839,10 @@ apt-get -t stretch-backports install [mr-fancy-backport-package]
 
 For more info on working with **backports** [see](https://backports.debian.org/Instructions/)
 
+<a id="linux-debian-working-with-apt"></a>
+
+#### Debian > Working with _apt_ & _apt-get_
+
 To generate a list of all packages installed with `apt` / `apt-get`
 
 ```shell
@@ -2941,6 +2945,18 @@ To download the source for a particular package that would installed using **apt
 
 ```shell
 apt-get source [packagename]
+```
+
+To pin / hold back a package from being upgraded via **apt** or **apt-get**
+
+```shell
+sudo apt-mark hold [PACKAGE_NAME]
+```
+
+To unpin / unhold a package
+
+```shell
+sudo apt-mark unhold [PACKAGE_NAME]
 ```
 
 To add a **path** for every user on the system edit `/etc/login.defs` add the respected **path** entries for normal users, and the root user.
