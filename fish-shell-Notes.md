@@ -93,7 +93,7 @@ for i in *.jpg; mv -iv $i (basename $i .jpg).jpeg; end
 
 The above command will change all `.jpg` files to `.jpgeg` in the current working directory.
 
-<a href="fish-iterating-files-with-fish"></a>
+<a id="fish-iterating-files-with-fish"></a>
 
 ### Iterating files with fish
 
@@ -249,7 +249,7 @@ How to display a number to a power, ie. 2 to the 2^2 power?
 
 Numbers represented as exponents on a computer screen are referred to as _superscript_.
 
-<a href="character-encoding-rabbit-hole-useful-links"></a>
+<a id="character-encoding-rabbit-hole-useful-links"></a>
 
 #### Character Encoding _Useful Links_
 
@@ -282,15 +282,21 @@ To input a specific Unicode character by its four digit sequence using the `Emoj
 
 <a id="working-with-paths"></a>
 
-## Working with PATHs
+## Working with the PATH environment variable
 
-To display a list of PATHs on the system
+To display a list of entries contained in the PATH environment variable
 
 ```shell
 pretty-path
 ```
 
-> The above command is dependent on the **prett-path** fish function being setup in the fish shell environment
+> The above command is dependent on the **pretty-path** fish function being setup in the fish shell environment
+
+To manually prepend a directory to the `$PATH`
+
+```shell
+set PATH /path/to/fancy/dir/of/bin $PATH
+```
 
 To erase a path from the outputted list
 
