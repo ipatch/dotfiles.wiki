@@ -389,12 +389,12 @@ brew tap ipatch/homebrew-us-05
 brew install ipatch/homebrew-us-05/fuse-ext2 --verbose
 ```
 
-> When installing fuse-ext2 from my provided homebrew repo the installation will state that it failed even though it successfully installed.
+> When installing fuse-ext2 from my provided homebrew repo the installation will state that it failed even though it has successfully installed.
 
 <details>
 <summary>fuse-ext2.rb Installation Failure 📸</summary>
 
-<img src="https://imgur.com/HHIDTg5">
+<img src="https://imgur.com/HHIDTg5.png">
 
 </details>
 
