@@ -1,6 +1,7 @@
-<a href="contents"></a>
+<a id="contents"></a>
 
 ## Contents
+
 - [SD Card Setup](#sd-card-setup)
   - [SD Card Setup **SSH**](#sd-card-setup-ssh)
 - [First Login](#first-login)
@@ -22,14 +23,14 @@
 - [Kodi **Articles**](#kodi-articles)
 - [TODOs](#todos)
 
-<a href="sd-card-setup"></a>
+<a id="sd-card-setup"></a>
 
 ## SD card Setup
 
 1. Download the Raspbian distro from the [downloads page](https://www.raspberrypi.org/downloads/raspbian/).
 2. Use [Etcher](https://etcher.io/) to burn the `.img` to the SD card.
 
-<a href="sd-card-setup-ssh"></a>
+<a id="sd-card-setup-ssh"></a>
 
 ### SD card Setup _OpenSSH_
 
@@ -39,7 +40,7 @@
 touch /path/to/boot/volume/boot/ssh
 ```
 
-<a href="openssh-superuser-login"></a>
+<a id="openssh-superuser-login"></a>
 
 ### OpenSHH superuser login
 
@@ -51,11 +52,11 @@ vim /etc/ssh/sshd_config
 
 Add the below line to the above mentioned file
 
-```
+```conf
 PermitRootLogin
 ```
 
-<a href="first-login"></a>
+<a id="first-login"></a>
 
 ## First Login
 
@@ -63,7 +64,7 @@ The default user for Raspbian is `pi` and the password is `raspberry`.
 
 > If there is no keyboard  present, the pi can be directly connected to the router via ethernet, and a virtual keyboard can be installed if SSH has been enabled.
 
-<a href="change-the-hostname-of-a-raspberry-pi"></a>
+<a id="change-the-hostname-of-a-raspberry-pi"></a>
 
 ## Change the hostname of a Raspberry Pi
 
@@ -80,6 +81,8 @@ sudo raspi-config
 
 > Hostnames **can not** contain underscores <kbd>_</kbd>
 
+<a id="raspbian-update-time-zone"></a>
+
 ## Update date and TZ on a Raspberry Pi running Raspbian
 
 If the Raspberry Pi is connected to active internet connection
@@ -90,25 +93,25 @@ sudo raspi-config
 
 1. Select the **Country** and then a **timezone** within the country under the **localization** settings.
 
-<a href="connect-to-uart-on-raspi-from-macos"></a>
+<a id="connect-to-uart-on-raspi-from-macos"></a>
 
 ## Connecting to a UART interface on a Raspberry Pi running Raspbian from macOS
 
 Make sure the below line is in the **config.txt**
 
-```
+```conf
 enable_uart=1
 ```
 
 Edit the **/boot/cmdline.txt** and add or change
 
-```
+```conf
 console=serial0,115200 console=tty1
 ```
 
 To see kernel boot messages through the console, ie. a verbose boot sequence when booting the pi, remove `quiet` from `/boot/cmdline.txt`
 
-<a href="gpio-uart-pins"></a>
+<a id="gpio-uart-pins"></a>
 
 ### Raspberry Pi GPIO UART Pins
 
@@ -126,6 +129,8 @@ screen /dev/tty.usbserial-[SERIAL_NUMBER] 115200
 
 If properly connected one should be presented with a login prompt.
 
+<a id="working-with-screen"></a>
+
 ### Working with screen
 
 To detach from a **screen** session
@@ -142,7 +147,7 @@ To attach to a dettached **screen** session
 screen -r
 ```
 
-<a href="raspbian-resize-partitions"></a>
+<a id="raspbian-resize-partitions"></a>
 
 ## Resizing partitions on a SD card running Raspbian
 
@@ -157,16 +162,19 @@ The default Raspbian Stretch image has a 50MB **boot** partition, which inadequa
 
 2. Start Raspbian on a Raspberry Pi of some sort then edit the following two files.
 
-```
+```conf
 /boot/cmdline.txt
 /etc/fstab
 ```
+
 > **/etc/fstab** can not be accessed from the root partition on macOS out of the box, ie. macOS will need to have support for ext partitions.  That said, macOS does support writing to ext* file systems.
 
 3. Change **/etc/cmdline.txt** entry from **root=PARTUUID=[HASH]-02** to
-```
+
+```conf
 root=/dev/mmcblk0p
 ```
+
 4. Change **/etc/fstab** _PARTUUID_ entries to reflect the **/dev/mmcblk0[1-2]** entries
 
 5. After the saves have been made, attempt to boot the Raspbian system on a Pi to make sure the changes are working properly, ie. the Pi can boot.
@@ -210,7 +218,7 @@ cp -irv ~/tmp/boot.update/* /media/boot/
 
 13. Cross fingers and power off pi, and swap out micro SD cards, and see if new Raspbian OS will boot.
 
-<a href="raspi-soft-blocking"></a>
+<a id="raspi-soft-blocking"></a>
 
 ## Raspberry Pi Soft-blocking
 
@@ -232,7 +240,7 @@ To **soft-block** a radio, ie. Bluetooth or Wi-Fi on a Raspberry Pi
 sudo iwconfig wlan0 txpower off
 ```
 
-<a href="disable-bluetooth-on-raspbian"></a>
+<a id="disable-bluetooth-on-raspbian"></a>
 
 ## Disable Bluetooth on Raspbian
 
@@ -241,13 +249,13 @@ To permananetly disable bluetooth of Raspbian
 1. Edit `/etc/modprobe.d/raspi-blacklist.conf`
 2. Add the below lines to the file.
 
-```
+```conf
 # Disable bluetooth
 blacklist btbcm
 blacklist hci_uart
 ```
 
-<a href="raspbian-wireless-networking"></a>
+<a id="raspbian-wireless-networking"></a>
 
 ## Raspberry Pi wireless networking
 
@@ -263,7 +271,7 @@ To bring down a wireless interface on Raspbian
 sudo ifconfig wlan0 down
 ```
 
-<a href="macos-xtools-raspbian"></a>
+<a id="macos-xtools-raspbian"></a>
 
 ## Building a cross compile toolchain for Raspbian on macOS
 
@@ -277,48 +285,53 @@ hdiutil detach new_label
 
 Then the sparseimage can be mounted or attached using the new label name.
 
+<a id="xtools-todo"></a>
 
+### xtools TODO
 
-<a href="cross-compile-using-docker"></a>
+- [ ] continue working on steps to get a xtools toolchain built for Raspbian on macOS
+
+<a id="cross-compile-using-docker"></a>
 
 ## Build a Cross-Compile Toolchain for Raspi using docker
 
+### _Useful Links_ for building a Cross-Compile toolchain
 
-### **Useful Links** for building a Cross-Compile toolchain
 - [raspberrypi.org **kernel building**](https://www.raspberrypi.org/documentation/linux/kernel/building.md)
 
-<a href="setting-up-an-additional-apt-source"></a>
+<a id="setting-up-an-additional-apt-source"></a>
 
 ## Setting up an additional `apt` source
 
 > `dirmngr` will need to be installed first before `apt-key` can add a new key to the keyring.
 
-```fish
+```shell
 sudo apt-get install dirmngr
 ```
 
 To install an additional key from a server
 
-```fish
+```shell
 sudo apt-key adv --keyserver hkp://keyserver.mr-fancy.com:80 --recv-keys 4242424242424242
 ```
 
-**Example**
+<strong>Example</strong>
 
-```fish
+```shell
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 379CE192D401AB61
 ```
 
-<a href="using-raspi-as-a-dvr"></a>
+<a id="using-raspi-as-a-dvr"></a>
 
 ## Using Raspberry Pi as a DVR
 
-**Software**
+<strong>Software</strong>
+
 - [tvheadend](https://github.com/tvheadend/tvheadend)
 
-<a href="raspbian-tvheadend"></a>
+<a id="raspbian-tvheadend"></a>
 
-### Tvheadend **Installation**
+### Tvheadend _Installation_
 
 To install the bintray version Tvheadend on Raspbian **stretch** running on a Raspberry Pi
 
@@ -341,9 +354,9 @@ sudo apt-get install tvheadend
 
 For more info on installing a binary version of Tvheadend [see](https://tvheadend.org/projects/tvheadend/wiki/AptRepository)
 
-<a href="raspbian-tvheadend-post-installation"></a>
+<a id="raspbian-tvheadend-post-installation"></a>
 
-### Tvheadend **Post Installation**
+### Tvheadend _Post Installation_
 
 To access the *tvheadend* server and configure the app
 
@@ -357,19 +370,50 @@ or
 http://hostname-of-raspi.local:9981
 ```
 
-<a href="working-with-ext-filesystems-on-macos"></a>
+<a id="working-with-ext-filesystems-on-macos"></a>
 
 ## Working with ext filesystems on macOS
 
-<a href="enable-read-write-ext-macos"></a>
+<a id="enable-read-write-ext-macos"></a>
 
-### To enable read / write support ext filesystems in macOS
-- [GitHub - great repo for building ext tools](https://github.com/alperakcan/fuse-ext2)
+### To enable read & write support ext filesystems in macOS
 
-To mount an ext filesystem with the newly built tools
+- [**GitHub** > great repo for building ext tools](https://github.com/alperakcan/fuse-ext2)
+
+> The above GitHub repo provides a rather lengthy install process for setting up ext fuse support on macOS; because of the lengthy setup procedure, I have rolled a homebrew formula that can be located [here](https://github.com/ipatch/homebrew-us-05).
+
+To install fuse file system support for macOS using my provided formula
 
 ```shell
-sudo mount -t fuse-ext2 /dev/disk2s2 ~/mnt/ext4
+brew tap ipatch/homebrew-us-05
+brew install ipatch/homebrew-us-05/fuse-ext2 --verbose
+```
+
+> When installing fuse-ext2 from my provided homebrew repo the installation will state that it failed even though it successfully installed.
+
+<details>
+<summary>fuse-ext2.rb Installation Failure 📸</summary>
+
+<img src="https://imgur.com/HHIDTg5">
+
+</details>
+
+To mount an ext file system with the newly built tools
+
+```shell
+sudo fuse-ext2 /path/to/block/device/partition /path/to/mount/point -o rw+,allow_other,uid=[USER_ID],gid=[GROUP_ID]
+```
+
+<strong>Ex</strong>
+
+```shell
+sudo fuse-ext2 /dev/disk2s2 ~/mnt/ext-fs -o rw+,allow_other,uid=501,gid=20
+```
+
+> The above command will mount the ext file system stored on the SD card for a typical Raspbian install on macOS with a standard user. To find the user ID for a particular user on macOS
+
+```shell
+id [USERNAME]
 ```
 
 Now the filesystem should be available for reading and writing ✧*｡٩(ˊᗜˋ*)و✧*｡
