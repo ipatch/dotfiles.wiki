@@ -397,6 +397,8 @@ brew install ipatch/homebrew-us-05/fuse-ext2 --verbose
 <img src="https://imgur.com/HHIDTg5.png">
 
 </details>
+<br>
+<br>
 
 To mount an ext file system with the newly built tools
 
