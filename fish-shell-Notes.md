@@ -565,7 +565,7 @@ To change all files in a directory with an **sh** extension to have an executabl
 find /path/to/dif -name "*.sh" -execdir chmod u+x {} +
 ```
 
-<a href="advanced-bash-usage"></a>
+<a id="advanced-bash-usage"></a>
 
 ### Advanced BASH Usage 🙄
 
@@ -585,7 +585,7 @@ for f in mr-fancy-file[0-9]*; do mv $f `printf mr-fancy-file%05d ${f#mr-fancy-fi
 for f in *; do mv "$f" "f.mr-fancy-file-extension"; done
 ```
 
-<a href="bass"></a>
+<a id="bass"></a>
 
 ### bass
 
@@ -605,7 +605,7 @@ bash -c '$HOME/path/to/mr-fancy-program "$@"' dummy $argv
 
 [see](https://stackoverflow.com/questions/27847300)
 
-<a href="useful-links"></a>
+<a id="useful-links"></a>
 
 ## Useful Links 🔗 _in no particular order_
 
@@ -638,7 +638,7 @@ default
 paste
 ```
 
-<a href="todos"></a>
+<a id="todos"></a>
 
 ## TODOs
 
