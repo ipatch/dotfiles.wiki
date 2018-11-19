@@ -1,6 +1,7 @@
-<a href="contents"></a>
+<a id="contents"></a>
 
 ## Contents
+
 - [General homebrew usage](#general-homebrew-usage)
 - [Troubleshooting brew](#troubleshooting-brew)
 - [Installing homebrew or Linuxbrew](#brew-install-linuxbrew)
@@ -24,9 +25,15 @@
 - [Useful Links](#brew-useful-links)
 - [TODOs](#brew-todos)
 
-<a href="brew-general-usage"></a>
+<a id="brew-general-usage"></a>
 
 ## General homebrew `brew` & `cask` usage
+
+To generate a list of files asosciated with a homebrew formula
+
+```shell
+brew ls -v [NAME_OF_FORMULA]
+```
 
 > Homebrew / Linuxbrew provides analytics for monitoring Homebrew usage out of the box
 
@@ -100,7 +107,7 @@ brew -v reinstall --build-from-source vim
 
 [More information](https://docs.brew.sh/Taps) for working with taps
 
-<a href="brew-troubleshooting"></a>
+<a id="brew-troubleshooting"></a>
 
 ## Troubleshooting brew
 
@@ -118,21 +125,21 @@ cd ~/Library/Logs/Homebrew/[FORMULA]
 
 On a box with linuxbrew install and test logs are located in
 
-```
+```conf
 ~/.cache/Homebrew/Logs/[FORMULA]
 ```
 
-<a href="brew-install-linuxbrew"></a>
+<a id="brew-install-linuxbrew"></a>
 
 ## Installing Homebrew Linuxbrew
 
-<a href="brew-install-linuxbrew-on-raspbian"></a>
+<a id="brew-install-linuxbrew-on-raspbian"></a>
 
 ### Installing Linuxbrew on Raspbian
 
 - [ ] TODO Complete instructions on installing Linuxbrew on Raspbian
 
-<a href="brew-generate-install-package-list"></a>
+<a id="brew-generate-install-package-list"></a>
 
 ## Generating a list of installed packages, ie. formula and casks
 
@@ -146,7 +153,7 @@ To overwrite an existing `Brewfile`
 brew bundle --force dump
 ```
 
-<a href="brew-cask-installation"></a>
+<a id="brew-cask-installation"></a>
 
 ## Homebrew Cask Installation
 
@@ -158,7 +165,7 @@ brew tap caskroom/cask
 
 > **Homebrew-Cask** has recently been migrated to the **Homebrew** umbrella on github, ie. `Homebrew/homebrew-cask` whereas the "main" formula are located at `Homebrew/homebrew-core` on github.
 
-<a href="homebrew-cask-versions"></a>
+<a id="homebrew-cask-versions"></a>
 
 ### [Homebrew-Cask Versions](https://github.com/caskroom/homebrew-versions) Installation
 
@@ -174,7 +181,7 @@ To install a cask from caskroom/versions/hyper-canary
 brew cask install hyper-canary
 ```
 
-<a href="brew-multi-user-environment-on-macos"></a>
+<a id="brew-multi-user-environment-on-macos"></a>
 
 ## Setup a multi user brew environment on macOS
 
@@ -198,17 +205,17 @@ sudo chmod -R g+rwX $(brew --prefix)
 ls -lah $(brew --prefix)
 ```
 
-<a href="brew-tshoot-multi-user-env"></a>
+<a id="brew-tshoot-multi-user-env"></a>
 
 ### Troubleshooting multi user brew environment
 
 Homebrew can create lock files in a `Locks` directory within the `brew --prefix` path.  These lock files are Formula_name.brewing and can be removed.  That said, make sure all users who use `brew` have read and write access to the `Locks` directory.
 
-<a href="brew-working-with-python-2-3"></a>
+<a id="brew-working-with-python-2-3"></a>
 
 ## Working with Pythons - 2.x 3.x
 
-<a href="brew-python-initial-setup"></a>
+<a id="brew-python-initial-setup"></a>
 
 ### Initial Setup
 
@@ -232,6 +239,7 @@ python 2.x is located at
 ```shell
 /usr/local/opt/python/libexec/bin/python
 ```
+
 and python 3.x is located at
 
 ```shell
@@ -250,12 +258,13 @@ and python 3.x uses
 /usr/local/bin/pip3
 ```
 
-<a href="brew-python-useful-links"></a>
+<a id="brew-python-useful-links"></a>
 
 ### Python Useful Links
+
 [Homebrew documentation - Python](https://docs.brew.sh/Homebrew-and-Python.html)
 
-<a href="brew-build-time-options"></a>
+<a id="brew-build-time-options"></a>
 
 ## Build time options / parameters
 
@@ -267,7 +276,7 @@ brew info [mr_fancy_pants_formula]
 
 > brew info weechat
 
-<a href="working-with-homebrew-casks"></a>
+<a id="working-with-homebrew-casks"></a>
 
 ## Working with homebrew casks
 
@@ -301,7 +310,7 @@ set -x EDITOR /path/to/your/favorite/editor
 
 > `set -x` is fish shell specific, and will not with BASH
 
-**Ex**
+<strong>Ex</strong>
 
 ```shell
 set -x EDITOR /home/linuxbrew/.linuxbrew/bin/nvim
@@ -313,7 +322,7 @@ Then one can edit the formula of choosing with the below command,
 brew edit <name_of_formula.rb>
 ```
 
-**Ex**
+<strong>Ex</strong>
 
 ```shell
 brew edit weechat.rb
@@ -321,34 +330,37 @@ brew edit weechat.rb
 
 To list all installed packages with homebrew 🍻
 
-```fish
+```shell
 brew list
 brew cask list
 ```
 
 To get the SHA 256 hash of a file and put the hash in a clipboard on macOS
 
-```fish
+```shell
 shasum -a 256 <name_of_file> | awk '{printf $1}' | pbcopy
 ```
 
-<a href="homebrew-linuxbrew-working-with-formula"></a>
+<a id="homebrew-linuxbrew-working-with-formula"></a>
 
 ## Working with Homebrew or Linuxbrew formula
+
 - [Instructions for modifying an existing 🍻 homebrew formula](https://github.com/Homebrew/brew/blob/master/docs/How-To-Open-a-Homebrew-Pull-Request.md#formulae-related-pull-request)
 - [more instructions](https://github.com/Homebrew/brew/blob/master/docs/Formula-Cookbook.md#commit)
 
-<a href="brew-useful-links"></a>
+<a id="brew-useful-links"></a>
 
 ## Useful Links
+
 - [Official - search for formula](http://formulae.brew.sh/)
 - [How to Create and Maintain a Tap](https://github.com/Homebrew/brew/blob/master/docs/How-to-Create-and-Maintain-a-Tap.md)<br />
 - [Formula Cookbook for developers](https://github.com/Homebrew/brew/blob/master/docs/Formula-Cookbook.md)<br />
 - [Python for Formula Authors](https://github.com/Homebrew/brew/blob/master/docs/Python-for-Formula-Authors.md)<br />
 - [A deep dive 🏊 into homebrew dependencies](http://blog.jpalardy.com/posts/untangling-your-homebrew-dependencies/)
 
-<a href="brew-todos"></a>
+<a id="brew-todos"></a>
 
 ## TODOs
+
 - [x] add entries to table of contents for this .md file
 - [ ] figure out which binaries belong to which packages, ie. which package installed `locate`
