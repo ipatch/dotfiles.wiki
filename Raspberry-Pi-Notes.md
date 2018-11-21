@@ -111,6 +111,8 @@ console=serial0,115200 console=tty1
 
 To see kernel boot messages through the console, ie. a verbose boot sequence when booting the pi, remove `quiet` from `/boot/cmdline.txt`
 
+- [**asciinema**](https://asciinema.org/a/212988) > connecting to a Raspberry Pi using a Bus Pirate and screen.
+
 <a id="gpio-uart-pins"></a>
 
 ### Raspberry Pi GPIO UART Pins
