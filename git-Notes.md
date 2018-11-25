@@ -69,6 +69,20 @@ git branch --set-upstream-to=origin/[mr-fancy-branch] [mr-fancy-local-branch]
 
 ## GitHub Notes [🔝](#contents)
 
+To find the date of the first commit for a GitHub repo divide the total number of commits by thirty five _35_, ie. (the number of commits displayed per page when viewing the commit history for a project on GitHub).
+
+<strong>Ex</strong>
+
+```conf
+2600 / 35 ~= 74.2...
+```
+
+Round **74.2** up to **75** and the first commit for a project will be displayed on the 75th page of the git repo.
+
+```conf
+https://github.com/mr-fancy-42/repo/master?page=75
+```
+
 To view the history / log of a GitHub wiki
 
 ```conf
