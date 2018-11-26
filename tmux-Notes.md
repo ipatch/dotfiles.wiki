@@ -167,6 +167,10 @@ To list all the current key-bindings
 tmux list-keys
 ```
 
+To print a list of global options being set in tmux
+
+<kbd>prefix</kbd> + <kbd>:</kbd> `show-options -g`
+
 To list available tmux sessions
 
 ```shell
