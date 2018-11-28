@@ -45,14 +45,14 @@
 
 > Presently, Sep 23, 2018, fish does not support loading with no configuration, or disabling configuration files or directories.  To get a status of when this might be possible see [this](https://github.com/fish-shell/fish-shell/issues/1256)
 
-To compile fish shell from source using homebrew
+To build fish shell from git source on macOS using GNU autotools
 
 ```shell
 cd $HOME/Library/Caches/Homebrew/fish--git \
 git pull origin master \
-brew reinstall fish --verbose --HEAD \
-brew upgrade fish --verbose --HEAD \
-brew link -f fish
+autoreconf --no-recursive
+make
+make install
 ```
 
 > use either **reinstall** or **upgrade**, but not **both**
