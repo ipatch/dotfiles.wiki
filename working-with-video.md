@@ -88,6 +88,32 @@ Concatenate the files into one continuos file
 ffmpeg -f concat -i list.txt -c copy output.mp4
 ```
 
+<a id="ffmpeg-quickly-recording an audio stream"></a>
+
+### ffmpeg _Quickly recording an audio stream_
+
+A use case that I have quickly come across is being able to record an audio stream playing through the system audio on macOS, ie. when I listen to a YouTube stream in my terminal using **mpv**.  Ideally I would want to record the audio stream in it's native codec to avoid real-time or transcoding on the fly to minimize CPU usage when recording a stream.  **ffmpeg** is a great tool for recording audio via the command line.
+
+To list available sources that **ffmpeg** can record from on macOS
+
+```shell
+ffmpeg -f avfoundation -list_devices true -i ""
+```
+
+To list available capture devices on different OS's such as Windows or Linux [see](https://trac.ffmpeg.org/wiki/Capture/Desktop)
+
+After displaying the capturing devices use **ffmpeg** to select a capture device and begin recording the stream from the system audio.
+
+For my particular use case **mpv** decodes YouTube live streams on macOS using an aac audio codec, so I would want to record the stream using an aac codec on my system.  Also, as opposed to recording the output of the speakers playing the audio, which would be a "turrible" idea, I route my audio through app known as **Background Music** on macOS which is quite magical 🕴 to say the least, so I'm able to record the audio stream being funneled into Background Music using **ffmepg** with minimal to no audio degredation.
+
+To capture only audio being streamed through **Background Music**
+
+```shell
+ffmpeg -f avfoundation -i ":0" /path/to/recording.aac
+```
+
+> ffmpeg will require a known audio file extension in order to capture the audio.
+
 <a id="working-with-mpv"></a>
 
 ## Working with mpv
