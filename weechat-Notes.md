@@ -1,16 +1,25 @@
-<a href="contents"></a>
+<a id="contents"></a>
 
 ## Contents
+
 - [Universal IRC command](#universal-irc-commands)
+- [Customizing weechat setup](#customizing-weechat-setup)
+- [Enable SSL with weechat](#enable-ssl-with-weechat)
+  - [Set autoconnect and auth with nickserv](#set-autoconnect-and-auth-with-nickserv)
 - [Working with colors 🌈 in weechat](#working-with-colors-in-weechat)
 - [Toggle time stamps in chat window](#timestamp-toggle)
 - [Scripts](#scripts)
+- [**Save & restore weechat servers & channels to disk**](#save-restore-weechat-servers-channels-to-disk)
+  - [Updating weechat settings that have been encrypted with git-crypt](#updating-weechat-settings-that-have-been-encrypted-with-git-crypt)
+    - [TODO](#weechat-git-crypt-update-todo)
+- [Weechat installation Notes using linuxbrew](#weechat-installation-notes)
 - [Save weechat session to disk](#save-restore-weechat-servers-channels-to-disk)
 - [Weechat installation Notes using linuxbrew](#weechat-installation-notes)
+- [Useful keybindings / macros](#useful-keybindings)
 - [Useful Links 🔗](#useful-links)
 - [TODO](#todo)
 
-<a href="universal-irc-commands"></a>
+<a id="universal-irc-commands"></a>
 
 ## Universal IRC commands
 
@@ -26,19 +35,19 @@ To set IRC _realname_ setting
 /set irc.server.freenode.realname “Chris”
 ```
 
-> When changing the _realname_ setting you will have to disconnect / reconnect to the server for the change to percolate. 
+> When changing the _realname_ setting you will have to disconnect / reconnect to the server for the change to percolate.
 
-<a href="customizing-weechat-setup"></a>
+<a id="customizing-weechat-setup"></a>
 
 ## Customizing weechat setup
 
-<a href="enable-ssl-with-weechat"></a>
+<a id="enable-ssl-with-weechat"></a>
 
 ### Enable SSL with weechat
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```irc
 /set irc.server.freenode.ssl on
 /set irc.server.freenode.ssl_verify on
 /set irc.server_default.sasl_mechanism dh-blowfish
@@ -46,11 +55,11 @@ To set IRC _realname_ setting
 /set irc.server.freenode.sasl_password "mr-fancy-password"
 ```
 
-<a href="set-autoconnect-and-auth-with-nickserv"></a>
+<a id="set-autoconnect-and-auth-with-nickserv"></a>
 
 ### Set autoconnect and authenticat with nickserver
 
-**Ex**
+<strong>Ex</strong>
 
 ```diff
 /set irc.server.freenode.autoconnect on
@@ -58,7 +67,7 @@ To set IRC _realname_ setting
 /set irc.server freenode.command "/msg nickserv identify ${sec.data.freenode}"
 ```
 
-<a href="working-with-colors-in-weechat"></a>
+<a id="working-with-colors-in-weechat"></a>
 
 ## Working with Colors 🌈 in WeeChat
 
@@ -70,13 +79,13 @@ To see what colors are supported within a weechat session
 
 A [good template](https://weechat.org/blog/tag/colors) for setting colors within weechat.
 
-<a href="timestamp-toggle"></a>
+<a id="timestamp-toggle"></a>
 
 ## Toggle timestamps
 
 To toggle timestamps see 👉 [click me](https://github.com/weechat/weechat/wiki/Triggers#toggle-time-display-on-buffer-like-toggle_timepy)
 
-**TL;DR;DC**
+<strong>TL;DR;DC</strong>
 
 On Weechat >= 1.8
 
@@ -91,10 +100,10 @@ To hide the timestamps with the newly created trigger
 ```irc
 /toggle_time
 ```
- 
- To show the timestaps
- 
- ```irc
+
+To show the timestaps
+
+```irc
 /toggle_time %H:%M:%S
  ```
 
@@ -117,7 +126,7 @@ Then bind <kbd>alt</kbd> + <kbd>t</kbd> to toggle timestamps.
 key bind meta-t /tt
 ```
 
-<a href="scripts"></a>
+<a id="scripts"></a>
 
 ## Scripts
 
@@ -138,9 +147,10 @@ To unload / remove a script from weechat
 ```irc
 /script unload <name_of_script>
 ```
+
 Example
 
-```
+```irc
 /script unload shortenurl
 ```
 
@@ -150,9 +160,9 @@ To toggle the buffer list, ie. the list of channels within weechat.
 /bar toggle buflist
 ```
 
->useful for when trying to read a description of a plugin for weechat.
+> useful for when trying to read a description of a plugin for weechat.
 
-<a name="save-restore-weechat-servers-channels-to-disk"></a>
+<a id="save-restore-weechat-servers-channels-to-disk"></a>
 
 ## Save & restore weechat servers & channels to disk
 
@@ -163,7 +173,7 @@ To auto-join a channel on the freenode server when starting weechat.
 + /script
 ```
 
-* Find `autojoin.py` and press <kbd>i</kbd> then <kbd>enter</kbd> to install.
+- Find `autojoin.py` and press <kbd>i</kbd> then <kbd>enter</kbd> to install.
 
 ```shell
 /autojoin --run
@@ -184,10 +194,41 @@ If installing weechat via homebrew make sure to enable python 🐍 support
 brew reinstall weechat --with-python
 ```
 
+<a id="updating-weechat-settings-that-have-been-encrypted-with-git-crypt"></a>
 
-<a name="weechat-installation-notes"></a>
+### Updating weechat settings that have been encrypted with git-crypt
 
-## Weechat installation Notes using linuxbrew 
+- make sure git repo is in an unlocked state
+
+```shell
+git-crypt unlock
+```
+
+> Verify files have been unlocked by opening them in a  text editor
+
+- Update weechat settings.
+- Copy weechat setting file to it's corresponding **.shu** file in the same directory
+- Add, commit, and lock the repo using **git-crypt**
+
+```shell
+git-crypt lock
+```
+
+- Push updates to remote git repo
+
+```shell
+git push
+```
+
+<a id="weechat-git-crypt-update-todo"></a>
+
+#### TODO
+
+- [ ] construct a more streemlined workflow for updating files that have been encrypted using **git-crypt**
+
+<a id="weechat-installation-notes"></a>
+
+## Weechat installation Notes using linuxbrew
 
 - make sure the linuxbrew implementation of `perl` is installed on the system and is properly configured in the `$PATH` ie. the linuxbrew verison `perl` is ahead of the system version of `perl` in the `$PATH`
 
@@ -205,7 +246,7 @@ If all goes well, weechat should load `perl` the next time it is started, and ca
 /script install multiline.pl
 ```
 
-<a href="useful-keybindings"></a>
+<a id="useful-keybindings"></a>
 
 ## Useful keybindings / macros
 
@@ -223,9 +264,10 @@ To toggle the buffer list in weechat with a sane key binding
 
 > The meta key is the <kbd>option</kbd> / <kbd>alt</kbd>
 
-<a name="useful-links"></a>
+<a id="useful-links"></a>
 
 ## Useful Links 🔗
+
 - [Obtaining a cloak on freenode](https://freenode-feminism.github.io/cloak/)
 - [Gist - Setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
 - [How to make multi line links clickable within weechat](https://weechat.org/blog/post/2014/02/16/Bare-display)<br />
@@ -234,19 +276,20 @@ To toggle the buffer list in weechat with a sane key binding
 - [GitHub - weechat fork to get to compile](https://github.com/ipatch/homebrew-core/blob/fix-python-support-for-weechat-2.0.1/Formula/weechat.rb)
 - [A Guide for Setting Up Weechat and Bitlbee](https://zanshin.net/2015/01/10/a-guide-for-setting-up-weechat-and-bitlbee/)
 
-<a href="useful-links-notfications"></a>
+<a id="useful-links-notfications"></a>
 
 ### Useful Links - Notifications
+
 - [**GitHub** weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
 - [**GitHub** weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
 - [**Gist** setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
-- [**blog** FiXato's guide to WeeChat](https://guides.fixato.org/weechat/) 
+- [**blog** FiXato's guide to WeeChat](https://guides.fixato.org/weechat/)
 - [**wiki.archlinux.org** WeeChat](https://wiki.archlinux.org/index.php/WeeChat)
 
-<a name="todo"></a>
+<a id="todo"></a>
 
 ### TODOs
 
 - [x] ~~figure out a way to toggle timestamps using the meta key + t then + s~~
 - [ ] Review the following [link 🔗](https://zanshin.net/2015/01/10/a-guide-for-setting-up-weechat-and-bitlbee/) for setting up Bitlebee within weechat
-- [ ] Review the following [link 🔗](https://blog.bennycornelissen.nl/post/using-slack-in-your-terminal-with-weechat/) for setting up Slack chat within weechat
+- [x] ~~Review the following [link 🔗](https://blog.bennycornelissen.nl/post/using-slack-in-your-terminal-with-weechat/) for setting up Slack chat within weechat~~
