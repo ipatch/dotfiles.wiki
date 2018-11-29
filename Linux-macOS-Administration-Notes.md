@@ -276,6 +276,7 @@ rsync \
 --info=progress2 \
 --human-readable \
 --stats  \
+--update \
 -X \
 --one-file-system \
 --sparse \
@@ -290,7 +291,10 @@ rsync \
 To copy files using **rsync** and **ssh** across a network
 
 ```shell
-rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnowHostsFile=/devnull" --progress [user]@[hostname.local]:/path/to/remote/file_or_directory /path/to/local/file_or_directory
+rsync -avz \
+-e "ssh -o StrictHostKeyChecking=no \
+-o UserKnowHostsFile=/devnull" \
+--progress [user]@[hostname.local]:/path/to/remote/file_or_directory /path/to/local/file_or_directory
 ```
 
 > The above command will copy a remote file or directory using ssh authorization and using rsync for the copying / transfer process, and copy a remote file from a remote box on the local network to the computer that the rsync command was issued from.
