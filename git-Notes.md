@@ -330,6 +330,15 @@ git rm --cached -r .
 
 ## git merge [🔝](#contents)
 
+To merge in a sinlge file from a development branch into master.
+
+```shell
+git checkout master
+git checkout --patch dev-branch ./path/to/file
+```
+
+> If ./path/to/file does not exist omit the `--patch` flag
+
 To merge two git repos with unrelated histories
 
 ```shell
