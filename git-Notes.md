@@ -330,7 +330,7 @@ git rm --cached -r .
 
 ## git merge [🔝](#contents)
 
-To merge in a sinlge file from a development branch into master.
+To merge in a single file from a development branch into master.
 
 ```shell
 git checkout master
