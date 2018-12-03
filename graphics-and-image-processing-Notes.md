@@ -19,6 +19,13 @@
 
 The easiest way I know to send the selected objects to a specific layer in Inkscape is to _cut_ ✂️ the  current selection  <kbd>ctrl+x</kbd> then select the desired layer and paste in the selection.
 
+### Working with text in Inkscape
+
+If text does not appear to render when viewing an svg in a web browser then try the following.
+
+1. Select the text from the appropiate layer.
+2. With the text object selected, Select the **Text** menu item, then select **Convert to Text**
+
 <a id="gimp"></a>
 
 ## GIMP
