@@ -2033,13 +2033,17 @@ To create a bootable macOS High Sierra install media on a removable USB disk dri
 > Make sure `Install macOS High Sierra.app` has been downloaded from the App Store.
 
 ```shell
-sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstall --volume /Volumes/Install-macOS-High-Sierra --applicationpath /Application/Install\ macOS\ High\ Sierra.app
+sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstall \
+--volume /Volumes/Install-macOS-High-Sierra \
+--applicationpath /Application/Install\ macOS\ High\ Sierra.app
 ```
 
 To create a bootable macOS Mavericks install media _USB_
 
 ```shell
-sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia --volume /Volumes/<MEDIA> --applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
+sudo /Applications/Install\ OS\ X\ Mavericks.app/Contents/Resources/createinstallmedia \
+--volume /Volumes/<MEDIA> \
+--applicationpath /Applications/Install\ OS\ X\ Mavericks.app --nointeraction
 ```
 
 ### Building a USB drive / install media for an Intel Mac with GRUB [🔝](#contents)
