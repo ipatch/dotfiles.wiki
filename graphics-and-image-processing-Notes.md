@@ -2,12 +2,26 @@
 
 ## Contents
 
+- [Working with digital cameras](#working-with-digital-cameras)
 - [Working with Inkscape](#working-with-inkscape)
 - [Gimp](#gimp)
 - [ImageMagick](#imagemagick)
   - [ImageMagick **Useful Links**](#imagemagick-useful-links)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
+
+<a id="working-with-digital-cameras"></a>
+
+## Working with digital cameras
+
+### iPhone 6
+
+The iPhone 6 includes a 8 megapixel camera on the back side of the phone. When the phone is held in the vertical position it takes a picture with a aspect ratio of **3 : 4** with ~ 2448 pixels wide by 3246 pixels high.
+
+#### Useful Links
+
+- [aspect ratio calculator](https://andrew.hedges.name/experiments/aspect_ratio/)
+- [megapixel to image res calculator](https://www.pointsinfocus.com/tools/megapixels-to-image-resolution-calculator/)
 
 <a id="working-with-inkscape"></a>
 
