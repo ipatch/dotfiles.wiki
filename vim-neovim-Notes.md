@@ -3,6 +3,7 @@
 <a id="contents"></a>
 
 ## Contents
+
 - [General](#vim-general)
 - [Install Vim & Neovim via brew](#vim-install-via-brew)
 - [File Structure](#vim-file-structure)
@@ -35,7 +36,7 @@
   - [Find and Replace](#vim-find-and-replace)
   - [Vimscript _Useful Links_](#vim-useful-links-vimscript)
   - [Writing custom code folds](#vim-vimscript-custom-code-folds)
-    - [Useful Links _Code Folds_](#vim-vimscript-useful-links-code-folds) 
+    - [Useful Links _Code Folds_](#vim-vimscript-useful-links-code-folds)
 - [Troubleshooting](#vim-troubleshooting)
 - [Useful Links](#vim-useful-links)
 - [TODOs](#vim-todos)
@@ -51,6 +52,7 @@ To get a list of features supported by Vim or Neovim
 ```vim
 :h feature-list
 ```
+
 That said, `mkview` is a command, and not a feature.
 
 To check if Vim or Neovim suports a command in a Vimscript file, ie. `.vim`
@@ -81,7 +83,7 @@ To set the syntax highlighting for a specific file, using a specific formatting
 :set syntax=[LANGUAGE]
 ```
 
-**Ex**
+<strong>Ex</strong>
 
 To set the stynax for a **.babelrc** file
 
@@ -113,7 +115,7 @@ To paste code from the clipboard with indentation
 
 <a id="vim-install-via-brew"></a>
 
-## Installing Vim using Linuxbrew _clipboard support_ [🔝](#contents) 
+## Installing Vim using Linuxbrew _clipboard support_ [🔝](#contents)
 
 > To get clipboard support working with Vim when installing Vim 8.x on Debian, make sure the following dependencies have been installed.
 
@@ -208,7 +210,6 @@ or run the below command from within Vim
 !mkdir -p %:p:h
 ```
 
-
 To get a high level overview of settings in Vim & Neovim
 
 ```vim
@@ -283,7 +284,7 @@ To inspect the runtimepath
 
 To print a list of all scripts in the order in which they were loading at runtime
 
-```
+```vim
 :scriptnames
 ```
 
@@ -391,7 +392,7 @@ To switch to the new buffer
 
 ```vim
 :bN
-``` 
+```
 
 <a id="vim-working-with-autocommands"></a>
 
@@ -451,11 +452,9 @@ To create a horizontal split without the previous open buffers from the prior wi
 :sp 0
 ```
 
-> The above command will create a horizontal split with a buffer named **0** however the previously open buffer in the previos window will not be shown in the new split.
+> The above command will create a horizontal split with a buffer named **0** however the previously open buffer in the previos window will not be shown in the new split.  Also, a split can also be created by specifying a path to a different file.
 
-> A split can also be created by specifying a path to a different file.
-
-**Ex**
+<strong>Ex</strong>
 
 ```vim
 :sp ./path/to/README.md
@@ -481,14 +480,13 @@ To close all splits other than the active split / _window_
 
 > `:on` is short for `:only`
 
-> Buffers can be accessed across multiple splits. 🤘
+Buffers can be accessed across multiple splits. 🤘
 
 To learn more about using splits within Vim
 
 ```vim
 :h opening-window
 ```
-
 
 <a id="working-with-italic-fonts"></a>
 
@@ -513,8 +511,9 @@ highlight Comment gui=italic
 ## Working with Sessions and Views [🔝](#contents)
 
 ___TL;DR___
+
 - session files can store the state of all open buffers and much more.
-- views can store the state of code folds and cursor position within a buffer. 
+- views can store the state of code folds and cursor position within a buffer.
 
 ```vim
 :h sessionoptions
@@ -540,7 +539,7 @@ To manually create a view file that preserves code fold for the current session
 :mkview ~/.vim/tmp/views/[mr-fancy-view.vim]
 ```
 
-> If an existing `session.vim` or `view.vim` file exists use the `!` option to replace the existing file 
+> If an existing `session.vim` or `view.vim` file exists use the `!` option to replace the existing file
 
 ie.
 
@@ -577,7 +576,7 @@ To install pyenv on macOS
 git clone https://github.com/pyenv/pyenv $code/python/pyenv
 ```
 
-To update the list of available pythons to install
+To update the list of available pythons to install as well as pulling the latest version of **pyenv** itself
 
 ```shell
 cd $PYENV_ROOT; git pull
@@ -596,26 +595,37 @@ Once those two packages have been installed, one can begin installing different 
 To get verbose output when building python using pyenv
 
 ```shell
-pyenv install -v 2.7.14
+pyenv install -v 2.7.15
 ```
 
-To setup a **virtualenv** named _neovim2_ for the `python-neovim` provider packages
-
+To setup a **virtualenv** named **py2neovim** for the `python-neovim` provider packages
 
 ```shell
-pyenv virtualenv 2.7.14 neovim2
+pyenv virtualenv 2.7.15 py2neovim
 ```
 
 To activate the **neovim2** virtual environment
 
 ```shell
-pyenv activate neovim2
+pyenv activate py2neovim
 ```
 
 To install the **neovim** python module for Neovim within the **neovim2** virtualenv
 
 ```shell
 pip install neovim
+```
+
+To upgrade the **neovim** provider package if it just needs updating
+
+```shell
+pip install --upgrade neovim
+```
+
+To upgrade the **pip** package manager itself
+
+```shell
+pip install --upgrade pip
 ```
 
 > The above command `pip install neovim` works for both neovim2 and neovim3 virtual environments.
@@ -630,10 +640,10 @@ pyenv which python
 
 Add the above **python** path to **init.vim**
 
-To activate the **neovim2** virtualenv
+To activate the **py2neovim** virtualenv
 
 ```shell
-pyenv activate neovim2
+pyenv activate py2neovim
 ```
 
 To exit out of either virtualenv
@@ -654,7 +664,9 @@ To check and see if vim is compiled with either python2 or python3 support
 :version
 ```
 
-To get detailed help information about the python providers for Neovim
+> Neovim does not provide a way to compile in Python support because it is automatically compile in no matter what.
+
+To get detailed help information about the python providers for Neovim, and the below command is worth it's weight in 🥇
 
 ```vim
 :help provider-python
@@ -670,6 +682,12 @@ To check and see if Neovim supports Python 3
 :py3 print('hello')
 ```
 
+To check and verify Python 2.x is working
+
+```vim
+:python print('hello')
+```
+
 <a id="vim-useful-links-python-support"></a>
 
 ### Useful Links Python Support [🔝](#contents)
@@ -682,7 +700,7 @@ To check and see if Neovim supports Python 3
 
 > Each vim tab contains it's own unique splits. Think of a **tab** in Vim as a **window** in tmux.
 
-To create a new tab within a Vim session 
+To create a new tab within a Vim session
 
 ```vim
 :tabnew
@@ -731,6 +749,7 @@ To create a new directory using `netrw` <kbd>d</kbd>
 To rename the current highlighted directory using `netrw` <kbd>R</kbd>
 
 To close a `netrw` buffer,
+
 1. find the buffer number with `:ls`
 2. close the buffer with `:bd[#]`, ie. `:bd42`
 
@@ -798,10 +817,10 @@ To generate documentation for installed plugins
 
 ## Neovim Profiling [🔝](#contents)
 
-To record verbose startup time of Vim or Neovim into a file 
+To record verbose startup time of Vim or Neovim into a file
 
 ```shell
-nvim --startuptime /tmp/nvim.log 
+nvim --startuptime /tmp/nvim.log
 ```
 
 <a id="vim-plugins"></a>
