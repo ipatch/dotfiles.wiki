@@ -465,19 +465,22 @@ echo (brew --prefix)
 
 > Unlike other shells fish does not have a **builtin** `time` command, so rely on using the systems `time` command; usually located at `/usr/bin/time`
 
-To get a ballpark figure of how long a process takes to launch on a *nix system
+To get a ballpark figure of how long a program takes to process on a *nix system
 
 ```shell
-/usr/bin/time -v fish exit
+/usr/bin/time make
 ```
 
 on macOS
 
+To print / profile how long it takes to launch an interactive fish shell
+
 ```shell
-/usr/bin/time -l fish -c exit
+/usr/bin/time -l fish -ic exit
 ```
 
-> As of April 10, 2018 fish v2.7.1 with my current dotfiles is taking ~ 0.88 seconds to launch an interactive shell session. 🙄
+> ~~As of April 10, 2018 fish v2.7.1 with my current dotfiles is taking ~ 0.88 seconds to launch an interactive shell session. 🙄~~
+> As of December 6, 2018, an interactive fish shell launches in ~ 0.73 seconds or 730 milliseconds
 
 Fish also has a builtin command flag of `-p` or `--profile` that writes profiling information to `PROFILE_FILE` environment variable.
 
