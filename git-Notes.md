@@ -289,6 +289,12 @@ To clone repo submodules after a repo has already been cloned.
 git submodule update --init --recursive
 ```
 
+To clone a repo and all included submodules in the repo
+
+```shell
+git clone --recurse-submodules https://tld.com/username/repo.git
+```
+
 <a id="git-clean"></a>
 
 ## git clean [🔝](#contents)

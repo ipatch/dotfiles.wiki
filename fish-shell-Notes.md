@@ -61,7 +61,7 @@ make install
 
 ### Working a pseudo brace expansion in fish, using _index range expansion_
 
-Contrast BASH fish does not play well with using brace expansion when working with ranges.  That said, fish provides **index range expasion** which works well as a substitue to BASH's brace expansion. 👍
+Contrast to BASH fish shell does not play well with using brace expansion when working with ranges.  That said, fish provides **index range expasion** which works well as a substitue to BASH's brace expansion. 👍
 
 To perform an action in BASH on a range of values
 
@@ -76,6 +76,12 @@ rm -rif (ls /path/to/mr-fancy-dir)[1..42]
 ```
 
 > The above expression should get the same mileage as bash. 🚗
+
+An alternative 🎸🤘 way to perform a task on a range of values is to use the **seq** command provided by BSD or GNU
+
+```shell
+wget http://chrisrjones.com/attachments/(seq 3 10)
+```
 
 <a id="scripting"></a>
 
