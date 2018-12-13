@@ -494,6 +494,26 @@ pt "<<<<<<< HEAD"
 
 ### Working with GNU Core Utilities [🔝](#contents)
 
+<a id="working-with-gnu-coreutils-dd"></a>
+
+#### Working with GNU Core Utilties `dd` [🔝](#contents)
+
+**dd** provided by GNU Core Utitlies can be used to backup an entire partition to a file if needed.  For my particular use case I used **dd** provided by GNU Core Utilities on macOS installed via brew to install GNU Core Utilities which provides its variant of the **dd** command.
+
+To backup an entire partition on macOS using **dd**
+
+```shell
+dd if=/dev/disk[NUM]s[PARTITION] of=./path/backedup.img status=progress bs=512 conv=noerror
+```
+
+The above command can take quite a bit of time if the partition is a large size, ie. > 100GB or more.  Also, if using **dd** on macOS, Apple provides **diskutil** which is a CLI program for working with disks, partitions, and file systems.
+
+To find the block size of a file system, which is useful for running the above **dd** command to backup a partition for a disk on macOS **diskutil** can be used.
+
+```shell
+diskutil info /dev/disk[NUM]
+```
+
 <a id="working-with-gnu-core-utilities-split"></a>
 
 #### Working with GNU Core Utitilites split [🔝](#contents)
