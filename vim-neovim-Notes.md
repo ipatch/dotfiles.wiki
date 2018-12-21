@@ -909,12 +909,37 @@ Another way to list installed coc extensions
 cat ~/.config/coc/extions/package.json
 ```
 
-Packages can me added and removed by manually editing the above **package.json** file using yarn if using denite is not preferred.
+Packages can me added and removed by manually editing the above **package.json** file using yarn if using denite is not preferred, or they call be installed via Neovim by running;
+
+```vim
+CocInstall [PLUGIN_NAME]
+```
+
+<strong>Ex</strong>
+
+```vim
+CocInstall coc-html coc-css coc-json
+```
 
 Another alternative way to remove a COC extension is to call **CocAction**
 
 ```vim
 :call CocAction('uninstallExtension', 'EXTENSION_NAME')
+```
+
+#### Troubleshooting CoC
+
+When updating Coc using the below commands
+
+```vim
+:PackClean
+:PackUpdate
+```
+
+...be certain to rebuild the CoC package using the function contained with my vimrc
+
+```vim
+call BuildCoc()
 ```
 
 <a id="vim-working-with-ale"></a>
