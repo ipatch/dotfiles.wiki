@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [Recording terminal screencasts](#recording-terminal-screencasts)
 - [Working with digital cameras](#working-with-digital-cameras)
 - [Working with Inkscape](#working-with-inkscape)
 - [Gimp](#gimp)
@@ -10,6 +11,35 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
+<a id="recording-terminal-screencasts"></a>
+
+## Recording Terminal Screencasts
+
+[**asciienma**](https://github.com/asciinema/asciinema) is a popular CLI utility for recording terminal based screencasts which becomes quite handy when describing and demoing different terminal based applications.
+
+To record an ASCII screencast that can be later uploaded to [asciinema.org](https://asciinema.org/)
+
+```shell
+asciinema rec -i=2 /path/to/store/cast/file.json
+```
+
+To stop the recording
+
+<kbd>control</kbd> + <kbd>d</kbd>
+
+To convert the above recording to animated GIF, which useful when opening a GitHub issue, and you don't want to link to an external site, but rather show the usage behavior in the current issue page internally on GitHub.
+
+```shell
+cd /path/to/store/cast
+docker run --rm -v $PWD:/data asciinema/asciicast2gif:latest -s 2 file.json file.gif
+```
+
+> The above GIF conversion command relies on some form of a docker daemon being accessible from the working computer.
+
+If the animated GIF requires further editing then GIMP is a suitable solution for editing the individual frames of a GIF file.
+
+A couple quick notes about editing a GIF in GIMP, when scrubbing the GIF playback using external Animation filter, <kbd>d</kbd> is used to step back a frame, and <kbd>f</kbd> is used to step forward a frame.  Also, to crudely playback an animation within GIMP itself, I set a custom keyboard shortcut of <kbd>v</kbd> to toggle the visibility of a layer, which can be used with the arrow keys to pseudo play animation in GIMP.  This is useful when deleting excess frames to make a terminal GIF cast more terse because the layer names will not correspond to the animation playback frames, which becomes annoying when trying to selectively delete erroneous frames / layers from an animated GIF using GIMP.
+
 <a id="working-with-digital-cameras"></a>
 
 ## Working with digital cameras
@@ -17,6 +47,8 @@
 ### iPhone 6
 
 The iPhone 6 includes a 8 megapixel camera on the back side of the phone. When the phone is held in the vertical position it takes a picture with a aspect ratio of **3 : 4** with ~ 2448 pixels wide by 3246 pixels high.
+
+<a id="useful-links"></a>
 
 #### Useful Links
 
