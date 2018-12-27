@@ -7,6 +7,7 @@
 - [Avidemux](#avidemux)
 - [ffmpeg](#ffmpeg)
 - [Working with mpv](#working-with-mpv)
+- [Working with mkv files](#working-with-mkv-files)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -198,6 +199,12 @@ To start **vlc** with logging
 ```shell
 vlc --verbose=2 --file-logging --logfile=/path/to/vlc.log
 ```
+
+<a id="working-with-mkv-files"></a>
+
+## Working with MKV files
+
+[**MKVToolNix**](https://mkvtoolnix.download/) provides great tools for working with the matroska container format for multimedia files.  It allows features such as adding additional subtitile tracks to existing **mkv** file.
 
 <a id="useful-links"></a>
 
