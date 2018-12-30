@@ -181,6 +181,12 @@ To install a cask from caskroom/versions/hyper-canary
 brew cask install hyper-canary
 ```
 
+<a id="troubleshooting-homebrew-cask"></a>
+
+### Troubleshooting Homebrew-Cask
+
+[**GitHub** > macOS Security with casks](https://github.com/Homebrew/homebrew-cask/blob/master/doc/faq/the_app_cant_be_opened.md)
+
 <a id="brew-multi-user-environment-on-macos"></a>
 
 ## Setup a multi user brew environment on macOS
