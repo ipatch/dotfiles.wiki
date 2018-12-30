@@ -54,8 +54,6 @@
     <summary><a href="#macos">macOS</a></summary>
     <ul>
       <li><a href="#macos-useful-links"><strong>Useful Links</strong> macOS</a></li>
-      <li><a href="#searching-for-files-using-find">searching for files using <code>find</code></a></li>
-      <li><a href="#searching-for-files-using-locate">searching for files using <code>locate</code></a></li>
       <li><a href="#ncurses">ncurses</a></li>
       <li>
       <details>
@@ -619,7 +617,6 @@ When Apple released macOS 10.13 and the APFS file system for High Sierra, APFS f
 
 For a visual understanding of what I am describing, click [here](https://imgur.com/a/h8EhP9Q)
 
-##### TODO
 
 - [x] ~~figure out where the 40GB of discrepency space is coming from~~
 
@@ -764,9 +761,9 @@ To print the current keyboard layout configuration
 setxkbmap -query
 ```
 
-<a href="working-with-man-and-man-pages"></a>
+<a id="working-with-man-and-man-pages"></a>
 
-### Working with man and man pages
+### Working with `man` and man pages
 
 To print a list of paths that will be searched for man pages
 
@@ -774,7 +771,7 @@ To print a list of paths that will be searched for man pages
 manpath
 ```
 
-<a href="working-with-man-pages-on-macos"></a>
+<a id="working-with-man-pages-on-macos"></a>
 
 #### Working with man pages on macOS
 
@@ -844,34 +841,6 @@ https://itunes.apple.com/us/app/macos-high-sierra/id1246284741?mt=12
 To download old versions of Apple Software, ie. iMovie
 
 [support.apple.com/downloads](https://support.apple.com/downloads)
-
-<a id="searching-for-files-using-find"></a>
-
-### searching for files using `find` [🔝](#contents)
-
-To `find` files from the current working directory
-
-```shell
-find . -name '.DS_Store'
-```
-
-<a id="searching-for-files-using-locate"></a>
-
-### searching for files using `locate` [🔝](#contents)
-
-To `locate` a file with a particular extension
-
-```shell
-locate "*.csv"
-```
-
-> Make sure the locate database has been updated recently before running the `locate` command, ie. `/usr/libexec/locate.updatedb`
-
-To update the BSD native locate database on macOS, ie. the non brew provided locate database
-
-```shell
-sudo /usr/libexec/locate.updatedb
-```
 
 <a id="networking-in-macos"></a>
 
@@ -1062,7 +1031,7 @@ lsof -i | grep "sshd"
 
 - Copy or download my provided `sshd_config` along with my `com.chrisrjones.sshd.plist` from [this repo](https://github.com/ipatch/dotfiles/)
 
-> Personally I keep those two files checked into my dotfiles repo, and symlink them to their respected locations on macOS, so I can preserve a copy of the files, and not have to modify / keep track of two seperate files. 👍
+> Personally I keep those two files checked into my dotfiles repo, and symlink them to their respected locations on macOS, so I can preserve a copy of the files, and not have to modify / keep track of two separate files. 👍
 
 ```shell
 curl https://raw.githubusercontent.com/ipatch/dotfiles/master/config/brew/macOS/Sierra/etc/ssh/sshd_config --output /usr/local/etc/ssh/sshd_config
@@ -1091,7 +1060,7 @@ sudo -E launchctl load -w /Library/LaunchDaemons/com.chrisrjones.sshd.plist
 ps aux | grep -i "sshd"
 ```
 
-Pat yourself on the back if you made this far and your server is up and running, and make sure to tip your DevOps engineer.
+Pat yourself on the back if you made it this far and your server is up and running, and make sure to tip your DevOps engineer.
 
 > because developers need heros too.
 
@@ -1135,10 +1104,8 @@ Uncomment the `-d` flag in the above mentioned `.plist` file to start **sshd** i
 
 > With your newly aquired knowledge you should be able to setup `ssh-agent`.
 
-- [x] ~~~Setup ssh-agent to work with newly built OpenSSH server~~~
+- [x] ~~Setup ssh-agent to work with newly built OpenSSH server~~
 - [ ] See if it's possible if the homebrewed version of OpenSSH server can play nice 👨 👧 👦 with macOS System Preferences. 🤔
-
-<a id="working-with-homebrew-sshd"></a>
 
 <a id="setup-x11-forwarding-through-ssh"></a>
 
