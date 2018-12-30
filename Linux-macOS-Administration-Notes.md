@@ -956,8 +956,10 @@ cat ~/.ssh/id_rsa.pub | ssh -vvv -p [PORT_NUM] [user@[hostname] 'cat >> $HOME.ss
 An alternative way to copy a public key from one host to another is using **ssh-copy-id**
 
 ```shell
-ssh-copy-id -l [USER] [USER]@[HOSTNAME/IP].local
+ssh-copy-id [USER]@[HOSTNAME/IP].local -p[PORT]
 ```
+
+> [USER] is the name of the $USER that will contain the public key to allow loggin in of the current $USER
 
 <a id="working-with-ssh-agent"></a>
 
