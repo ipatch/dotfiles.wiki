@@ -97,19 +97,9 @@
         <ul>
         <li><a href="#useful-links-disk-management"><strong>Useful Links</strong> Disk Management</a></li>
         </ul>
+        <li><a href="#working-with-java">Working with Java</a></li>
         <li>
         <details>
-        <summary><a href="#backing-up-rsync">Backing up with <code>rsync</code></a></summary>
-        <ul>
-        <li><a href="#useful-rsync-flags">Useful <code>rsync</code> flags</a></li>
-        <li><a href="#useful-rsync-commands">Useful <code>rsync</code> commands</a></li>
-        <li><a href="#useful-links-rsync"><strong>Useful Links</strong> <code>rsync</code></a></li>
-        </ul>
-        </details>
-        </li>
-      <li><a href="#working-with-java">Working with Java</a></li>
-      <li>
-      <details>
       <summary><a href="#working-with-launchd">Working with launchd</a></summary>
         <ul>
         <li><a href="#launchd-general-notes">launchd <strong>General Notes</strong></a></li>
@@ -118,7 +108,7 @@
         <li><a href="#launchd"><strong>TODOs</strong> launchd</a></li>
         </ul>
       </li>
-      <li><a href="working-with-postgres">Working with Postgres</a></li>
+      <li><a href="working-with-postgres">Working with Postgres on macOS</a></li>
       <li><a href="#working-with-applescript">Working with AppleScript</a></li>
         <ul>
         <li><a href="#useful-links-applescript"><strong>Useful Links</strong> AppleScript</a></li>
@@ -2532,6 +2522,14 @@ or
 
 ```shell
 launchctl unload [com.mr-fancy-service]
+```
+
+#### Troubleshooting Postgres on macOS
+
+Make sure the Postgres data directories on macOS have a **700** permission
+
+```shell
+/usr/local/var/postgres
 ```
 
 <a id="working-with-screen-savers-on-macos"></a>
