@@ -202,7 +202,10 @@ brew cask install hyper-canary
 
 ---
 
+### macOS
+
 ```shell
+/usr/bin/env bash
 echo $(brew --prefix)
 echo $(groups whoami)
 sudo dseditgroup -o edit -a $(whoami) -t user admin
@@ -210,6 +213,8 @@ sudo chgrp -R admin $(brew --prefix)
 sudo chmod -R g+rwX $(brew --prefix)
 ls -lah $(brew --prefix)
 ```
+
+> When working with a "multi-user" brew environment **user_a** can not remove / uninstall formula installed by **user_b**, ie. despite setting a umask for **user_a** and **user_b** the **Cellar** directory will not be group writeable and brew also uses lock files to prevent **user_b** from removing a formula isntalled by **user_a**.  That said, with the above setup, both users can install and remove their own formula and run programs installed from either user.
 
 <a id="brew-tshoot-multi-user-env"></a>
 
