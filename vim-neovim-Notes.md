@@ -45,6 +45,14 @@
 
 ## General [🔝](#contents)
 
+### Working in Command mode
+
+**Command mode** in Vim does not use typical normal mode movement motions in Vim, however to delete the previous word under the cursor in command mode
+
+:<kbd>control</kbd> + <kbd>w</kbd>
+
+For more **command mode** shortcuts [see](https://stackoverflow.com/a/21207170)
+
 > `has()` checks for **features**
 
 To get a list of features supported by Vim or Neovim
