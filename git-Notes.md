@@ -25,6 +25,7 @@
 
 ### Tooling
 
+- [Comparing two different git branches](#git-tooling-comparing-two-different-git-branches)
 - [Working with `git-crypt`](#git-tooling-working-with-git-crypt)
   - [`git-crypt` workflow](#git-tooling-git-crypt-workflow)
 - [git GPG](#git-tooling-gpg)
@@ -757,6 +758,31 @@ To update the original file
 
 ```shell
 patch originalFile changes.patch
+```
+
+<a id="git-tooling-comparing-two-different-git-branches"></a>
+
+## Comparing two different git branches
+
+A standard install of **git** from a package manager on a *nix based system will more than likely provide the below visual tools for working with **git**.
+
+- gitk
+- git gui 
+
+An alternative to using a GUI based tool is to inspect the diff from two different branches using the below workflow
+
+```shell
+git checkout master
+# or check brachA
+git merge --no-commit --no-ff branchB
+```
+
+After merging **branchB** into **branchA** it should become easy to do a `git diff` and `git status` to inspect the changes, if there are any.
+
+Also if the project is hosted on GitHub then GitHub provides a web based diff tool to compare two different branches of a repo
+
+```conf
+https://github.com/[USER]/[REPO]/compare
 ```
 
 <a id="working-with-git-crypt"></a>
