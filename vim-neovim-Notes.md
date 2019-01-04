@@ -51,7 +51,11 @@
 
 :<kbd>control</kbd> + <kbd>w</kbd>
 
-For more **command mode** shortcuts [see](https://stackoverflow.com/a/21207170)
+For more **command mode** shortcuts [see](https://stackoverflow.com/a/21207170) or,
+
+```vim
+:help ex-edit-index
+```
 
 > `has()` checks for **features**
 
