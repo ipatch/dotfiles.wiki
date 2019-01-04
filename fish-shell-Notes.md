@@ -43,6 +43,18 @@
 
 ## General Usage [🔝](#contents)
 
+To print key codes sent to the terminal using **sed**
+
+```shell
+sed -n l
+```
+
+Then press a key combination to see what is sent to the terminal, ie. <kbd>alt</kbd> <kbd>←</kbd>
+
+```conf
+^[b^[[1;3D
+```
+
 > Presently, Sep 23, 2018, fish does not support loading with no configuration, or disabling configuration files or directories.  To get a status of when this might be possible see [this](https://github.com/fish-shell/fish-shell/issues/1256)
 
 To build fish shell from git source on macOS using GNU autotools
