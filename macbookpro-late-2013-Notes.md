@@ -110,6 +110,36 @@ To check and see if the EFI on a Intel Mac is 32bit or 64 bit
 ioreg -l -p IODeviceTree | grep firmware-abi
 ```
 
+<a id="working-with-macbook-pro-keyboards"></a>
+
+### Working with a MacBook Pro keyboards
+
+On a modern era MacBook Pro, ie. a 2013 based Intel Mac, there are no 🙅
+
+- <kbd>Insert</kbd>
+- <kbd>Delete</kbd>
+- <kbd>Page Up</kbd>
+- <kbd>Page Down</kbd>
+- <kbd>Home</kbd>
+- <kbd>End</kbd>
+
+See this [image](https://en.wikipedia.org/wiki/Page_Up_and_Page_Down_keys#/media/File:Insertpad.svg) a graphical representation of the **Insert Pad** keys.
+
+To get around not having an **Insert Pad** on MacBook, the <kbd>fn</kbd> key can be used in combination with the arrow keys, <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> to simulate <kbd>PgUp</kbd> and <kbd>PgDn</kbd>
+
+To get _Windows / PC_ style _delete_ functionality on a Mac, ie. where the cursor is to the left of the text and the cursor _pulls text_ ie. deleting text, where as on a Mac the <kbd>delete</kbd> requires the cursor be to the right of the text and and then deletes text by moving the cursor to the left while delete characters it travels over.
+
+```shell
+fn + delete
+```
+
+<kbd>fn</kbd> + <kbd>delete</kbd>
+
+To input a <kbd>Home</kbd> or <kbd>End</kbd>
+
+<kbd>fn</kbd> + <kbd>←</kbd>
+<kbd>fn</kbd> + <kbd>→</kbd>
+
 <a id="useful-links-macos"></a>
 
 ### Useful Links 🔗 **macOS**
