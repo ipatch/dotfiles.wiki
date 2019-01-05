@@ -64,6 +64,10 @@ The default user for Raspbian is `pi` and the password is `raspberry`.
 
 > If there is no keyboard  present, the pi can be directly connected to the router via ethernet, and a virtual keyboard can be installed if SSH has been enabled.
 
+### Initial $USER setup
+
+After logging into the pi, a **.bash_profile** can be setup to add aliases that should work with the default bash shell on the pi.  The **.bash_profile** should be initialized via UART and SSH.
+
 <a id="change-the-hostname-of-a-raspberry-pi"></a>
 
 ## Change the hostname of a Raspberry Pi
