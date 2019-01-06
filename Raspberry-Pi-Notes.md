@@ -541,21 +541,57 @@ The matchbox-keyboard can be started from the GUI,
 
 > Menu >> Accessories >> Keyboard
 
-<a href="useful-links"></a>
+<a id="mounting-a-network-file-share"></a>
+
+## Mounting a Network File Share
+
+To mount a NFS Network File Share using **smbclient**
+
+```shell
+smbclient //[IP_ADDRESS_OF_NFS]/Data -U WORKGROUP
+```
+
+The stock smbclient setup on Raspbian has higher security settings than those setup on an Apple Time Capsule.  That said, the below settings can be added to **/etc/samba/smb.conf**
+
+```shell
+[global]
+
+# $USER added settings
+# Experimental settings
+client use spnego = no
+client ntlmv2 auth = yes
+```
+
+> The above command can be used to a network share setup in an Apple Time Capsule and should prompt for a password if one is setup for the network share.
+
+The above command will mount a NFS share using Samba ie. the **smbclient** that is located on a host with a mount of of **/Data**.
+
+### Troubleshooting
+
+To troubleshoot a **smbclient** connection
+
+```shell
+smbclient -L [SERVER_IP] -U [USERNAME] -d 256
+```
+
+<a id="useful-links"></a>
 
 ## Useful Links
+
 - [GitHub - PiCast](https://github.com/lanceseidman/picast)
 
-<a href="useful-links-kodi"></a>
+<a id="useful-links-kodi"></a>
 
 ### Useful Links Kodi
+
 - [kodi.wiki - Raspberry Pi](https://kodi.wiki/view/Raspberry_Pi)
 
-<a href="articles-kodi"></a>
+<a id="articles-kodi"></a>
 
-### Kodi **Articles**
+### Kodi Articles
+
 - [kodi.wiki - Install Kodi on RasPi](https://kodi.wiki/view/HOW-TO:Install_Kodi_on_Raspberry_Pi)
 
-<a href="todos"></a>
+<a id="todos"></a>
 
 ## TODOs
