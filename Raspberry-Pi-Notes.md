@@ -566,7 +566,7 @@ client ntlmv2 auth = yes
 
 The above command will mount a NFS share using Samba ie. the **smbclient** that is located on a host with a mount of of **/Data**.
 
-### Troubleshooting
+### Troubleshooting smbclient
 
 To troubleshoot a **smbclient** connection
 
