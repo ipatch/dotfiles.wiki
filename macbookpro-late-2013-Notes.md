@@ -1,3 +1,5 @@
+<a id="contents"></a>
+
 ## Contents
 
 - [My daily driver](#my-daily-driver)
@@ -41,6 +43,26 @@
 
 - Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
 - Native screen resolution - 2880 x 1800
+
+<a id="display-assembly"></a>
+
+### Display Assembly
+
+There are two main manufactures of display assemblies for a MacBook Pro 2013 late model.
+
+- Samsung
+- LG
+
+To determine the manufacture of the LCD display on macOS
+
+```shell
+oreg -lw0 \
+| grep \"EDID\" \
+| sed "/[^<]*</s///" \
+| xxd -p -r | strings -6
+```
+
+> Some LCD panels are known to have a yellowish tint to them, that said macOS provides an ICC profiler adjustment utility in **System Preferences.app**.  There is another app known as **Color Sync Utility.app** that is useful for diagnosing ICC profiles for computer monitors, ie. LCD display assemblies / panels.
 
 <a id="upgrade-ssd-to-owc-aura-pro"></a>
 
@@ -102,6 +124,7 @@ To check and see if a MacBook supports an IR remove
 For more info IR support [see](https://discussions.apple.com/thread/5683758)
 
 To determine wether macOS is using the _discrete GPU_ or the _integrated GPU_
+
 - [apple.com - determine what apps are using _discrete_ vs _integrated_](https://support.apple.com/en-us/HT202053)
 
 To check and see if the EFI on a Intel Mac is 32bit or 64 bit
