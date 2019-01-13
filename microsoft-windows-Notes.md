@@ -1,18 +1,19 @@
-<a href="contents"></a>
+<a id="contents"></a>
 
 ## Contents
+
 - [General Windows 10 Notes](#general-windows-10-notes)
+  - [Working with Environment Variables on Windows 10](#working-with-environment-variables-on-windows-10)
+  - [Working with git on Windows 10](#working-with-git-on-windows-10)
 - [Working with Chocolately](#working-with-chocolately)
 - [Working with PowerShell on Windows 10](#working-with-powershell-on-windows-10)
-- [Working with Environment Variables on Windows 10](#working-with-environment-variables-on-windows-10)
-- [Working with git on Windows 10](#working-with-git-on-windows-10)
 - [Working with Cmder](#working-with-cmder)
 - [Working with Firefox](#working-with-firefox)
 - [Working with Networking on Windows 10](#working-with-networking-in-windows-10)
   - [Connecting to a SMB share](#connecting-to-smb-share)
 - [Useful Links](#useful-links)
 
-<a href="general-windows-10-notes"></a>
+<a id="general-windows-10-notes"></a>[🔝](#contents)
 
 ## General Windows 10 Notes
 
@@ -30,7 +31,7 @@ To see how long it took for a Windows 10 system to boot, open **Event Viewer**
 
 To access the emoji context menu
 
-<kbd>™</kbd>+<kbd>.</kbd>
+<kbd>Win™</kbd>+<kbd>.</kbd>
 
 > ™️ is a reference to the **Windows** key.
 
@@ -39,47 +40,6 @@ To get a diagnostic report, a la **System Inoformation** on macOS on Windows™�
 1. Open a _run_ dialog box
 <kbd>™️</kbd>+<kbd>r</kbd>
 2. Input **msinfo32** into the box, press **enter** and a diagnostic report of the system should display within a window.
-
-<a href="working-with-chocolately"></a>
-
-## Working with Chocolately
-
-To install [chocolately](https://chocolatey.org/) on Windows 10 see the chocolately website.
-
-> chocolately can be installed via `cmd.exe` or powershell.exe just make sure the `cmd.exe` is run with elevated priviliges.
-
-```shell
-@"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -InputFormat None -ExecutionPolicy Bypass -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
-```
-
-> The above command is for **cmd.exe**
-
-To paste the above command into either powershell or cmd.exe
-
-<kbd>alt</kbd> + <kbd>␣</kbd> + <kbd>e</kbd> + <kbd>p</kbd>
-
-
-A decent window size for command prompt, ie. `cmd.exe` is
-
-**Width** 90
-**Height** 30
-
-A decent window size for power shell is
-
-**Width** 100
-**Height** 30
-
-<a href="working-with-powershell-on-windows-10"></a>
-
-## Working with PowerShell on Windows 10
-
-To avoid the  ** `mr-fancy-script.ps1` is not digitally signed.**
-
-```
-Set-ExecutionPolicy -Scope CurrentUser Bypass
-```
-
-<a href="working-with-environment-variables-on-windows-10"></a>
 
 ## Working with environment variables on Windows 10
 
@@ -101,11 +61,45 @@ To print the value of an environment variable
 echo %HOME%
 ```
 
-```
-echo %code%
+<a id="working-with-chocolately"></a>
+
+## Working with Chocolately
+
+To install [chocolately](https://chocolatey.org/) on Windows 10 see the chocolately website.
+
+> chocolately can be installed via `cmd.exe` or powershell.exe just make sure the `cmd.exe` is run with elevated priviliges.
+
+```shell
+@"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -InputFormat None -ExecutionPolicy Bypass -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
 ```
 
-<a href="working-with-git-on-windows-10"></a>
+> The above command is for **cmd.exe**
+
+To paste the above command into either powershell or cmd.exe
+
+<kbd>alt</kbd> + <kbd>␣</kbd> + <kbd>e</kbd> + <kbd>p</kbd>
+
+A decent window size for command prompt, ie. `cmd.exe` is
+
+**Width** 90
+**Height** 30
+
+A decent window size for power shell is
+
+**Width** 100
+**Height** 30
+
+<a id="working-with-powershell-on-windows-10"></a>
+
+## Working with PowerShell on Windows 10
+
+To avoid the  ** `mr-fancy-script.ps1` is not digitally signed.**
+
+```shell
+Set-ExecutionPolicy -Scope CurrentUser Bypass
+```
+
+<a id="working-with-git-on-windows-10"></a>
 
 ## Working with `git` on Windows 10
 
@@ -113,35 +107,35 @@ echo %code%
 
 To show the settings in a user derived git configuration file
 
-```
+```shell
 git config --list
 ```
 
-<a href="working-with-cmder"></a>
+<a id="working-with-cmder"></a>
 
 ## Working with [Cmder](http://cmder.net/)
 
 To set an alias for `git status`
 
-```
+```shell
 alias gs=git status $*
 ```
 
 To set an alias for `git push`
 
-```
+```shell
 alias gp=git push $*
 ```
 
 To refresh "shell" / environment using **cmder**
 
-```
+```shell
 refreshenv
 ```
 
 > The above command is useful when changes to such things as `PATH` have been made, and the terminal does not need to closed and reopened.
 
-<a href="working-with-firefox"></a>
+<a id="working-with-firefox"></a>
 
 ## Working with Firefox
 
@@ -150,14 +144,16 @@ To access a locally running app, ie. a Node.js / Express app on a local port on 
 1. about:config
 2. search for `ports`
 3. add the below setting
-```
+
+```shell
 network.security.ports.banned.override
 ```
+
 4. Add a list of ports, ie. 4242,3000
 
 For more information [see](https://support.mozilla.org/en-US/questions/1083282)
 
-<a href="working-with-networking-in-windows-10"></a>
+<a id="working-with-networking-in-windows-10"></a>
 
 ## Working with networking in Windows 10
 
@@ -165,23 +161,24 @@ To be able to ping a Windows host on a LAN
 
 > Open the firewall settings, and make sure firewall settings are disabled for private networks.
 
-<a href="connecting-to-a-smb-share"></a>
+<a id="connecting-to-a-smb-share"></a>
 
 ### Connecting to a SMB share
 
 To access a SMB share on a local network in Windows 10
+
 1. Open the **run** dialog box, ie. <kbd>™</kbd>+<kbd>.</kbd>
 2. Insert the IP address of the SMB server you would like to connect to
 
-```
+```shell
 \\[192.168.1.42]
 ```
 
 The IP address of the SMB server can be specified or the local discoverable name can be used, which is preferred. ie. **mr-fancy-42-computer.local**
 
-**Ex**
+<strong>Ex</strong>
 
-```
+```shell
 \\mr-fancy-computer.local
 ```
 
@@ -189,7 +186,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 3. A dialog box should appear, prompting for credentials.
 
-<a href="useful-links"></a>
+<a id="useful-links"></a>[🔝](#contents)
 
 ## Useful Links
 - [cmder.net - An alternative to command prompt](http://cmder.net/)
