@@ -34,4 +34,4 @@
 - [Tmux Notes](tmux-Notes)
 - [Web Browser Notes](web-browser-Notes)
 - [Weechat Notes](weechat-Notes)
-- [Microsoft Windows Notes](windows-Notes)
+- [Microsoft Windows Notes](microsoft-windows-Notes)
