@@ -27,7 +27,12 @@ winver
 
 To see how long it took for a Windows 10 system to boot, open **Event Viewer**
 
+<details>
+<summary>📸 Event Viewer</summary>
+
 ![windows-10-boot-time](https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/windows-10-boot-time.png)
+
+</details>
 
 To access the emoji context menu
 
