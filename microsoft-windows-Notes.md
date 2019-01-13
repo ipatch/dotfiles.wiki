@@ -13,9 +13,9 @@
   - [Connecting to a SMB share](#connecting-to-smb-share)
 - [Useful Links](#useful-links)
 
-<a id="general-windows-10-notes"></a>[🔝](#contents)
+<a id="general-windows-10-notes"></a>
 
-## General Windows 10 Notes
+## General Windows 10 Notes [🔝](#contents) 
 
 To open a dialog displaying the current version of Windows
 
@@ -191,9 +191,10 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 3. A dialog box should appear, prompting for credentials.
 
-<a id="useful-links"></a>[🔝](#contents)
+<a id="useful-links"></a>
 
-## Useful Links
+## Useful Links [🔝](#contents)
+
 - [cmder.net - An alternative to command prompt](http://cmder.net/)
 - [chocolatey.org - Package Manager](https://chocolatey.org/)
 - [microsoft.com - Windows 10 download](https://www.microsoft.com/en-us/software-download/windows10ISO)
