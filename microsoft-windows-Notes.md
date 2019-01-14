@@ -46,25 +46,37 @@ To get a diagnostic report, a la **System Inoformation** on macOS on Windows™�
 <kbd>™️</kbd>+<kbd>r</kbd>
 2. Input **msinfo32** into the box, press **enter** and a diagnostic report of the system should display within a window.
 
-## Working with environment variables on Windows 10
+### Working with environment variables on Windows 10
 
 To set an environment variable for a running terminal session and then have it clear when the session finishes in Windows 10
 
-```
+```shell
 set code=C:\opt\code
 ```
 
 To set the value of an environment variable permanently
 
-```
+```shell
 setx code "C:\opt\code"
 ```
 
 To print the value of an environment variable
 
-```
+```shell
 echo %HOME%
 ```
+
+<a id="working-with-linux-subsystem-on-windows-10"></a>
+
+## Working with Linux subsystem on Windows 10
+
+To use Linux subsystem on Windows 10, **Developer Mode** needs to enabled, and Windows should be a **Professional** version, and _NOT_ a **Home** version.
+
+To enable **Developer Mode**
+
+Search for _Use developer features_ after clicking the <kbd>Win™️</kbd> key. Within the Settings window look for a radio button / toggle to enable **Developer mode**.
+
+After **Developer mode** has been enabled then **Windows Subsystem for Linux** can be installed via the _Control Panel_ > Add / Remove Apps > Windows Apps.
 
 <a id="working-with-chocolately"></a>
 
