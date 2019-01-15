@@ -550,6 +550,16 @@ To troubleshoot a **smbclient** connection
 smbclient -L [SERVER_IP] -U [USERNAME] -d 256
 ```
 
+<a id="mount-network-shares-using-cifs"></a>
+
+## Mounting a network share using CIFS
+
+To mount a **Common Internet File System (CIFS)** in Linux, ie. Raspbian via a CLI
+
+```shell
+sudo mount -f cifs //[IP_ADDRESS_OF_NFS]/[MNT_POINT] /path/to/local/mnt -o rw,uid=$UID,gid=$GID,iocharset=utf8,sec=ntlm,vers=1.0
+```
+
 <a id="useful-links"></a>
 
 ## Useful Links
