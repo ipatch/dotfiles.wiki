@@ -386,25 +386,7 @@ http://hostname-of-raspi.local:9981
 
 - [**GitHub** > great repo for building ext tools](https://github.com/alperakcan/fuse-ext2)
 
-> The above GitHub repo provides a rather lengthy install process for setting up ext fuse support on macOS; because of the lengthy setup procedure, I have rolled a homebrew formula that can be located [here](https://github.com/ipatch/homebrew-us-05).
-
-To install fuse file system support for macOS using my provided formula
-
-```shell
-brew tap ipatch/homebrew-us-05
-brew install ipatch/homebrew-us-05/fuse-ext2 --verbose
-```
-
-> When installing fuse-ext2 from my provided homebrew repo the installation will state that it failed even though it has successfully installed.
-
-<details>
-<summary>fuse-ext2.rb Installation Failure 📸</summary>
-
-<img src="https://imgur.com/HHIDTg5.png">
-
-</details>
-<br>
-<br>
+> The above GitHub repo provides a rather lengthy install process for setting up ext fuse support on macOS; because of the lengthy setup procedure, I have [forked](https://github.com/ipatch/fuse-ext2) the project and wrote a [build script](https://github.com/ipatch/fuse-ext2/blob/master/build/macos-build-fuse-ext2-v0.0.10.sh) for macOS High Sierra.
 
 To mount an ext file system with the newly built tools
 
@@ -430,12 +412,6 @@ To umount the filesystem
 
 ```shell
 sudo unmount ~/mnt/ext4
-``` 
-
-```shell
-brew cask install osxfuse
-brew tap ipatch/homebrew-us-05
-brew install ipatch/homebrew-us-05/fuse-ext2 --verbose
 ```
 
 To list the available ext filesystems on macOS
@@ -458,11 +434,11 @@ To unmount the previously mounted filesystem
 umount /Users/capin/mnt/ext4
 ```
 
-<a href="raspbian-firefox"></a>
+<a id="raspbian-firefox"></a>
 
 ## Firefox on Raspbian
 
-<a href="install-firefox-quantum"></a>
+<a id="install-firefox-quantum"></a>
 
 ### Installing firefox quantum
 
@@ -474,7 +450,7 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 9BDB3D89CE49EC21
 sudo apt update && sudo apt install firefox
 ```
 
-<a href="raspbian-apt-get"></a>
+<a id="raspbian-apt-get"></a>
 
 ## raspbian apt-get
 
@@ -491,7 +467,7 @@ To get a detailed package description about an **apt** package
 sudo apt-get show [PACKAGE_NAME]
 ```
 
-<a href="raspbian-apt-get-setup"></a>
+<a id="raspbian-apt-get-setup"></a>
 
 ### Raspbian apt-get setup
 
@@ -509,7 +485,7 @@ sudo apt-get clean
 sudo apt-get autoremove
 ```
 
-<a href="raspbian-openssh-x11-forwarding"></a>
+<a id="raspbian-openssh-x11-forwarding"></a>
 
 ### Raspbian OpenSSH X11 Forwarding
 
@@ -521,13 +497,13 @@ export DISPLAY='IP:0.0'
 
 > may not fix the above issue, but [see](https://superuser.com/a/392263/148584)
 
-<a href="vnc-server-setup"></a>
+<a id="vnc-server-setup"></a>
 
 ## VNC Server Setup
 
 To setup a VNC server [see](https://stackoverflow.com/a/32361133/708807)
 
-<a href="vnc-server-setup-gotchas"></a>
+<a id="vnc-server-setup-gotchas"></a>
 
 ## VNC Server Setup Gotchas
 
