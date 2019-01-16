@@ -61,6 +61,33 @@ defaults read -g AppleLocale
 
 ## Working with Alacritty
 
+### Upgrading Alacritty on macOS
+
+To update Alacritty on macOS there are **two** binaries that need to be updated.
+
+1. To update **Alacritty.app**
+
+```shell
+cd /path/to/alacritty/git/src
+git pull upstream master
+git push origin master
+make app
+cp -r target/release/osx/Alacritty.app /Applications
+```
+
+To update **/usr/local/bin/alacritty**
+
+```shell
+cargo install --git https://github.com/jwilm/alacritty
+```
+
+To update the completions for fish shell
+
+```shell
+cd /path/to/alacritty/git/src
+cp -r alacritty-completions.fish $__fish_datadir/vendor_completions.d/alacritty.fish
+```
+
 Alacritty does not provide any scrollback support out of the box, a useful work around is to use tmux.
 
 Alacritty does not provide a way to create a new window.

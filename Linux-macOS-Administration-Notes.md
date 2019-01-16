@@ -502,6 +502,14 @@ To find the block size of a file system, which is useful for running the above *
 diskutil info /dev/disk[NUM]
 ```
 
+To create zero'd out file using **dd** which can be formatted using a file system such as ext2, ext3, ext4, or even HFS.
+
+```shell
+dd if=/dev/zero of=./path/to/zero.file bs=1024 count=1024000
+```
+
+> The above command will create ~ 1GB file filled with zeros.
+
 <a id="working-with-gnu-core-utilities-split"></a>
 
 #### Working with GNU Core Utitilites split [🔝](#contents)
