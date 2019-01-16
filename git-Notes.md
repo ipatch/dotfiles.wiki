@@ -554,6 +554,18 @@ To list all local entries in the local stash
 git stash list
 ```
 
+To apply a stash to the current branch
+
+```shell
+git stash apply
+```
+
+If the applied stash looks good, then it can be removed with the **drop** command.
+
+```shell
+git stash drop
+```
+
 <a id="git-tag"></a>
 
 ## git tag [🔝](#contents)
