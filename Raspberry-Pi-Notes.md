@@ -420,14 +420,6 @@ To list the available ext filesystems on macOS
 diskutil list
 ```
 
-Make sure a mount point is created for the filesystem, ie. `~/mnt/ext4`
-Then mount the filesystem
-
-```shell
-mount -t fuse-ext2 /dev/disk2s2 ~/mnt/ext4
-ext4fuse /dev/disk2s2 ~/mnt/ext4
-```
-
 To unmount the previously mounted filesystem
 
 ```shell
