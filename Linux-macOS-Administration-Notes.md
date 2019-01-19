@@ -2964,6 +2964,22 @@ sudo apt-mark unhold [PACKAGE_NAME]
 
 To add a **path** for every user on the system edit `/etc/login.defs` add the respected **path** entries for normal users, and the root user.
 
+<a id="troubleshooting-apt-on-debian"></a>
+
+##### Troubleshooting apt on Debian
+
+From my emperical evidence **apt** performs without errors if there is only a single version of python in the **PATH**, ie. do not have **pyenv** to use both a 2.7.x and a 3.{6,7}.x variant of ptyhon with the below command
+
+```shell
+pyenv global system 3.6.5 2.7.15
+```
+
+Instead **use**
+
+```shell
+pyenv global system 3.6.5
+```
+
 <a id="debian-date-time-timezone"></a>
 
 #### Debian date, time, timezone [🔝](#contents)
