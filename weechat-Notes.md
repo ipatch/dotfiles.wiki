@@ -162,6 +162,10 @@ To toggle the buffer list, ie. the list of channels within weechat.
 
 > useful for when trying to read a description of a plugin for weechat.
 
+### Scripts _Useful Links
+
+[**weechat.org** > userguide > scripts](https://weechat.org/files/doc/stable/weechat_user.en.html#scripts_plugins)
+
 <a id="save-restore-weechat-servers-channels-to-disk"></a>
 
 ## Save & restore weechat servers & channels to disk

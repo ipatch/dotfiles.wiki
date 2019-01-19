@@ -3637,11 +3637,11 @@ sudo systemctl restart [NAME_OF_SERVICE]
 sudo systemctl restart sshd
 ```
 
-<a href="systemd-history"></a>
+<a id="systemd-history"></a>
 
 #### systemd History [🔝](#contents)
 
-Systemd was introduced by RedHat to replace / compliment SYSV for Linux distrobutions.  Traditionally SYSV used syslogd or rsyslogd to log errors and output to log files for services and daemons running on the system.  However systemd provides own logging facility which interacts for special journal files.
+Systemd was introduced by RedHat to replace / compliment SYSV for Linux distributions.  Traditionally SYSV used syslogd or rsyslogd to log errors and output to log files for services and daemons running on the system.  However systemd provides own logging facility which interacts for special journal files.
 
 #### Systemd Working with journaling [🔝](#contents)
 
@@ -3712,6 +3712,19 @@ systemd-analyze
 ```shell
 systemctl daemon-reload
 ```
+
+<a id="troubleshooting-systemd"></a>
+
+### Troubleshooting systemd
+
+To remove / delete old systemd log files
+
+```shell
+sudo journalctl --flush --rotate
+sudo journalctl --vacuum-time=2d
+```
+
+> The above command will remove all non active logs, and delete all active logs that 2 days or older.
 
 <a id="working-with-man-pages">
 
