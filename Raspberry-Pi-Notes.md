@@ -53,7 +53,7 @@ vim /etc/ssh/sshd_config
 Add the below line to the above mentioned file
 
 ```conf
-PermitRootLogin
+PermitRootLogin yes
 ```
 
 <a id="first-login"></a>
@@ -480,6 +480,8 @@ sudo apt-get autoremove
 <a id="raspbian-openssh-x11-forwarding"></a>
 
 ### Raspbian OpenSSH X11 Forwarding
+
+🚨 Certain apps will require being run as root, ie. **gparted** or elese the below message will be displayed. From my emperical evidence **gparted** will not run when logging in as **pi** and then running `su -` to get be superuser.  That said, logging in as **root** via ssh allows running of gparted as root.
 
 To troubleshoot a `Gtk-WARNING **: cannot open display: localhost:10.0`
 
