@@ -545,6 +545,12 @@ To manually create a session file for the current Vim session
 :mks ~/.vim/tmp/sessions/[mr-fancy-session.vim]
 ```
 
+To manually load / restore from a session file
+
+```vim
+:source /path/to/[mr-fancy-session.vim
+```
+
 To manually create a view file that preserves code fold for the current session
 
 ```vim
