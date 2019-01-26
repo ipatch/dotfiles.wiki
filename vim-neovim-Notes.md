@@ -945,6 +945,8 @@ Another alternative way to remove a COC extension is to call **CocAction**
 :call CocAction('uninstallExtension', 'EXTENSION_NAME')
 ```
 
+<a id="troubleshooting-coc"></a>
+
 #### Troubleshooting CoC
 
 When updating Coc using the below commands
@@ -954,10 +956,18 @@ When updating Coc using the below commands
 :PackUpdate
 ```
 
-...be certain to rebuild the CoC package using the function contained with my vimrc
+It may be required to reinstall / build Coc after the update.
 
 ```vim
-call BuildCoc()
+:call BuildCoc()
+```
+
+🚨 If Neovim python modules have been updating in a virtualenv because `:CheckHealth` reported that they were outdated, then **Coc** will have to be reinstalled / built again.
+
+The error message I was seeing after updating the python provider packages for Neovim was
+
+```conf
+no matching autocommands
 ```
 
 <a id="vim-working-with-ale"></a>
