@@ -972,15 +972,17 @@ ALE can operate as a linter, and a **Language Server Protocol** client
 
 ___TODO___ flesh out commands that can be used with `fzf` and Vim to search for specific contents within a project, ie. the source files that comprise a project.
 
-In the meantime, use [the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher) to search for specific terms within source files, ie.
+In the meantime, use [the_platinum_searcher](https://github.com/monochromegane/the_platinum_searcher) to search for specific _terms_ within source files, ie.
 
-To search for a miss spelling of `ProTypes` within a React project
+To search for a miss spelling of `PropTypes` within a React project
 
 ```shell
 pt ProTypes
 ```
 
-The above command will search through the entire project for the syntax error and print the offending file along with the line the error occurs on to STDOUT.
+The above command will search through an entire project for _ProTypes_ and print the offending file along with the line number of the error on STDOUT.
+
+When using <kbd>ctrl</kbd> + <kbd>p</kbd> **fzf** prints the file names realitve to the **cwd** within in Vim.
 
 <a id="vim-working-with-vimscript"></a>
 
