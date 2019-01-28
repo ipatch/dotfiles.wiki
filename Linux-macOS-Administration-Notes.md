@@ -251,6 +251,12 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 
 - `-u`, `--update` update destination file with source files if the destination file already exists.
 
+- `--delete-excluded` removes files from destination that no longer exist on the source.  This is flag is useful when running into the below error message when running **rsync**
+
+```conf
+cannot delete non-empty directory:
+```
+
 <a id="useful-rsync-commands"></a>
 
 #### Useful `rsync` commands [🔝](#contents)
@@ -269,6 +275,7 @@ rsync \
 --one-file-system \
 --sparse \
 --delete \
+--delete-excluded \
 --exclude-from=/path/to/rsync-excludes-file \
 /path/to/src \
 /Volumes/external-disk/path/to/bkp/dir/
