@@ -13,6 +13,7 @@
 
 - [git rebase](#git-rebase)
 - [git clone](#git-clone)
+  - [Working with shallow clones](#working-with-shallow-clones)
 - [git merge](#git-merge)
 - [git branch](#git-branch)
   - [git branch shallow clone](#git-branch-shallow-clone)
@@ -294,6 +295,27 @@ To clone a repo and all included submodules in the repo
 
 ```shell
 git clone --recurse-submodules https://tld.com/username/repo.git
+```
+
+<a id="working-with-shallow-clones">
+
+### Working with shallow clones
+
+A git repository can be cloned with a depth of **1** which can be considered a shallow clone of a repo, which will not expose the remote repo branches to the locally cloned repo.  That said, there is a bit of a work around to _fetch_ and _checkout_ out a remote branch that does exist locally.
+
+<strong>Example</strong>
+
+```shell
+git clone --depth=1 https://github.com/ipatch/KegCop
+git config remote.origin.fetch +refs/heads/\*:refs/remotes/origin/\*
+git fetch --unshallow
+git co dev
+```
+
+An alternative to the above method of checking out remote branches on a locally shallowed cloned repo
+
+```shell
+git clone --depth=1 https://github.com/ipatch/KegCop --no-single branch
 ```
 
 <a id="git-clean"></a>
