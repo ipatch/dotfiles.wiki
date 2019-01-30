@@ -924,7 +924,7 @@ Personally I use _coc-html_, _coc-css_, _coc-json_, and _coc-tsserver_ for doing
 Another way to list installed coc extensions
 
 ```shell
-cat ~/.config/coc/extions/package.json
+cat ~/.config/coc/extensions/package.json
 ```
 
 Packages can me added and removed by manually editing the above **package.json** file using yarn if using denite is not preferred, or they call be installed via Neovim by running;
