@@ -318,6 +318,34 @@ An alternative to the above method of checking out remote branches on a locally 
 git clone --depth=1 https://github.com/ipatch/KegCop --no-single branch
 ```
 
+<a id="git-checkout"></a>
+
+## Working with `git checkout`
+
+**git checkout** can be used to selectively upgrade a file or a hunk of files from one branch to another.
+
+<strong>Example</strong>
+
+Some updates were applied to a directory of files on the **master** branch and one wants to update a branch with only files from a specific directory that were changed on the master branch.
+
+```shell
+git checkout branch-that-needs-updating
+git checkout master -- [./path/to/hunk/dir/of/files]
+```
+
+> Files can be selectively updated interactively if preferred.
+
+```shell
+git checkout branch-that-needs-updating
+git checkout -p master -- [./path/to/hunk/dir/of/files]
+```
+
+To undo the applied changes
+
+```shell
+git reset [./path/to/hunk/dir/files]
+```
+
 <a id="git-clean"></a>
 
 ## git clean [🔝](#contents)
