@@ -38,7 +38,7 @@ docker run --rm -v $PWD:/data asciinema/asciicast2gif:latest -s 2 file.json file
 
 If the animated GIF requires further editing then GIMP is a suitable solution for editing the individual frames of a GIF file.
 
-A couple quick notes about editing a GIF in GIMP, when scrubbing the GIF playback using external Animation filter, <kbd>d</kbd> is used to step back a frame, and <kbd>f</kbd> is used to step forward a frame.  Also, to crudely playback an animation within GIMP itself, I set a custom keyboard shortcut of <kbd>v</kbd> to toggle the visibility of a layer, which can be used with the arrow keys to pseudo play animation in GIMP.  This is useful when deleting excess frames to make a terminal GIF cast more terse because the layer names will not correspond to the animation playback frames, which becomes annoying when trying to selectively delete erroneous frames / layers from an animated GIF using GIMP.
+A couple quick notes about editing a GIF in GIMP, when scrubbing the GIF playback using external Animation filter, <kbd>d</kbd> is used to step back a frame, and <kbd>f</kbd> is used to step forward a frame.  Also, to crudely playback an animation within GIMP itself, I set a custom keyboard shortcut of <kbd>v</kbd> to toggle the visibility of a layer, which can be used with the arrow keys to pseudo play animation in GIMP.  This is useful when deleting excess frames to make a terminal GIF cast more terse because the layer names will not correspond to the animation playback frames, which becomes annoying when trying to selectively delete erroneous frames / layers from an animated GIF.
 
 <a id="working-with-digital-cameras"></a>
 
@@ -57,7 +57,11 @@ The iPhone 6 includes a 8 megapixel camera on the back side of the phone. When t
 
 <a id="working-with-inkscape"></a>
 
-## Working with Inkscape
+## Working with Inkscape [🔝](#contents)
+
+Newer version of Inkscape provide a setting within the document properties to the document to the size of a rectangular outline of the largest object within the document.
+
+File > Document Properties...
 
 <a id="working-with-layers-in-inkscape"></a>
 
