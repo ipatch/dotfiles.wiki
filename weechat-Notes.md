@@ -219,7 +219,7 @@ git-crypt unlock
 /save
 ```
 
-<details>
+</details>
 
 <details>
 <summary>Copy updated weechat settings to their corresponding encrypted file name.</summary>
