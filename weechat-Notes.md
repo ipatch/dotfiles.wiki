@@ -233,17 +233,25 @@ end
 </details>
 <br />
 
-- Add, commit, and lock the repo using **git-crypt**
+<details>
+<summary>Add, commit, then lock the changes</summary>
 
 ```shell
+git add .
+git commit -m "weechat setting updates"
 git-crypt lock
 ```
 
-- Push updates to remote git repo
+</details>
+
+<details>
+<summary>git push changes to remote repo</summary>
 
 ```shell
 git push
 ```
+
+</details>
 
 <a id="weechat-git-crypt-update-todo"></a>
 
