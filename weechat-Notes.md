@@ -210,8 +210,30 @@ git-crypt unlock
 
 > Verify files have been unlocked by opening them in a  text editor
 
-- Update weechat settings.
+<details>
+<summary>Update weechat settings</summary>
+
+```shell
+/autojoin --run
+/layout store
+/save
+```
+
+<details>
+
+<details>
+<summary>Copy updated weechat settings to their corresponding encrypted file name.</summary>
+
 - Copy weechat setting file to it's corresponding **.shu** file in the same directory
+
+```shell
+for f in irc.conf sec.conf weechat.conf
+  cp -iv $f $f.shu
+end
+```
+
+</details>
+
 - Add, commit, and lock the repo using **git-crypt**
 
 ```shell
