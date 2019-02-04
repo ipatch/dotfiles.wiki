@@ -231,7 +231,6 @@ end
 ```
 
 </details>
-<br />
 
 <details>
 <summary>Add, commit, then lock the changes</summary>
