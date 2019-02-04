@@ -224,8 +224,6 @@ git-crypt unlock
 <details>
 <summary>Copy updated weechat settings to their corresponding encrypted file name.</summary>
 
-- Copy weechat setting file to it's corresponding **.shu** file in the same directory
-
 ```shell
 for f in irc.conf sec.conf weechat.conf
   cp -iv $f $f.shu
@@ -233,6 +231,7 @@ end
 ```
 
 </details>
+<br />
 
 - Add, commit, and lock the repo using **git-crypt**
 
