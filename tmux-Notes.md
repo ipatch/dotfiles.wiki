@@ -7,6 +7,7 @@
   - [Italic font support](#gotchas-italic-font-support")
   - [Troubleshooting Custom Term Entries](#tshoot-custom-term-entries)
 - [General tmux Usage](#general-tmux-usage)
+  - [Working with Sessions](#working-with-sessions)
   - [Working with Windows](#working-with-windows)
   - [Working with Panes](#working-with-panes)
 - [Plugins](#plugins)
@@ -257,7 +258,28 @@ To move the current window to the left by 1
 :swap-window -t -1
 ```
 
+<a id="working-with-sessions"></a>
+
+### Working with Sessions
+
+To print a graphical list of available tmux sessions
+
+<kbd>prefix</kbd> + <kbd>s</kbd>
+
+To move the active window to a different session
+
+```shell
+:move-window -t [OTHER_SESSION]:
+```
+
+To move a different window from the same session to an alternate session
+
+```shell
+:move-window -s [CURRENT_SESSION]:[WINDOW] -t [OTHER_SESSION]
+```
+
 <a id="working-with-panes"></a>
+
 
 ### Working with Panes
 
