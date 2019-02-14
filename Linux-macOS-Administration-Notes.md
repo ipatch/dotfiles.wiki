@@ -673,11 +673,22 @@ mdfind -onlyin /opt/Code/dotfiles -name .fish -count
 
 <a id="using-gnu-find"></a>
 
-##### Using GNU find [🔝](#contents)
+##### Using GNU `find` [🔝](#contents)
 
 ```shell
 find -name "*.fish" | wc -l
 ```
+
+###### Useful `find` commands
+
+To change permissions for a type of file or directory recursively throughout a directory, ie. useful when working with rsync to backup directories.
+
+```shell
+find /Users/mr-fancy-42 -type d -exec chmod g+wrx {} +
+find /Users/mr-fancy-42 -type f -exec chmod g+wr {} +
+```
+
+The above command will modify files and dirs for the user **mr-fancy-42** to allow users in the same group to read, write, and execute files and dirs within **mr-fancy-42**'s $HOME dir.
 
 <a id="using-bsd-locate"></a>
 
