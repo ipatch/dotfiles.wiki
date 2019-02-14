@@ -3601,8 +3601,10 @@ To see if Google Analytics is installed within mediawiki
 
 #### Useful Links MediaWiki
 
-- [MediaWiki - Extension - Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
-- [MediaWiki - To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
+- [MediaWiki > Extension > markdown parsers](https://www.mediawiki.org/wiki/Extension:Markdown)
+  - [GitHub > mediawiki > markdown parser > mw-markdown](https://github.com/bharley/mw-markdown/)
+- [MediaWiki > Extension > Confirm Account](https://www.mediawiki.org/wiki/Extension:ConfirmAccount)
+- [MediaWiki > To backup a mediawiki](https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki)
 - [setting per user `Xauthority`](https://stackoverflow.com/questions/22168626)
 
 <a id="working-with-ssh"></a>
