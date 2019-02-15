@@ -111,6 +111,8 @@ sudo systemctl restart networking
 sudo systemctl restart dhcpcd
 ```
 
+For more info about networking on Raspbian [see](https://raspberrypi.stackexchange.com/questions/37920/how-do-i-set-up-networking-wifi-static-ip-address/74428#74428) [and](https://raspberrypi.stackexchange.com/questions/37920/how-do-i-set-up-networking-wifi-static-ip-address)
+
 <a id="raspbian-update-time-zone"></a>
 
 ## Update date and TZ on a Raspberry Pi running Raspbian
