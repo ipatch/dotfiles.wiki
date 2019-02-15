@@ -6,6 +6,7 @@
   - [SD Card Setup **SSH**](#sd-card-setup-ssh)
 - [First Login](#first-login)
 - [Change the hostname on a Raspberry Pi](#change-the-hostname-of-a-raspberry-pi)
+- [Working with networking and Raspbian Stretch](#working-with-networking-and-raspbian-stretch)
 - [Resizing Partitions on a SD card running Raspbian](#raspbian-resize-partitions)
 - [Build a Cross-Compile Toolchain for Raspi using docker](#cross-compile-using-docker)
 - [Setup an additional `apt` source](#setup-an-additional-apt-source)
@@ -84,6 +85,31 @@ sudo raspi-config
 ```
 
 > Hostnames **can not** contain underscores <kbd>_</kbd>
+
+<a id="working-with-networking-and-raspbian-stretch"></a>
+
+## Working with networking and Raspbian Stretch
+
+Running Raspbian based off of Debian Stretch, the below file should be edited for working with network settings.
+
+```shell
+/etc/dhcpcd.conf
+```
+
+The above mentioned file can be used to setup static IP's for both the ethernet and wireless interfaces for a Pi.
+
+If running an older version of Raspbian, ie. Wheezy then edit the below file
+
+```shell
+/etc/network/interfaces
+```
+
+To restart the entire networking stack or just the DHCP portion
+
+```shell
+sudo systemctl restart networking
+sudo systemctl restart dhcpcd
+```
 
 <a id="raspbian-update-time-zone"></a>
 
