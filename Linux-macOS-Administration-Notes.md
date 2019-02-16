@@ -8,7 +8,7 @@
         <li><a href="#universal-rsync-backup-root-partition">Backing up a root partition using rsync</a>
         <li><a href="#useful-rsync-flags">Useful <code>rsync</code> flags</a>
         <li><a href="#useful-rsync-commands">Useful <code>rsync</code> commands</a>
-        <li><a href="#useful-links-rsync">Usefl Links rsync</a>
+        <li><a href="#useful-links-rsync">Useful Links rsync</a>
       </ul>
       <li><a href="#security">Security</a>
       <li><a href="#working-with-find">Working with <code>find</code></a>
@@ -48,6 +48,7 @@
       <ul>
         <li><a href="#working-with-x11-on-macos">Working with X11 on macOS</a></li>
       </ul>
+      <li><a href="#working-with-networking">Working with networking</a></li>
     </ul>
   </details>
   <details>
@@ -775,6 +776,25 @@ To print the current keyboard layout configuration
 
 ```shell
 setxkbmap -query
+```
+
+<a id="working with networking"></a>
+
+### Working with Networking
+
+Most if not all UNIX derivatives, ie. Linux, BSD's macOS support editing a **hosts** file, even Microsoft Windows supports a **hosts** file.
+
+The hosts file on macOS is
+
+```conf
+/etc/hosts
+```
+
+and entries can be added to quickly navigate to a particular host on a intranet / LAN for experimenting with different services, ie. a web server and what not. A sample entry in **/etc/hosts** would look like the following.
+
+```conf
+# Local IP address domain name
+10.0.1.42 the-meaning-of-life.exp
 ```
 
 <a id="working-with-man-and-man-pages"></a>
