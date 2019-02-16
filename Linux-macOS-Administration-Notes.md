@@ -797,6 +797,12 @@ and entries can be added to quickly navigate to a particular host on a intranet 
 10.0.1.42 the-meaning-of-life.exp
 ```
 
+Microsft Windows based OSes have **hosts** file at
+
+```conf
+C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS
+```
+
 <a id="working-with-man-and-man-pages"></a>
 
 ### Working with `man` and man pages
