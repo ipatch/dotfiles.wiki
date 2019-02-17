@@ -782,6 +782,10 @@ setxkbmap -query
 
 ### Working with Networking
 
+<a id="hosts-files"></a>
+
+#### HOSTS files
+
 Most if not all UNIX derivatives, ie. Linux, BSD's macOS support editing a **hosts** file, even Microsoft Windows supports a **hosts** file.
 
 The hosts file on macOS is
@@ -802,6 +806,12 @@ Microsft Windows based OSes have **hosts** file at
 ```conf
 C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS
 ```
+
+#### Working with OpenSSH
+
+To suppress verbose output when logging into a OpenSSH server that is running on a GNU+Linux box, add a **.hushlogin** file in the $USER $HOME directory.
+
+<a id="networking-tshooting"></a>
 
 #### Troubleshooting Networking related issues
 
