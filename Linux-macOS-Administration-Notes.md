@@ -3276,6 +3276,14 @@ To restart the **pam.d** service
 
 ### Working with locales [🔝](#contents)
 
+**Update** February 17 2019
+
+The below command resolved locale issues I was having after upgrading locales on Debian Stretch [see](https://github.com/Linuxbrew/brew/issues/568#issuecomment-367417842) for more info.
+
+```shell
+sudo sh -c 'echo en_US.UTF-8 UTF-8 >>/etc/locale.gen' && sudo /usr/sbin/locale-gen
+```
+
 To list the locales on a system
 
 ```shell
