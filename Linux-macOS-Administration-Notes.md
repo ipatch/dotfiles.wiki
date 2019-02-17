@@ -803,6 +803,16 @@ Microsft Windows based OSes have **hosts** file at
 C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS
 ```
 
+#### Troubleshooting Networking related issues
+
+A fix for the below error message
+
+```conf
+sudo: unable to resolve host [NAME_OF_HOST]
+```
+
+There is no entry in the `/etc/hosts` file that corresponds to the name in `/etc/hostname`. [see](https://askubuntu.com/a/59517/134740) for more info.
+
 <a id="working-with-man-and-man-pages"></a>
 
 ### Working with `man` and man pages
