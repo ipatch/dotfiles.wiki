@@ -2954,6 +2954,30 @@ To list all packages related to particular string, ie. [postgres]
 dpkg --get-selections | grep postgres
 ```
 
+To display the package version number of all packages currently installed on the system
+
+```shell
+dpkg-query -l
+```
+
+To find the package that provides a particular ".h" file
+
+```shell
+dpkg -S <name_of_h_file.h>
+```
+
+Example,
+
+```shell
+dpkg -S stdio.h
+```
+
+Output
+
+> libc6-dev: /usr/include/stdio.h<br />
+> libc6-dev: /usr/include/bits/stdio.h<br />
+> perl: /usr/lib/perl/5.6.0/CORE/nostdio.h<br />
+
 Adding a key signature to apt-get, [see](https://github.com/yarnpkg/yarn/issues/4505)
 
 To remove artifacts from `apt-get` installed packages
