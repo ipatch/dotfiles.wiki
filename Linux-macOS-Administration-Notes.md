@@ -2654,6 +2654,12 @@ To instert a newline or line break using Messages
 
 ### General Commands
 
+To print the **UUID** for a hard disk or a partition of a hard disk
+
+```shell
+blkid
+```
+
 To find the `/dev` node asosciated with a removable storage device, ie. a USB flash drive.
 
 ```shell
@@ -2686,6 +2692,24 @@ To extract a directory of rar files
 
 ```shell
 find . -name "*.rar" -exec unrar x -o+ {} \;
+```
+
+<a id="resizing-a-partition-for-a-qemu-virtual-disk"></a>
+
+#### Resizing a partition for a QEMU virtual disk
+
+If a virtual hard disk for a QEMU VM needs to be increased then **fdisk** can be used to increase the partition after **qemu-img** has been used to increase the size of the virtual disk.
+
+To increase the size a virtual **qcow** disk
+
+```shell
+qemu-img resize /path/to/virtual-disk.qcow2 10G # resize disk to 10G
+```
+
+To add 10 Gigabytes to a virtual disk
+
+```shell
+qemu-img resize /path/to/virtual-disk.qcow2 +10G # append 10G to virtual disk
 ```
 
 <a id="linux-working-with-users-and-groups"></a>
