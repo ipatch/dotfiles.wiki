@@ -797,8 +797,7 @@ The hosts file on macOS is
 and entries can be added to quickly navigate to a particular host on a intranet / LAN for experimenting with different services, ie. a web server and what not. A sample entry in **/etc/hosts** would look like the following.
 
 ```conf
-# Local IP address domain name
-10.0.1.42 the-meaning-of-life.exp
+10.0.1.42 the-meaning-of-life.exp # Local IP address domain name
 ```
 
 Microsft Windows based OSes have **hosts** file at
@@ -887,6 +886,27 @@ After the above directories have been copied the **man** command should be able 
 <a id="macOS"></a>
 
 ## macOS [🔝](#contents)
+
+<a id="macos-security"></a>
+
+### Working with security related features on macOS
+
+macOS provides a feature know as SIP _System Integrity Protection_ which basically prevents certain files and settings from being modified.
+
+To disable **SIP** on a modern version of macOS
+
+1. Boot into _recovery mode_ <kbd>⌘</kbd> + <kbd>r</kbd>
+2. Enter the below command to disable **SIP**
+
+```shell
+csrutil disable; reboot
+```
+
+To check the status of **SIP**
+
+```shell
+csrutil status
+```
 
 <a id="useful-links-macos"></a>
 
