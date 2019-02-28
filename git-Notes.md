@@ -216,6 +216,15 @@ git rebase --abort
 
 ## git Submodules [🔝](#contents)
 
+To pull the latest changes from a remote repository for a submodule
+
+```shell
+git submodule update --recursive --remote # or
+git pull --recurse-submodules # or
+git pull upstream master --recurse-submodules # or
+git submodule foreach git pull origin master
+```
+
 > When cloning a git repo that contains submodules, the submodule git repos will always clone with `detached HEAD`.  see [this](https://stackoverflow.com/a/20797186/708807)
 
 To add a `.wiki` GitHub repo as submodule to the parent repo
