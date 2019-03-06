@@ -782,6 +782,12 @@ setxkbmap -query
 
 ### Working with Networking
 
+To print a process ID related to a networking port
+
+```shell
+lsof -n -i :[PORT_NUM] | grep LISTEN
+```
+
 <a id="hosts-files"></a>
 
 #### HOSTS files
