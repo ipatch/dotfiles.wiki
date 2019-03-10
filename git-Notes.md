@@ -396,6 +396,13 @@ git rm --cached -r .
 
 ## git merge [🔝](#contents)
 
+To merge in a single file from a remote counterpart from a different branch or even a different remote, ie. _upstream_
+
+```shell
+git fetch
+git checkout upstream/master [path/to/file]
+```
+
 To continue a _merge_ after fixes have been applied because an _automerge_ / _auto merge_ failed for whatever reason.
 
 ```shell
