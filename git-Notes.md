@@ -396,6 +396,12 @@ git rm --cached -r .
 
 ## git merge [🔝](#contents)
 
+To continue a _merge_ after fixes have been applied because an _automerge_ / _auto merge_ failed for whatever reason.
+
+```shell
+git merge --continue
+```
+
 To merge in a single file from a development branch into master.
 
 ```shell
