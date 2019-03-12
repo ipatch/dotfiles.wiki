@@ -567,6 +567,30 @@ To update a session file
 :mks! ~/.vim/tmp/sessions/[mr-fancy-session.vim]
 ```
 
+## Working with tags, ie. ctags and universal-ctags
+
+To install **universal-ctags** on macOS
+
+```shell
+brew install --HEAD universal-ctags/universal-ctags/universal-ctags
+```
+
+Polluting a git repo with a tags file isn't exactly the most kosher 🐷 thang.  That said, a tags file can be generated for a git repo and stored within the **.git** directory of the repo, and should not get checked into source control, and one shouldn't have to get on their soap box 📦 to get a PR merged for updating a **.gitignore** file is a popular repo, ...pretty much a bipartisan tags file for a popular project.
+
+To generate a tags file for a git repo and store the tags file within the **.git** directory.
+
+```shell
+cd /path/to/git/repo/root
+ctags -R -f ./.git/tags .
+```
+
+For more details regarding ctags
+
+```vim
+:help tags
+:help CTRL-]
+```
+
 <a id="vim-python-support"></a>
 
 ## Python Support [🔝](#contents)
