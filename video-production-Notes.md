@@ -45,7 +45,7 @@ Blender stores its configuration directory, ie. **Blender** in different paths b
 
 ## Working with Avidemux
 
-In short, avidemux is a great lightweight utility for trimming the beginning and ending of a a video clip / movie, ie. if one has recorded a screencast using OBS, and wants to remove the first and end three seconds of the clip avidemux is a great tool for this task, and does not transcode the video.
+In short, avidemux is a great lightweight utility for trimming the beginning and ending of a a video clip / movie, ie. if one has recorded a screencast using OBS, and wants to remove the first and end three seconds of the clip avidemux is a decent tool for the job.
 
 <a id="ffmpeg"></a>
 
@@ -60,7 +60,10 @@ brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 To transcode a x265 HEV1 encoded video file
 
 ```shell
-ffmpeg -i input.MOV -filter:v scale=1280:-1 -r 30 -c:v libx265 -crf 21 -c:a aac -b:a 128k -f mp4 -pix_fmt yuv420p -tag:v hvc1 -movflags faststart output.mp4
+ffmpeg -i input.MOV \
+-filter:v scale=1280:-1 -r 30 -c:v libx265 \
+-crf 21 -c:a aac -b:a 128k -f mp4 -pix_fmt yuv420p \
+-tag:v hvc1 -movflags faststart output.mp4
 ```
 
 To transcode a video from one container format to another, ie. from `.mkv` to `.mp4`
@@ -81,7 +84,7 @@ To extract an audio stream from a audio video interlieved file
 ffmpeg -i input.avi -vn -acoded copy output.mp3
 ```
 
-> The above command will NOT transcode the stream and keep the audio stream in the same codec.
+> The above command will NOT transcode the stream and keep the audio stream in the original codec.
 
 To combine multiple video files into one output file
 
@@ -158,9 +161,7 @@ To print a list of hardware, ie. GPU accelerated decoding codecs
 mpv --hwdec=help
 ```
 
-> On macOS put `hwdec=videotoolbox` in `~/.config/mpv/mpv.conf`
-
-> Running mpv on Linux, and using hardware acceleration will obviously require different settings. 🤷
+> On macOS put `hwdec=videotoolbox` in `~/.config/mpv/mpv.conf` Running mpv on Linux, and using hardware acceleration will obviously require different settings. 🤷
 
 <a id="troubleshooting-mpv"></a>
 
@@ -189,7 +190,6 @@ hwdec=videotoolbox
 
 - [online version of the mpv man page](https://jlk.fjfi.cvut.cz/arch/manpages/man/mpv.1)
 
-
 <a id="working-with-vlc"></a>
 
 ## Working with VLC
@@ -214,6 +214,6 @@ vlc --verbose=2 --file-logging --logfile=/path/to/vlc.log
 > ScreenStudio requires JRE >= 8.0 😬
 - [kap](https://github.com/wulkano/kap)
 
-<a href="todos"></a>
+<a id="todos"></a>
 
 ## TODOs
