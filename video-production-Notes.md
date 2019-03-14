@@ -153,6 +153,8 @@ To jump to the next & previous chapters in mpv
 <kbd>fn</kbd> + <kbd>↑</kbd>
 <kbd>fn</kbd> + <kbd>↓</kbd>
 
+For a more detailed list about key bindings [see](https://github.com/mpv-player/mpv/issues/99#issuecomment-18464656)
+
 <a id="mpv-hardware-decoding"></a>
 
 ### mpv Understanding hardware decoding in mpv
