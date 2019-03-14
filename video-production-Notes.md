@@ -127,6 +127,30 @@ ffmpeg -f avfoundation -i ":0" /path/to/recording.aac
 
 > ffmpeg will require a known audio file extension in order to capture the audio.
 
+<a id="ffmpeg-overhauling"></a>
+
+### ffmpeg > overhauling a multimedia file, ie. an .mp4
+
+> In other words this section describes a way one can spend an afternoon fucking around with a multimedia file to get a deeper understanding of the tools provided by **ffmpeg** and friends.
+
+#### ffmpeg > ... > working with chapters
+
+In short, **ffmpeg** supports working with chapters for **.mp4** files which allow for labeling a particular section a video file, and also allow for quickly jumping between different segments of a video file.  For more info [see](https://ffmpeg.org/ffmpeg-formats.html#Metadata-1)
+
+#### ffmpeg > ... > extracting segments of a video file
+
+ffmpeg provides utilites to extract certain a segment of a particular video file based on timecodes of the source video file, thus allowing to create a smaller segmenting video from the original file, ie. the source.  For more info [see](https://trac.ffmpeg.org/wiki/Seeking)
+
+##### ffmpeg > ... > ... > Useful Command
+
+```shell
+ffmpeg -i [INPUT.file] -ss 00:42:42 -to 00:84:84 -vcodec copy -acoded copy -y [OUTPUT.file]
+```
+
+#### ffmpeg > ... > combining video files
+
+ffmpeg provides utilities for combining multiple video files useful if certain parts were extracted from a particular video file.  Also the segmented files can be combined in a single file without transcoding the output file thus allowing for lightning ⚡️ fast concatenation of files.  For more info, [see](https://trac.ffmpeg.org/wiki/Concatenate)
+
 <a id="working-with-mpv"></a>
 
 ## Working with mpv
@@ -174,6 +198,8 @@ To print a list of hardware, ie. GPU accelerated decoding codecs
 ```shell
 mpv --hwdec=help
 ```
+
+Quick note, **videotoolbox** is Apple's implementation for macOS to interface with a GPU to peform common video tasks on the GPU as opposed to a CPU, that said, **videotoolbox** API is relevant for *nix or Windows, but if a Nvidia GPU is present Nvidia provides **nvenc** for GPU's ≥ to Keepler for using a GPU for video related tasks.
 
 > On macOS put `hwdec=videotoolbox` in `~/.config/mpv/mpv.conf` Running mpv on Linux, and using hardware acceleration will obviously require different settings. 🤷
 
