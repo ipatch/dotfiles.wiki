@@ -137,9 +137,21 @@ To play a audio & video file, but **not** play the video portion of the file, ie
 mpv --vid=no /path/to/media/file.{mkv,mp4}
 ```
 
+### Useful Key Bindings for mpv
+
 To control the volume output of the audio in mpv via CLI
 
 <kbd>9</kbd> or <kbd>0</kbd>
+
+To jump to the next & previous chapters in mpv
+
+<kbd>PGUP</kbd>
+<kbd>PGDWN</kbd>
+
+> On a MBP _Macbook Pro_ use **fn** + arrow keys, ie.
+
+<kbd>fn</kbd> + <kbd>↑</kbd>
+<kbd>fn</kbd> + <kbd>↓</kbd>
 
 <a id="mpv-hardware-decoding"></a>
 
