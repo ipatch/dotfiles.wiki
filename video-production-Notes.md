@@ -151,6 +151,12 @@ ffmpeg -i [INPUT.file] -ss 00:42:42 -to 00:84:84 -vcodec copy -acoded copy -y [O
 
 ffmpeg provides utilities for combining multiple video files useful if certain parts were extracted from a particular video file.  Also the segmented files can be combined in a single file without transcoding the output file thus allowing for lightning ⚡️ fast concatenation of files.  For more info, [see](https://trac.ffmpeg.org/wiki/Concatenate)
 
+### ffmpeg > Useful Links
+
+- [Working with AV1 and ffmpeg](https://evilmartians.com/chronicles/better-web-video-with-av1-codec)
+- [CRF Guide](https://slhck.info/video/2017/02/24/crf-guide.html)
+- [**Nvidia.com** > decode / encode matrix](https://developer.nvidia.com/video-encode-decode-gpu-support-matrix)
+
 <a id="working-with-mpv"></a>
 
 ## Working with mpv

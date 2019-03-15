@@ -43,6 +43,7 @@
 
 - Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
 - Native screen resolution - 2880 x 1800
+- dGPU > GT750m > [Nvidia Keppler](https://www.geforce.com/hardware/notebook-gpus/geforce-gt-750m/description)
 
 <a id="display-assembly"></a>
 
