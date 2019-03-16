@@ -252,6 +252,10 @@ vlc --verbose=2 --file-logging --logfile=/path/to/vlc.log
 
 [**MKVToolNix**](https://mkvtoolnix.download/) provides great tools for working with the matroska container format for multimedia files.  It allows features such as adding additional subtitile tracks to existing **mkv** file.
 
+## Working with OBS _Open Broadcaster Software_
+
+> 🚨 When saving files with OBS while recording, set the container format to **mov** as opposed to **mp4** because **mp4** files are more corruptible if the recording fails, ie. the entire file can become trashed whereas **mov** does a better job in preserving the file.
+
 <a id="useful-links"></a>
 
 ## Useful Links
