@@ -256,6 +256,12 @@ vlc --verbose=2 --file-logging --logfile=/path/to/vlc.log
 
 > 🚨 When saving files with OBS while recording, set the container format to **mov** as opposed to **mp4** because **mp4** files are more corruptible if the recording fails, ie. the entire file can become trashed whereas **mov** does a better job in preserving the file.
 
+### Twerking with OBS settings on a MBP _Macbook Pro_
+
+The native resolution on my MBP is 2880 x 1800, so in order to make usable with YouTube I scale down to 1728 x 1080 which preserves the 2880 x 1800 aspect ratio of my mac's computer screen.
+
+Also I scaled down the FPS from the native 60FPS to 30FPS to save on file size for outputting to YouTube.
+
 <a id="useful-links"></a>
 
 ## Useful Links
