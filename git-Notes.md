@@ -12,6 +12,7 @@
 ### Sub commands
 
 - [git rebase](#git-rebase)
+- [git reset](#git-reset)
 - [git clone](#git-clone)
   - [Working with shallow clones](#working-with-shallow-clones)
 - [git merge](#git-merge)
@@ -210,6 +211,16 @@ To **abort** a rebase
 
 ```shell
 git rebase --abort
+```
+
+<a id="git-reset"></a>
+
+## git reset
+
+To switch / checkout or rollback / revert a paritcular branch / tag / commit
+
+```shell
+git reset --hard [tag|branch|commit ID]
 ```
 
 <a id="git-submodules"></a>
