@@ -520,6 +520,12 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 ## BASH Notes
 
+To syntax check a BASH script
+
+```shell
+bash -n /path/to/bash/script.sh
+```
+
 To test / print / log the entire BASH login process
 
 ```shell
@@ -589,6 +595,8 @@ find /path/to/dif -name "*.sh" -execdir chmod u+x {} +
 <a id="advanced-bash-usage"></a>
 
 ### Advanced BASH Usage 🙄
+
+When working with a BASH script and the **return** keyword is used within a function and the criteria / condition is meet and the **return** keyword is executed the BASH script will exit of of the current function regardless if more lines within the function could have been executed.
 
 To pad a directory of files with `000` etc, so listing the files, will print the files in a more sane order, useful for viewing files in "correct" order.
 
