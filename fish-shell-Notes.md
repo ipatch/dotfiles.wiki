@@ -520,6 +520,14 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 ## BASH Notes
 
+A non interactive way to debug a BASH script
+
+```shell
+#!/bin/bash -x
+```
+
+> Place the above line at the top of the bash script
+
 To syntax check a BASH script
 
 ```shell
