@@ -47,6 +47,8 @@
 	- GT750m > supported tech
 	> It appears the Nvidia GT750m built around the Keppler architecture supports both hardware encoding and decoding for various video codecs along with support for Nvidia's CUDA toolkit.
 
+For device matrix of Nvidia hardware that works with the CUDA toolkit provided by Nvidia [see](https://developer.nvidia.com/cuda-gpus)
+
 <a id="display-assembly"></a>
 
 ### Display Assembly
