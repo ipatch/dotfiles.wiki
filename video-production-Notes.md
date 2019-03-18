@@ -81,7 +81,7 @@ ffmpeg -i input.wav -vn -ar 44100 -ac 2 -ab 192k -f mp3 output.mp3
 To extract an audio stream from a audio video interlieved file
 
 ```shell
-ffmpeg -i input.avi -vn -acoded copy output.mp3
+ffmpeg -i input.avi -vn -acodec copy output.mp3
 ```
 
 > The above command will NOT transcode the stream and keep the audio stream in the original codec.
