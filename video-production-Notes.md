@@ -86,6 +86,14 @@ ffmpeg -i input.avi -vn -acodec copy output.mp3
 
 > The above command will NOT transcode the stream and keep the audio stream in the original codec.
 
+To convert a audio file useful for working with Mozilla's **DeepSpeech**
+
+```shell
+ffmpeg -i [INPUT.aac] -acodec pcm_s16le -ac 1 -ar 16000 [OUTPUT.wav]
+```
+
+> The above **ffmpeg** command will take a aac input file and convert it to 16bit 16khz mono channel WAV file useful for working with Mozilla's **DeepSpeech** project.
+
 To combine multiple video files into one output file
 
 ```shell
