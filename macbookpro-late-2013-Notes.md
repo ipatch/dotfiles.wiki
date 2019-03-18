@@ -44,6 +44,8 @@
 - Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
 - Native screen resolution - 2880 x 1800
 - dGPU > GT750m > [Nvidia Keppler](https://www.geforce.com/hardware/notebook-gpus/geforce-gt-750m/description)
+	- GT750m > supported tech
+	> It appears the Nvidia GT750m built around the Keppler architecture supports both hardware encoding and decoding for various video codecs along with support for Nvidia's CUDA toolkit.
 
 <a id="display-assembly"></a>
 
