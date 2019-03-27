@@ -618,6 +618,14 @@ To create a stash with a specific **name**
 git stash save [mr-fancy-42-stash-name]
 ```
 
+To **git stash** only a specific file
+
+> Requires git ≥ 2.13
+
+```shell
+git sash push -m [NAME-OF-STASH] /path/to/stashed/file
+```
+
 To blow up 💣 local changes and overwrite with the remote counterparts
 
 ```shell
@@ -625,7 +633,7 @@ git stash --include-untracked
 git pull
 ```
 
-To remove all local entries from the local stash
+🚨 To remove all local entries from the local stash
 
 ```shell
 git stash clear
@@ -641,6 +649,14 @@ To apply a stash to the current branch
 
 ```shell
 git stash apply
+```
+
+To **git stash drop** a specific / single stash on the **git stash** stack / list
+
+> fish shell requires escaping curly braces
+
+```shell
+git stash drop stash@\{42\}
 ```
 
 If the applied stash looks good, then it can be removed with the **drop** command.
