@@ -43,11 +43,31 @@
 
 - Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
 - Native screen resolution - 2880 x 1800
+
+<a id="nvidia-dgpu"></a>
+
+#### Nvidia dGPU GT750m
+
 - dGPU > GT750m > [Nvidia Keppler](https://www.geforce.com/hardware/notebook-gpus/geforce-gt-750m/description)
 	- GT750m > supported tech
 	> It appears the Nvidia GT750m built around the Keppler architecture supports both hardware encoding and decoding for various video codecs along with support for Nvidia's CUDA toolkit.
 
 For device matrix of Nvidia hardware that works with the CUDA toolkit provided by Nvidia [see](https://developer.nvidia.com/cuda-gpus)
+
+<a id="nvidia-web-drivers-macos"></a>
+
+##### Nvidia web drivers for macOS
+
+Apple rolls out it's own drivers for macOS, however there are alternate Nvidia developed drivers for Nvidia GPUs that work with macOS 10.13.x  for 10.14 ...that is kindof a different story at the moment.  All that said, to get the Nvidia web drivers going on macOS 10.13 _High Sierra_
+
+1. [Download](https://www.nvidia.com/object/mac-driver-archive.html) the CUDA driver
+2. [Download](https://www.insanelymac.com/forum/topic/324195-nvidia-web-driver-updates-for-macos-high-sierra-update-mar-27-2019/) _insanely mac_ the web driver
+
+> The CUDA toolkit may need to be installed in order to install the CUDA driver. The CUDA toolkit provided by Nvidia can be installed view brew.
+
+```shell
+brew cask install nvidia-cuda
+```
 
 <a id="display-assembly"></a>
 
