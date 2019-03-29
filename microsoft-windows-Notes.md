@@ -66,6 +66,12 @@ To print the value of an environment variable
 echo %HOME%
 ```
 
+<a id="run-windows-10-in-virtual-box"></a>
+
+## Running Windows 10 in VirtualBox
+
+From my experience running Windows 10 in VirtualBox on a MacBook with a Retina display, ie. HiDPI, it's useful to set the resolution to 1600x1200 and scale the display to 150% so that my eyes don't pop out of my head. 🧟‍♂️.  Those settings are applied in Windows 10 itself and are unrelated to VirtualBox settings on macOS.
+
 <a id="working-with-linux-subsystem-on-windows-10"></a>
 
 ## Working with Linux subsystem on Windows 10
