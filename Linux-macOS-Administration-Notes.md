@@ -284,6 +284,21 @@ rsync \
 
 > The above command should create a 1:1 backup the source directory to destination volume, and also delete files on the destination that are no longer present on the source, and should also update file attributes and files in modifications have occurred since last backup.
 
+A useful command that can compliment the above rsync command when backing up files is using the **watch** command.
+
+> There may be a yarn / NPM package that installs a `watch` binary that can conflict with the `watch` command installed by **brew** that is located in `/usr/local/bin`, so the **watch** package may need to be relinked, or specify the absolute path to **watch**
+
+```shell
+/usr/local/Cellar/watch/3.3.15/bin/watch
+```
+
+##### Complimentary `watch` commands
+
+```shell
+watch -d -n1 -c -x du -hs /path/to/bkup/dir/to/watch/
+watch -d -n1 -c -x du -s /path/to/bkup/dir/to/watch/
+```
+
 To copy files using **rsync** and **ssh** across a network
 
 ```shell
