@@ -15,7 +15,9 @@
 
 <a id="general-windows-10-notes"></a>
 
-## General Windows 10 Notes [🔝](#contents) 
+## General Windows 10 Notes [🔝](#contents)
+
+🚨 Pressing <kbd>control</kbd> + <kbd>shift</kbd> at the same time causes the keyboard to enter alternate chars, ie. **É** instead of **/**
 
 To open a dialog displaying the current version of Windows
 
