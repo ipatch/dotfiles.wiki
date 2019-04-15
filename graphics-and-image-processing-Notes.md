@@ -48,9 +48,9 @@ A couple quick notes about editing a GIF in GIMP, when scrubbing the GIF playbac
 
 The iPhone 6 includes a 8 megapixel camera on the back side of the phone. When the phone is held in the vertical position it takes a picture with a aspect ratio of **3 : 4** with ~ 2448 pixels wide by 3246 pixels high.
 
-<a id="useful-links"></a>
+<a id="digital-imaging-useful-links"></a>
 
-#### Useful Links
+#### Digital Imaging Useful Links
 
 - [aspect ratio calculator](https://andrew.hedges.name/experiments/aspect_ratio/)
 - [megapixel to image res calculator](https://www.pointsinfocus.com/tools/megapixels-to-image-resolution-calculator/)
@@ -66,6 +66,14 @@ File > Document Properties...
 <a id="working-with-layers-in-inkscape"></a>
 
 ### Working with Layers in Inkscape
+
+To crop the content of object / layer of that of another object within the same layer use,
+
+<strong>Object</strong> -> <strong>Clip</strong> -> <strong>Set</strong>
+
+> Make sure the object / layer to be clipped is selected **2nd**
+
+[credit](https://www.youtube.com/watch?v=v-JxhF3D4No)
 
 The easiest way I know to send the selected objects to a specific layer in Inkscape is to _cut_ ✂️ the  current selection  <kbd>ctrl+x</kbd> then select the desired layer and paste in the selection.
 
@@ -108,9 +116,9 @@ The GIMP scripts, **.scm** contained within this dotfiles repo are contained wit
 
 - [Creating a round image from a rectangle](https://stackoverflow.com/a/999563/708807)
 
-<a id="imagemagick-useful-links"></a>
+<a id="useful-links"></a>
 
-## Image Magick Useful Links
+## Useful Links
 
 - [scotch.io - Animating Elements Along SVG Paths](https://scotch.io/tutorials/animating-elements-along-svg-paths-introducing-pathslider)
 - [codepen.io - Animated SVG Avatar](https://codepen.io/dsenneff/pen/QajVxO)
