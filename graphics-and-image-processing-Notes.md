@@ -116,6 +116,47 @@ The GIMP scripts, **.scm** contained within this dotfiles repo are contained wit
 
 - [Creating a round image from a rectangle](https://stackoverflow.com/a/999563/708807)
 
+<a id="working-with-3d"></a>
+
+## Working with 3D
+
+<a id="working-with-blender"></a>
+
+### Working with Blender 2.79
+
+#### Selecting Objects in Blender
+
+To select an object in Blender, be in _Object Mode_ and LMB the object.
+
+To deselect the currently selected object LMB click on a new object.
+
+To add to a selection LMB while holding <kbd>shift</kbd> and, likewise a selected object can be deselected while clicking LMB + <kbd>shift</kbd>
+
+<a id="working-with-rulers"></a>
+
+#### Working with _rulers_
+
+Working with **rulers** in Blender 2.79 is quite limited IMHO, because after a ruler is created the starting and ending point can not be relocated / edited.
+
+To delete a **ruler** they can be located in the **Grease Pencil** drop down in the **Properties** <kbd>n</kbd> of the **3D View**.
+
+<a id="working-with-the-grid"></a>
+
+#### Working with the Grid
+
+The visibility of **Grid Floor** can be toggled from within the **Properties** panel <kbd>n</kbd> of the **3D View**.
+
+<a id="working-with-object-colors"></a>
+
+#### Working with Object Colors
+
+To assign a specific color to an object in Blender to easily distinguish between different objects in a **3D View Editor**
+
+1. Open a **Properties Editor**
+2. Select the **Material** Type button / graphic
+3. Create a new material, and adjust color of the material using the sphere.
+4. Select an object in the scene and then apply the newly created material to the object.
+
 <a id="useful-links"></a>
 
 ## Useful Links
