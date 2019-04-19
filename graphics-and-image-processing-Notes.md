@@ -124,6 +124,20 @@ The GIMP scripts, **.scm** contained within this dotfiles repo are contained wit
 
 ### Working with Blender 2.79
 
+#### Working with Editors
+
+- **Editors** in Blender are different types of _windows_ ie. **3D View** and **File Browser** are two different types of **editors**.
+
+Editors can be _split_ or _joined_ by RMB click on the edge of the editor.
+
+- [**stackexchange** > close / open editor](https://blender.stackexchange.com/questions/1223/how-to-close-open-a-view-panel)
+
+<a id="setting-up-units-and-scene-measurements"></a>
+
+#### Setting up units and scene measurements
+
+- [**YouTube** > setup units and measurements in Blender](https://www.youtube.com/watch?v=5GG0jV582Nk)
+
 #### Selecting Objects in Blender
 
 To select an object in Blender, be in _Object Mode_ and LMB the object.
@@ -131,6 +145,18 @@ To select an object in Blender, be in _Object Mode_ and LMB the object.
 To deselect the currently selected object LMB click on a new object.
 
 To add to a selection LMB while holding <kbd>shift</kbd> and, likewise a selected object can be deselected while clicking LMB + <kbd>shift</kbd>
+
+<a id="working-with-object-pivot-points"></a>
+
+#### Working with Object Pivot Points
+
+- [**YouTube** > Working with object Pivot Points](https://www.youtube.com/watch?v=-ogdeLCXw9o)
+
+<a id="snapping-in-blender"></a>
+
+#### Snapping in Blender
+
+- [**YouTube** > Snapping to objects or grid](https://www.youtube.com/watch?v=M1CDT17Zik0)
 
 <a id="working-with-rulers"></a>
 
