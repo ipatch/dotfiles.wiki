@@ -106,6 +106,18 @@ $HOME/.gimpr-2.10/gimprc
 
 The GIMP scripts, **.scm** contained within this dotfiles repo are contained within `$HOME/.config/GIMP/2.10/scripts/`
 
+## GIMP > Animated GIF
+
+In short when exporting a an **xcf** to an animated GIF
+
+> When exporting **.xcf** to an animated GIF the GIF file format can work with GIMP _layer groups_ thus merge all layers in a group to a single layer before exporting.
+
+```shell
+frame 3 (1000ms)
+frame 2 (1000ms)
+frame 1 (1000ms)
+```
+
 <a id="imagemagick"></a>
 
 ## ImageMagick
