@@ -111,13 +111,21 @@ brew -v reinstall --build-from-source vim
 
 ## Troubleshooting brew
 
+If a brew service has _yellow_ status text then more than likely the service has started but _brew_ does not know what is wrong with the service.
+
+```shell
+brew services list
+brew services stop [MR_FANCY_SERVICE]
+brew services start [MR_FANCY_SERVICE]
+```
+
 To post a log to **gist.github.com**
 
 ```shell
 brew gist-logs [FORMULA_NAME]
 ```
 
-To manually view install and test logs accompanied with a brew formula
+To manually view, _install_ and _test_ logs accompanied with a brew formula
 
 ```shell
 cd ~/Library/Logs/Homebrew/[FORMULA]
