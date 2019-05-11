@@ -1252,22 +1252,43 @@ locale
 
 ### Working with users and groups [🔝](#contents)
 
-To list all users on a macOS 📦
+To list all users on a macOS
 
 ```shell
 dscl . list /Users
 ```
 
-To list all groups on a macOS 📦
+To list all groups on a macOS
 
 ```shell
 dscl . list /groups
 ```
 
-To add a user to a group, ie,
+To create, edit, update, or delete a _group_ on macOS from a CLI
+
+> ⚠️ When managing groups from a CLI **System Preferences.app** will not update the **Users & Groups** pane with the updated data until the **System Preferences.app** is _closed_ and reopened.
 
 ```shell
-sudo dseditgroup -o edit -a ipatch -t user wheel
+echo "macOS group editing syntax"
+dseditgroup -p -o VERB "GROUP_NAME"
+echo "macOS create group example"
+dseditgroup -p -o create "mr-fancies"
+echo "macOS delete group example"
+dseditgroup -v -p -o delete -n /Local/Default "mr-fancies"
+```
+
+> An optional **-v** flag can be passed to print more verbose output to STDOUT
+
+To add a user to a group on macOS, ie,
+
+```shell
+dseditgroup -v -p -o edit -a ipatch -t user wheel
+```
+
+To verify if a user is a member of a group on macOS
+
+```shell
+dseditgroup -o checkmember ntfsusers
 ```
 
 To add a user to the system
