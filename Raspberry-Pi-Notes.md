@@ -11,6 +11,7 @@
 - [Build a Cross-Compile Toolchain for Raspi using docker](#cross-compile-using-docker)
 - [Setup an additional `apt` source](#setup-an-additional-apt-source)
 - [Using Raspberry Pi as a DVR](#using-raspi-as-a-dvr)
+- [Using Raspberry Pi as a Router](#using-raspi-as-a-router)
 - [Working with ext filesystems on macOS](#working-with-ext-filesystems-on-macos)
   - [Enable read & write support for ext filesystems in macOS](#enable-read-write-ext-macos)
 - [Firefox](#firefox)
@@ -284,7 +285,7 @@ To permananetly disable bluetooth of Raspbian
 2. Add the below lines to the file.
 
 ```conf
-# Disable bluetooth
+echo Disable bluetooth
 blacklist btbcm
 blacklist hci_uart
 ```
@@ -403,6 +404,26 @@ or
 ```shell
 http://hostname-of-raspi.local:9981
 ```
+
+<a id="using-raspberry-pi-as-a-router"></a>
+
+## Using Raspberry Pi as a router
+
+### Hardware
+
+For my particular use case I purchased a TP-Link Archer T9UH AC 1900 Wireless USB adapter with a hardware revision of 1, ie. **US/1.0**
+
+> Various tp-link products can have different hardware revisisions [see](https://www.tp-link.com/us/support/faq/46/)
+
+There is an official tp-link Linux dirver that can be found [here](https://www.tp-link.com/us/support/download/archer-t9uh/v1/#Driver) however I was unable to get it to build for Raspbian running a 4.19.x-v7+ kernel.
+
+To get the above mentioned hardware working with a semi modern Linux kernel checkout the following GitHub repo
+
+```shell
+https://github.com/aircrack-ng/rtl8812au
+```
+
+The README in the repo contains instructions to build for both a Raspberry Pi 3b and 3b+
 
 <a id="working-with-ext-filesystems-on-macos"></a>
 

@@ -3158,7 +3158,9 @@ Then remove or reinstall the offending apt packages
 
 ```shell
 apt install [OFFENDING_PKG]
+apt install --force-yes [OFFENDING_PKG]
 apt remove [OFFENDING_PKG]
+apt remove --force-yes [OFFENDING_PKG]
 ```
 
 From my empirical evidence **apt** performs without errors if there is only a single version of python in the **PATH**, ie. do not have **pyenv** to use both a 2.7.x and a 3.{6,7}.x variant of python with the below command
