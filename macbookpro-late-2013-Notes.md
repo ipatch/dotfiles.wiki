@@ -41,7 +41,7 @@
 
 ### Hardware
 
-- Network Adapter - Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter
+- **Network Adapter** Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter, **AC 1300** ie. 1.3 Gb/s [link](https://www.broadcom.com/products/wireless/wireless-lan-infrastructure/bcm4360)
 - Native screen resolution - 2880 x 1800
 
 <a id="nvidia-dgpu"></a>
