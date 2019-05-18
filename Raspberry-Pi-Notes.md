@@ -279,15 +279,17 @@ sudo iwconfig wlan0 txpower off
 
 ## Disable Bluetooth on Raspbian
 
-To permananetly disable bluetooth of Raspbian
+To permananetly disable bluetooth and internal wifi radios on Raspbian
 
 1. Edit `/etc/modprobe.d/raspi-blacklist.conf`
 2. Add the below lines to the file.
 
 ```conf
-echo Disable bluetooth
 blacklist btbcm
 blacklist hci_uart
+
+blacklist brcmfmac
+blacklist brcmutil
 ```
 
 <a id="raspbian-wireless-networking"></a>
@@ -413,6 +415,8 @@ http://hostname-of-raspi.local:9981
 
 For my particular use case I purchased a TP-Link Archer T9UH AC 1900 Wireless USB adapter with a hardware revision of 1, ie. **US/1.0**
 
+- **Chipset** Realtek 8814AU
+
 > Various tp-link products can have different hardware revisisions [see](https://www.tp-link.com/us/support/faq/46/)
 
 There is an official tp-link Linux dirver that can be found [here](https://www.tp-link.com/us/support/download/archer-t9uh/v1/#Driver) however I was unable to get it to build for Raspbian running a 4.19.x-v7+ kernel.
@@ -424,6 +428,11 @@ https://github.com/aircrack-ng/rtl8812au
 ```
 
 The README in the repo contains instructions to build for both a Raspberry Pi 3b and 3b+
+
+#### Useful Links
+
+- [wikidevi.com](https://wikidevi.com/)
+- [wikidevi.com > Archer T9UH](https://wikidevi.com/wiki/TP-LINK_Archer_T9UH)
 
 <a id="working-with-ext-filesystems-on-macos"></a>
 
@@ -575,8 +584,8 @@ The stock smbclient setup on Raspbian has higher security settings than those se
 ```shell
 [global]
 
-# $USER added settings
-# Experimental settings
+echo "{$USER} added settings"
+echo "Experimental settings"
 client use spnego = no
 client ntlmv2 auth = yes
 ```
