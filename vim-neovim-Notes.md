@@ -71,6 +71,8 @@ The above **plutil -convert xml1** can be applied to the contents of a vim buffe
 
 > I experienced complications in converting an XML plist file back to binary from within vim so I converted it back to binary via a shell.
 
+[see](https://yous.be/2018/12/02/how-to-open-binary-plist-files-using-vim-plist/) for more detailed / automated process of working with binary plist files using Vim.
+
 ### Working in Command mode
 
 **Command mode** in Vim does not use typical normal mode movement motions in Vim, however to delete the previous word under the cursor in command mode
