@@ -45,6 +45,32 @@
 
 ## General [🔝](#contents)
 
+### Working with shell commands in a vim buffer
+
+**tags** shell vim external sh command cmd vim buffer
+
+An external shell command can modify the current contents of a Vim buffer.  One such example is working with binary plist files on macOS, as the **Info.plist** files used to store settings for **Xcode.app** and **Simulator.app** are in a binary plist format.
+
+To convert a binary plist file to a readable XML format from a CLI
+
+```shell
+plutil -convert xml1 /path/to/binary.plist
+```
+
+To convert a XML formatted plist file to binary using a CLI
+
+```shell
+plutil -convert binary1 /path/to/xml.plist
+```
+
+The above **plutil -convert xml1** can be applied to the contents of a vim buffer thus allowing to properly modify the contents of a plist file that was saved in a binary format.
+
+```vim
+:%! plutil -convert xml1 /path/to/binary.plist
+```
+
+> I experienced complications in converting an XML plist file back to binary from within vim so I converted it back to binary via a shell.
+
 ### Working in Command mode
 
 **Command mode** in Vim does not use typical normal mode movement motions in Vim, however to delete the previous word under the cursor in command mode
