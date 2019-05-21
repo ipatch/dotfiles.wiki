@@ -296,6 +296,16 @@ blacklist brcmutil
 
 ## Raspberry Pi wireless networking
 
+### mDNS Raspbian Support
+
+Raspbian based off of Debian Stretch 9.9 should come with mDNS support of the box, but if the hostname is changed, then more than likely the pi will need to be rebooted.  mDNS support and manually be added to Raspbian
+
+```shell
+sudo apt update
+sudo apt install avahi-daemon
+echo "setup hostname using `rasp-config`"
+```
+
 To bring up a wireless interface on Raspbian Linux
 
 ```shell
