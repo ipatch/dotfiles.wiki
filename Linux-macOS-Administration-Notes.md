@@ -1486,6 +1486,16 @@ find . -name '.DS_Store' -delete
 
 ### Tweaking macOS settings [🔝](#contents)
 
+> ❗️ **tags** macOS osx os x settings setting customize
+
+To disable app icons from bouncing in the **dock**
+
+```shell
+defaults write com.apple.dock no-bouncing -bool TRUE
+killall Finder
+echo "inverse `TRUE` to reenable dock bounce"
+```
+
 macOS menu bar icon entries located in the following path
 
 ```conf
