@@ -2788,6 +2788,37 @@ qemu-img resize /path/to/virtual-disk.qcow2 +10G # append 10G to virtual disk
 
 ### Working with Users and Groups [🔝](#contents)
 
+### Working with tty / pts from a CLI
+
+A quick way to list **tty**'s / **pts**'s on a GNU+Linux distro
+
+```shell
+w
+```
+
+- ❗️ On **macOS** listing all active terminal sessions is a little different, and the **w** command only shows the initial console session when running `w`. However, a crude count can be obtained by listing all **/dev/ttysXXX*** devices within the **dev** directory.
+
+- [To print print the active pseudo terminal / tty for a shell
+
+```shell
+tty
+```
+
+- To kill a different tty from an existing tty session
+
+```shell
+pkill -9 -t pts/[NUMBER]
+```
+
+**TODO**
+
+```shell
+ps -ft pts/[NUMBER] pts/42 pts/24
+kill [PID] [PID]
+```
+
+> ❗️ BSD and macOS are different beasts from GNU+Linux
+
 To list the default options that will be applied when creating a new user on the system
 
 ```shell
