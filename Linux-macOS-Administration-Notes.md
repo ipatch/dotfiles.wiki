@@ -2788,7 +2788,37 @@ qemu-img resize /path/to/virtual-disk.qcow2 +10G # append 10G to virtual disk
 
 ### Working with Users and Groups [🔝](#contents)
 
-### Working with tty / pts from a CLI
+#### Raspbian > Working with sudo
+
+To set an empty / blank password for the user **pi** on Raspbian
+
+1. Make certain the **pi** user has sudo permissions.
+
+❗️ The **pi** may require setting the default editor to run `visudo` otherwise the default editor will be set to **nano**
+
+To set the default editor for **visudo**
+
+```shell
+sudo update-alternatives --config editor
+```
+
+2. Add the below line to **/etc/sudoers**
+
+```conf
+pi ALL=(ALL) NOPASSWD:ALL
+```
+
+3. Delete the current password for the **pi** user
+
+```shell
+sudo passwd -d `whoami`
+```
+
+After the above settings have been made the **pi** user should be able to login without being prompted for a password.
+
+<a id="working-with-tty"></a>
+
+#### Working with tty / pts from a CLI
 
 A quick way to list **tty**'s / **pts**'s on a GNU+Linux distro
 
