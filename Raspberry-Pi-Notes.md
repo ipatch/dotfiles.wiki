@@ -70,6 +70,107 @@ The default user for Raspbian is `pi` and the password is `raspberry`.
 
 After logging into the pi, a **.bash_profile** can be setup to add aliases that should work with the default bash shell on the pi.  The **.bash_profile** should be initialized via UART and SSH.
 
+#### _Optinal_ Remove unneeded programs
+
+To remove the **wolfram-engine** and **libreoffice** components from a Raspbian install
+
+```shell
+sudo apt-get remove --purge wolfram-engine libreoffice* nuscratch
+```
+
+> IMHO both packages are bloat for a basic Raspbian install and are things I will never use.
+
+<a id="working-with-raspbian"></a>
+
+## Working with Raspbian
+
+To get a temperature reading of the CPU, GPU and RAM on a Raspberry Pi running Raspbian.
+
+```shell
+vcgencmd measure_temp
+```
+
+
+<a id="benchmarking-on-a-raspberry-pi-running-raspbian"></a>
+
+### Benchmarking on a Raspberry Pi running Raspbian
+
+1. Install **sysbench** via apt
+
+```shell
+sudo apt-get install sysbench
+```
+
+2. To run the CPU benchmark
+
+```diff
+- sysbench --test=cpu --cpu-max-prime=20000 --num-threads=4 run
++ sysbench cpu --cpu-max-prime=20000 --threads=4 run  
+```
+
+<a id="working-with-dtv-tuners"></a>
+
+## Working with DTV turners on a Raspberry Pi
+
+As of January 12, 2019 I own a WinTV-dualHD DTV turner with a USB interface made by [hauppauge](http://www.hauppauge.com) Hauppauge provide a suite of utilities for Microsoft Windows 7 and 10 for watching over the air digital TV and along with recording TV and measure [signal strength](http://www.hauppauge.com/pages/support/support_digital_signal_monitor.html).  Unfortunately, as of January 12, 2019 there appears to be little to no support for macOS, that said, there does seem to be support for GNU+Linux distrobutions.
+
+<a id="working-with-tigervnc-server-client"></a>
+
+## Working with TigerVNC Server & Client
+
+To setup a TigerVNC Server on Raspbian
+
+1. Install TigerVNC
+
+```shell
+sudo apt-get update
+sudo apt-get install tigervnc-common tigervnc-standalone-server tigervnc-viewr
+```
+
+To start a **TigerVNC** on Raspbian
+
+```shell
+vncserver -interface 192.168.[üåà].[ü¶Ñ]
+```
+
+To connect to a **TigerVNC** server from macOS over SSH
+
+1. Create a ssh tunnel to the **TigerVNC** port
+
+```shell
+ssh -NTf -L 5901:localhost:5901 [unix_user]@[vnc_server_ip_or_hostname.local]
+```
+
+2. Launch the VNC client on macOS
+
+```shell
+vncviewer vnc_server_ip:[PORT]
+```
+
+<a id="gaming-on-a-raspberry-pi"></a>
+
+## Gaming on a Raspberry Pi
+
+> **search terms** retro, gaming, raspi, raspberry pi, raspberrypi, emulation station, emulationstation, emulator
+
+### EmulationStation
+
+- ‚ùóÔ∏è **EmulationStation** may not be able to run from within an existing X Server session, and may require being launched from a non X based terminal.
+
+- **RetroPie** maintains an updated [fork](https://github.com/RetroPie/EmulationStation) of **EmulationStation** hosted on GitHub.
+
+### RetroPie
+
+- **RetroPie** can be manually installed to coexist with an existing install of Raspbian. [See](https://retropie.org.uk/docs/Manual-Installation/) for instructions on setting up **RetroPie** on Raspbian.
+
+<a id="gaming-ps4-controller"></a>
+
+### Working with a Playstation 4 Controller
+
+To put a Playstation 4 controller, ie. model **CUH-2CT2U** into Bluetooth pairing mode
+
+> Press and hold the <kbd>Playstation‚Ñ¢Ô∏è</kbd> button and the <kbd>SHARE</kbd> button on the controller simultaneously until a blue light starts flashing
+
 <a id="change-the-hostname-of-a-raspberry-pi"></a>
 
 ## Change the hostname of a Raspberry Pi

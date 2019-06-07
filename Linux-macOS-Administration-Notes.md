@@ -2810,7 +2810,7 @@ tty
 pkill -9 -t pts/[NUMBER]
 ```
 
-**TODO**
+<strong>TODO</strong>
 
 ```shell
 ps -ft pts/[NUMBER] pts/42 pts/24
