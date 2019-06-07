@@ -8,6 +8,8 @@
 - [Gimp](#gimp)
 - [ImageMagick](#imagemagick)
   - [ImageMagick **Useful Links**](#imagemagick-useful-links)
+- [Working with 3D](#working-worth-3d)
+  - [Working with Blender 2.79](#working-with-blender-2.79)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
