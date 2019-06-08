@@ -9,6 +9,7 @@
 - [ImageMagick](#imagemagick)
   - [ImageMagick **Useful Links**](#imagemagick-useful-links)
 - [Working with 3D](#working-worth-3d)
+  - [Working with Blender 2.80](#working-with-blender-2.80)
   - [Working with Blender 2.79](#working-with-blender-2.79)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
@@ -134,7 +135,11 @@ frame 1 (1000ms)
 
 ## Working with 3D
 
-<a id="working-with-blender"></a>
+<a id="working-with-blender-2.80"></a>
+
+### Working with Blender 2.80
+
+<a id="working-with-blender-2.79"></a>
 
 ### Working with Blender 2.79
 
