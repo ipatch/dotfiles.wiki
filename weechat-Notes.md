@@ -225,7 +225,7 @@ git-crypt unlock
 <summary>Copy updated weechat settings to their corresponding encrypted file name.</summary>
 
 ```shell
-for f in irc.conf sec.conf weechat.conf
+for f in irc.conf sec.conf weechat.conf plugins.conf
   cp -iv $f $f.shu
 end
 ```
