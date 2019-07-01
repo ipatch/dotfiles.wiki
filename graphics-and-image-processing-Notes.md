@@ -145,6 +145,19 @@ To frame selected object in viewport
 
 ```
 
+To toggle the viewport from single view to quad view
+
+<kbd>control</kbd> + <kbd>alt</kbd> + <kbd>q</kbd>
+
+_todo_ insert **explanation gif**
+
+<a id="blender-2-8-prepare-for-3d-printer"></a>
+
+#### Blender > 2.80 > Preparing a model for 3d printing
+
+- make sure the model does not have double / duplicate verticies
+- make sure the model does not contain any manifolds
+
 <a id="working-with-blender-2.79"></a>
 
 ### Working with Blender 2.79
