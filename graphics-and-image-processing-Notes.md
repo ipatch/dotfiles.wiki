@@ -168,14 +168,14 @@ In order to preserve scale of a model that has been made using Blender a couple 
 
 - Make certain the **Units** within the **Properties** > **Scene** Editor is set to _Metric_ and the **Unit Scale** is set to _0.001_
 
-![blender properties editor](https://i.imgur.com/JhUnMS2m.png)
+![blender export stl settings](https://i.imgur.com/IUqG27dm.png)
 
 When exporting a model / mest to an **stl** file to be opened in Cura set the following export settings
 
 - Scale 1.0
 - ❗️ make certain _scene unit_ is not checked when exporting.
 
-![blender export stl settings](https://i.imgur.com/IUqG27dm.png)
+![blender properties editor](https://i.imgur.com/JhUnMS2m.png)
 
 <a id="working-with-blender-2.79"></a>
 
