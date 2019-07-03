@@ -158,6 +158,25 @@ _todo_ insert **explanation gif**
 - make sure the model does not have double / duplicate verticies
 - make sure the model does not contain any manifolds
 
+##### Blender > 2.80 > Exporting a model / mesh for 3d printing
+
+In order to preserve scale of a model that has been made using Blender a couple of settings need to be adjusted.
+
+> ❗️ Most if not all 3D printers work on a **mm** measurement / sizing scale.
+
+> ❗️ **stl** files do not conform to a specific unit for model sizes, ie. a **stl** does not know what a blender unit is.
+
+- Make certain the **Units** within the **Properties** > **Scene** Editor is set to _Metric_ and the **Unit Scale** is set to _0.001_
+
+![blender properties editor](https://i.imgur.com/JhUnMS2m.png)
+
+When exporting a model / mest to an **stl** file to be opened in Cura set the following export settings
+
+- Scale 1.0
+- ❗️ make certain _scene unit_ is not checked when exporting.
+
+![blender export stl settings](https://i.imgur.com/IUqG27dm.png)
+
 <a id="working-with-blender-2.79"></a>
 
 ### Working with Blender 2.79
