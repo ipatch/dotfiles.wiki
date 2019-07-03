@@ -878,13 +878,13 @@ patch originalFile changes.patch
 A standard install of **git** from a package manager on a *nix based system will more than likely provide the below visual tools for working with **git**.
 
 - gitk
-- git gui 
+- git gui
 
 An alternative to using a GUI based tool is to inspect the diff from two different branches using the below workflow
 
 ```shell
 git checkout master
-# or check brachA
+echo "or check brachA"
 git merge --no-commit --no-ff branchB
 ```
 
@@ -919,6 +919,7 @@ git-crypt lock
 ### `git-crypt` workflow [🔝](#contents)
 
 1. Update `.gitattributes` to include the file that you want encrypted
+
 **Ex**
 
 ```conf
@@ -1267,6 +1268,18 @@ git reset --hard origin
 <a id="git-tshooting"></a>
 
 ## git Troubleshooting [🔝](#contents)
+
+### git Troubleshooting > Undo / Undoing Changes
+
+**Scenario** I often start working in a project that is using _git_ and forget that I am on the master branch 👴🏻 and begin to modify files ie. update packages in a _package.json_ using **npm** or what not, and even though I have not stagged or committed the files, without the project being in source control it would be rather difficult to undo the changes I made using **npm**.  All that said, the easiest way I can think of to **undo** modified / changed files in a git repository that have not been stagged or committed is to run a
+
+```shell
+git checkout .
+```
+
+The above command will revert the above changes to a clean working state before the **npm** commands updated the _package.json_ file.
+
+> **git stash** is an alternative way to save changes but also revert back to the clean working tree.
 
 <a id="tshooting-gnupg"></a>
 
