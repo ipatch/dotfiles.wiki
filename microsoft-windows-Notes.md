@@ -27,6 +27,16 @@ winver
 
 > The above command should work in **cmd.exe**, PowerShell, and **Cmder.exe**
 
+To check and see if there are Windows 10 updates available via a CLI
+
+```shell
+explorer ms-settings:windowsupdate
+```
+
+> The above command will launch a explorer window where windows updates can be downloaded and installed.
+
+> ❗️ As of Windows 10 1809 I have not been able to figure out how to download and install updates via a CLI.
+
 To see how long it took for a Windows 10 system to boot, open **Event Viewer**
 
 <details>
