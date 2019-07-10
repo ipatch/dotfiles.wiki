@@ -103,6 +103,18 @@ To get a temperature reading of the CPU, GPU and RAM on a Raspberry Pi running R
 vcgencmd measure_temp
 ```
 
+### Mounting filesystems with non-root user
+
+Traditionally mounting filesystems on a *nix/BSD system has been reserved for the **root** user for security reasons.  That said, a few options to allow non-root users to mount filesystems ie. a removable SD card or USB thumb drive / disk are available.
+
+- setup entries in **/etc/fstab**
+- setup **fuse** _filesystem in userspace_ to allow users to mount personal / custom filesystems on a per user basis without compromising the initial integrity of the system.
+
+To install **fuse** on a Debian based distro ie. Raspbian
+
+```shell
+sudo apt update; sudo apt install fuse3
+```
 
 <a id="benchmarking-on-a-raspberry-pi-running-raspbian"></a>
 
