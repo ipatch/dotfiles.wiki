@@ -116,6 +116,8 @@ To install **fuse** on a Debian based distro ie. Raspbian
 sudo apt update; sudo apt install fuse3
 ```
 
+> ❗️ Unfortunately there isn't a fuse driver that supports writing to hfs{+} filesystems.
+
 <a id="benchmarking-on-a-raspberry-pi-running-raspbian"></a>
 
 ### Benchmarking on a Raspberry Pi running Raspbian
