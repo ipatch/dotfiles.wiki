@@ -84,6 +84,19 @@ sudo apt-get remove --purge wolfram-engine libreoffice* nuscratch
 
 ## Working with Raspbian
 
+### Upgrading Raspbian > Going from Stretch to Buster
+
+To upgrade Raspbian from **stretch** to **buster**
+
+- Edit the below to files, and change the word `stretch` to `buster` and run the following commands [**credit**](https://www.raspberrypi.org/blog/buster-the-new-version-of-raspbian/)
+
+```shell
+/etc/apt/sources.list
+/etc/apt/sources.list.d/raspi.list
+sudo apt update
+sudo apt dist-upgrade
+```
+
 To get a temperature reading of the CPU, GPU and RAM on a Raspberry Pi running Raspbian.
 
 ```shell
