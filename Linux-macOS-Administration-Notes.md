@@ -2344,6 +2344,12 @@ To create Linux compatible file system for a particular partition on a disk
 
 > 🚨 The above mentioned command will create a **ext2** formatted filesystem.  If you'd prefer to use an **ext4** filesystem, use **mkfs.ext4** instead.  Also **mkfs.ext2** requires tools to be properly installed and setup on macOS in order to format a disk with a **ext{2,3,4}** file system.
 
+To disable / turn off journaling for a **hfs+** disk
+
+```shell
+sudo diskutil disableJournal /Volumes/mr-fancy-disk-label
+```
+
 <a id="working-with-fuse-ext2"></a>
 
 #### Working with [fuse-ext2](https://github.com/alperakcan/fuse-ext2) [🔝](#contents)
@@ -2788,6 +2794,46 @@ qemu-img resize /path/to/virtual-disk.qcow2 +10G # append 10G to virtual disk
 
 ### Working with Users and Groups [🔝](#contents)
 
+To change the login password for a user on a GNU+Linux system
+
+```shell
+sudo passwd $USER
+sudo passwd mr-fancy
+```
+
+To change the UID for a user on a GNU+Linux system
+
+```shell
+usermod -u [NEW_UID] mr-fancy
+```
+
+> ❗️mr-fancy can not change his own UID and no processes can be associated with mr-fancy. If mr-fancy has associated processes run the below commands
+
+```shell
+pkill -u mr-fancy pid
+pkill -9 -u mr-fancy
+```
+
+The same procedure is applicable for changing the GID of _mr-fancy_ as well
+
+```shell
+groupmod -g [NEW_GID] mr-fancy
+```
+
+❗️ Be certain to update old files and dirs that were associated with the **GID** [see](https://www.cyberciti.biz/faq/linux-change-user-group-uid-gid-for-all-owned-files/)
+
+To print the **GID** for a particular group name ie. **staff**
+
+```shell
+getent group staff
+```
+
+To print the **GID** of a group name of macOS
+
+```shell
+dscl . -read /Group/staff | awk '($1 == "PrimaryGroupID:") { print $2 }'
+```
+
 #### Raspbian > Working with sudo
 
 To set an empty / blank password for the user **pi** on Raspbian
@@ -2962,13 +3008,13 @@ gparted /dev/disk
 (parted) print free
 ```
 
-To display the partition lables for a particular device, ie. disk
+To display the partition labels for a particular device, ie. disk
 
 ```shell
 e2label /dev/disk
 ```
 
-To display a parttion label for a particular volume / partition
+To display a partition label for a particular volume / partition
 
 ```shell
 e2label /dev/disk[Partiton#]
@@ -2994,13 +3040,29 @@ mkdosfs -F 32 -I /dev/sda3
 
 > /dev/sda is dependent on the disk path!
 
-To remove a removable USB disk from a Linux system, make sure all partitions have been umounted, then use **udisksctl**
+To remove a removable USB disk from a Linux system, make sure all partitions have been unmounted, then use **udisksctl**
 
 ```shell
 udiskctl power-off -b /dev/sd[A,B,C]
 ```
 
-> **[A,B,C]** referes to the disk that one would like to unmount.
+> **[A,B,C]** refers to the disk that one would like to unmount.
+
+To safely remove a USB mass storage, 1) unmount the disks, 2) then power down the drive
+
+```shell
+sudo udisks --unmount /dev/sd[???]
+echo "the below command will power down the drive
+sudo udisks --detach /dev/[sd[???]
+```
+
+#### Working with autofs
+
+To unmount all filesystems that have been mounted with **autofs**
+
+```shell
+umount -a -t autofs
+```
 
 <a id="working-with-udev"></a>
 
