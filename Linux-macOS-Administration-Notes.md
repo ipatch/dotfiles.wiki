@@ -3068,6 +3068,12 @@ umount -a -t autofs
 
 ### Working with udev [🔝](#contents)
 
+To print the currently installed version of udev
+
+```shell
+udevadm version
+```
+
 To setup a custom network interface name using **udev** for a standard interface name, ie. **eth0** or **wlan0** create a **70-persistent-net.rules** within `/etc/udev/rules.d`
 
 ```conf
