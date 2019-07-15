@@ -2728,6 +2728,8 @@ To instert a newline or line break using Messages
 
 ## Linux [🔝](#contents)
 
+- [ ] **TODO** Add a graphic to symbolize GNU+Linux to quickly see when browsing document in a web browser!
+
 <a id="linux-general-commands"></a>
 
 ### General Commands
