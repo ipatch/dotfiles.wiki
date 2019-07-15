@@ -2997,6 +2997,8 @@ To list all the partitions for block devices, ie. disks on a Linux system
 
 ```shell
 lsblk
+echo "for more a descriptive listing"
+lsblk -f
 ```
 
 To create, modify, delete a partition on Linux system, **gparted** is a popular command
