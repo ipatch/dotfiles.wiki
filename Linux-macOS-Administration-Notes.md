@@ -1319,6 +1319,26 @@ To add a user to the system
 sysadminctl -addUser [ipatch]
 ```
 
+To print the **GID** **UID** **$HOME** directory, and **SHELL** for a specific user
+
+```shell
+dscacheutil -q user -a name mr-fancy
+```
+
+❗️ If only the **UID** of the user is known but not the name of the _user_ then try the below example
+
+```shell
+dscacheutil -q user -a uid 42
+```
+
+To change the **UID** for **mr-fancy** on macOS using a CLI
+
+```shell
+dscl . -change /Users/mr-fancy UniqueID 42 4242
+echo "❗️ chage the Users $HOME dir so they have access to it"
+chown -R 4242 /Users/pi
+```
+
 To rename a user from the **System Preferences** using the Cocoa GUI [see](https://support.apple.com/en-us/HT201548)
 
 <a id="useful-links-working-with-users-and-groups"></a>
