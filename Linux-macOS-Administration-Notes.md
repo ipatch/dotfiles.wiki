@@ -318,6 +318,26 @@ rsync -ah --progress /path/to/src/file_or_dir[/] /path/to/dest/file_or_dir
 
 > The above command is useful for displaying a progress bar when copying large files or directories.
 
+##### rsync > Copying large files over a network or between filesystems
+
+There are times were extremely large files need to be copied across filesystems and if the rsync command does not complete or fails for whatever reason it's useful to how to resume a failed rsync operation.
+
+To start a rsync operation that can be resumed
+
+```shell
+rsync -ah --partial --info=progress2 /path/to/lrg/src/file /path/to/lrg/dest/file
+```
+
+If the above rsync operation fails / stops for whatever reason run the below command to resume
+
+```shell
+rsync -ah --append-verify --info=progress2 /path/to/lrg/src/file /path/to/lrg/dest/file
+```
+
+> If **screen** or **tmux** is installed on the box running the rsync commands run the **rsync** command within **tmux** so one can logout or exit the current terminal / shell session and bring the job back to the foreground at a later date.
+
+> ❗️ If a rsync job is started in the foreground and not within a terminal multiplexer the job can be suspended and moved to the background, however if the job is disowned then there is not an easy way to associate the disowned job back with the $USER who started the job and the rsync command will more than like fail for reasons I do not yet know.  All that said **run** rsync within a terminal multiplexer to avoid this nonsense.
+
 <a id="useful-links-rsync"></a>
 
 #### Useful Links _rsync_ [🔝](#contents)
