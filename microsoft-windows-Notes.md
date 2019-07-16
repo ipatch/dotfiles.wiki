@@ -58,6 +58,12 @@ To get a diagnostic report, a la **System Inoformation** on macOS on Windows™�
 <kbd>™️</kbd>+<kbd>r</kbd>
 2. Input **msinfo32** into the box, press **enter** and a diagnostic report of the system should display within a window.
 
+<a id="windows-7-gneral-notes"></a>
+
+## Windows 7 > General Notes
+
+To enable password less login on Windows 7 [see](https://support.microsoft.com/en-us/help/324737/how-to-turn-on-automatic-logon-in-windows)
+
 ### Working with environment variables on Windows 10
 
 To set an environment variable for a running terminal session and then have it clear when the session finishes in Windows 10
