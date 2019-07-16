@@ -104,6 +104,14 @@ set termguicolors
 
 ## General Notes
 
+### tmux > General Notes > fresh install
+
+If working with tmux on a system where tmux has just been installed and getting mouse support going before setting up a **$HOME/.tmux.conf** then run the below command
+
+```shell
+:set -g mouse on
+```
+
 To manually reload a tmux configuration file, ie. `~/.tmux.conf`
 
 <kbd>prefix + :</kbd>
