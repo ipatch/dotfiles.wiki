@@ -9,7 +9,7 @@
 - [GitHub Useful Links](#git-github-useful-links)
 - [git Submodules](#git-submodules)
 
-### Sub commands
+### Contents > Sub commands
 
 - [git rebase](#git-rebase)
 - [git reset](#git-reset)
@@ -25,7 +25,7 @@
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
 
-### Tooling
+### Contents > Tooling
 
 - [Comparing two different git branches](#git-tooling-comparing-two-different-git-branches)
 - [Working with `git-crypt`](#git-tooling-working-with-git-crypt)
@@ -41,6 +41,12 @@
 <a id="git-gotchas"></a>
 
 ## Gotchas 😬 [🔝](#contents)
+
+To download a single directory folder or directory from GitHub the easiest solution I've found is to use **svn checkout**
+
+```shell
+svn checkout https://github.com/ipatch/dotfiles/trunk/install
+```
 
 `git` can not expand SHELL environment variables stored in the `.gitconfig`, ie. `$HOME` will not be expanded in `.gitconfig`.
 

@@ -160,6 +160,14 @@ _todo_ insert **explanation gif**
 
 ##### Blender > 2.80 > Exporting a model / mesh for 3d printing
 
+To cycle between **vertex**, **edge**, **face** selection
+
+<kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>
+
+To repeat the previous selection in a **3D View**
+
+<kbd>shift</kbd>+<kbd>r</kbd>
+
 In order to preserve scale of a model that has been made using Blender a couple of settings need to be adjusted.
 
 > ❗️ Most if not all 3D printers work on a **mm** measurement / sizing scale.
