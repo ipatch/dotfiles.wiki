@@ -3017,6 +3017,14 @@ To verify the above setting
 umask -S
 ```
 
+To remove the **setuid** ie. _sticky_ bits from a directory
+
+```shell
+chmod ug-s /path/to/dir
+echo "or try the below"
+chmod 0755 /path/to/dir
+```
+
 To print **all** users on a Linux box
 
 ```shell
