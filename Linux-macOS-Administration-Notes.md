@@ -216,6 +216,30 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 /etc/network/interfaces
 ```
 
+<a id="rsync-backup-across-lan"></a>
+
+### rsync > Backing up across a network, ie. LAN
+
+**rsync** is useful for backing up files and folders across a network attached disk, ie. a large mass storage device attached to a Raspberry Pi on a LAN.  However, there are some gotchas to be aware of.
+
+1. I did not get any decent results using NFS for whatever reason, I was averaging ~ 30KB transfer speeds from my MBP to ext USB device attached to a rpi.
+2. NFS is kind of a PITA to get setup and going.
+3. Installing **sshfs** on a local box, ie. my MBP is far less painless then setting up NFS.
+  - make sure that the local **$USER** and **GROUP** exist on both the _local_ and _remote_ systems along with having the same **UID** and **GID** for best results.
+  - even though there is a **pi** user on the stock Raspbian OS, I'd suggest creating a new user that has the same name and GID as on the local box (my MBP).
+
+After all the above criteria has been met, then one can mount the mass storage device attached to the pi using the newly created credentials. If all goes well the **rsync** files should match the local **UID** and **GID** (my MBP) and the files contained on the USB ext drive (mass storage device) should have the same **UID** and **GID**
+
+❗️ As far as I can tell, any non root user can mount the USB device / filesystem / partition on the pi and as long as the local user **sshfs**'s the remote filesystem using the same remote / local credentials all should be good.
+
+❗️ If the remote filesystem is mounted using **sshfs** such as,
+
+```shell
+sshfs pi@hostname.local:/remote/mnt/point /local/mnt/point
+```
+
+then issues could arise where when **rsync**ing file to the remote filesystem will the **UID** of the **pi** user, ie. **NOT HOT DOG 🌭**
+
 <a id="useful-rsync-flags"></a>
 
 #### Useful `rsync` flags [🔝](#contents)
