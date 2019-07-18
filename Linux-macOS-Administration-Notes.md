@@ -286,6 +286,12 @@ cannot delete non-empty directory:
 
 #### Useful `rsync` commands [🔝](#contents)
 
+To backup a file or dir without preserving **UID** and **GID**
+
+```shell
+rsync -a --no-o --no-g /path/to/local/dir /path/to/backup/
+```
+
 To backup a directory of files from a local disk to an external volume on macOS
 
 ```shell
@@ -352,7 +358,7 @@ To start a rsync operation that can be resumed
 rsync -ah --partial --info=progress2 /path/to/lrg/src/file /path/to/lrg/dest/file
 ```
 
-If the above rsync operation fails / stops for whatever reason run the below command to resume
+If the above rsync operation fails / stops for whatever reason run the below command to **resume**
 
 ```shell
 rsync -ah --append-verify --info=progress2 /path/to/lrg/src/file /path/to/lrg/dest/file
