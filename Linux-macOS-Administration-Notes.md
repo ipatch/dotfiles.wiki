@@ -3126,6 +3126,8 @@ mkdosfs -F 32 -I /dev/sda3
 
 To remove a removable USB disk from a Linux system, make sure all partitions have been unmounted, then use **udisksctl**
 
+- **keywords** power, off, turn, poweroff, turnoff, USB, powerdown, down
+
 ```shell
 udiskctl power-off -b /dev/sd[A,B,C]
 ```
