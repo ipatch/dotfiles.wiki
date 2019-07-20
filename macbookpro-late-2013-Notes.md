@@ -74,6 +74,8 @@ brew cask install nvidia-cuda
 
 ### Display Assembly
 
+The internal Retina LCD panel is **IPS** and has a refresh rate of 60Hz, as most if not all laptop monitors do.
+
 There are two main manufactures of display assemblies for a MacBook Pro 2013 late model.
 
 - Samsung
