@@ -431,6 +431,18 @@ To find all directories on a local file system with the word `.kext` in the dire
 find / -type d -name "*.kext"
 ```
 
+To find all binary / executable files along with shell scripts within a specified directory
+
+```shell
+find /opt/code -executable -type f
+```
+
+To set the executable bit for all binary files within a specified directory
+
+```shell
+find /opt/code -executable -type f -exec chmod a+x {} \;
+```
+
 > VirtualBox stores its custom kernel extensions within,
 
 ```conf
