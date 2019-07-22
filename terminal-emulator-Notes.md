@@ -149,6 +149,21 @@ fc-match -a | grep -i "[mr-fancy-search-string-within-font-family-name]"
 
 > The font family name is listed with double quotes when outputted to STDOUT with the above command.
 
+<a id="alacritty-determine-current-size-of-window"></a>
+
+### Alacritty > determine current size of window
+
+```shell
+alacritty -v
+```
+
+After alacritty has been launched certain outputs can determine the current window / PTY size of the window on macOS.
+
+- Width & Height
+- Cell Size
+
+Divide the **width** by the first listed **Cell Size** and that is the ~ PTY dimension of **Column**
+
 <a id="useful-links"></a>
 
 ## Useful Links
