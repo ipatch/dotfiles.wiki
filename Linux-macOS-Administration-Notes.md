@@ -1314,7 +1314,7 @@ locale
 
 <a id="working-with-users-and-groups"></a>
 
-### Working with users and groups [🔝](#contents)
+### macOS > Working with Users and Groups [🔝](#contents)
 
 To list all users on a macOS
 
@@ -1330,7 +1330,7 @@ dscl . list /groups
 
 To create, edit, update, or delete a _group_ on macOS from a CLI
 
-> ⚠️ When managing groups from a CLI **System Preferences.app** will not update the **Users & Groups** pane with the updated data until the **System Preferences.app** is _closed_ and reopened.
+> ⚠️ When managing groups from a CLI **System Preferences.app** will not update the **Users & Groups** pane with the updated data until the **System Preferences.app** is _closed_ and  then reopened.
 
 ```shell
 echo "macOS group editing syntax"
@@ -1354,6 +1354,14 @@ To verify if a user is a member of a group on macOS
 ```shell
 dseditgroup -o checkmember ntfsusers
 ```
+
+To list all **users** of a particular group
+
+```shell
+dscacheutil -q group -a name [mr-fancy]
+```
+
+The above command should print all local users who belong to the group **mr-fancy**
 
 To add a user to the system
 
