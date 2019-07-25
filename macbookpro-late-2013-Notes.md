@@ -39,14 +39,14 @@
 
 <a id="hardware"></a>
 
-### Hardware
+### daily driver > Hardware
 
 - **Network Adapter** Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter, **AC 1300** ie. 1.3 Gb/s [link](https://www.broadcom.com/products/wireless/wireless-lan-infrastructure/bcm4360)
 - Native screen resolution - 2880 x 1800
 
 <a id="nvidia-dgpu"></a>
 
-#### Nvidia dGPU GT750m
+#### daily driver > Nvidia dGPU GT750m
 
 - dGPU > GT750m > [Nvidia Keppler](https://www.geforce.com/hardware/notebook-gpus/geforce-gt-750m/description)
 - GT750m > supported tech
@@ -507,7 +507,7 @@ pacman -Rs <packageName>
 
 <a id="useful-links-arch-linux"></a>
 
-#### Useful Links 🔗  Arch Linux
+#### Useful Links 🔗 > Arch Linux
 
 - [MBP 11,3 setting up Arch Linux](http://lukeluo.blogspot.com/2014/04/mac-book-pro-113-linux-customization-1.html)
 - [Apple Mac EFI systems](https://help.ubuntu.com/community/UEFIBooting#Apple_Mac_EFI_systems_.28both_EFI_architecture.29)
@@ -533,7 +533,7 @@ Where is `xorg.conf` on an Arch Linux system?
 
 <a id="useful-links-running-macos-on-kvm"></a>
 
-#### Useful Links 🔗  Running macOS with KVM
+#### Useful Links 🔗 > Running macOS with KVM
 
 - [blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/](https://blog.ostanin.org/2014/02/11/playing-with-mac-os-x-on-kvm/)
 
@@ -575,3 +575,9 @@ To boot a MacBook into **macOS Recovery** mode
 
 **Update** the below quoted statement only applies on the 32bit systems because 32bit systems are limited to allocating 4GB of memory, thus the max memory a user space process can occupy is 3GB because 1GB is reserved for the kernel.  That said 64bit systems can allocate a shit load more memory, ie. in the range of 16 exabytes.  Now most systems don't come close to having 16 exabytes so most hardware / software only enables certain bits for address space ~ 2^48 = 256TB / 2^42 ~ 4TB of addressable space which is done for performance reasons for modern systems.
 > note each user space process is still limited to a 3GB of memory
+
+<a id="randos"></a>
+
+## Marlin Randos
+
+- If needing to purchase a new Mac FWR look into a **13" mid 2014 a1502**
