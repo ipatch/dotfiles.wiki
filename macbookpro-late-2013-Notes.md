@@ -32,7 +32,7 @@
 
 <a id="my-daily-driver"></a>
 
-## My daily [🚗er](https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.3-15-iris-only-late-2013-retina-display-specs.html)
+## My daily [🚗er](https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.3-15-iris-only-late-2013-retina-display-specs.html) [Apple ⌘](https://support.apple.com/kb/SP690?locale=en_US)
 
 > the early 2013 MBPr model # is A1398 _Ivy Bridge_<br />
 > the late 2013 MBPr model # is A1398 _Haswell_
@@ -46,7 +46,7 @@
 
 <a id="nvidia-dgpu"></a>
 
-#### daily driver > Nvidia dGPU GT750m
+#### daily driver > hardware > GPU > Nvidia dGPU GT750m
 
 - dGPU > GT750m > [Nvidia Keppler](https://www.geforce.com/hardware/notebook-gpus/geforce-gt-750m/description)
 - GT750m > supported tech
@@ -57,7 +57,7 @@ For device matrix of Nvidia hardware that works with the CUDA toolkit provided b
 
 <a id="nvidia-web-drivers-macos"></a>
 
-##### Nvidia web drivers for macOS
+##### software > dGPU > driver(s) > Nvidia web drivers for macOS
 
 Apple rolls out it's own drivers for macOS, however there are alternate Nvidia developed drivers for Nvidia GPUs that work with macOS 10.13.x  for 10.14 ...that is kindof a different story at the moment.  All that said, to get the Nvidia web drivers going on macOS 10.13 _High Sierra_
 
@@ -69,6 +69,12 @@ Apple rolls out it's own drivers for macOS, however there are alternate Nvidia d
 ```shell
 brew cask install nvidia-cuda
 ```
+
+### hardware > Ports
+
+My particular **late** 2013 MBP has **two** _Thunderbolt 2_ ports compatible with DisplayPort and they are the same interface as _Mini DisplayPort_.
+
+A quick note about _Thunderbolt 2_ it doubled the bandwidth of the bus from 10GBPs to 20GBPs.  And a _DisplayPort 1.2_ interface with compatible cable should be capbable of displaying a 4K resolution image at 60Hz on a compatible screen.
 
 <a id="display-assembly"></a>
 
