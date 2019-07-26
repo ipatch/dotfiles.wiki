@@ -311,6 +311,18 @@ To create a horizontal split from the current pane
 
 <kbd>prefix</kbd> + <kbd>"</kbd>
 
+To break the current pane within a window into it's own window
+
+<kbd>prefix</kbd> + <kbd>!</kbd>
+
+> ❗️ A **single** pane can **NOT** be broken into it's own window if it is the only pane within it's current window.
+
+To bring the _broken pane_ into the curent window use the below command syntax
+
+```shell
+:join-pane [session:window:pane]
+```
+
 <a id="plugins"></a>
 
 ## Plugins
