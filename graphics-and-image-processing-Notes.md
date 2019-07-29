@@ -154,6 +154,14 @@ A edge should appear between the two selected vertices, ie. connecting the verts
 
 - **tags** #key #keybindings #keyboard #shortcut #shortcuts
 
+To cycle between **vertex**, **edge**, **face** selection
+
+<kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>
+
+To repeat the previous selection in a **3D View**
+
+<kbd>shift</kbd>+<kbd>r</kbd>
+
 To toggle **x-ray** mode in Blender on macOS
 
 <kbd>alt</kbd> + <kbd>x</kbd>
@@ -173,21 +181,18 @@ _todo_ insert **explanation gif**
 
 ##### Blender > 2.80 > Exporting a model / mesh for 3d printing
 
-To cycle between **vertex**, **edge**, **face** selection
-
-<kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>
-
-To repeat the previous selection in a **3D View**
-
-<kbd>shift</kbd>+<kbd>r</kbd>
+- **tags** #stl #export #exporting #3dprinting #3d-print
 
 In order to preserve scale of a model that has been made using Blender a couple of settings need to be adjusted.
 
-> ❗️ Most if not all 3D printers work on a **mm** measurement / sizing scale.
+> ❗️ Most if not all 3D printers work on a **mm** _milimeter_ measurement / sizing scale.
 
 > ❗️ **stl** files do not conform to a specific unit for model sizes, ie. a **stl** does not know what a blender unit is.
 
 - Make certain the **Units** within the **Properties** > **Scene** Editor is set to _Metric_ and the **Unit Scale** is set to _0.001_
+
+- ❗️ If exporting a single object, ie. only the selected object within a scene the scale of the object may need to be adjusted itslef.
+  - When I was modeling a **M8** nut the scale of the nut was **NOT** correct using a **Unit Scale** of **0.001**, however scaling the nut constructed using **Bolt Factory** _10x_ dialed the size of the nut for experimenting with 3d printing.
 
 ![blender export stl settings](https://i.imgur.com/IUqG27dm.png)
 
