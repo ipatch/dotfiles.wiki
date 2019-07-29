@@ -139,11 +139,24 @@ frame 1 (1000ms)
 
 ### Working with Blender 2.80
 
-To frame selected object in viewport
+#### Blender 2.80 > Modeling Concepts
 
-```shell
+If an **edge** needs to be constructed to between two vertices where an edge does not exist
 
-```
+1. Select both vertices _obviously in **edit** mode_
+2. Press the <kbd>f</kbd> key or choose the **fill** option from a menu
+
+A edge should appear between the two selected vertices, ie. connecting the verts.
+
+<a id="blender-280-keybindings"></a>
+
+#### Blender 2.80 > Keybindings
+
+- **tags** #key #keybindings #keyboard #shortcut #shortcuts
+
+To toggle **x-ray** mode in Blender on macOS
+
+<kbd>alt</kbd> + <kbd>x</kbd>
 
 To toggle the viewport from single view to quad view
 
