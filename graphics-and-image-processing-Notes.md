@@ -154,6 +154,10 @@ A edge should appear between the two selected vertices, ie. connecting the verts
 
 - **tags** #key #keybindings #keyboard #shortcut #shortcuts
 
+To move the **cursor** in Blender to position of the mouse cursor 🖱 within a **3D Viewport**
+
+<kbd>shift</kbd> + <kbd>RMB</kbd>
+
 To cycle between **vertex**, **edge**, **face** selection
 
 <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>
