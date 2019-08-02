@@ -350,6 +350,12 @@ To redraw the UI elements, ie. User Interface
 
 <kbd>control</kbd> + <kbd>l</kbd>
 
+❗️ If **control+l** has been remapped the Vim command can be manually invoked with
+
+```vim
+:redraw!
+```
+
 To print / return the value of a setting
 
 ```vim
