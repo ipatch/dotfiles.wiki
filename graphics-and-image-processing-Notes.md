@@ -139,6 +139,14 @@ frame 1 (1000ms)
 
 ### Working with Blender 2.80
 
+<a id="blender-280-gotchas"></a>
+
+#### Blender 2.80 > Gotchas
+
+Opening multiple instances of a **Blender.app** on macOS require launching the **blender** binary from a CLI. An advantage of launching **Blender.app** from the **blender** binary contained within the app bundle is multiple **.blend** files can be opened simultaneously.
+
+<a id="blender-280-modeling-concepts"></a>
+
 #### Blender 2.80 > Modeling Concepts
 
 If an **edge** needs to be constructed to between two vertices where an edge does not exist
