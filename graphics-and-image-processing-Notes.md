@@ -176,7 +176,7 @@ To repeat the previous selection in a **3D View**
 
 To toggle **x-ray** mode in Blender on macOS
 
-<kbd>alt</kbd> + <kbd>x</kbd>
+<kbd>alt</kbd> + <kbd>z</kbd>
 
 To toggle the viewport from single view to quad view
 
