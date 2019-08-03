@@ -147,9 +147,11 @@ IMHO a more natural workflow is use **perspective** view orbiting within a scene
 
 To make Blender perform the switch from ortho to perspective automagically
 
-**Edit** → **Preferences** → **Navigation** → **Orbit and Pan** → [ ] **Auto Perspective** [thank you](https://youtu.be/rgqdCAw5zPc?t=122)
+**Edit** → **Preferences** → **Navigation** → **Orbit and Pan** →
+- [x] Auto Perspective 
 
-- [ ] boo
+[thank you](https://youtu.be/rgqdCAw5zPc?t=122)
+
 
 <a id="blender-280-gotchas"></a>
 
