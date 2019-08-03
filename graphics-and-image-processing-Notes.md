@@ -149,6 +149,8 @@ To make Blender perform the switch from ortho to perspective automagically
 
 **Edit** → **Preferences** → **Navigation** → **Orbit and Pan** → [x] **Auto Perspective** [thank you](https://youtu.be/rgqdCAw5zPc?t=122)
 
+- [ ] boo
+
 <a id="blender-280-gotchas"></a>
 
 #### Blender 2.80 > Gotchas
