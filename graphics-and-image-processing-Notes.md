@@ -139,6 +139,16 @@ frame 1 (1000ms)
 
 ### Working with Blender 2.80
 
+<a id="blender-280-user-prefs"></a>
+
+#### Blender 2.80 > User Preferences
+
+IMHO a more natural workflow is use **perspective** view orbiting within a scene, and use **orthographic** when viewing a scene from **top** **bottom** **front** and **sides**
+
+To make Blender perform the switch from ortho to perspective automagically
+
+**Edit** → **Preferences** → Navigation → Orbit and Pan → [x] **Auto Perspective** [thank you](https://youtu.be/rgqdCAw5zPc?t=122)
+
 <a id="blender-280-gotchas"></a>
 
 #### Blender 2.80 > Gotchas
