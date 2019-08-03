@@ -208,7 +208,7 @@ In order to preserve scale of a model that has been made using Blender a couple 
 
 ![blender export stl settings](https://i.imgur.com/IUqG27dm.png)
 
-When exporting a model / mest to an **stl** file to be opened in Cura set the following export settings
+When exporting a model / mesh to an **stl** file to be opened in Cura set the following export settings
 
 - Scale 1.0
 - ❗️ make certain _scene unit_ is not checked when exporting.
