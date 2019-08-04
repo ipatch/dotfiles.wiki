@@ -174,9 +174,13 @@ A edge should appear between the two selected vertices, ie. connecting the verts
 
 #### Blender 2.80 > Keybindings
 
-- **tags** #key #keybindings #keyboard #shortcut #shortcuts
+- **tags** #blender #2.80 #key #keybindings #keyboard #shortcut #shortcuts
 
-To move the **cursor** in Blender to position of the mouse cursor 🖱 within a **3D Viewport**
+To quickly display the snapping menu underneath the cursor
+
+<kbd>shift</kbd> + <kbd>control</kbd> + <kbd>tab</kbd>
+
+To move the **cursor** in Blender to position under the mouse cursor 🖱 within a **3D Viewport**
 
 <kbd>shift</kbd> + <kbd>RMB</kbd>
 
