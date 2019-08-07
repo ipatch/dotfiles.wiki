@@ -296,6 +296,27 @@ To assign a specific color to an object in Blender to easily distinguish between
 3. Create a new material, and adjust color of the material using the sphere.
 4. Select an object in the scene and then apply the newly created material to the object.
 
+
+<a id="working-with-cura"></a>
+
+### Cura 4.x > Working with Cura
+
+#### Cura > Settings
+
+> ❗️ The below settings are highly opinionated ...you've been warned
+
+##### Cura > Settings > Retraction
+
+- A common **retraction** setting for cura is **6mm** @ **60mm/s**
+- An optimized **retraction** setting is **6mm** @ **25mm/s** [thanks](https://youtu.be/GXSqZ68UdsE)
+
+##### Cura > Settings > Built Plate Adhesion > Raft
+
+- A suggested setting for rafts are
+  - **air gap** _0.2_
+  - **top layer thickness** _0.12_ same as material layer height setting
+  - **middle thickness** _0.16_
+
 <a id="useful-links"></a>
 
 ## Useful Links
