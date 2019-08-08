@@ -317,6 +317,17 @@ To assign a specific color to an object in Blender to easily distinguish between
   - **top layer thickness** _0.12_ same as material layer height setting
   - **middle thickness** _0.16_
 
+### 3D Printing > Creality
+
+- A stable height and quality print was achieved going about 13" up from the built plate, beyond that things began to get sketchy.
+
+- **400mm** ~ _15.74803inches_
+- **300mm** ~ _11.8inches_
+
+- A good way to calculate layer height
+  - **Layer Height** ≤ 8% of nozzle diameter
+ > A creaity cr-10s pro has a stock nozzle diameter of **0.4mm**
+
 <a id="useful-links"></a>
 
 ## Useful Links
