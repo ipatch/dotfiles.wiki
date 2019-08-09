@@ -324,9 +324,17 @@ To assign a specific color to an object in Blender to easily distinguish between
 - **400mm** ~ _15.74803inches_
 - **300mm** ~ _11.8inches_
 
-- A good way to calculate layer height
+- A good way to calculate **maximum** layer height
   - **Layer Height** ≤ 8% of nozzle diameter
  > A creaity cr-10s pro has a stock nozzle diameter of **0.4mm**
+
+- I watched conflicting videos where some people claim that a thicker layer height will produce a stronger part whereas a thinner layer height will produce a stronger part.
+
+- From watching various videos a thicker layer height allows for more drastic overhangs.
+
+#### 3D Printing > Creality > CR-10S Pro
+
+- The version of the **cr-10s pro** I have comes with a v2.4.1 motherboard
 
 <a id="useful-links"></a>
 
