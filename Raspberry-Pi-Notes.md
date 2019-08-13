@@ -346,12 +346,21 @@ root=/dev/mmcblk0p2
 
 5. After the saves have been made, attempt to boot the Raspbian system on a Pi to make sure the changes are working properly, ie. the Pi can boot.
 
-> If the Pi can boot then resize the root partition using GParted
+**Update** August 2019
+
+- backup the **boot** partition before resizing / shrinking the root partition.
+
+> The default boot partition of a Raspbian install is formatted with a FAT32 filesystem.
+
+Simply copy the contents of the files somewhere safe
 
 ```shell
-sudo apt-get update
-sudo apt-get install gparted
+cp -ivr /Volumes/boot/* /path/to/backup-of-raspbian-boot-vol/
 ```
+
+> After the boot partition has been backed up, delete the partition, then resize the root partition to the desired size.
+
+❗️ A MacBook with an SD card can be used in conjunction with VirtualBox to boot a GParted ISO and mount the uSD card to delete the boot partition and resize the root partition. [**see**](https://superuser.com/questions/373463/how-to-access-an-sd-card-from-a-virtual-machine) for more details on accessing the SD card port of a MacBook Pro from within a Virtual Machine.
 
 6. Resize the **root** partition to the desired size.
 
@@ -368,22 +377,10 @@ mount /dev/sd[X]1 /path/to/some/mount/point
 9. Copy the contents of the **boot** partiton to a place on the local file sytem.
 
 ```shell
-cp -riv /media/boot ~/tmp/boot.update
+cp -riv /path/to/backed/up/boot-volume/* /path/to/uSD/new/boot/volume
 ```
 
-> Make certain to **unmount** the **boot** partiton after copying the contents of the **boot** partition.
-
-10. Delete the original **boot** partition.
-
-11. Create a new boot partition to fill the free space using GParted
-
-12. Copy the contents of **~/tmp/boot.update** to the _new_ **boot** partition. 
-
-```shell
-cp -irv ~/tmp/boot.update/* /media/boot/
-```
-
-13. Cross fingers and power off pi, and swap out micro SD cards, and see if new Raspbian OS will boot.
+> The above steps can be peformed on a Raspberry Pi itself if two uSD cards and a uSD card reader is present.  Also GParted can be launched with X11 forwarding if need be.
 
 <a id="raspi-soft-blocking"></a>
 
