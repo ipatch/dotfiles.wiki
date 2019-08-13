@@ -336,6 +336,20 @@ To assign a specific color to an object in Blender to easily distinguish between
 
 - The version of the **cr-10s pro** I have comes with a v2.4.1 motherboard
 
+##### 3D Printing > Creality > CR-10S Pro > Upgrades
+
+> ❗️ the info in this section is gunna be kindof random for the time being, as it's a transcribe of a collection of notes I've been making for doing various upgrades to a CR-10S Pro, circa August 2019
+
+- The most common connectors found on the logic board for the **CR-10S Pro** are [**JST**](https://en.wikipedia.org/wiki/JST_connector)
+  - JST connectors come in a variety of pin outs and pin arrangements, however a standard **0.1"** jumper can be connected to any pin out on the logic board.
+  - To the best of my knowledge the spacing for the various JST connectors on the logic board are **1.25mm**
+
+###### Supplies
+
+- _clear_ heat shrink tube / tubing can also be referred to as **natural**.
+- **AWG** refers to wire pitch / gauge
+
+
 <a id="useful-links"></a>
 
 ## Useful Links

@@ -567,6 +567,16 @@ https://github.com/aircrack-ng/rtl8812au
 
 The README in the repo contains instructions to build for both a Raspberry Pi 3b and 3b+
 
+❗️ Modern versions of the driver have been having issues with the **Archer** wireless card(s) and until a fix is applied to the driver, it is suggested to checkout from
+
+```shell
+https://github.com/aircrack-ng/rtl8812au/commit/0eda114fda2b66682deff77b1259c0aa6d2e6206
+```
+
+See this issue [#327](https://github.com/aircrack-ng/rtl8812au/issues/327)
+
+❗️ The driver currently also requires being built using a 32bit toolchain as a 32bit kernel module even for rpi 3b+ and rpi 4.
+
 #### Useful Links
 
 - [wikidevi.com](https://wikidevi.com/)
