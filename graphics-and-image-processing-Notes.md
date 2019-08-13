@@ -14,7 +14,7 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a id="recording-terminal-screencasts"></a>
+    <a id="recording-terminal-screencasts"></a>
 
 ## Recording Terminal Screencasts
 
@@ -58,7 +58,7 @@ The iPhone 6 includes a 8 megapixel camera on the back side of the phone. When t
 - [aspect ratio calculator](https://andrew.hedges.name/experiments/aspect_ratio/)
 - [megapixel to image res calculator](https://www.pointsinfocus.com/tools/megapixels-to-image-resolution-calculator/)
 
-<a id="working-with-inkscape"></a>
+    <a id="working-with-inkscape"></a>
 
 ## Working with Inkscape [🔝](#contents)
 
@@ -131,7 +131,7 @@ frame 1 (1000ms)
 
 - [Creating a round image from a rectangle](https://stackoverflow.com/a/999563/708807)
 
-<a id="working-with-3d"></a>
+    <a id="working-with-3d"></a>
 
 ## Working with 3D
 
@@ -213,27 +213,27 @@ _todo_ insert **explanation gif**
 
 - **tags** #stl #export #exporting #3dprinting #3d-print
 
-In order to preserve scale of a model that has been made using Blender a couple of settings need to be adjusted.
+    In order to preserve scale of a model that has been made using Blender a couple of settings need to be adjusted.
 
-> ❗️ Most if not all 3D printers work on a **mm** _milimeter_ measurement / sizing scale.
+    > ❗️ Most if not all 3D printers work on a **mm** _milimeter_ measurement / sizing scale.
 
-> ❗️ **stl** files do not conform to a specific unit for model sizes, ie. a **stl** does not know what a blender unit is.
+    > ❗️ **stl** files do not conform to a specific unit for model sizes, ie. a **stl** does not know what a blender unit is.
 
 - Make certain the **Units** within the **Properties** > **Scene** Editor is set to _Metric_ and the **Unit Scale** is set to _0.001_
 
 - ❗️ If exporting a single object, ie. only the selected object within a scene the scale of the object may need to be adjusted itslef.
   - When I was modeling a **M8** nut the scale of the nut was **NOT** correct using a **Unit Scale** of **0.001**, however scaling the nut constructed using **Bolt Factory** _10x_ dialed the size of the nut for experimenting with 3d printing.
 
-![blender export stl settings](https://i.imgur.com/IUqG27dm.png)
+      ![blender export stl settings](https://i.imgur.com/IUqG27dm.png)
 
-When exporting a model / mesh to an **stl** file to be opened in Cura set the following export settings
+      When exporting a model / mesh to an **stl** file to be opened in Cura set the following export settings
 
 - Scale 1.0
 - ❗️ make certain _scene unit_ is not checked when exporting.
 
-![blender properties editor](https://i.imgur.com/JhUnMS2m.png)
+    ![blender properties editor](https://i.imgur.com/JhUnMS2m.png)
 
-<a id="working-with-blender-2.79"></a>
+    <a id="working-with-blender-2.79"></a>
 
 ### Working with Blender 2.79
 
@@ -241,11 +241,11 @@ When exporting a model / mesh to an **stl** file to be opened in Cura set the fo
 
 - **Editors** in Blender are different types of _windows_ ie. **3D View** and **File Browser** are two different types of **editors**.
 
-Editors can be _split_ or _joined_ by RMB click on the edge of the editor.
+    Editors can be _split_ or _joined_ by RMB click on the edge of the editor.
 
 - [**stackexchange** > close / open editor](https://blender.stackexchange.com/questions/1223/how-to-close-open-a-view-panel)
 
-<a id="setting-up-units-and-scene-measurements"></a>
+    <a id="setting-up-units-and-scene-measurements"></a>
 
 #### Setting up units and scene measurements
 
@@ -265,13 +265,13 @@ To add to a selection LMB while holding <kbd>shift</kbd> and, likewise a selecte
 
 - [**YouTube** > Working with object Pivot Points](https://www.youtube.com/watch?v=-ogdeLCXw9o)
 
-<a id="snapping-in-blender"></a>
+    <a id="snapping-in-blender"></a>
 
 #### Snapping in Blender
 
 - [**YouTube** > Snapping to objects or grid](https://www.youtube.com/watch?v=M1CDT17Zik0)
 
-<a id="working-with-rulers"></a>
+    <a id="working-with-rulers"></a>
 
 #### Working with _rulers_
 
@@ -296,7 +296,6 @@ To assign a specific color to an object in Blender to easily distinguish between
 3. Create a new material, and adjust color of the material using the sphere.
 4. Select an object in the scene and then apply the newly created material to the object.
 
-
 <a id="working-with-cura"></a>
 
 ### Cura 4.x > Working with Cura
@@ -317,6 +316,10 @@ To assign a specific color to an object in Blender to easily distinguish between
   - **top layer thickness** _0.12_ same as material layer height setting
   - **middle thickness** _0.16_
 
+### 3D Printing
+
+- a **nickel coated copper** can reach temperatures required to print poly carbonate
+
 ### 3D Printing > Creality
 
 - A stable height and quality print was achieved going about 13" up from the built plate, beyond that things began to get sketchy.
@@ -326,7 +329,7 @@ To assign a specific color to an object in Blender to easily distinguish between
 
 - A good way to calculate **maximum** layer height
   - **Layer Height** ≤ 8% of nozzle diameter
- > A creaity cr-10s pro has a stock nozzle diameter of **0.4mm**
+      > A creaity cr-10s pro has a stock nozzle diameter of **0.4mm**
 
 - I watched conflicting videos where some people claim that a thicker layer height will produce a stronger part whereas a thinner layer height will produce a stronger part.
 
@@ -341,16 +344,22 @@ To assign a specific color to an object in Blender to easily distinguish between
 > ❗️ the info in this section is gunna be kindof random for the time being, as it's a transcribe of a collection of notes I've been making for doing various upgrades to a CR-10S Pro, circa August 2019
 
 - The most common connectors found on the logic board for the **CR-10S Pro** are [**JST**](https://en.wikipedia.org/wiki/JST_connector)
-  - JST connectors come in a variety of pin outs and pin arrangements, however a standard **0.1"** jumper can be connected to any pin out on the logic board.
+  - JST connectors come in a variety of pin outs and pin arrangements, however a standard **0.1"22AWG** jumper can be connected to any pin out on the logic board.
   - To the best of my knowledge the spacing for the various JST connectors on the logic board are **1.25mm**
+- The 30pin ribbon cable that comes with the printer is ~ 4 feet 3 inches in length and has ten unique colors on the cable that start with brown and end with black.
+- A _22AWG_ jumper wire should supply enough amperage for every current version of a rpi as it can provide a steady 3A in a chassis configuration, ie. under 1ft wire length.
+- the 30pin ribbon cable uses what I believe to be a [**IDC** connecter](https://en.wikipedia.org/wiki/Insulation-displacement_connector) on both ends for termination and it appears the pitch of the pins is ~ 2.54mm ie. 0.1 inch.
+    > the pitch is measured from the center of a pin to the center of a parallel pin.
+  - [ ] **TODO** uncertain of the AWG for the wire used in the 30pin cable.
+- ❗️ **MOST** if not all electronics powered from the 30pin ribbon cable are **polarity** dependent, ie. the hot end fan JST connectors must be plugged in a certain way, ie. black wire _negative_ has to be plugged in to the _negative_ output from the logic board.
 
 ###### Supplies
 
 - _clear_ heat shrink tube / tubing can also be referred to as **natural**.
 - **AWG** refers to wire pitch / gauge
+- _purchased_ **soundoriginal** 12V blower _5015_ fan from amz where the red 28AWG wire is positive and the black is negative.
 
-
-<a id="useful-links"></a>
+    <a id="useful-links"></a>
 
 ## Useful Links
 
@@ -364,7 +373,7 @@ To assign a specific color to an object in Blender to easily distinguish between
 - [20 best sites to download vectors](https://dcrazed.com/websites-download-free-vector/)
 - [flaticon.com](https://www.flaticon.com/)
 
-<a id="todos"></a>
+    <a id="todos"></a>
 
 ## TODOs
 

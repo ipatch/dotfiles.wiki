@@ -1,11 +1,11 @@
 ## Frequent Flyers ✈️
 
-- [**Linux and macOS Administration Notes**](linux-macos-administration-Notes)
+- 🐧 ⌘ [**Linux and macOS Administration Notes**](linux-macos-administration-Notes)
 - [**Vim & Neovim Notes**](vim-neovim-Notes)
 - [**git Notes**](git-Notes)
-- [**fish shell Notes**](fish-shell-Notes)
+- 🐠 [**fish shell Notes**](fish-shell-Notes)
 - [**ECMAScript Tooling**](https://github.com/ipatch/dotfiles/tree/master/lang/javascript/README.md)
-- [**Raspberry Pi Notes**](raspberry-pi-Notes)
+- 🥧 [**Raspberry Pi Notes**](raspberry-pi-Notes)
 
 ## ❤️ ~/.🛠🐈
 
