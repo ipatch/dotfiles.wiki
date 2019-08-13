@@ -338,7 +338,11 @@ The default Raspbian Stretch image has a 50MB **boot** partition, which inadequa
 root=/dev/mmcblk0p2
 ```
 
-4. Change **/etc/fstab** _PARTUUID_ entries to reflect the **/dev/mmcblk0[1-2]** entries
+> A default Raspbian install stores the root partition on the second partition of the uSD card.
+
+4. Change **/etc/fstab** _PARTUUID_ entries to reflect the **/dev/mmcblk0p[1-2]** entries
+
+> ❗️ When specifying block devices for **fstab** entries make sure to **REMOVE** the _PARTUUID_ at the beginning of the entry using a block ID.
 
 5. After the saves have been made, attempt to boot the Raspbian system on a Pi to make sure the changes are working properly, ie. the Pi can boot.
 
