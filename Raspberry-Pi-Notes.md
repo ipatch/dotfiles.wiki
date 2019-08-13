@@ -335,7 +335,7 @@ The default Raspbian Stretch image has a 50MB **boot** partition, which inadequa
 3. Change **/etc/cmdline.txt** entry from **root=PARTUUID=[HASH]-02** to
 
 ```conf
-root=/dev/mmcblk0p
+root=/dev/mmcblk0p2
 ```
 
 4. Change **/etc/fstab** _PARTUUID_ entries to reflect the **/dev/mmcblk0[1-2]** entries
