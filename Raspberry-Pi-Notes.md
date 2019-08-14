@@ -425,6 +425,12 @@ blacklist brcmutil
 
 ## Raspberry Pi wireless networking
 
+If adding an additional access point to connect to ie. connecting to a new router and using **raspi-config** then **wpa** will need to be restarted.
+
+```shell
+wpa_cli -i wlan0 reconfigure
+```
+
 ### mDNS Raspbian Support
 
 Raspbian based off of Debian Stretch 9.9 should come with mDNS support of the box, but if the hostname is changed, then more than likely the pi will need to be rebooted.  mDNS support and manually be added to Raspbian
