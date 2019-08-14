@@ -149,9 +149,9 @@
     <li><a href="#mediawiki">MediaWiki</a></li>
     <li><a href="#working-with-systemd">Working with systemd</a></li>
     <li><a href="#working-with-man-pages">Working with <code>man</code> pages</a></li>
-      <ul>
-      <li><a href="#useful-links-man-pages"><strong>Useful Links</strong> man pages</a></li>
-      </ul>
+    <ul>
+    <li><a href="#useful-links-man-pages"><strong>Useful Links</strong> man pages</a></li>
+    </ul>
     <li><a href="#working-with-ld">Working with <code>ld</code></a></li>
   </ul>
 </details>
@@ -2821,6 +2821,26 @@ To instert a newline or line break using Messages
 ## Linux [🔝](#contents)
 
 - [ ] **TODO** Add a graphic to symbolize GNU+Linux to quickly see when browsing document in a web browser!
+
+<a id="working-with-dkms"></a>
+
+### Working with dkms
+
+To print a list of _added_ dkms modules in the various versions of linux kernels
+
+```shell
+sudo dkms status
+```
+
+> ❗️ there is a difference between a **addedd** and **installed** kernel module.
+
+To remove a **dkms** kernel module for all kernels present on a system
+
+```shell
+dkms remove <module>/<module-version> --all
+```
+
+> The **--all** flag should remove all versions of the specified module for all kernels on the system.
 
 <a id="linux-general-commands"></a>
 
