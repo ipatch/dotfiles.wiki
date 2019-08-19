@@ -57,6 +57,28 @@ To install ffmpeg with all the goodies 🍩 🥃 🍪
 brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 ```
 
+To rotate a video using **ffmpeg**, ie. rotate a video recorded in _portrait_ mode via an iOS device to _landscape_ ie. more suitable for watching on YouTube.
+
+- **method 1** should not reencode video but rather fill unused space with black bars.
+
+    ```shell
+    ffmpeg -i [input.mov] -metadata:s:v rotate="90" -codec copy [output.mov]
+    ```
+
+    > ❗️ the `"transpose=[0,1,2,3]"` _options_ have since been deprecated, and it more suitable to use `"transpose=[cclock_flip,clock,cclock,clock_flip]"`
+
+- **method 2** should reencode the video but the video **not** contain blackbars
+
+    ```shell
+    ffmpeg -i [input.mov] -vf "transpose=cclock" [output.mov]
+    ```
+
+    > ❗️ the above cmd will reencode both the audio and video, ⌚️ that said, the audio can be copied without reencoding as we only need to rotate the video.
+
+    ```shell
+    ffmpeg -i [input.mov] -vf "transpose=cclock" -c:a copy [output.mov]
+    ```
+
 To transcode a x265 HEV1 encoded video file
 
 ```shell
