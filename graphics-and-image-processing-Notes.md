@@ -359,9 +359,11 @@ To assign a specific color to an object in Blender to easily distinguish between
 - **AWG** refers to wire pitch / gauge
 - _purchased_ **soundoriginal** 12V blower _5015_ fan from amz where the red 28AWG wire is positive and the black is negative.
 
-    <a id="useful-links"></a>
+<a id="useful-links"></a>
 
 ## Useful Links
+
+- [**ipatch/dotfiles/wiki** Video Production Notes](https://github.com/ipatch/dotfiles/wiki/video-production-Notes)
 
 - [scotch.io - Animating Elements Along SVG Paths](https://scotch.io/tutorials/animating-elements-along-svg-paths-introducing-pathslider)
 - [codepen.io - Animated SVG Avatar](https://codepen.io/dsenneff/pen/QajVxO)
@@ -373,7 +375,7 @@ To assign a specific color to an object in Blender to easily distinguish between
 - [20 best sites to download vectors](https://dcrazed.com/websites-download-free-vector/)
 - [flaticon.com](https://www.flaticon.com/)
 
-    <a id="todos"></a>
+<a id="todos"></a>
 
 ## TODOs
 
