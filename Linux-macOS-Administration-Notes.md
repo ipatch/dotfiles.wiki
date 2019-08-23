@@ -563,6 +563,10 @@ To verify the pattern has been erased
 pt "<<<<<<< HEAD"
 ```
 
+#### GNU sed > Useful Links
+
+- To see how I used GNU sed to process entries in my **$PATH** environment variable for fish shell, [**see**](https://github.com/fish-shell/fish-shell/issues/2639#issuecomment-524386561)
+
 <a id="working-with-gnu-coreutils"></a>
 
 ### Working with GNU Core Utilities [🔝](#contents)
