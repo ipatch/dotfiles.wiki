@@ -413,7 +413,7 @@ git rm --cached -r .
 
 ## git merge [🔝](#contents)
 
-###### #git #single #merge #OneFile
+###### #git #single #merge #OneFile #checkout #hot #HotFix
 
 To merge in a single file from a remote counterpart from a different branch or even a different remote, ie. _upstream_
 
