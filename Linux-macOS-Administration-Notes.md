@@ -1508,9 +1508,20 @@ To syntax check a source file that can be compiled with **clang** use the **-fsy
 
 ### Working with files in Finder [🔝](#contents)
 
+###### #Finder #HideAllWindows #HideAllApplications #macOS #OnlyShowDesktop #DisplayDesktop
+
 To toggle the visibility 🙈 of hidden files in macOS >= Sierra
 
 <kbd>⌘</kbd>+<kbd>shift</kbd>+<kbd>.</kbd>
+
+A workflow for for hiding all windows including **Finder** ie. to only show the desktop is to
+
+1. Make sure the **Finder.app** is in focus ie. the Finder menu bar is presented
+2. **Hide Others** <kbd>⌘</kbd> + <kbd>⌥</kbd> + <kbd>h</kbd>
+  a. One all other application windows have been hidden but the finder window.
+3. Close the active finder window, or even _Quit_ the **Finder.app**
+  a. Then there shouldn't be any application windows visible.
+> See notes contained within this document for allowing to _Quit_ **Finder**
 
 To hide all icons on the desktop
 
