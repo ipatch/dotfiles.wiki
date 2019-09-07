@@ -286,6 +286,16 @@ cannot delete non-empty directory:
 
 #### Useful `rsync` commands [🔝](#contents)
 
+**dat new new new** rsync command
+
+```shell
+rsync \
+...
+--filter 'protect /path/to/dir/to/not/delete/but/add/new/files'
+/path/to/src
+/path/to/destination/
+```
+
 To backup a file or dir without preserving **UID** and **GID**
 
 ```shell
