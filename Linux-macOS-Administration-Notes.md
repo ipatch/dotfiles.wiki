@@ -325,6 +325,8 @@ A useful command that can compliment the above rsync command when backing up fil
 ##### Complimentary `watch` commands
 
 ```shell
+watch -n 1 -d 'du -hs ~/path/of/dir/to/watch
+echo "the below two cmds not hotdog recently"
 watch -d -n1 -c -x du -hs /path/to/bkup/dir/to/watch/
 watch -d -n1 -c -x du -s /path/to/bkup/dir/to/watch/
 ```
