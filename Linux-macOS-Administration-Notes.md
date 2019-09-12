@@ -982,6 +982,26 @@ ln -sf ./gnuman ./man
 
 After the above directories have been copied the **man** command should be able to read the accomponying man pages for the commands.
 
+<a id="working-with-compressed-files"></a>
+
+### Working with compressed files
+
+To extract a password protected file
+
+```shell
+unzip -p 4242 /path/to/file.zip
+```
+
+If the below error occurs when trying to extract a zip file
+
+```shell
+unsupported compression method 99
+```
+
+```shell
+7z x -p 4242 /path/to/file.zip
+```
+
 <a id="macOS"></a>
 
 ## macOS [🔝](#contents)
