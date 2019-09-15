@@ -1864,6 +1864,8 @@ dd if=/path/to/myISO.iso of=/dev/myUSB bs=1m
 
 #### Creating a Bootable Windows 10 USB Install Drive for Intel Macs [🔝](#contents)
 
+- **Rufus** can be used to create a bootable USB Windows 10 install disk.  Rufus provides options to create a bootable USB for both BIOS and UEFI systems. 👍
+
 The quickest and most painless way of creating a bootable Windows 10 USB drive on macOS is to use **Boot Camp Assistant** provided by Apple.
 
 > 🚨 A bootable Windows 10 USB Install drive created with **Boot Camp Assistant** will only work with a Intel Mac, ie. modern MacBook Pro, and **will not** work with other UEFI laptops!  **Etcher.app** will NOT be able to create a bootable Windows 10 USB drive. 😩
