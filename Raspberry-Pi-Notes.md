@@ -11,7 +11,7 @@
 - [Build a Cross-Compile Toolchain for Raspi using docker](#cross-compile-using-docker)
 - [Setup an additional `apt` source](#setup-an-additional-apt-source)
 - [Using Raspberry Pi as a DVR](#using-raspi-as-a-dvr)
-- [Using Raspberry Pi as a Router](#using-raspi-as-a-router)
+- [Using Raspberry Pi as a Router](#using-raspberry-pi-as-a-router)
 - [Working with ext filesystems on macOS](#working-with-ext-filesystems-on-macos)
   - [Enable read & write support for ext filesystems in macOS](#enable-read-write-ext-macos)
 - [Firefox](#firefox)
@@ -555,6 +555,26 @@ http://hostname-of-raspi.local:9981
 <a id="using-raspberry-pi-as-a-router"></a>
 
 ## Using Raspberry Pi as a router
+
+<a id="working-with-pihole"></a>
+
+### Working with pihole
+
+###### tags
+
+- #pihole #raspberry pi #raspberrypi #web #webinterface #admin #interface
+
+To access the pihole web admin interface
+
+```shell
+http://IP_ADDRESS_OF_RASPBERRYPI/admin
+```
+
+<strong>Example</strong>
+
+```shell
+https://10.0.1.42/admin
+```
 
 ### Hardware
 
