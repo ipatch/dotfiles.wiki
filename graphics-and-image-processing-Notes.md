@@ -339,6 +339,8 @@ To assign a specific color to an object in Blender to easily distinguish between
 
 - The version of the **cr-10s pro** I have comes with a v2.4.1 motherboard
 
+The **CR 10S Pro** has a _magic number_ of **0.04** as most if not all Creality printers have a magic number of **0.04** This number refers to the layer height of a print.  The layer height is determined by the stepper motors for the printer and does **not** refer to the micro stepping of the stepper motors.  There is a [great video](https://www.youtube.com/watch?v=WIkT8asT90A) of this _magic number_ correlating to the stepper motors.
+
 ##### 3D Printing > Creality > CR-10S Pro > Upgrades
 
 > ❗️ the info in this section is gunna be kindof random for the time being, as it's a transcribe of a collection of notes I've been making for doing various upgrades to a CR-10S Pro, circa August 2019
