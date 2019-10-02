@@ -113,7 +113,7 @@ The GIMP scripts, **.scm** contained within this dotfiles repo are contained wit
 
 ### GIMP > Working with guides
 
-> writting this down ...finally because I always to relearn how to do this
+> writting this down ...finally because I always have to relearn how to do this
 
 To move a guide in GIMP hold down the <kbd>shift</kbd> with the mouse cursor over the guide, and when the guide color changes from blue to red, then the guide can be moved using the mouse.
 
