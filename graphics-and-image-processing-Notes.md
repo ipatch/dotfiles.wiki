@@ -11,6 +11,7 @@
 - [Working with 3D](#working-worth-3d)
   - [Working with Blender 2.80](#working-with-blender-2.80)
   - [Working with Blender 2.79](#working-with-blender-2.79)
+- [3D Printing](#3d-printing)
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
@@ -143,7 +144,7 @@ frame 1 (1000ms)
 
     <a id="working-with-3d"></a>
 
-## Working with 3D
+## Working with 3D Software
 
 <a id="working-with-blender-2.80"></a>
 
@@ -326,34 +327,35 @@ To assign a specific color to an object in Blender to easily distinguish between
   - **top layer thickness** _0.12_ same as material layer height setting
   - **middle thickness** _0.16_
 
+<a id="3d-printing"></a>
+
 ### 3D Printing
 
-- a **nickel coated copper** can reach temperatures required to print poly carbonate
+- a **nickel coated copper** nozzle can reach temperatures required to print poly carbonate based filaments.
 
-### 3D Printing > Creality
+<a id="3d-printing-objects-nuts-bolts"></a>
 
-- A stable height and quality print was achieved going about 13" up from the built plate, beyond that things began to get sketchy.
+#### 3D Printing > Objects > Nuts and Bolts
 
-- **400mm** ~ _15.74803inches_
-- **300mm** ~ _11.8inches_
+- [**yt** > 3d printing nuts & bolts _3D Printing Nerd_](https://www.youtube.com/watch?v=QF5aZz2k0bg)
 
-- A good way to calculate **maximum** layer height
-  - **Layer Height** ≤ 8% of nozzle diameter
-      > A creaity cr-10s pro has a stock nozzle diameter of **0.4mm**
+#### 3D Printing > Objects > Benchmarking
 
-- I watched conflicting videos where some people claim that a thicker layer height will produce a stronger part whereas a thinner layer height will produce a stronger part.
-
-- From watching various videos a thicker layer height allows for more drastic overhangs.
+[**thingiverse** > first layer testing](https://www.thingiverse.com/thing:2177790)
 
 #### 3D Printing > Creality > CR-10S Pro
 
-- The version of the **cr-10s pro** I have comes with a v2.4.1 motherboard
+[**creality3d.cn** > Official Homepage](https://www.creality3d.cn/creality-cr-10s-pro-3d-printer-p00253p1.html)
+
+> the above link provides files for both the lcd and firmware
+
+- The version of the **CR-10s pro** I have comes with a v2.4.1 motherboard
 
 The **CR 10S Pro** has a _magic number_ of **0.04** as most if not all Creality printers have a magic number of **0.04** This number refers to the layer height of a print.  The layer height is determined by the stepper motors for the printer and does **not** refer to the micro stepping of the stepper motors.  There is a [great video](https://www.youtube.com/watch?v=WIkT8asT90A) of this _magic number_ correlating to the stepper motors.
 
 ##### 3D Printing > Creality > CR-10S Pro > Upgrades
 
-> ❗️ the info in this section is gunna be kindof random for the time being, as it's a transcribe of a collection of notes I've been making for doing various upgrades to a CR-10S Pro, circa August 2019
+> ❗️ the info in this section is gunna be, kindof random for the time being, as it's a transcribe of notes I've been making for doing various upgrades to a CR-10S Pro, circa August 2019
 
 - The most common connectors found on the logic board for the **CR-10S Pro** are [**JST**](https://en.wikipedia.org/wiki/JST_connector)
   - JST connectors come in a variety of pin outs and pin arrangements, however a standard **0.1"22AWG** jumper can be connected to any pin out on the logic board.
