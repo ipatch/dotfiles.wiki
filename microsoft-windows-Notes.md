@@ -231,6 +231,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 ## Useful Links [🔝](#contents)
 
+- [microsoft.com | working with various SMB{1,2,3} protocols](https://support.microsoft.com/en-us/help/2696547/detect-enable-disable-smbv1-smbv2-smbv3-in-windows-and-windows-server)
 - [cmder.net - An alternative to command prompt](http://cmder.net/)
 - [chocolatey.org - Package Manager](https://chocolatey.org/)
 - [microsoft.com - Windows 10 download](https://www.microsoft.com/en-us/software-download/windows10ISO)

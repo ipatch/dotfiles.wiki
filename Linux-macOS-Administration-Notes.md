@@ -1508,6 +1508,8 @@ $USER/Developer/Xcode/iOS DeviceSupport/[MAJOR.MINOR.PATCH]
 
 #### Working with Xcode from the command line [🔝](#contents)
 
+macOS 10.13 High Sierra, file tagging using color labels appears to be broken. [see](https://discussions.apple.com/thread/8232839)
+
 To compile an [Objective-C](https://en.wikipedia.org/wiki/Objective-C) file from the CLI on macOS, use **xcrun**
 
 ```shell
