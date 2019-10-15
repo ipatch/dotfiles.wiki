@@ -60,6 +60,8 @@
 </details>
 </details>
 
+❗️ All all macOS related notes that were once in this doc have been migrated to [macos-administration-Notes.md](macos-administration-Notes) and all Linux specific notes have been migrated to [linux-administration-Notes.md](linux-administration-Notes) within this respected wiki.
+
 <a id="nix-bsd-macos-universal-tooling"></a>
 
 ## *nix, BSD, & macOS Universal Tooling [🔝](#contents)
