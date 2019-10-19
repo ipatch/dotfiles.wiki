@@ -106,6 +106,8 @@ set termguicolors
 
 ### tmux > General Notes > fresh install
 
+###### tags, #tmux #mouse #enable
+
 If working with tmux on a system where tmux has just been installed and getting mouse support going before setting up a **$HOME/.tmux.conf** then run the below command
 
 ```shell
