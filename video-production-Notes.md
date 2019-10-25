@@ -57,6 +57,17 @@ To install ffmpeg with all the goodies 🍩 🥃 🍪
 brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 ```
 
+### ffmpeg Examples
+
+To transcode a video to **x264** from a prior codec such **XVID**
+
+```shell
+ffmpeg -i [input.avi] -c:v libx264 -crf 19 -preset slow -c:a aac -b:a 192k -ac 2 [output.mp4]
+```
+
+> - **[input.avi]** obviously refers to the media file to transcode
+> - **-crf 19** quality of the output video, lower equals higher quality
+
 To rotate a video using **ffmpeg**, ie. rotate a video recorded in _portrait_ mode via an iOS device to _landscape_ ie. more suitable for watching on YouTube.
 
 - **method 1** should not reencode video but rather fill unused space with black bars.
