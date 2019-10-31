@@ -42,6 +42,71 @@
 
 ## Gotchas 😬 [🔝](#contents)
 
+### Working with multiple forks in a single git repo
+
+#### Use Case _Working with the Marlin Firmware_
+
+Git allows me to track multiple remote _forks_ in a single git repo which is helpful for containing different branches of different forks of a single project within a single local dir / git repo.  However there are some caveats when setting up a project this way.  These notes should not be taken as gospel but rather considered a _reasonable_ practice, and **not** even considered a **best** practice, for the fact that I haven't extensively use git for such means.
+
+For my particular use case, I forked the Marlin Firmware for a GitHub to work on my local changes of the Marlin source for my specific 3d printer. I setup my fork to be the **origin** of the marlin fork, and set the **upstream** to be the official Marlin repo, so that I can pull in upstream changes from the official marlin repo at my leasure, while maintaining my local changes and not creating an entire mess of the project.  That said, [InsanityAutomation](github.com/InsanityAutomation/Marlin) maintains an active fork of the Marlin repo specific to Creality printers, which I would also like to checkout branches and experiment with features from his / her fork. I might have forked and cloned InsanityAutomation's fork of Marlin as well within a completely separate local directory on my box, and that seems like a _code smell_ for maintaining separate local directories of essentially the same proect, so instead forking forks and forgetting what is exactly where, since _IA_ forked the same git project as myself, and I setup my local fork of Marlin to track his fork of Marlin, so I only have one directory on my box containing the Marlin source, but have setup multiple _remotes_ tracking multiple forks of the Marlin firmware.
+
+##### Example
+
+To list all remotes _can be considered remote git projects_ that are forked from the Marlin source.
+
+```shell
+git remotes
+```
+
+###### Output
+
+```shell
+InsanityAutomation      https://github.com/InsanityAutomation/Marlin (fetch)
+InsanityAutomation      https://github.com/InsanityAutomation/Marlin (push)
+origin  https://github.com/ipatch/Marlin.git (fetch)
+origin  https://github.com/ipatch/Marlin.git (push)
+upstream        https://github.com/MarlinFirmware/Marlin (fetch)
+upstream        https://github.com/MarlinFirmware/Marlin (push)
+```
+
+The remotes can be modified with the git subcommands
+
+```shell
+git remote add [NAME OF REMOTE] [https://github.com/[USER]/[PROJECT].git]
+echo "example"
+git remote add origin https://github.com/ipatch/Marlin.git
+```
+
+If a _remote_ needs to be updated
+
+```shell
+git remote set-url [NAME OF REMOTE] [UPDATED URL]
+```
+
+❗️ Even though the local git fork is setup to track a remote, such as for my case, my local fork of Marlin is tracking the official git repo / project, I'm also tracking the _InsanityAutomation_ fork of Marlin, thus the multiple _remotes_, and with out fetching the _objects_ (using that term very loosely here), I will **not** be able to checkout any of the branches specific to the _IA_ fork of marlin, to checkout a remote fork's branch, first **fetch** the remotes _objects_
+
+```shell
+git fetch [NAME OF REMOTE]
+echo "my use case"
+git fetch InsanityAutomation
+```
+
+After fetching the _objects_ (I'm considering these to the _IA_ specific branches of the Marlin project). I can fetch a branch specific to the _IA_ fork of Marlin.
+
+```shell
+git branch --all
+```
+
+```shell
+git checkout [NAME OF REMOTE/NAME OF BRANCH]
+echo "my use case"
+git checkout --track InsanityAutomation/CrealityDwin2.0_Bleeding
+```
+
+❗️ I'd highly suggest creating a local branch from the freshly checked out branch so things **do not** become an entire mess in the future.
+
+##
+
 To download a single directory folder or directory from GitHub the easiest solution I've found is to use **svn checkout**
 
 ```shell
