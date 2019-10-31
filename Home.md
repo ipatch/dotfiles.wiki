@@ -54,20 +54,20 @@ For a pile of poop notes about homebrewing 🍺, ie. **analog** not package mana
 
 <a id="computer-science"></a>
 
-### Computer Science [🔝](#contents)
+### Computer Science
 
 - [**medium.com** learn all data structures in a week](https://codeburst.io/i-learned-all-data-structures-in-a-week-this-is-what-it-did-to-my-brain-547194ed5047)
 - [Desktop compare _2002_ to _2015_](https://anders.unix.se/2015/12/10/screenshots-from-developers--2002-vs.-2015/)
 
 <a id="shells"></a>
 
-### Shells [🔝](#contents)
+### Shells
 
 - [**Rosetta Stone of shells** hyperployglot.org](http://hyperpolyglot.org/unix-shells)
 
 <a id="humor"></a>
 
-### Humor [🔝](#contents)
+### Humor
 
 - [**reddit** PHP Humor](https://www.reddit.com/r/ProgrammerHumor/comments/7uugy8/id_rather_javascript/)
 - [**Wikipedia** List of Emoticons](https://en.wikipedia.org/wiki/List_of_emoticons)
@@ -75,7 +75,7 @@ For a pile of poop notes about homebrewing 🍺, ie. **analog** not package mana
 
 <a id="working-with-dotfiles"></a>
 
-### Working with dotfiles [🔝](#contents)
+### Working with dotfiles
 
 - [**GitHub** fresh](https://github.com/freshshell/fresh)
 
