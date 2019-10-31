@@ -105,7 +105,7 @@ git checkout --track InsanityAutomation/CrealityDwin2.0_Bleeding
 
 ❗️ I'd highly suggest creating a local branch from the freshly checked out branch so things **do not** become an entire mess in the future.
 
-##
+## Gotchas _resumed_
 
 To download a single directory folder or directory from GitHub the easiest solution I've found is to use **svn checkout**
 
