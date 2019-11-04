@@ -91,7 +91,21 @@ The iPhone 6 includes a 8 megapixel camera on the back side of the phone. When t
 - [aspect ratio calculator](https://andrew.hedges.name/experiments/aspect_ratio/)
 - [megapixel to image res calculator](https://www.pointsinfocus.com/tools/megapixels-to-image-resolution-calculator/)
 
-    <a id="working-with-inkscape"></a>
+## Working with raster images
+
+To display metadata for a particular image
+
+```shell
+identify /path/to/file.jpg
+```
+
+To remove all metadata from a raster image
+
+```shell
+exiftool -all= -overwrite_original /path/to/file.jpg
+```
+
+<a id="working-with-inkscape"></a>
 
 ## Working with Inkscape [🔝](#contents)
 
