@@ -246,7 +246,7 @@ git push origin master
 
 <img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/git-squash-commits.gif" alt="" width="800">
 
-<div>
+</div>
 
 ### git rebase Use case [🔝](#contents)
 
