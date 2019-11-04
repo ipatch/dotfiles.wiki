@@ -17,7 +17,7 @@
 - [Email Server Setup Notes **Postfix** & **Dovecot**](email-server-setup-Notes)
 - [Emoji side quest](emoji-side-quest-Notes)
 - [**fish shell Notes**](fish-shell-Notes)
-- [git it got it good](git-it-got-it-good)
+- 🥚 🤓[git it got it good Notes ](git-it-got-it-good)
 - [**git Notes**](git-Notes)
 - [Graphics and Image Processing Notes](graphics-and-image-processing-Notes)
 - [GUI text editor Notes](gui-text-editor-Notes)

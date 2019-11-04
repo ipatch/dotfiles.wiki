@@ -15,7 +15,7 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-    <a id="recording-terminal-screencasts"></a>
+<a id="recording-terminal-screencasts"></a>
 
 ## Recording Terminal Screencasts
 
@@ -31,12 +31,25 @@ To stop the recording
 
 <kbd>control</kbd> + <kbd>d</kbd>
 
+To playback the newly recorded asciicast / screencast recorded with asciinema
+
+```shell
+asciinema play /path/to/recorded/movie.cast
+```
+
 To convert the above recording to animated GIF, which useful when opening a GitHub issue, and you don't want to link to an external site, but rather show the usage behavior in the current issue page internally on GitHub.
 
 ```shell
-cd /path/to/store/cast
-docker run --rm -v $PWD:/data asciinema/asciicast2gif:latest -s 2 file.json file.gif
+cd /opt/docker
+echo "must cd into a directory that is bind mounted within the docker settings"
+docker run --rm -v $PWD:/data asciinema/asciicast2gif:latest -s 2 recording.cast file.gif
 ```
+
+### Gotchas
+
+❗️ The docker container running the process of converting the asciicast to a GIF will **not** be able to access files outside a shared directory / volume docker has read/write access to.  For my particular use case I have `/opt/docker` directory that can be _bind mounted_ within a docker container, so the container and read and write files on the host system.
+
+##
 
 > The above GIF conversion command relies on some form of a docker daemon being accessible from the working computer.
 
