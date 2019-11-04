@@ -47,6 +47,25 @@ docker run --rm -v $PWD:/data asciinema/asciicast2gif:latest -s 2 recording.cast
 
 ### Gotchas
 
+❗️❗️❗️ **November 4, 2019**
+
+**asciicast2gif** has serious issues if trying to convert a cast file with several hundred frames, ie. ~ a cast larger than a minute or so, that said there is a updated command to allow **asciicast2gif** handle the larger file sizes.
+
+```shell
+cd /opt/docker
+echo "cmd for working with large cast files"
+docker run --rm \
+-e "GIFSICLE_OPTS=--lossy=80"
+-e "NODE_OPTS=-max-old-space-size=12288"
+-e "MAGICK_MEMORY_LIMIT=6gb"
+-e "MAGICK_MAP_LIMIT=12gb"
+-v $PWD:/data asciinema/asciicast2gif -s 2 input.{cast,json} output.gif
+```
+
+Much thanks goes [this](https://github.com/asciinema/asciicast2gif/issues/33#issuecomment-380055068) comment on the issue tracker for asciicast2gif
+
+##
+
 ❗️ The docker container running the process of converting the asciicast to a GIF will **not** be able to access files outside a shared directory / volume docker has read/write access to.  For my particular use case I have `/opt/docker` directory that can be _bind mounted_ within a docker container, so the container and read and write files on the host system.
 
 ##

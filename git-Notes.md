@@ -240,6 +240,14 @@ git push origin master
 
 `git rebase` is useful for working on a forked project from GitHub, and one wants to condence all their local / remote commits to one **substantial** commit for easy PR's to the maintainers of the main repo of the locally forked project.
 
+### git rebase Example
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/git-squash-commits.gif" alt="" width="800">
+
+<div>
+
 ### git rebase Use case [🔝](#contents)
 
 You have forked a project on GitHub, and your project is ~ 35 commits ahead of it's forked counterpart.  You want to **squash** all local 35 commits into one.
