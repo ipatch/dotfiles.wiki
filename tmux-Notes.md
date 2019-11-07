@@ -160,7 +160,9 @@ or
 tmux new -s [session-name]
 ```
 
-To create a new tmux session in a **detached** state
+###### tags, #create #background #session #tmux #new
+
+💡 To create a new tmux session in a **detached** state
 
 ```shell
 tmux new -s [session-name] -d
