@@ -199,6 +199,10 @@ brew cask install hyper-canary
 
 ## Setup a multi user brew environment on macOS
 
+### Update November 2019
+
+❗️ See [this](https://stackoverflow.com/a/52708983/708807) stackoverflow answer for using access control lists on macOS for setting up a multi user brew environment, seems to be the least problematic solution I've come across so far.
+
 1. Determine the path of the brew prefix, ie. the path that will be used to store files related to working with homebrew
 2. Check that all users on the system who need access to `brew` are in the **admin** group
 3. **Optional** Add a user to the admin group _if a user needs access to brew_
