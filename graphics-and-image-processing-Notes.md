@@ -62,6 +62,14 @@ docker run --rm \
 -v $PWD:/data asciinema/asciicast2gif -s 2 input.{cast,json} output.gif
 ```
 
+### Example
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/git-squash-commits.gif" alt="large asciicast converted to gif">
+
+</div>
+
 Much thanks goes [this](https://github.com/asciinema/asciicast2gif/issues/33#issuecomment-380055068) comment on the issue tracker for asciicast2gif
 
 ##
