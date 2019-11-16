@@ -246,6 +246,12 @@ To clear scroll back history for a tmux pane
 
 ### Working with Windows
 
+To quickly **jump** between the previous and next window regardless of the window location within a session.
+
+<kbd>prefix</kbd>+<kbd>L</kbd>
+
+> This will **NOT** jump between windows within the same session, but rather jump between previous and current window from the current and previous session.
+
 To rename a tmux window
 
 <kbd>prefix</kbd>+<kbd>,</kbd>
