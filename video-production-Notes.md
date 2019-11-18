@@ -208,6 +208,16 @@ To play a audio & video file, but **not** play the video portion of the file, ie
 mpv --vid=no /path/to/media/file.{mkv,mp4}
 ```
 
+### Quickly recording audio or video with mpv
+
+To record the playback of a audio or video stream using mpv read below.
+
+In short, I setup a couple of key bindings in my **input.conf** to quickly start recording mpv playback using the IPC protocol along with JSON to send a command to the active mpv process using a shell script.  The key binding in the **input.conf** calls the shell script which send a command which contains a JSON response which gets sent to mpv.  mpv then updates the flags / propterties for the current process.
+
+Also the **set_property** and **get_property** can be sent to mpv directly using **echo** with **socot** to send JSON responses to the mpv socket.
+
+> ❗️❗️❗️ **mpv** must be started with ipc socket mode enabled in order to use the above key bindings
+
 ### Useful Key Bindings for mpv
 
 To control the volume output of the audio in mpv via CLI
