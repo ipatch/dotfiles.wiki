@@ -45,6 +45,12 @@
 
 ## General [🔝](#contents)
 
+To toggle / switch a word from UPPERCASE to lowercase in Vim, highlight the word _(visual block works)_ and then from command mode press <kbd>~</kbd>
+
+```vim
+~
+```
+
 ### Working with shell commands in a vim buffer
 
 **tags** shell vim external sh command cmd vim buffer
