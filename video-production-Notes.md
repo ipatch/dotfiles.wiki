@@ -120,7 +120,7 @@ ffmpeg -i IMG_0042-shotcut-cropped.mp4 crop=[WIDTH:HEIGHT:NUM:NUM] -c:a copy IMG
 Now that the image is at a more managable size, and does **not** contain black borders it can be converted to a **gif** using **ffmpeg**
 
 <details>
-<summary>📸<summary>
+<summary>📸</summary>
 
 <!-- insert scree grab of second ffmpeg crop -->
 
