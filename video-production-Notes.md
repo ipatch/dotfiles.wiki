@@ -57,6 +57,88 @@ To install ffmpeg with all the goodies 🍩 🥃 🍪
 brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 ```
 
+### ffmpeg, going from idiot iphone recording to animated gif
+
+> hold on to your butts 🦖
+
+I shoot iphone videos for examples or for whatever reason, and often forget or find it easier to hold the phone in portrait mode, (i know ...lame).  There's plenty of YT tuts about fuzzing the corners to remove the black bars from the video to and not distort the video for YT.  That's not what I'm aiming for, I'd rather crop the unnecessary parts of the video, scale the video to a more appropriate size while preserving the aspect ratio of the framed / cropped elements in the original recording. A combination of **Shotcut** plus **ffmpeg** can be used to crop, encode, reencode, and convert an iphone recording to a sizable animated gif for upload to github to aid in further describing / outlining an issue.
+
+An [example](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware/issues/169) of a gif I uploaded to complement an issue I responded to is located [here](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware/issues/169).  The gif demonstrates cropping of a portrait iphone recording (removing unnecessary parts of the video) while preserving aspect ratio. A useful aspect ratio calculator calculator can be found [here](https://andrew.hedges.name/experiments/aspect_ratio/).
+
+From my experience in recording iphone videos in portrait mode, the video is recorded with an aspect ratio of **1.78** and a resolution of **1920** x **1080**. So viewing the video on a device with a different aspect ratio, ie. a computer monitor, black bars will be added to the video during playback. (something I do not want contained in the final animated gif).
+
+1. Use ffmpeg to detect the black bar regions of the original iphone portrait recording.
+
+```shell
+echo "example of detecting cropable regions of a portrait recording"
+ffmpeg -i IMG_0042.MOV -vf cropdetect -f null -
+```
+
+- The cropped resolution will be printed towards the EOL of the output, in a `crop=[WIDTH]:[HEIGHT]:0:0` format.
+
+2. Use **ffmpeg** to reencode the video with cropped regions, [more info](https://superuser.com/a/810524/148584)
+
+```shell
+ffmpeg -i IMG_0042.MOV -vf crop=[WIDTH]:[HEIGHT]:0:0 -c:a copy IMG_0042-cropped.mp4
+```
+
+The above command will change the **aspect ratio** and **resolution** of the video so it will not contain the black bars on the left and right side of the video.
+
+<details>
+<summary>📸</summary>
+
+<!-- insert screen grab of first ffmpeg crop -->
+
+</details>
+
+3. The newly cropped video can be brought into **Shotcut** and then a **crop** video filter can be applied to the video to frame only the important parts of the video.
+
+> The frame region does not need to be a specific **resolution** or **aspect ratio**
+
+Shotcut should pickup on the resolution of the video, and presently shotcut can use the same integer values for resolution and aspect ratio, ie. **1072** x **1920**.  Also if the final content is planed to be an animated **gif** then exporting the audio from the video is _optional_.  Shotcut will now output a framed video that should have a black bar on the top and bottom of the video.
+
+<details>
+<summary>📸</summary>
+
+<!-- insert grab of shotcut window -->
+
+</details>
+
+4. so once again we will use **ffmpeg** to remove the top and bottom black bars using the **cropdetect** feature of ffmpeg.
+
+```shell
+echo "detect cropped region"
+ffmpeg -i IMG_0042-shotcut-cropped.mp4 -vf cropdetect -f null -
+ffmpeg -i IMG_0042-shotcut-cropped.mp4 crop=[WIDTH:HEIGHT:NUM:NUM] -c:a copy IMG_0042-ffmpeg-crop-02.mp4
+```
+
+Now that the image is at a more managable size, and does **not** contain black borders it can be converted to a **gif** using **ffmpeg**
+
+<details>
+<summary>📸<summary>
+
+<!-- insert scree grab of second ffmpeg crop -->
+
+</details>
+
+5. Convert cropped video to a **gif** using **ffmpeg**
+
+```shell
+echo "convert mp4 video to animated gif, and loop forever"
+ffmpeg -t 3 -i IMG_0042-ffmpeg-crop-02.mp4 -vf "fps=10,scale=320:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1]paletteuse" -loop 0 IMG_0042.gif
+```
+
+<details>
+<summary>📸</summary>
+
+<!-- insert screengrab of final gif img -->
+
+</details>
+
+
+
+##
+
 ### ffmpeg Examples
 
 To transcode a video to **x264** from a prior codec such **XVID**
