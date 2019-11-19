@@ -15,6 +15,14 @@
   - [Working with dotfiles](#working-with-dotfiles)
   - [For your eyes only](#for-your-eyes-only)
 
+##
+
+To reference images contained with the `lib` directory of [this git repo](https://github.com/ipatch/dotfiles.wiki.git) _link for cloning repo_ **not** viewing, prepend the below URL at the beginning, before the media file name,
+
+```
+https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib
+```
+
 <a id="awesome-wikis"></a>
 
 ## Awesome Wikis 🙈 [🔝](#contents)
