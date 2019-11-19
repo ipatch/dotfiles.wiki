@@ -89,6 +89,8 @@ The above command will change the **aspect ratio** and **resolution** of the vid
 
 <!-- insert screen grab of first ffmpeg crop -->
 
+![ffmpeg crop 01](https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/sg-01-ffmpeg-crop-01.png)
+
 </details>
 
 3. The newly cropped video can be brought into **Shotcut** and then a **crop** video filter can be applied to the video to frame only the important parts of the video.
@@ -101,6 +103,9 @@ Shotcut should pickup on the resolution of the video, and presently shotcut can 
 <summary>📸</summary>
 
 <!-- insert grab of shotcut window -->
+
+![shotcut crop](https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/sg-02-shotcut-crop.png)
+
 
 </details>
 
@@ -119,6 +124,8 @@ Now that the image is at a more managable size, and does **not** contain black b
 
 <!-- insert scree grab of second ffmpeg crop -->
 
+![ffmpeg second crop](https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/sg-03-ffmpeg-crop-02.png)
+
 </details>
 
 5. Convert cropped video to a **gif** using **ffmpeg**
@@ -132,6 +139,8 @@ ffmpeg -t 3 -i IMG_0042-ffmpeg-crop-02.mp4 -vf "fps=10,scale=320:-1:flags=lanczo
 <summary>📸</summary>
 
 <!-- insert screengrab of final gif img -->
+
+![ffmpeg convert mp4 to gif](https://raw.githubusercontent.com/wiki/ipatch/dotfiles/lib/sg-04-fin-gif.png)
 
 </details>
 
