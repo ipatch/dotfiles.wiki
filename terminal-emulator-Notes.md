@@ -61,6 +61,14 @@ defaults read -g AppleLocale
 
 ## Working with Alacritty
 
+Working with different font sizes within Alacritty.  The font size within a Alacritty terminal can be adjusted using <kbd>meta</kbd> + <kbd>+</kbd> or <kbd>meta</kbd> + <kbd>-</kbd>.  Keep in mind the actual font size or adjusted font size can not be printed to the terminal or read from the active terminal session.  A possible work around is to open another terminal with the below command
+
+```shell
+alacritty -v
+```
+
+Then adjust the font size similiar to the previous terminal, and look for the font size printed to STDOUT, and then divide that font size by 2.
+
 ### Upgrading Alacritty on macOS
 
 To update Alacritty on macOS there are **two** binaries that need to be updated.
