@@ -1140,7 +1140,7 @@ To get native vim help for fold expressions
 ```
 
 To expand all _code folds_
-<kbd>z</kbd>+<kbd>shift</kbd> then <kbd>o</kbd>
+<kbd>z</kbd>+<kbd>shift</kbd> then <kbd>R</kbd>
 
 To collapse all _code folds_
 <kbd>z</kbd>+<kbd>shift</kbd> then <kbd>m</kbd>
