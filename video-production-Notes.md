@@ -57,6 +57,50 @@ To install ffmpeg with all the goodies 🍩 🥃 🍪
 brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 ```
 
+##
+
+### ffmpeg > hardware acceleration _macOS_
+
+Kindof went down a rabbit hole reading about hardware acceleration for Nvidia GPUs for encoding and decoding common encoders such h264 on macOS using hardware acceleration.  In short, as far as I can tell **videotoolbox** is the only API compatible with ffmpeg on macOS.  If running Linux or Windows the native **NVENC/NVDEC** can be used to encode / decode h264/hevc streams.
+
+> A compatible Nvidia GPU will be required for performing hw encoding or decoding
+
+Wanted to see if it's even possible to compile NVENC/NVDEC on macOS to experiment if I could use the native **NVENC/NVDEC** on macOS, in short **no**.  the ffmpeg guys / gals have separated the Nvidia headers required for using **NVENC/NVDEC** into a separate git repo.
+
+```shell
+https://git.videolan.org/git/ffmpeg/nv-codec-headers.git
+```
+
+The `make` and `make install` process will successfully run without issues, but **ffmepg** will not be able to compile using the `--enable-nvenc` compile time flag due to headers referencing addtional headers that system OS specific to Windows and Linux, ie. `features.h` does not appear to be a valid header file on macOS.
+
+The experiemntal command I tried to use to compile **ffmpeg** on macOS with **NVENC**,
+
+```shell
+./configure --enable-nonfree --enable-cuda-nvcc --enable-libnpp \
+--extra-cflags=-I/usr/local/cuda/include
+--extra-ldflags=-L/usr/local/cuda/lib --toolchain=llvm-cov
+```
+
+The above configure command will eventually fail when it tries to import / include the `features.h` file.
+
+On a side note **Cuda** can still be used on macOS along with the Nvidia web drivers for performing GPU related tasks such as **machine learning**
+
+To get info about the GPU
+
+```shell
+cd /Developer/NVIDIA/CUDA-10.1/samples/1_Utilities/deviceQuery
+echo "compile the app"
+make
+echo "run, to get diagnostic info about GPU"
+./deviceQuery
+```
+
+##
+
+#### ffmpeg > Nvidia hardware acceleration > useful links
+
+- [ffmpeg hw accel info](https://trac.ffmpeg.org/wiki/HWAccelIntro)
+
 ### ffmpeg, going from idiot iphone recording to animated gif
 
 > hold on to your butts 🦖
@@ -347,7 +391,7 @@ To print a list of hardware, ie. GPU accelerated decoding codecs
 mpv --hwdec=help
 ```
 
-Quick note, **videotoolbox** is Apple's implementation for macOS to interface with a GPU to peform common video tasks on the GPU as opposed to a CPU, that said, **videotoolbox** API is relevant for *nix or Windows, but if a Nvidia GPU is present Nvidia provides **nvenc** for GPU's ≥ to Keepler for using a GPU for video related tasks.
+Quick note, [**videotoolbox**](https://developer.apple.com/documentation/videotoolbox) is Apple's implementation for macOS to interface with a GPU to peform common video tasks on the GPU as opposed to a CPU, that said, **videotoolbox** API is relevant for *nix or Windows, but if a Nvidia GPU is present Nvidia provides **nvenc** for GPU's ≥ to Keepler for using a GPU for video related tasks.
 
 > On macOS put `hwdec=videotoolbox` in `~/.config/mpv/mpv.conf` Running mpv on Linux, and using hardware acceleration will obviously require different settings. 🤷
 
