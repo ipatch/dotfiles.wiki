@@ -320,7 +320,13 @@ ffmpeg provides utilites to extract certain a segment of a particular video file
 ##### ffmpeg > ... > ... > Useful Command
 
 ```shell
-ffmpeg -i [INPUT.file] -ss 00:42:42 -to 00:84:84 -vcodec copy -acoded copy -y [OUTPUT.file]
+ffmpeg -i [INPUT.file] -ss 00:42:42 -to 00:84:84 -vcodec copy -acodec copy -y [OUTPUT.file]
+```
+
+To extract / trim the first ten seconds of an audio clip
+
+```shell
+ffmpeg -ss 00 -t 10 -i [INPUT.aac] -acodec copy [OUTPUT.mp4]
 ```
 
 #### ffmpeg > ... > combining video files
