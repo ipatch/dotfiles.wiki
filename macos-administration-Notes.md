@@ -1011,7 +1011,7 @@ To download old versions of Apple Software, ie. iMovie
 
 #### Setting up a NFS Server / Share in macOS High Sierra [🔝](#contents)
 
-By default macOS has the NFS daemon disabled by default, but it can be enabled.
+macOS has the NFS daemon disabled by default, but it can be enabled.
 
 1. Make certain that SIP, ie. System Integrity Protection has been disabled.
 2. Edit `/System/Library/LaunchDaemons/com.apple.nfsd.plist` to include the `-N` flag, so that non root users can mount **nfs** shares hosted on macOS.

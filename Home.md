@@ -92,3 +92,9 @@ For a pile of poop notes about homebrewing 🍺, ie. **analog** not package mana
 ### For your eyes only [🔝](#contents)
 
 - [🙈](http://www.marvelarchive.com/cards/action_card.php?action=2_029&id=2)
+
+<a id="todos"></a>
+
+## TODOs
+
+- [ ] work on setting up and experimenting with ZFS on macOS, and see if it can be used to optimize back ups of virtual machine disk images, **vdi**, **qcow**, **qcow2**, **vmdk** because as of right now the entire image is duped when making the simplest of changes to a virtual machine thus createing a ~ 50GB transfer for some virtual disk files using rsync.  **zfs** supposedly can use a _snapshot_ feature to optimize incremental backup of such things as virtual disk files.

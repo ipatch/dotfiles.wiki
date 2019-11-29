@@ -82,6 +82,9 @@ ffmpeg -i video-input.mkv -i audio-input.aac \
 - [ffmpeg.org #4437 git patch](https://trac.ffmpeg.org/attachment/ticket/4437/avf.patch)
 - [**stackexchange** capture mouse cursor & clicks](https://video.stackexchange.com/a/17197/26843)
 - [**stackexchange** ffmpeg merge audio video into single file](https://superuser.com/a/277667/148584)
+- [**github** > gist > ffmpeg settings for YT recordings](https://gist.github.com/mikoim/27e4e0dc64e384adbcb91ff10a2d3678)
+- [**google** _Official_ recommended settings for YT recordings](https://support.google.com/youtube/answer/1722171?hl=en)
+- [**wikipedia** chroma sub sampling **yuv420p**](https://en.wikipedia.org/wiki/Chroma_subsampling#4:2:0)
 
 #### ffmpeg > screen recording > TODOs
 
@@ -128,6 +131,8 @@ echo "run, to get diagnostic info about GPU"
 #### ffmpeg > Nvidia hardware acceleration > useful links
 
 - [ffmpeg hw accel info](https://trac.ffmpeg.org/wiki/HWAccelIntro)
+- [**github** nvenc encode / decode patch for multile GPU support](https://github.com/keylase/nvidia-patch)
+- [**nvidia** _nvidia codec sdk_](https://developer.nvidia.com/nvidia-video-codec-sdk)
 
 ### ffmpeg, going from idiot iphone recording to animated gif
 

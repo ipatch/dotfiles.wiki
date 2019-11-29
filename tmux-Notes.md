@@ -104,6 +104,8 @@ set termguicolors
 
 ## General Notes
 
+- [**github** recording a asciicast / ascienma within tmux](https://github.com/asciinema/asciinema/wiki/Recording-tmux-session)
+
 ### tmux > General Notes > fresh install
 
 ###### tags, #tmux #mouse #enable
