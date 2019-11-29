@@ -59,6 +59,32 @@ brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 
 ##
 
+### ffmpeg > using ffmpeg todo screen casting
+
+**TL;DR** ffmpeg is an awesome solution for doing screen casting on macOS, however it does require a lot of patience and effort to get setup.
+
+After running concurrent processes to record the screen and mic simultaneously the streams will more than likely need to be combined to produce a single media file of the screen cast.
+
+```shell
+ffmpeg -i video-input.mkv -i audio-input.aac \
+-c:v copy -c:a copy media-file-output.mkv
+```
+
+> The above command will take the too input files and merge the streams into a single container **mkv** file.
+
+#### ffmpeg > screen casting > useful links
+
+- [ffmpeg.org capturing your desktop/ screen recording](https://trac.ffmpeg.org/wiki/Capture/Desktop)
+- [ffmpeg.org #4437 macOS AVFoundation issue](https://trac.ffmpeg.org/ticket/4437)
+- [ffmpeg.org #4437 mailing list](http://ffmpeg.org/pipermail/ffmpeg-devel/2015-August/177845.html)
+- [ffmpeg.org #4437 git patch](https://trac.ffmpeg.org/attachment/ticket/4437/avf.patch)
+- [**stackexchange** capture mouse cursor & clicks](https://video.stackexchange.com/a/17197/26843)
+- [**stackexchange** ffmpeg merge audio video into single file](https://superuser.com/a/277667/148584)
+
+#### ffmpeg > screen recording > TODOs
+
+- [ ] watch the following youtube [video](https://www.youtube.com/watch?v=mEV2O8C272g)
+
 ### ffmpeg > hardware acceleration _macOS_
 
 Kindof went down a rabbit hole reading about hardware acceleration for Nvidia GPUs for encoding and decoding common encoders such h264 on macOS using hardware acceleration.  In short, as far as I can tell **videotoolbox** is the only API compatible with ffmpeg on macOS.  If running Linux or Windows the native **NVENC/NVDEC** can be used to encode / decode h264/hevc streams.
