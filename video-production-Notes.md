@@ -61,7 +61,9 @@ brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 
 ### ffmpeg > using ffmpeg todo screen casting
 
-**TL;DR** ffmpeg is an awesome solution for doing screen casting on macOS, however it does require a lot of patience and effort to get setup.
+**TL;DR** 
+
+ffmpeg is an awesome solution for doing screen casting on macOS, however it does require a lot of patience and effort to get setup.
 
 After running concurrent processes to record the screen and mic simultaneously the streams will more than likely need to be combined to produce a single media file of the screen cast.
 
@@ -484,8 +486,6 @@ Also I scaled down the FPS from the native 60FPS to 30FPS to save on file size f
 
 ## Useful Links
 
-- [ScreenStudio](http://screenstudio.crombz.com/)
-> ScreenStudio requires JRE >= 8.0 😬
 - [kap](https://github.com/wulkano/kap)
 
 <a id="todos"></a>
