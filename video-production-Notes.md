@@ -59,7 +59,7 @@ brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 
 ##
 
-### ffmpeg > using ffmpeg todo screen casting
+### ffmpeg > using ffmpeg for screen casting
 
 **TL;DR** 
 
@@ -273,13 +273,13 @@ To transcode a video from one container format to another, ie. from `.mkv` to `.
 ffmpeg -i input.mkv -codec copy output.mp4
 ```
 
-To transcode an audio file from codec to another, ie. Microsoft WAV to mp3
+To transcode an audio file from one codec to another, ie. Microsoft WAV to mp3
 
 ```shell
 ffmpeg -i input.wav -vn -ar 44100 -ac 2 -ab 192k -f mp3 output.mp3
 ```
 
-To extract an audio stream from a audio video interlieved file
+To extract an audio stream from a _audio video interlieved_ file
 
 ```shell
 ffmpeg -i input.avi -vn -acodec copy output.mp3
@@ -287,7 +287,7 @@ ffmpeg -i input.avi -vn -acodec copy output.mp3
 
 > The above command will NOT transcode the stream and keep the audio stream in the original codec.
 
-To convert a audio file useful for working with Mozilla's **DeepSpeech**
+To convert an audio file useful for working with Mozilla's **DeepSpeech**
 
 ```shell
 ffmpeg -i [INPUT.aac] -acodec pcm_s16le -ac 1 -ar 16000 [OUTPUT.wav]
@@ -340,7 +340,7 @@ ffmpeg -f avfoundation -i ":0" /path/to/recording.aac
 
 ### ffmpeg > overhauling a multimedia file, ie. an .mp4
 
-> In other words this section describes a way one can spend an afternoon fucking around with a multimedia file to get a deeper understanding of the tools provided by **ffmpeg** and friends.
+> ⏱ In other words, this section describes a way one can spend an afternoon fucking around with a multimedia file to get a deeper understanding of the tools provided by **ffmpeg** and friends.
 
 #### ffmpeg > ... > working with chapters
 
@@ -348,7 +348,7 @@ In short, **ffmpeg** supports working with chapters for **.mp4** files which all
 
 #### ffmpeg > ... > extracting segments of a video file
 
-ffmpeg provides utilites to extract certain a segment of a particular video file based on timecodes of the source video file, thus allowing to create a smaller segmenting video from the original file, ie. the source.  For more info [see](https://trac.ffmpeg.org/wiki/Seeking)
+ffmpeg provides utilites to extract a certain segment of a particular video file based on timecodes of the source video file, thus allowing to create a smaller segmenting video from the original file, ie. the source.  For more info [see](https://trac.ffmpeg.org/wiki/Seeking)
 
 ##### ffmpeg > ... > ... > Useful Command
 
