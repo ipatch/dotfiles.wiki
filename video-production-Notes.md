@@ -372,6 +372,17 @@ ffmpeg provides utilities for combining multiple video files useful if certain p
 - [CRF Guide](https://slhck.info/video/2017/02/24/crf-guide.html)
 - [**Nvidia.com** > decode / encode matrix](https://developer.nvidia.com/video-encode-decode-gpu-support-matrix)
 
+<a id="working-with-shotcut"></a>
+
+## Working with Shotcut NLA Video Editor
+
+### Working with audio in Shotcut
+
+When working with audio in shotcut try and get the audio tracks as close to **0db** without going into the positive db or else the audio with begin to distort going over **0db**
+
+
+##
+
 <a id="working-with-mpv"></a>
 
 ## Working with mpv
