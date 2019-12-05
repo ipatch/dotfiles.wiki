@@ -61,6 +61,11 @@ brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 
 ### ffmpeg > using ffmpeg for screen casting
 
+- general best practices for a smooth multimedia _video_ & _audio_ editing experience.
+  - try to use a _intraframe_ codec as opposed to using a coded with long GOPs _Group of Pictures_
+  - x264 can be recorded losslessly using a `-crf 0` setting when running the _ffmpeg_ command
+  - some other codecs decent for video editing are ProRes from Apple, and DNxHD from Avid
+
 **TL;DR** 
 
 ffmpeg is an awesome solution for doing screen casting on macOS, however it does require a lot of patience and effort to get setup.
@@ -72,7 +77,7 @@ ffmpeg -i video-input.mkv -i audio-input.aac \
 -c:v copy -c:a copy media-file-output.mkv
 ```
 
-> The above command will take the too input files and merge the streams into a single container **mkv** file.
+> The above command will take the two input files and merge the streams into a single container **mkv** file.
 
 #### ffmpeg > screen casting > useful links
 
