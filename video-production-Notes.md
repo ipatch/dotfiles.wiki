@@ -76,6 +76,7 @@ ffmpeg -i video-input.mkv -i audio-input.aac \
 
 #### ffmpeg > screen casting > useful links
 
+- [**video.stackexchange** my little info dump 💩](https://video.stackexchange.com/a/29005/26843)
 - [ffmpeg.org capturing your desktop/ screen recording](https://trac.ffmpeg.org/wiki/Capture/Desktop)
 - [ffmpeg.org #4437 macOS AVFoundation issue](https://trac.ffmpeg.org/ticket/4437)
 - [ffmpeg.org #4437 mailing list](http://ffmpeg.org/pipermail/ffmpeg-devel/2015-August/177845.html)
