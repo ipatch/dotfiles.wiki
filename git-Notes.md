@@ -35,6 +35,7 @@
 - [Working with Identities](#git-tooling-working-with-identites)
 - [git Troubleshooting](#git-tooling-troubleshooting)
   - [Troubleshooting GnuPG](#git-tooling-troubleshooting-gnupg)
+- [Unsorted](#unsorted)
 - [Useful Links](#git-useful-links)
 - [TODOs](#git-todos)
 
@@ -1463,6 +1464,18 @@ To undo the currently staged commits
 ```shell
 git reset
 ```
+
+<a id="unsorted"></a>
+
+## Unsorted
+
+To find the _commit_ for a particular file for when it was first checked in to a git repo
+
+```shell
+git log --diff-filter=A -- /path/to/file
+```
+
+> the complete path to the file must be present, ie. just specifying only a filename will **NOT**  🌭 work. 
 
 <a id="git-useful-links"></a>
 
