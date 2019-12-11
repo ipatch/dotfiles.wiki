@@ -190,6 +190,12 @@ frame 1 (1000ms)
 
 ## ImageMagick
 
+To convert / create a PDF from a sequence of images using _ImageMagick_
+
+```shell
+convert 01.jpg 02.jpg 03.jpg 04.png 05.bmp output.pdf
+```
+
 <a id="imagemagick-useful-links"></a>
 
 ### ImageMagick Useful Links
