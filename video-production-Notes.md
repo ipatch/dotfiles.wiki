@@ -152,7 +152,7 @@ echo "run, to get diagnostic info about GPU"
 
 An [example](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware/issues/169) of a gif I uploaded to complement an issue I responded to is located [here](https://github.com/bigtreetech/BIGTREETECH-TouchScreenFirmware/issues/169).  The gif demonstrates cropping of a portrait iphone recording (removing unnecessary parts of the video) while preserving aspect ratio. A useful aspect ratio calculator can be found [here](https://andrew.hedges.name/experiments/aspect_ratio/).
 
-From my experience in recording iphone videos in portrait mode, the video is recorded with an aspect ratio of **1.78** and a resolution of **1920** x **1080**. So viewing the video on a device with a different aspect ratio, ie. a computer monitor, black bars will be added to the video during playback. (something I do not want contained in the final animated gif).
+From my experience in recording iphone videos in portrait mode, the video is recorded with an aspect ratio of **1.78** and a resolution of **1920** x **1080**. Now the resolution may be a bit miss leading but an iPhone does record a video in **1920** x **1080**, however it also adds a _metadata_ attribute of rotate video _90_ degrees which can been seen using `ffprobe`. So viewing the video on a device with a different aspect ratio, ie. a computer monitor, black bars will be added to the video during playback. (something I do not want contained in the final animated gif).
 
 1. Use ffmpeg to detect the black bar regions of the original iphone portrait recording.
 
