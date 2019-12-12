@@ -98,6 +98,10 @@ ffmpeg -i video-input.mkv -i audio-input.aac \
 
 ### ffmpeg > hardware acceleration _macOS_
 
+**TL;DR**
+
+❗️ **NVENC** & **NVDEC** are not compatible with macOS ⌘
+
 Kindof went down a rabbit hole reading about hardware acceleration for Nvidia GPUs for encoding and decoding common encoders such h264 on macOS using hardware acceleration.  In short, as far as I can tell **videotoolbox** is the only API compatible with ffmpeg on macOS.  If running Linux or Windows the native **NVENC/NVDEC** can be used to encode / decode h264/hevc streams.
 
 > A compatible Nvidia GPU will be required for performing hw encoding or decoding
