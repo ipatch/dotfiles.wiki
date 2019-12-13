@@ -371,7 +371,9 @@ To assign a specific color to an object in Blender to easily distinguish between
 
 ### Cura 4.x > Working with Cura
 
-- [ ] **TODO** add notes about backing up cura settings when upgrading
+- [x] ~~**TODO** add notes about backing up cura settings when upgrading~~
+
+- see the following [link](https://github.com/Ultimaker/Cura/wiki/Cura-Preferences-and-Settings-Locations) for app directory paths containing files that can and should be backed up between cura upgrades.
 
 #### Cura > Settings
 
