@@ -371,6 +371,8 @@ To assign a specific color to an object in Blender to easily distinguish between
 
 ### Cura 4.x > Working with Cura
 
+- [ ] **TODO** add notes about backing up cura settings when upgrading
+
 #### Cura > Settings
 
 > ❗️ The below settings are highly opinionated ...you've been warned

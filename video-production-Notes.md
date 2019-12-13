@@ -184,7 +184,7 @@ The above command will change the **aspect ratio** and **resolution** of the vid
 
 > The frame region does not need to be a specific **resolution** or **aspect ratio**
 
-Shotcut should pickup on the resolution of the video, and presently shotcut can use the same integer values for resolution and aspect ratio, ie. **1072** x **1920**.  Also if the final content is planed to be an animated **gif** then exporting the audio from the video is _optional_.  Shotcut will now output a framed video that should have a black bar on the top and bottom of the video.
+Shotcut should pickup on the resolution of the video, and presently shotcut can use the same integer values for resolution and aspect ratio, ie. **1072** x **1920**.  Also if the final content is planned to be an animated **gif** then exporting the audio from the video is _optional_.  Shotcut will now output a framed video that should have a black bar on the top and bottom of the video.
 
 <details>
 <summary>📸</summary>
