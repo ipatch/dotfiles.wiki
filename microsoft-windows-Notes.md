@@ -92,7 +92,7 @@ From my experience running Windows 10 in VirtualBox on a MacBook with a Retina d
 
 <a id="working-with-linux-subsystem-on-windows-10"></a>
 
-## Working with Linux subsystem on Windows 10
+## Working with Linux subsystem on Windows 10 _WSL_
 
 To use Linux subsystem on Windows 10, **Developer Mode** needs to enabled, and Windows should be a **Professional** version, and _NOT_ a **Home** version.
 
@@ -101,6 +101,21 @@ To enable **Developer Mode**
 Search for _Use developer features_ after clicking the <kbd>Win™️</kbd> key. Within the Settings window look for a radio button / toggle to enable **Developer mode**.
 
 After **Developer mode** has been enabled then **Windows Subsystem for Linux** can be installed via the _Control Panel_ > Add / Remove Apps > Windows Apps.
+
+To manually install a version of Linux on Windows 10 see the following [microsoft doc](https://docs.microsoft.com/en-us/windows/wsl/install-manual)
+
+To print a list of filesystems that can be mounted on a GNU+Linux or even a **WSL**
+
+```shell
+cat /proc/filesystems
+```
+
+To mount an already mapped network share that has been mapped to a local drive letter, ie. **Z**
+
+```
+sudo mkdir /mnt/z
+sudo mount -t drvfs 'Z:' /mnt/z
+```
 
 <a id="working-with-chocolately"></a>
 
