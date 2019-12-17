@@ -17,9 +17,15 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+🚨 Pressing <kbd>control</kbd> + <kbd>shift</kbd> at the same time causes the keyboard to enter alternate chars, ie. **É** instead of **/**
+
 To launch an _elevated_ command prompt from the _run dialog box_ <kbd>windows™️</kbd> + <kbd>r</kbd> input `cmd` and while pressing enter hold down the <kbd>shift</kbd> and <kbd>control</kbd> keys while pressing enter, and Windows should launch an elevated command prompt.
 
-🚨 Pressing <kbd>control</kbd> + <kbd>shift</kbd> at the same time causes the keyboard to enter alternate chars, ie. **É** instead of **/**
+To launch the Microsoft Edge web browser from the command prompt
+
+```
+microsoft-edge:
+```
 
 To open a dialog displaying the current version of Windows
 
