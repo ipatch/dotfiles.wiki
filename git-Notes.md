@@ -1469,6 +1469,15 @@ git reset
 
 ## Unsorted
 
+To completely wipe local origin changes with remote counter parts for a specific branch **[credit]**(https://stackoverflow.com/a/8135023/708807)
+
+```shell
+git remote
+git reset --hard upstream/master --
+```
+
+> the above command should sync all commits from upstream master to origin master, so that both branches are even at the time of issuing the commands.
+
 To find the _commit_ for a particular file for when it was first checked in to a git repo
 
 ```shell
