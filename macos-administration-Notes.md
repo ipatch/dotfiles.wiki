@@ -1631,7 +1631,7 @@ csrutil status
 
 ### Working with macOS _boot-args_
 
-> ❗️when updating **boot-args** for the NVRAM on macOS, remember that setting new **boot-args** will overwrite existing _args_ so make sure that the old / existing args are printed first before adding new args or the old/existing will be **deleted**
+> ❗️when updating **boot-args** for the NVRAM on macOS, remember that setting new **boot-args** will overwrite existing _args_ so make sure that the old / existing args are printed first before adding new args or the old/existing will be **deleted** _separate each additional arg with a space <kbd>␣</kbd>
 
 ```shell
 echo "print current boot-args"
