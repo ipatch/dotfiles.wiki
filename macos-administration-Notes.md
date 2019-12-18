@@ -1637,6 +1637,8 @@ csrutil status
 ```shell
 echo "print current boot-args"
 nvram boot-args
+echo "add multiple boot-args"
+sudo nvram boot-args="-v amfi_get_out_of_my_way=1"
 ```
 
 To disable the macOS boot chime
