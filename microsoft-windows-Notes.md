@@ -17,6 +17,10 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+To run a powershell script, ie. a file with a `.ps1` extension launch / run the script from within a powershell terminal.
+
+> - I had issues attempting to run a powershell script from a command prompt or even using **Cmder**
+
 🚨 Pressing <kbd>control</kbd> + <kbd>shift</kbd> at the same time causes the keyboard to enter alternate chars, ie. **É** instead of **/**
 
 To launch an _elevated_ command prompt from the _run dialog box_ <kbd>windows™️</kbd> + <kbd>r</kbd> input `cmd` and while pressing enter hold down the <kbd>shift</kbd> and <kbd>control</kbd> keys while pressing enter, and Windows should launch an elevated command prompt.
