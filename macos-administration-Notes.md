@@ -1629,6 +1629,15 @@ To check and verify if **[SIP](https://en.wikipedia.org/wiki/System_Integrity_Pr
 csrutil status
 ```
 
+### Working with macOS _boot-args_
+
+> ❗️when updating **boot-args** for the NVRAM on macOS, remember that setting new **boot-args** will overwrite existing _args_ so make sure that the old / existing args are printed first before adding new args or the old/existing will be **deleted**
+
+```shell
+echo "print current boot-args"
+nvram boot-args
+```
+
 To disable the macOS boot chime
 
 ```shell
