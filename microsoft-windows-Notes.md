@@ -17,9 +17,23 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+To find the _PID_ of a process using a _command prompt_ in Windows 10
+
+```shell
+sc queryex [SERVICE_NAME]
+echo "example"
+sc queryex wuauserv
+```
+
+To kill a _PID_ using the _number_ ID of the _PID_
+
+```shell
+taskkill /PID 4242 /F
+```
+
 To run a powershell script, ie. a file with a `.ps1` extension launch / run the script from within a powershell terminal.
 
-> - I had issues attempting to run a powershell script from a command prompt or even using **Cmder**
+> I had issues attempting to run a powershell script from a command prompt or even using **Cmder**
 
 🚨 Pressing <kbd>control</kbd> + <kbd>shift</kbd> at the same time causes the keyboard to enter alternate chars, ie. **É** instead of **/**
 
@@ -258,6 +272,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 ## Useful Links [🔝](#contents)
 
+- [ gallery.technet.microsoft.com | powershell script for resetting a stalled windows update process](https://gallery.technet.microsoft.com/scriptcenter/Reset-WindowsUpdateps1-e0c5eb78/view/Discussions#content)
 - [microsoft.com | working with various SMB{1,2,3} protocols](https://support.microsoft.com/en-us/help/2696547/detect-enable-disable-smbv1-smbv2-smbv3-in-windows-and-windows-server)
 - [cmder.net - An alternative to command prompt](http://cmder.net/)
 - [chocolatey.org - Package Manager](https://chocolatey.org/)

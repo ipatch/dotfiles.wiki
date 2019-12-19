@@ -374,7 +374,7 @@ functions -e less
 
 ## Random hacky shit
 
-Created the below alias on both *nix and macOS to allow tmux to find fish stored
+Created the below alias on both *nix and macOS* to allow tmux to find fish stored
 in a centeral location.
 
 ```shell
@@ -483,7 +483,7 @@ echo (brew --prefix)
 
 > Unlike other shells fish does not have a **builtin** `time` command, so rely on using the systems `time` command; usually located at `/usr/bin/time`
 
-To get a ballpark figure of how long a program takes to process on a *nix system
+To get a ballpark figure of how long a program takes to process on a *nix system*
 
 ```shell
 /usr/bin/time make
@@ -518,7 +518,15 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 <a id="bash-notes"></a>
 
-## BASH Notes
+## BASH Notes _mostly unsorted_
+
+When developing a bash script sometimes it may be useful to call a single function from a script, and run just that function from the script and *NOT* run any other function from the script.  There is a _sort of_ way this can be done, by using `source` to load the shell/BASH script within the current interactive bash session, and then a function can be called from that script
+
+```shell
+echo "example"
+source `~/.local/bin/script.sh
+singleFunction
+```
 
 A non interactive way to debug a BASH script
 
