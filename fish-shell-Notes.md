@@ -520,6 +520,10 @@ fish -p /path/to/mr-fancy-profile.txt -c exit
 
 ## BASH Notes _mostly unsorted_
 
+_Question_ Does BASH support datatypes the way other languages such as _python_ or _javascript_ have _float_ _int_ _object_ _array_ ..etc, etc.
+
+_Answer_ In short, BASH does not support traddtional _data types_ that the above mentioned languages support, however it does support some basic _data types_ such as _int_ and _String_, and that's about it, [see this](https://stackoverflow.com/a/29840856/708807) for more information.
+
 When developing a bash script sometimes it may be useful to call a single function from a script, and run just that function from the script and *NOT* run any other function from the script.  There is a _sort of_ way this can be done, by using `source` to load the shell/BASH script within the current interactive bash session, and then a function can be called from that script
 
 ```shell
