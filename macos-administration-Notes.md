@@ -2325,6 +2325,20 @@ The contents of the **SystemVersion.plist** file will roughly look like the foll
 
 ### Disk Management [🔝](#contents)
 
+To mount an ISO file from a CLI in macOS
+
+```shell
+hdiutil mount /path/to/file.iso
+```
+
+To eject / unmount an ISO file in macOS
+
+```shell
+hdiutil dettach /dev/device
+echo "example"
+hdiutil detach /dev/disk2
+```
+
 To enable **Debug** mode for **Disk Utility.app**
 
 ```shell
