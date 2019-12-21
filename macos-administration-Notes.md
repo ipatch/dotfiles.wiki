@@ -2485,6 +2485,8 @@ sudo diskutil disableJournal /Volumes/mr-fancy-disk-label
 
 #### Working with [fuse-ext2](https://github.com/alperakcan/fuse-ext2) [🔝](#contents)
 
+> _fuse-ext2_ relies on [osxfuse](https://github.com/osxfuse/osxfuse/releases/tag/osxfuse-3.8.3) and from what I have gathered the last free open source version of osxfuse is 3.8.3 without any licensing limitations, so I will manually install that from the github releases page as oppsoed to continually updating via brew.
+
 To mount an external disk with an ext{2,3,4} file system using **fuse-ext2**
 
 ```diff
