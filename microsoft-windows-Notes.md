@@ -17,6 +17,8 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+When using _rufus_ to create a bootable Windows 10 install media, rufus has an option of pressing <kbd>alt</kbd> + <kbd>e</kbd> to allow one to select creating a dual UEFI / BIOS install media if required, but it's discouraged because one should more than likely select either BIOS or UEFI but not both.
+
 To find the _PID_ of a process using a _command prompt_ in Windows 10
 
 ```shell
