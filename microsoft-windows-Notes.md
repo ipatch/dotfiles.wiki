@@ -17,6 +17,22 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+### Fixing a Windows 10 install that will not boot
+
+_my particular use case_
+
+I installed Windows 10 on a HDD then upgraded the system to a SSD, then used GParted to copy the partitions to the SSD, however the system would not boot, and the automatic repair Wizard provided by the Windows 10 install media, could not resolve the issue.
+
+Once in the repair console / command prompt issue the below commands to resolve 🤞 boot issues.
+
+```
+BOOTREC /FIXMBR
+BOOTREC /FIXBOOT
+BOOTREC /RebuildBcd
+```
+
+🚨 It is imperative to use a Windows install media that is **not** 1809 due to issues with the above mentioned commands.  I was able to resolve the boot issues on the Gateway EC14 using **Windows 10 1703 ISO**.
+
 When using _rufus_ to create a bootable Windows 10 install media, rufus has an option of pressing <kbd>alt</kbd> + <kbd>e</kbd> to allow one to select creating a dual UEFI / BIOS install media if required, but it's discouraged because one should more than likely select either BIOS or UEFI but not both.
 
 To find the _PID_ of a process using a _command prompt_ in Windows 10
