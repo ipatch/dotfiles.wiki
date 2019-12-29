@@ -31,7 +31,9 @@ BOOTREC /FIXBOOT
 BOOTREC /RebuildBcd
 ```
 
-🚨 It is imperative to use a Windows install media that is **not** 1809 due to issues with the above mentioned commands.  I was able to resolve the boot issues on the Gateway EC14 using **Windows 10 1703 ISO**.
+🚨 It is imperative to use a Windows install media that is **not** 1809 due to issues with the above mentioned commands.  I was able to resolve the boot issues on the Gateway EC14 using **Windows 10 1703 ISO**. [see](https://www.groovypost.com/howto/fix-windows-10-wont-boot-startup-repair-bootrec/) for more details
+
+##
 
 When using _rufus_ to create a bootable Windows 10 install media, rufus has an option of pressing <kbd>alt</kbd> + <kbd>e</kbd> to allow one to select creating a dual UEFI / BIOS install media if required, but it's discouraged because one should more than likely select either BIOS or UEFI but not both.
 
@@ -144,7 +146,9 @@ To enable **Developer Mode**
 
 Search for _Use developer features_ after clicking the <kbd>Win™️</kbd> key. Within the Settings window look for a radio button / toggle to enable **Developer mode**.
 
-After **Developer mode** has been enabled then **Windows Subsystem for Linux** can be installed via the _Control Panel_ > Add / Remove Apps > Windows Apps.
+After **Developer mode** has been enabled then **Windows Subsystem for Linux** can be installed via the _Control Panel_ > Add / Remove Apps > Windows Apps, or via a PowerShell.
+
+After the Distro has been installed, it will require initialization, [see](https://docs.microsoft.com/en-us/windows/wsl/initialize-distro)
 
 To manually install a version of Linux on Windows 10 see the following [microsoft doc](https://docs.microsoft.com/en-us/windows/wsl/install-manual)
 
@@ -290,7 +294,8 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 ## Useful Links [🔝](#contents)
 
-- [ gallery.technet.microsoft.com | powershell script for resetting a stalled windows update process](https://gallery.technet.microsoft.com/scriptcenter/Reset-WindowsUpdateps1-e0c5eb78/view/Discussions#content)
+- [docs.microsoft.com Setup SSH server](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse)
+- [gallery.technet.microsoft.com | powershell script for resetting a stalled windows update process](https://gallery.technet.microsoft.com/scriptcenter/Reset-WindowsUpdateps1-e0c5eb78/view/Discussions#content)
 - [microsoft.com | working with various SMB{1,2,3} protocols](https://support.microsoft.com/en-us/help/2696547/detect-enable-disable-smbv1-smbv2-smbv3-in-windows-and-windows-server)
 - [cmder.net - An alternative to command prompt](http://cmder.net/)
 - [chocolatey.org - Package Manager](https://chocolatey.org/)
