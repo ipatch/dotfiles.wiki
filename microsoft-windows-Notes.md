@@ -294,6 +294,8 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 ## Useful Links [🔝](#contents)
 
+- [access network locations via command prompt and powershell](https://www.addictivetips.com/windows-tips/access-network-location-in-command-prompt-on-windows-10/)
+- [mounting network locations using bash in WSL](https://social.technet.microsoft.com/Forums/windows/en-US/6535501e-220d-43d5-b954-e5679ccb0875/changing-directory-to-a-network-share-using-bash-on-windows-10)
 - [docs.microsoft.com Setup SSH server](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse)
 - [gallery.technet.microsoft.com | powershell script for resetting a stalled windows update process](https://gallery.technet.microsoft.com/scriptcenter/Reset-WindowsUpdateps1-e0c5eb78/view/Discussions#content)
 - [microsoft.com | working with various SMB{1,2,3} protocols](https://support.microsoft.com/en-us/help/2696547/detect-enable-disable-smbv1-smbv2-smbv3-in-windows-and-windows-server)

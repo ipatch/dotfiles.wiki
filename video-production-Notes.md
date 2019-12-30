@@ -512,6 +512,10 @@ Also I scaled down the FPS from the native 60FPS to 30FPS to save on file size f
 
 ## Useful Links
 
+- [access network locations via command prompt and powershell](https://www.addictivetips.com/windows-tips/access-network-location-in-command-prompt-on-windows-10/)
+- [mounting network locations using bash in WSL](https://social.technet.microsoft.com/Forums/windows/en-US/6535501e-220d-43d5-b954-e5679ccb0875/changing-directory-to-a-network-share-using-bash-on-windows-10)
+- [choosing the right codec for video editing, blog.frame.io](https://blog.frame.io/2017/02/15/choose-the-right-codec/#codec-edit)
+- [mpv issue i opened about recording streaming playback](https://github.com/mpv-player/mpv/issues/7275)
 - [kap](https://github.com/wulkano/kap)
 
 <a id="todos"></a>
