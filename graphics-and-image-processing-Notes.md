@@ -397,6 +397,10 @@ To assign a specific color to an object in Blender to easily distinguish between
 
 - a **nickel coated copper** nozzle can reach temperatures required to print poly carbonate based filaments.
 
+#### Working with Octoprint
+
+To manually install Octoprint see the official [octoprint guide](https://community.octoprint.org/t/setting-up-octoprint-on-a-raspberry-pi-running-raspbian/2337)
+
 <a id="3d-printing-objects-nuts-bolts"></a>
 
 #### 3D Printing > Objects > Nuts and Bolts
