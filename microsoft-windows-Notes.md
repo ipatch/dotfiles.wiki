@@ -132,7 +132,11 @@ echo %HOME%
 
 <a id="run-windows-10-in-virtual-box"></a>
 
-## Running Windows 10 in VirtualBox
+### Running Windows 10 in VirtualBox
+
+For a sane mouse scrolling experience within a Windows 10 virtual machine, select the standard **PS/2 Mouse**
+
+- _Machine Settings_ → _System_ → _Motherboard_ → _Pointing Device:_ **PS/2 Mouse**
 
 From my experience running Windows 10 in VirtualBox on a MacBook with a Retina display, ie. HiDPI, it's useful to set the resolution to 1600x1200 and scale the display to 150% so that my eyes don't pop out of my head. 🧟‍♂️.  Those settings are applied in Windows 10 itself and are unrelated to VirtualBox settings on macOS.
 
