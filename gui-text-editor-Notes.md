@@ -1,4 +1,7 @@
+<a id="contents"></a>
+
 ## Contents
+
 - [Working with Atom](#working-with-atom)
   - [Atom Setup](#atom-setup)
 - [Working with VSCode](#working-with-vscode)
@@ -44,6 +47,15 @@ within the below block,
 ## Working with VSCode
 
 For a great writeup / doc about how Javascript can be written inside VS Code [see](https://code.visualstudio.com/Docs/languages/javascript)
+
+## Setting up VS Code on Windows 10
+
+```shell
+choco install vscode
+choco install dotnetcore
+choco install dotnet4.7.2
+choco install netfx-4.7.2-devpack
+```
 
 <a href="useful-links"></a>
 
