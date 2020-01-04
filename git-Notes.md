@@ -1469,6 +1469,11 @@ git reset
 
 ## Unsorted
 
+## Unsorted _Working with Git LFS_
+
+To setup a git repo to work with **git lfs** support [see](https://git-lfs.github.com/)
+To remove **git lfs** support from a repo [see](https://help.github.com/en/github/managing-large-files/removing-files-from-git-large-file-storage)
+
 To completely wipe local origin changes with remote counter parts for a specific branch **[credit]**(https://stackoverflow.com/a/8135023/708807)
 
 ```shell
