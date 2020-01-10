@@ -59,9 +59,13 @@
 </details>
 </details>
 
-❗️ All all macOS & Linux related notes that were once in this doc have been migrated to the respected below documents / pages. 
+<div align="center">
+
+❗️ All **macOS** & **Linux** related notes that were once in this doc have been migrated to the respected below documents / pages. 
 - [macos-administration-Notes.md](macos-administration-Notes) 
 - [linux-administration-Notes.md](linux-administration-Notes)
+
+</div>
 
 <a id="nix-bsd-macos-universal-tooling"></a>
 
