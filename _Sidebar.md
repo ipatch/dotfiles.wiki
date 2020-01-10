@@ -1,6 +1,6 @@
 ## Frequent Flyers ✈️
 
-- [**Linux and macOS Administration Notes**](linux-macos-administration-Notes)
+- [**Linux and macOS Operation Notes**](linux-macos-administration-Notes)
   - ⌘ [macOS Op Notes](macos-administration-Notes)
   - 🐧 [Linux Op Notes](linux-administartion-Notes)
 - [**Vim & Neovim Notes**](vim-neovim-Notes)
