@@ -66,8 +66,8 @@
 > 💡 All **macOS** & **Linux** related notes that were once in this doc have been migrated to their own respected below documents. 
 </div>
 
-- ⌘ [**macos-administration-Notes.md**](macos-administration-Notes) 
-- 🐧 [**linux-administration-Notes.md**](linux-administration-Notes)
+- ⌘ [**macos administration Notes**](macos-administration-Notes) 
+- 🐧 [**linux administration Notes**](linux-administration-Notes)
 
 
 <a id="nix-bsd-macos-universal-tooling"></a>
