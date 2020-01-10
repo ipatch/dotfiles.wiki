@@ -1,6 +1,8 @@
 ## Frequent Flyers ✈️
 
-- 🐧 ⌘ [**Linux and macOS Administration Notes**](linux-macos-administration-Notes)
+- [**Linux and macOS Administration Notes**](linux-macos-administration-Notes)
+  - ⌘ [macOS Administration Notes **Only**](macos-administration-Notes)
+  - 🐧 [Linux Administration Notes **Only**](linux-administartion-Notes)
 - [**Vim & Neovim Notes**](vim-neovim-Notes)
 - [**git Notes**](git-Notes)
 - 🐠 [**fish shell Notes**](fish-shell-Notes)

@@ -51,7 +51,6 @@
       <li><a href="#working-with-networking">Working with networking</a></li>
     </ul>
   </details>
-  <details>
 <details open>
 <summary><a href="#useful-links">Useful Links</a></summary>
 </details>
@@ -60,7 +59,9 @@
 </details>
 </details>
 
-❗️ All all macOS related notes that were once in this doc have been migrated to [macos-administration-Notes.md](macos-administration-Notes) and all Linux specific notes have been migrated to [linux-administration-Notes.md](linux-administration-Notes) within this respected wiki.
+❗️ All all macOS & Linux related notes that were once in this doc have been migrated to the respected below documents / pages. 
+- [macos-administration-Notes.md](macos-administration-Notes) 
+- [linux-administration-Notes.md](linux-administration-Notes)
 
 <a id="nix-bsd-macos-universal-tooling"></a>
 
