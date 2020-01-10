@@ -2857,6 +2857,18 @@ To instert a newline or line break using Messages
 
 <kbd>option</kbd> + <kbd>return</kbd>
 
+## Unsorted Notes 🤷‍♂️
+
+**NoMachine** is the only application installer where I had to manually perform the installation from a CLI to complete the install process because the GUI based installer would do just that _stall_ and never complete the installation process.
+
+```shell
+echo "mount the dmg"
+echo "optional, kill the existing installer if required"
+sudo killall -1 installd
+echo "install the NoMachine app bundle from a CLI"
+sudo installer -pkg NoMachine.pkg -target /
+```
+
 <a id="all-useful-links"></a>
 
 ## All Useful Links [🔝](#contents)
