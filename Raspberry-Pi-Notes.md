@@ -258,6 +258,8 @@ sudo raspi-config
 
 ## Connecting to a UART interface on a Raspberry Pi running Raspbian from macOS
 
+> 💡 If issues arise with connections / terminations using the seed studio, or you forget which wire go where, **remember** the underside of the bus pirate has the pins labeled on the PCB as described in the image below.
+
 Make sure the below line is in the **config.txt**
 
 ```conf
