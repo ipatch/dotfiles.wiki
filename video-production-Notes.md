@@ -376,6 +376,12 @@ ffmpeg -ss 00 -t 10 -i [INPUT.aac] -acodec copy [OUTPUT.mp4]
 
 ffmpeg provides utilities for combining multiple video files useful if certain parts were extracted from a particular video file.  Also the segmented files can be combined in a single file without transcoding the output file thus allowing for lightning ⚡️ fast concatenation of files.  For more info, [see](https://trac.ffmpeg.org/wiki/Concatenate)
 
+#### ffmpeg > distributed transcoding _shepherd_
+
+[**shepherd**](https://github.com/martindisch/shepherd) is a tool written in rust that aims to split the encoding process across a series of hosts accessible on a network.
+
+To use the `-c` flag with shepherd and associating a network hots by a name other than an IP address more than likely the local `/etc/hosts` file will need to be edited on the local machine starting the shepherd command.
+
 ### ffmpeg > Useful Links
 
 - [Working with AV1 and ffmpeg](https://evilmartians.com/chronicles/better-web-video-with-av1-codec)
