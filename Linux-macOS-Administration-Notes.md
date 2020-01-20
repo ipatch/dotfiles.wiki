@@ -63,7 +63,7 @@
 
 <div align="center">
 
-> 💡 All **macOS** & **Linux** related notes that were once in this doc have been migrated to their own respected below documents. 
+> 💡 All **macOS** & **Linux** related notes that were once in this doc have been migrated to their own respected documents. 
 </div>
 
 - ⌘ [**macos administration Notes**](macos-administration-Notes) 
