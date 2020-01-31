@@ -1,3 +1,8 @@
+
+<!-- hacky way to get pseudo code folding tmp working witn vim, add empty heading -->
+
+##
+
 <details open>
 <summary><strong>Contents for Linux & macOS Administration Notes</strong></summary><a id="contents"></a>
   <details>
@@ -749,6 +754,13 @@ TODO
 <a id="working-with-x11"></a>
 
 ### Working with X11
+
+General note about working with X11 and X11 forwarding in a client / server model
+
+- the X11 server is running on the local machine
+- the X11 app is the client
+
+So when connecting to a remote linux box with X11 forwarding setup and opening an app such as **xeyes** the app is considered a client of the linux box, but the X11 server on the local box _macOS_ is running the client app.
 
 <a id="working-with-x11-on-macos"></a>
 
