@@ -111,6 +111,10 @@ brew -v reinstall --build-from-source vim
 
 ## Troubleshooting brew
 
+### Troubleshooting Linuxbrew
+
+**Hyper specific** to a particular use case of mine, I had an old install of hombrew, and always got a warning about _-proto_ related packages that was super annoying, just for the fact of filling up the screen with warning messages.  Apparently linuxbrew has undergone some changes that old installs have to be manually upgraded to stop the warning messages from being printed to STDOUT _standard out_. [learn more](https://github.com/Linuxbrew/homebrew-xorg/issues/452#issuecomment-452072248)
+
 If a brew service has _yellow_ status text then more than likely the service has started but _brew_ does not know what is wrong with the service.
 
 ```shell
