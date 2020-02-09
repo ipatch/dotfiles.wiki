@@ -51,14 +51,16 @@ docker run --rm -v $PWD:/data asciinema/asciicast2gif:latest -s 2 recording.cast
 
 **asciicast2gif** has serious issues if trying to convert a cast file with several hundred frames, ie. ~ a cast larger than a minute or so, that said there is a updated command to allow **asciicast2gif** handle the larger file sizes.
 
+- 💡 **ran into issues with specifying a fully qualified path to the `.cast/.json` file, so for time being copy file into same directory, ie. `/opt/docker` for ease of use**
+
 ```shell
 cd /opt/docker
 echo "cmd for working with large cast files"
 docker run --rm \
--e "GIFSICLE_OPTS=--lossy=80"
--e "NODE_OPTS=-max-old-space-size=12288"
--e "MAGICK_MEMORY_LIMIT=6gb"
--e "MAGICK_MAP_LIMIT=12gb"
+-e "GIFSICLE_OPTS=--lossy=80" \
+-e "NODE_OPTS=-max-old-space-size=12288" \
+-e "MAGICK_MEMORY_LIMIT=6gb" \
+-e "MAGICK_MAP_LIMIT=12gb" \
 -v $PWD:/data asciinema/asciicast2gif -s 2 input.{cast,json} output.gif
 ```
 
