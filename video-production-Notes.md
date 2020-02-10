@@ -384,6 +384,7 @@ To use the `-c` flag with shepherd and associating a network hots by a name othe
 
 ### ffmpeg > Useful Links
 
+- [**stackoverflow** rotating a portrait video by adjusting metadata](https://stackoverflow.com/a/22802402/708807)
 - [Working with AV1 and ffmpeg](https://evilmartians.com/chronicles/better-web-video-with-av1-codec)
 - [CRF Guide](https://slhck.info/video/2017/02/24/crf-guide.html)
 - [**Nvidia.com** > decode / encode matrix](https://developer.nvidia.com/video-encode-decode-gpu-support-matrix)
