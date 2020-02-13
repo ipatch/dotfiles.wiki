@@ -12,7 +12,7 @@
   - [Working with Blender 2.80](#working-with-blender-2.80)
   - [Working with Blender 2.79](#working-with-blender-2.79)
 - [3D Printing](#3d-printing)
-- [Useful Links](#useful-links)
+- [UsefulLinks](#useful-links)
 - [TODOs](#todos)
 
 <a id="recording-terminal-screencasts"></a>
@@ -445,7 +445,7 @@ The **CR 10S Pro** has a _magic number_ of **0.04** as most if not all Creality 
 
 <a id="useful-links"></a>
 
-## Useful Links
+## UsefulLinks
 
 - [**ipatch/dotfiles/wiki** Video Production Notes](https://github.com/ipatch/dotfiles/wiki/video-production-Notes)
 
