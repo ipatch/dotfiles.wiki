@@ -45,6 +45,8 @@ echo "must cd into a directory that is bind mounted within the docker settings"
 docker run --rm -v $PWD:/data asciinema/asciicast2gif:latest -s 2 recording.cast file.gif
 ```
 
+<a id="gotchas"></a>
+
 ### Gotchas
 
 ❗️❗️❗️ **November 4, 2019**
