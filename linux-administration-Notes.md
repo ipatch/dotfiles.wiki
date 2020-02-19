@@ -1359,7 +1359,25 @@ sestatus
 
 ## Unsorted
 
+### Working with X11 > display managers
 
+To list / show the current setup / active _display manager_ on Debian
+
+```shell
+cat /etc/X11/default-display-manager
+```
+
+if _systemd_ is installed and in use
+
+```
+
+```
+
+To display the setup active resolution for the display manager on Debian
+
+```shell
+xdpyinfo | grep -B 2 resolution
+```
 
 <a name="linux-debian"></a>
 
