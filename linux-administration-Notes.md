@@ -54,16 +54,17 @@
 <details>
   <summary><a href="#linux">Linux</a></summary>
   <ul>
-    <li><a href="#debian">Debian</a></li>
+    <li><a href="#linux-unsorted">Unsorted</a></li>
+    <li><a href="#linux-debian">Debian</a></li>
     <ul>
-      <li><a href="#general-commands">General Commands</a></li>
-      <li><a href="#working-with-apt">Working with <code>apt</code></a></li>
-      <li><a href="#upgrading-from-jessie-to-stretch">Upgrading from Jessie to Stretch</a></li>
+      <li><a href="#linux-general-commands">General Commands</a></li>
+      <li><a href="#linux-working-with-apt">Working with <code>apt</code></a></li>
+      <li><a href="#linux-upgrading-from-jessie-to-stretch">Upgrading from Jessie to Stretch</a></li>
     </ul>
-    <li><a href="#working-with-cron">Working with <code>cron</code></a></li>
-    <li><a href="#working-with-users-and-groups">Working with Users and Groups</a></li>
-    <li><a href="#working-with-pamd">Working with pam.d</a></li>
-    <li><a href="#working-with-locales">Working with locales</a></li>
+    <li><a href="#linux-working-with-cron">Working with <code>cron</code></a></li>
+    <li><a href="#linux-working-with-users-and-groups">Working with Users and Groups</a></li>
+    <li><a href="#linux-working-with-pamd">Working with pam.d</a></li>
+    <li><a href="#linux-working-with-locales">Working with locales</a></li>
       <ul>
       <li><a href="#useful-commands-for-working-with-locales">Useful Commands for Working with locales</a></li>
       </ul>
@@ -1354,11 +1355,17 @@ Another way to check if **SELinux** is enabled / disabled on a Debian 9.x box.
 sestatus
 ```
 
-<a name="debian"></a>
+<a name="linux-unsorted"></a>
+
+## Unsorted
+
+
+
+<a name="linux-debian"></a>
 
 ### Debian [🔝](#contents)
 
-<a href="setting-up-backports-on-debian-stretch"></a>
+<a href="linux-setting-up-backports-on-debian-stretch"></a>
 
 #### Setting up backports on Debian Stretch [🔝](#contents)
 
@@ -1525,7 +1532,7 @@ sudo apt-mark unhold [PACKAGE_NAME]
 
 To add a **path** for every user on the system edit `/etc/login.defs` add the respected **path** entries for normal users, and the root user.
 
-<a id="troubleshooting-apt-on-debian"></a>
+<a id="linux-troubleshooting-apt-on-debian"></a>
 
 ##### Troubleshooting apt on Debian
 
@@ -1562,7 +1569,7 @@ Instead **use**
 pyenv global system 3.6.5
 ```
 
-<a id="debian-date-time-timezone"></a>
+<a id="linux-debian-date-time-timezone"></a>
 
 #### Debian date, time, timezone [🔝](#contents)
 
