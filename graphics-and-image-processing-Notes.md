@@ -465,4 +465,8 @@ The **CR 10S Pro** has a _magic number_ of **0.04** as most if not all Creality 
 
 ## TODOs
 
+- [ ] **Marlin** show current _layer #_ of the layer being printed
+- [ ] **Marlin** ring bell / speaker when hotend or heat bed gets to set temperature
+- [ ] **Blender** add note about preserving scale when exporting stl and importing stl into cura
+- [ ] **Blender** make quick little cast / video about different orbiting methods in blender
 - [ ] review useful links
