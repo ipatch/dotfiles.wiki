@@ -747,6 +747,18 @@ TODO
 
 ##### Using ripgrep `rg` [🔝](#contents)
 
+To search for a specific _PATTERN_ within a specific file
+
+```shell
+rg PATTERN file
+```
+
+**Example**
+
+```shell
+rg rails Gemfile
+```
+
 ```shell
 TODO
 ```
