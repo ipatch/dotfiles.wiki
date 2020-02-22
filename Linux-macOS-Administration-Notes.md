@@ -753,6 +753,8 @@ To search for a specific _PATTERN_ within a specific file
 rg PATTERN file
 ```
 
+- [**github** ripgrep user guide](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md)
+
 **Example**
 
 ```shell
