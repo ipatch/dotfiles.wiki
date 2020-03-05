@@ -17,6 +17,8 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+To remove _windows.old_ folder after a windows 10 upgrade use the **Disk Cleanup**. [learn more](https://www.cnet.com/how-to/how-to-delete-the-windows-old-folder-from-windows-10/)
+
 ### Fixing a Windows 10 install that will not boot
 
 _my particular use case_
