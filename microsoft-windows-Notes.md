@@ -300,6 +300,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 ## Useful Links [🔝](#contents)
 
+- [**microsoft** download windows 7 ISOs](https://www.microsoft.com/en-us/software-download/windows7)
 - [access network locations via command prompt and powershell](https://www.addictivetips.com/windows-tips/access-network-location-in-command-prompt-on-windows-10/)
 - [mounting network locations using bash in WSL](https://social.technet.microsoft.com/Forums/windows/en-US/6535501e-220d-43d5-b954-e5679ccb0875/changing-directory-to-a-network-share-using-bash-on-windows-10)
 - [docs.microsoft.com Setup SSH server](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse)
