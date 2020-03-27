@@ -313,6 +313,14 @@ sha1sum /path/to/file.tar.bz
 
 ### Working with find [🔝](#contents)
 
+A quick and dirty way to delete all files and folders within the _PWD_ and all sub directories using `ls` and `xargs`
+
+```shell
+ls --hide=\*.[ext] | xargs rm -rf
+
+echo "the above cmd will delete all files and folders within the $PWD execpt the specified file extension"
+```
+
 To find / search for particular information on a topic through the system man pages, ie. `editor`
 
 ```shell
