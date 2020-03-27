@@ -315,6 +315,8 @@ sha1sum /path/to/file.tar.bz
 
 A quick and dirty way to delete all files and folders within the _PWD_ and all sub directories using `ls` and `xargs`
 
+💡 ***Note*** fish shell requires escaping the wildcard `*` with a _backslash_ `\`
+
 ```shell
 ls --hide=\*.[ext] | xargs rm -rf
 
