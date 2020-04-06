@@ -2534,6 +2534,7 @@ sudo -E fuse-ext2 /dev/disk2s2 ~/mnt/ext-m2-1tb -o rw+,allow_other,uid=501,gid=2
 
 #### Useful Links Disk Management [🔝](#contents)
 
+- [SE use `gpt` create just a partition](https://apple.stackexchange.com/questions/63130/create-new-partition-in-unallocated-space-with-diskutil)
 - [Using the Mac OS X automounter](https://useyourloaf.com/blog/using-the-mac-os-x-automounter/)
 - [superuser.com - _automount **ext** fs_](https://superuser.com/questions/1299736/how-to-automount-an-ext-filesystem-in-macos)
 - [Linux - automounting a drive](https://linuxconfig.org/automatically-mount-usb-external-drive-with-autofs)
