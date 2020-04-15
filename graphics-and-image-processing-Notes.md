@@ -206,9 +206,11 @@ convert 01.jpg 02.jpg 03.jpg 04.png 05.bmp output.pdf
 
 - [Creating a round image from a rectangle](https://stackoverflow.com/a/999563/708807)
 
-    <a id="working-with-3d"></a>
+<a id="working-with-3d"></a>
 
 ## Working with 3D Software
+
+💡 **tip** when working with _STL_ files, meshes are tessellated using _triangles_ as opposed to ~~quads~~.
 
 <a id="working-with-blender-2.80"></a>
 
