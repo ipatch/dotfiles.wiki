@@ -940,6 +940,12 @@ To avoid pushing the infamous 🙈 `.DS_Store` files on macOS add the below line
 
 ## Working with `diff` and `patch` [🔝](#contents)
 
+To apply a _git diff_ file to the current branch of a git repo [learn more](https://stackoverflow.com/questions/12320863)
+
+```shell
+git apply mr-fancy.diff
+```
+
 [A great 👌 write up for working with `diff` and `patch`](https://code.tutsplus.com/articles/10-terminal-commands-that-will-boost-your-productivity--net-14105)
 The diff command can be used to update an old file against a new file.
 
