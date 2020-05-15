@@ -19,5 +19,6 @@ named-checkzone example.com /path/to/zone.example.com
 ```
 
 ## Useful Links
+
 - [A decent walk through on setting up Bind9](https://linuxconfig.org/linux-dns-server-bind-configuration)
 - [DigitalOcean - setup BIND9 as authoritative only server](https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-an-authoritative-only-dns-server-on-ubuntu-14-04) 
