@@ -1501,6 +1501,7 @@ git log --diff-filter=A -- /path/to/file
 
 ## Useful Links 🔗 [🔝](#contents)
 
+- [do not issue pull requests to master branch](https://blog.jasonmeridth.com/posts/do-not-issue-pull-requests-from-your-master-branch/)
 - [gist.github.com | how to test / experiment with github PR](https://gist.github.com/adam-p/15413fabef6cffecd897)
 - [git-scm.com - working with submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
 - [Changing a remote's URL in a git repo](https://help.github.com/articles/changing-a-remote-s-url/)
