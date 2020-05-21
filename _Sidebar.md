@@ -2,7 +2,7 @@
 
 - [**Linux and macOS Operation Notes**](linux-macos-administration-Notes)
   - ⌘ [macOS Op Notes](macos-administration-Notes)
-  - 🐧 [Linux Op Notes](linux-administartion-Notes)
+  - 🐧 [Linux Op Notes](linux-administration-Notes)
 - [**Vim & Neovim Notes**](vim-neovim-Notes)
 - [**git Notes**](git-Notes)
 - 🐠 [**fish shell Notes**](fish-shell-Notes)
