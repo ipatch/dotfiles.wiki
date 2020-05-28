@@ -308,7 +308,7 @@ To copy files using **rsync** and **ssh** across a network
 ```shell
 rsync -avz \
 -e "ssh -o StrictHostKeyChecking=no \
--o UserKnowHostsFile=/devnull" \
+-o UserKnowHostsFile=/dev/null" \
 --progress [user]@[hostname.local]:/path/to/remote/file_or_directory /path/to/local/file_or_directory
 ```
 
@@ -1897,6 +1897,30 @@ To boot an Intel Mac into **Apple Diagnostic/Hardware Test** mode
 <a id="working-with-filesystems"></a>
 
 ### Working with file systems and disks, ie. storage devices [🔝](#contents)
+
+**macOS** running a _APFS_ filesystem appears to be using a 4KB sector size for files on the filesystem, however there's some Apple magic smoke going on with the filesystem.  Running the below command
+
+```shell
+diskutil list
+```
+
+will present two disks, _internal_ and _synthesized_, and when running
+
+```shell
+diskutil info / | /usr/bin/grep "Block Size"
+echo "or use the below command to determine the file system block size"
+stat -f %k .
+```
+
+the sector size of the partition is listed as 4KB sectors.  that's not to say that APFS could be doing some trickery to emulate 512 byte sectors.
+
+running the same command on `/dev/disk0`
+
+```shell
+diskutil info /dev/disk0 | /usr/bin/grep "Block Size"
+```
+
+dispaly **512** sectors
 
 To securely wipe a partition on a disk, ie. storage medium
 
