@@ -823,7 +823,7 @@ To toggle a vertical file explorer, ie. `netrw` to left of the current buffer
 To create a new file within the current working directory followed by a _filename_
 
 ```vim
-:% [FILENAME]
+:e [FILENAME]
 ```
 
 To create a new directory using `netrw` <kbd>d</kbd>
@@ -834,6 +834,15 @@ To close a `netrw` buffer,
 
 1. find the buffer number with `:ls`
 2. close the buffer with `:bd[#]`, ie. `:bd42`
+
+To rename the current buffer or file in vim / Neovim
+
+```vim
+:E
+R
+```
+
+**R** is pressed in the context of the _netrw_ explorer
 
 <a id="vim-spell-checking"></a>
 
