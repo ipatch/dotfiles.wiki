@@ -22,7 +22,7 @@
 If one wants to keep their HDD / SSD, and OS _Windows 10_ in tact and just put the drive in a new system, run the below command before inserting the drive in a system. [learn more](https://youtu.be/psuZpwk0zEE?t=402)
 
 ```shell
-syspref
+sysprep
 ```
 
 To remove _windows.old_ folder after a windows 10 upgrade use the **Disk Cleanup**. [learn more](https://www.cnet.com/how-to/how-to-delete-the-windows-old-folder-from-windows-10/)
