@@ -45,6 +45,14 @@
 
 ## General [🔝](#contents)
 
+To jump to / go to _goto_ file under cursor (useful for working with web based projects)
+
+```
+gf
+```
+
+the above key binding while in **normal mode** will open the file under the cursor in a new buffer and bring the buffer to the foreground for viewing / editing [learn more](https://vim.fandom.com/wiki/Open_file_under_cursor)
+
 To toggle / switch a word from UPPERCASE to lowercase in Vim, highlight the word _(visual block works)_ and then from command mode press <kbd>~</kbd>
 
 ```vim
