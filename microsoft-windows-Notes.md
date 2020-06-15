@@ -43,6 +43,12 @@ BOOTREC /RebuildBcd
 
 🚨 It is imperative to use a Windows install media that is **not** 1809 due to issues with the above mentioned commands.  I was able to resolve the boot issues on the Gateway EC14 using **Windows 10 1703 ISO**. [see](https://www.groovypost.com/howto/fix-windows-10-wont-boot-startup-repair-bootrec/) for more details
 
+[additional link, more commands to issue **learn more**](https://geekermag.com/error-code-0xc0000225-windows-10/)
+
+```shell
+fix error 0xC0000225 in Windows 10
+```
+
 ##
 
 When using _rufus_ to create a bootable Windows 10 install media, rufus has an option of pressing <kbd>alt</kbd> + <kbd>e</kbd> to allow one to select creating a dual UEFI / BIOS install media if required, but it's discouraged because one should more than likely select either BIOS or UEFI but not both.
