@@ -17,6 +17,64 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+To setup a hard drive / SSD for a fresh install of Windows 10, and the GUI installer has issues setting up the partitions to install Windows 10
+
+> **search query** windows 10 we couldn't create a new partition or locate an existing one for more information, see the setup log files
+
+Use the command prompt <kbd>shift</kbd>+<kbd>f10</kbd> from the Windows Installer USB
+
+```shell
+echo "enter disk partition tool"
+diskpart
+echo "select the disk to partition"
+sel disk [NUM]
+echo "list the partitions on the disk"
+list vol
+echo "select the volume to work with (if one exists)"
+echo "clean the disk"
+clean
+echo "if using BIOS, use MBR"
+convert mbr
+create partition primary
+active
+echo "format the partition for windows 10 installation"
+format quick fs=ntfs
+exit
+exit
+echo "restart computer, and rerun the Windows 10 install process"
+```
+
+The Windows 10 GUI installer should now be able to install Windows 10 to the newly setup disk / partition. [**learn more**](https://answers.microsoft.com/en-us/windows/forum/windows_10-windows_install/we-couldnt-create-a-new-partition-or-locate-an/acdb1dae-01d9-44f7-846c-433e5addcfc2)
+
+If using the above steps to flash a **custom Windows 10 install image** to a freshly setup disk, assigning a drive letter to the freshly setup volume / partition may be required to load a **wim** file to the partition
+
+```shell
+diskpart
+echo "list the available volumes (eject all disks except the windows 10 installer disk)
+list vol
+sel vol [NUM]
+echo "the assign command with no arguments will assign a drive letter"
+assign
+```
+
+Once the drive / partitions have been setup, plugin the drive with the **wim** _windows image_ file, and then apply the image file to the disk _SSD_ or _HDD_ [**learn more**](https://www.tenforums.com/tutorials/84331-apply-windows-image-using-dism-instead-clean-install.html)
+
+```shell
+echo "list the contents of an image"
+dism /get-wiminfo /wimfile:F:\install.wim
+
+echo "example cmd, apply the windows image to a partition"
+dism /Apply-Image /ImageFile:F:\install.wim /index:1 /ApplyDir:C:\
+```
+
+Final step, is to create a boot record for the freshly setup Windows 10 partiton / disk.
+
+```shell
+C:\Windows\System32\bcdboot C:\Windows
+echo "success message"
+Boot files successfully created.
+```
+
 ### Upgrading hardware for Windows 10
 
 If one wants to keep their HDD / SSD, and OS _Windows 10_ in tact and just put the drive in a new system, run the below command before inserting the drive in a system. [learn more](https://youtu.be/psuZpwk0zEE?t=402)
