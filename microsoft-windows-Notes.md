@@ -17,6 +17,8 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+To allow multiple RDP connections [**learn more**](http://woshub.com/how-to-allow-multiple-rdp-sessions-in-windows-10/)
+
 To setup a hard drive / SSD for a fresh install of Windows 10, and the GUI installer has issues setting up the partitions to install Windows 10
 
 > **search query** windows 10 we couldn't create a new partition or locate an existing one for more information, see the setup log files
@@ -107,7 +109,7 @@ BOOTREC /RebuildBcd
 fix error 0xC0000225 in Windows 10
 ```
 
-##
+---
 
 When using _rufus_ to create a bootable Windows 10 install media, rufus has an option of pressing <kbd>alt</kbd> + <kbd>e</kbd> to allow one to select creating a dual UEFI / BIOS install media if required, but it's discouraged because one should more than likely select either BIOS or UEFI but not both.
 
