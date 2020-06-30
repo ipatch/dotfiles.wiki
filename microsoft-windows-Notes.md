@@ -17,6 +17,12 @@
 
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
 
+If the Windows boot process displays two different versions of Windows that can selected to boot from, and no longer want to be presented with a selection menu when booting the OS
+
+_open the `msconfig` from the run dialog and select the boot tab from the menu, then select the proper OS to boot from_ [**learn more**](https://answers.microsoft.com/en-us/windows/forum/windows_10-windows_install-winpc/boot-after-windows-10-upgrade-shows-2-operating/593d40a2-13fc-4ec1-8165-15c470f6b1d1)
+
+> **search engine query** windows 10 shows two windows during boot
+
 To allow multiple RDP connections [**learn more**](http://woshub.com/how-to-allow-multiple-rdp-sessions-in-windows-10/)
 
 To setup a hard drive / SSD for a fresh install of Windows 10, and the GUI installer has issues setting up the partitions to install Windows 10
