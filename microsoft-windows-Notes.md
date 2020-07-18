@@ -50,6 +50,9 @@ format quick fs=ntfs
 exit
 exit
 echo "restart computer, and rerun the Windows 10 install process"
+
+echo "create an image of a windows install"
+dism /capture-image /imagefile:B:\install.wim /capturedir:C: /Name:"Windows 10 Custom" /compress:max
 ```
 
 The Windows 10 GUI installer should now be able to install Windows 10 to the newly setup disk / partition. [**learn more**](https://answers.microsoft.com/en-us/windows/forum/windows_10-windows_install/we-couldnt-create-a-new-partition-or-locate-an/acdb1dae-01d9-44f7-846c-433e5addcfc2)
@@ -380,6 +383,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 ## Useful Links [🔝](#contents)
 
+- [disabling automatic updates for windows 10 using group policy](https://www.windowscentral.com/how-stop-updates-installing-automatically-windows-10)
 - [**microsoft** download windows 7 ISOs](https://www.microsoft.com/en-us/software-download/windows7)
 - [access network locations via command prompt and powershell](https://www.addictivetips.com/windows-tips/access-network-location-in-command-prompt-on-windows-10/)
 - [mounting network locations using bash in WSL](https://social.technet.microsoft.com/Forums/windows/en-US/6535501e-220d-43d5-b954-e5679ccb0875/changing-directory-to-a-network-share-using-bash-on-windows-10)
