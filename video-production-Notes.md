@@ -384,6 +384,7 @@ To use the `-c` flag with shepherd and associating a network hots by a name othe
 
 ### ffmpeg > Useful Links
 
+- [**superuser** convert 10-bit h.265 _hevc_ to 8-bit h.264 using fffmpeg](https://superuser.com/questions/1380946/how-do-i-convert-10-bit-h-265-videos-to-h-264-without-quality-loss)
 - [**stackoverflow** rotating a portrait video by adjusting metadata](https://stackoverflow.com/a/22802402/708807)
 - [Working with AV1 and ffmpeg](https://evilmartians.com/chronicles/better-web-video-with-av1-codec)
 - [CRF Guide](https://slhck.info/video/2017/02/24/crf-guide.html)
