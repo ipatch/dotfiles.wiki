@@ -246,6 +246,13 @@ ffmpeg -i [input.avi] -c:v libx264 -crf 19 -preset slow -c:a aac -b:a 192k -ac 2
 > - **[input.avi]** obviously refers to the media file to transcode
 > - **-crf 19** quality of the output video, lower equals higher quality
 
+#### ffmpeg examples / rotate, rotating video
+
+```shell
+echo "below example will reset the metadata info of an iphone recording to 0"
+ffmpeg -i input.mp4 -c copy -metadata:s:v:0 rotate=0 output.mp4
+```
+
 To rotate a video using **ffmpeg**, ie. rotate a video recorded in _portrait_ mode via an iOS device to _landscape_ ie. more suitable for watching on YouTube.
 
 - **method 1** should not reencode video but rather fill unused space with black bars.
