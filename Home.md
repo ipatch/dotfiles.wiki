@@ -57,6 +57,7 @@ For a pile of poop notes about homebrewing 🍺, ie. **analog** not package mana
 
 ### Machine Learning
 
+- [**github** tensorflow tutorials, links to YT videos](https://github.com/Hvass-Labs/TensorFlow-Tutorials)
 - [**medium** Google and Uber’s Best Practices for Deep Learning](https://medium.com/intuitionmachine/google-and-ubers-best-practices-for-deep-learning-58488a8899b6)
 - [**medium.com** Building a 3 layer nerual network](https://medium.freecodecamp.org/building-a-3-layer-neural-network-from-scratch-99239c4af5d3)
 
