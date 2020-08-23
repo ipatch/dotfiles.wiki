@@ -5,7 +5,6 @@
 - [Working with iTerm2](#working-with-iterm2)
   - [iTerm2 **Gotchas**](#iterm2-gotchas)
   - [iTerm2 **Useful Links**](#iterm2-useful-links)
-  - [iTerm2 **TODOs**](#iterm2-todos)
 - [Working with Hyper](#working-with-hyper)
   - [Hyper **Useful Links**](#hyper-useful-links)
 - [Working with Alacritty](#working-with-alacritty)
@@ -39,15 +38,11 @@ defaults read -g AppleLocale
 
 <a id="iterm2-useful-links"></a>
 
-### iTerm2 useful Links
+### iTerm2 Useful Links
 
 - Cursor color tricks, see [🙈](http://ass.kameli.org/cursor_tricks.html)
 
 <a id="iterm2-todos"></a>
-
-### iTerm2 TODOs
-
-<a id="working-with-hyper"></a>
 
 ## Working with Hyper
 
@@ -61,7 +56,7 @@ defaults read -g AppleLocale
 
 ## Working with Alacritty
 
-Working with different font sizes within Alacritty.  The font size within a Alacritty terminal can be adjusted using <kbd>meta</kbd> + <kbd>+</kbd> or <kbd>meta</kbd> + <kbd>-</kbd>.  Keep in mind the actual font size or adjusted font size can not be printed to the terminal or read from the active terminal session.  A possible work around is to open another terminal with the below command
+Working with different font sizes within Alacritty.  The font size within a terminal can be adjusted using <kbd>meta+</kbd> or <kbd>meta-</kbd>.  Keep in mind the actual font size or adjusted font size can not be printed to the terminal or read from the active terminal session.  A possible work around is to open another terminal with the below command
 
 ```shell
 alacritty -v
