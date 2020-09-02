@@ -814,3 +814,5 @@ sudo mount -t cifs \
 <a id="todos"></a>
 
 ## TODOs
+
+- [ ] **Q** what is the difference between arm32v6 & arm32v7, ie. what did _v7_ add to the arm instruction set.
