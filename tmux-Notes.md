@@ -5,6 +5,7 @@
 - [Gotchas](#gotchas)
   - [truecolor support](#truecolor-support)
   - [Italic font support](#gotchas-italic-font-support")
+- [General Notes](#general-notes)
   - [Troubleshooting Custom Term Entries](#tshoot-custom-term-entries)
 - [General tmux Usage](#general-tmux-usage)
   - [Working with Sessions](#working-with-sessions)
@@ -106,7 +107,7 @@ set termguicolors
 
 - [**github** recording a asciicast / ascienma within tmux](https://github.com/asciinema/asciinema/wiki/Recording-tmux-session)
 
-### tmux > General Notes > fresh install
+### tmux / General Notes / fresh install
 
 ###### tags, #tmux #mouse #enable
 
@@ -302,6 +303,10 @@ To move a different window from the same session to an alternate session
 
 
 ### Working with Panes
+
+To move a pane within a tmux window to the right, [learn more](https://stackoverflow.com/a/46540876/708807)
+
+<kbd>prefix</kbd> + <kbd>}</kbd>
 
 To maximize a pane within a tmux window
 
