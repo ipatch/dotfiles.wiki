@@ -798,7 +798,7 @@ Adding the above entry to the `/etc/hosts` allowed my X11 forwarding agent to pr
 
 **Side Note** Debian based distros are configured to use **127.0.1.1** as localhost, and do not come preconfigured to work with **127.0.0.1** as localhost.
 
-X11 forwarding was tested by launching the `xeyes` application after logging into the remote server using ssh. I commented on the following [stackexchange answer &nearr;](https://superuser.com/a/443175/148584
+X11 forwarding was tested by launching the `xeyes` application after logging into the remote server using ssh. I commented on the following [stackexchange answer &nearr;](https://superuser.com/a/443175/148584)
 
 <a id="working-with-x11-on-macos"></a>
 
