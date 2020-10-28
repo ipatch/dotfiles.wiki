@@ -779,12 +779,26 @@ TODO
 
 ### Working with X11
 
-General note about working with X11 and X11 forwarding in a client / server model
+General notes about working with X11 and X11 forwarding in a client / server model
 
 - the X11 server is running on the local machine
 - the X11 app is the client
 
 So when connecting to a remote linux box with X11 forwarding setup and opening an app such as **xeyes** the app is considered a client of the linux box, but the X11 server on the local box _macOS_ is running the client app.
+
+#### X11 / x11 forwarding
+
+On a recent VPS i setup, i ran into difficulty with X11 forwarding from macos to debian _buster_ **TL;DR** ended up add the below entry to `/etc/hosts` on the VPS
+
+```shell
+127.0.0.1 localhost
+```
+
+Adding the above entry to the `/etc/hosts` allowed my X11 forwarding agent to properly work with the `DISPLAY` environment variable specifically the **localhost** address.
+
+**Side Note** Debian based distros are configured to use **127.0.1.1** as localhost, and do not come preconfigured to work with **127.0.0.1** as localhost.
+
+X11 forwarding was tested by launching the `xeyes` application after logging into the remote server using ssh. I commented on the following [stackexchange answer &nearr;](https://superuser.com/a/443175/148584
 
 <a id="working-with-x11-on-macos"></a>
 
