@@ -63,7 +63,7 @@ or
 pbpaste > /path/to/xterm-256color-italic.terminfo
 ```
 
-Then create a `xterm-256color-italic.terminfo` file and put the below contents within it or paste the contents from the system clipboard into the file.
+Then create a `tmux-256color-italic.terminfo` file and put the below contents within it or paste the contents from the system clipboard into the file.
 
 ```conf
 tmux-256color|tmux with 256 colors,
