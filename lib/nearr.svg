@@ -14,7 +14,8 @@
    </cc:Work>
   </rdf:RDF>
  </metadata>
- <g id="layer1" transform="translate(0 -1036.4)" fill="#6a737d">
+ <!-- NOTE: change `fill` to change the color of the SVG arror object -->
+ <g id="layer1" transform="translate(0 -1036.4)" fill="#0366d6">
   <path id="rect2985" d="m1.9688 1040.4c-1.0939 0-1.9688 0.8-1.9688 1.9v8.0625c0 1.0938 0.87489 1.9687 1.9688 1.9687h8.0625c1.0939 0 1.9688-0.8749 1.9688-1.9687v-6.0313h-1v6c0 0.554-0.446 1-1 1h-8c-0.554 0-1-0.446-1-1v-8c0-0.554 0.446-1 1-1h6v-1h-6.0312z"/>
   <path id="rect3763" d="m9 1036.4v1h5.3125l-8.5 8.5 0.6875 0.6875 8.5-8.5v5.325h1v-6-1h-7z"/>
  </g>
