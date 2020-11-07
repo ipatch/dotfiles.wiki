@@ -838,9 +838,15 @@ To print a process ID related to a networking port
 lsof -n -i :[PORT_NUM] | grep LISTEN
 ```
 
-<a id="hosts-files"></a>
+#### mounting network drives from a cli on macos
+
+<a id="mounting-network-drive-macos"></a>
+
+- [stackexchange / why smbfs are mounted with executable bit set](https://unix.stackexchange.com/questions/103415/why-are-files-in-a-smbfs-mounted-share-created-with-executable-bit-set)
 
 #### HOSTS files
+
+<a id="hosts-files"></a>
 
 Most if not all UNIX derivatives, ie. Linux, BSD's macOS support editing a **hosts** file, even Microsoft Windows supports a **hosts** file.
 
