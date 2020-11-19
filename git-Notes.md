@@ -104,6 +104,18 @@ echo "my use case"
 git checkout --track InsanityAutomation/CrealityDwin2.0_Bleeding
 ```
 
+> I've had mixed results with using `git checkout --track` for pulling in a new upstream branch into a local fork of an upstream project, the below command may also work if issues arise with the above methods
+
+```shell
+git fetch upstream
+git fetch upstream [BRANCH_NAME]
+git remote set-branches --add [NAME_OF_REMOTE] [BRANCH_NAME]
+
+echo "verify remote branch exists in local fork/repo"
+
+git branch --all
+```
+
 ❗️ I'd highly suggest creating a local branch from the freshly checked out branch so things **do not** become an entire mess in the future.
 
 ## Gotchas _resumed_
