@@ -994,6 +994,9 @@ helptags ALL
 
 To list installed **coc** extensions using **denite**
 
+
+🚨 TODO: FIXME: As of December 4, 2020 the below **denite** cmd is not working
+
 ```vim
 Denite coc-extension
 ```
