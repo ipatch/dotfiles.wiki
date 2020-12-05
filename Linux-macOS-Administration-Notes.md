@@ -862,7 +862,7 @@ and entries can be added to quickly navigate to a particular host on a intranet 
 10.0.1.42 the-meaning-of-life.exp # Local IP address domain name
 ```
 
-Microsft Windows based OSes have **hosts** file at
+Microsoft Windows based OSes have **hosts** file at
 
 ```conf
 C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS
@@ -870,7 +870,27 @@ C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS
 
 #### Working with OpenSSH
 
+<a id="working-with-openssh"></a>
+
 To suppress verbose output when logging into a OpenSSH server that is running on a GNU+Linux box, add a **.hushlogin** file in the $USER $HOME directory.
+
+##### openssh/troubleshooting
+
+<a id="openssh-tshoot"></a>
+
+🚨 easiest way to troubleshoot **ssh** and **sshd** related issues is start a **sshd** server on a arbitrary port, ie. 2222 for test purposes, and use the `-d` **debug** flag when starting the server,
+
+```shell
+ /usr/sbin/sshd -d -p 2222
+```
+
+For my particular use case on getting public key auth working on iOS 9.3.5 the user **mobile** `$HOME` directory was group writeable which was preventing _public key_ / _passwordless_ login from working, no matter how many `ssh -vvvvvvvvv` i put in the command the was not a good diagnostic msg to let me know what the error was until started **sshd** in the foreground with debug mode enabled. **sshd** gave me the following output message when trying to login with public key
+
+```
+Authentication refused: bad ownership or modes for directory /private/var/mobile
+```
+
+After reading that message, and changing `/var/mobile` to **755** with `chmod` public key / passwordless login was working with `ssh` ✧*｡٩(ˊᗜˋ*)و✧*｡
 
 <a id="networking-tshooting"></a>
 
