@@ -53,6 +53,14 @@ For a pile of poop notes about homebrewing 🍺, ie. **analog** not package mana
 
 - [devhints.io](https://devhints.io/)
 
+#### randoms / working with ventoy
+
+when adding a persistent casper file to a debian based distro using ventoy with a live image, ventoy creates the below persistent file
+
+```
+/dev/mapper/vtoy_persistent
+```
+
 <a id="machine-learning"></a>
 
 ### Machine Learning
