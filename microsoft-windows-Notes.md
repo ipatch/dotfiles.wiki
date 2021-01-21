@@ -186,7 +186,7 @@ To access the emoji context menu
 To get a diagnostic report, a la **System Inoformation** on macOS on Windows™️
 
 1. Open a _run_ dialog box
-<kbd>™️</kbd>+<kbd>r</kbd>
+<kbd>Win™️</kbd>+<kbd>r</kbd>
 2. Input **msinfo32** into the box, press **enter** and a diagnostic report of the system should display within a window.
 
 <a id="windows-7-gneral-notes"></a>
