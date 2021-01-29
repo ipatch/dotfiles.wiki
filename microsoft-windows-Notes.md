@@ -1,6 +1,6 @@
-<a id="contents"></a>
-
 ## Contents
+
+<a id="contents"></a>
 
 - [General Windows 10 Notes](#general-windows-10-notes)
   - [Working with Environment Variables on Windows 10](#working-with-environment-variables-on-windows-10)
@@ -13,9 +13,9 @@
   - [Connecting to a SMB share](#connecting-to-smb-share)
 - [Useful Links](#useful-links)
 
-<a id="general-windows-10-notes"></a>
-
 ## General Windows 10 Notes _Unsorted_ [🔝](#contents)
+
+<a id="general-windows-10-notes"></a>
 
 If the Windows boot process displays two different versions of Windows that can selected to boot from, and no longer want to be presented with a selection menu when booting the OS
 
@@ -93,6 +93,25 @@ If one wants to keep their HDD / SSD, and OS _Windows 10_ in tact and just put t
 ```shell
 sysprep
 ```
+
+### troubleshooting sysprep
+
+<a name="troubleshooting-sysprep"></a>
+
+> search query `windows 7 drmv2clt.dll` [learn more][lm1]
+
+When using `sysprep` to prepare a HDD or SDD, and if the sysprep utility outputs an error with above search term, disable above such related service then rerun the sysprep utility.
+
+If the above error log file cannot be opened due to permissions, add the user to the administrators group, using an elevated command prompt
+
+```shell
+net localgroup Administrators [USER] /add
+```
+
+[lm1]: <https://nolabnoparty.com/en/windows-7-fatal-error-trying-sysprep-machine>
+
+
+---
 
 To remove _windows.old_ folder after a windows 10 upgrade use the **Disk Cleanup**. [learn more](https://www.cnet.com/how-to/how-to-delete-the-windows-old-folder-from-windows-10/)
 
@@ -379,10 +398,11 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 3. A dialog box should appear, prompting for credentials.
 
-<a id="useful-links"></a>
-
 ## Useful Links [🔝](#contents)
 
+<a name="useful-links"></a>
+
+- [reset windows update client settings][ul1]
 - [disabling automatic updates for windows 10 using group policy](https://www.windowscentral.com/how-stop-updates-installing-automatically-windows-10)
 - [**microsoft** download windows 7 ISOs](https://www.microsoft.com/en-us/software-download/windows7)
 - [access network locations via command prompt and powershell](https://www.addictivetips.com/windows-tips/access-network-location-in-command-prompt-on-windows-10/)
@@ -393,3 +413,5 @@ The IP address of the SMB server can be specified or the local discoverable name
 - [cmder.net - An alternative to command prompt](http://cmder.net/)
 - [chocolatey.org - Package Manager](https://chocolatey.org/)
 - [microsoft.com - Windows 10 download](https://www.microsoft.com/en-us/software-download/windows10ISO)
+
+[ul1]: <https://gallery.technet.microsoft.com/scriptcenter/Reset-WindowsUpdateps1-e0c5eb78>
