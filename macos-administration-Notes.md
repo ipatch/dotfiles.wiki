@@ -1898,6 +1898,14 @@ To boot an Intel Mac into **Apple Diagnostic/Hardware Test** mode
 
 ### Working with file systems and disks, ie. storage devices [🔝](#contents)
 
+to increase an apfs partition / filesystem to fill an entire storage medium
+
+```shell
+diskutil apfs resizeContainer [DISK[NUM]s[PARTITION]] 0
+echo "example"
+diskutil apfs resizeContainer disk0s2 0
+```
+
 **macOS** running a _APFS_ filesystem appears to be using a 4KB sector size for files on the filesystem, however there's some Apple magic smoke going on with the filesystem.  Running the below command
 
 ```shell
@@ -1921,6 +1929,10 @@ diskutil info /dev/disk0 | /usr/bin/grep "Block Size"
 ```
 
 dispaly **512** sectors
+
+💡 possibly a **quicker** way to securely wipe a macos filesystem, turn on file vault, and encrypt the filesystem, and never record the hash for the encryption key, and the data should be unrecoverable, a la ransomware.
+
+> it does take a considerably amount of time to encrypt a large filesystem with file vault, but is def less destructive to the drive than writing to it with several passes.
 
 To securely wipe a partition on a disk, ie. storage medium
 
