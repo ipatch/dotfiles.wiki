@@ -94,6 +94,10 @@ If one wants to keep their HDD / SSD, and OS _Windows 10_ in tact and just put t
 sysprep
 ```
 
+Note, when moving a Windows install from a SATA/IDE to a different storage medium interface problems can arrise, and such it may be required to load the registry of an offline system via an install media to reset some key registry values to get the system to boot [learn more][lm1]
+
+[lm1]: <http://www.manjeetjakhar.com/2013/09/how-to-fix-bsod-0x0000007b-on-win7-and.html>
+
 ### troubleshooting sysprep
 
 <a name="troubleshooting-sysprep"></a>
@@ -213,6 +217,20 @@ To get a diagnostic report, a la **System Inoformation** on macOS on Windowsâ„¢ï
 ## Windows 7 > General Notes
 
 To enable password less login on Windows 7 [see](https://support.microsoft.com/en-us/help/324737/how-to-turn-on-automatic-logon-in-windows)
+
+To fix boot issues using a Windows 7 install medium [learn more][lm2]
+
+```shell
+chkdsk C: /f
+exit
+
+bootrec.exe /fixmbr
+bootsect.exe /nt60 all /force
+
+bootrec.exe /rebuildbcd
+```
+
+[lm2]: <https://neosmart.net/wiki/recovering-windows-bootloader/>
 
 ### Working with environment variables on Windows 10
 
@@ -402,6 +420,10 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 <a name="useful-links"></a>
 
+- [uefi-boot from a windows 7 install iso][ul5]
+- _manually restoring clonezilla disk, {.aa,.ab,.ac}_ [drbl.org FAQ][ul4]
+- _converting a mbr disk to gpt_ [aomei partition assistant][ul3]
+- [microsoft.com **Disk2vhd**][ul2]
 - [reset windows update client settings][ul1]
 - [disabling automatic updates for windows 10 using group policy](https://www.windowscentral.com/how-stop-updates-installing-automatically-windows-10)
 - [**microsoft** download windows 7 ISOs](https://www.microsoft.com/en-us/software-download/windows7)
@@ -414,4 +436,8 @@ The IP address of the SMB server can be specified or the local discoverable name
 - [chocolatey.org - Package Manager](https://chocolatey.org/)
 - [microsoft.com - Windows 10 download](https://www.microsoft.com/en-us/software-download/windows10ISO)
 
+[ul5]: <https://www.easy2boot.com/add-payload-files/win7-uefi/>
+[ul4]: <https://drbl.org/faq/fine-print.php?path=./2_System/42_manually_ntfsclone.faq#42_manually_ntfsclone.faq>
 [ul1]: <https://gallery.technet.microsoft.com/scriptcenter/Reset-WindowsUpdateps1-e0c5eb78>
+[ul2]: <https://docs.microsoft.com/en-us/sysinternals/downloads/disk2vhd>
+[ul3]: <https://www.diskpart.com/windows-10/gptgen-windows-10-4125.html>
