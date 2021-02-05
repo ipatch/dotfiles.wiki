@@ -183,7 +183,7 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 
 <a name="macos-rsync-bkp-zfs-disk"></a>
 
-to use rsync to backup data to a zfs formatted disk/storage medium one first has to have zfs support working on macos, then has to run the below command to mount the filesystem. [learn more][lm1]
+to use rsync to backup data to a zfs formatted disk/storage medium one first has to have zfs support working on macos, then has to run the below command **to mount the filesystem**. [learn more][lm1]
 
 ```shell
 sudo zpool import [NAME_OF_POOL]
