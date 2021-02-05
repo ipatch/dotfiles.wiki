@@ -125,15 +125,16 @@
 </details>
 </details>
 
-<a id="nix-bsd-macos-universal-tooling"></a>
-
 ## *nix, BSD, & macOS Universal Tooling [🔝](#contents)
+
+<a name="nix-bsd-macos-universal-tooling"></a>
 
 > The concepts outlined in this section should be applicable to most if not all modern OS's derived from a UNIX platform.
 
-<a id="universal-backing-up-with-rsync"></a>
 
 ### Backing up with rsync [🔝](#contents)
+
+<a name="universal-backing-up-with-rsync"></a>
 
 To display a progress meter when transferring a file to a remote box, use `rsync` and not `scp`
 
@@ -143,9 +144,9 @@ rsync -e "ssh -p4242" --info=progress2 /path/to/mr-fancy.txt remote:/path/to/
 
 > One of the many benefits of backing up with `rsync` is that it performs incremental backups by default, so it should not recopy files if they have already been backed up.
 
-<a id="universal-rsync-backup-root-partition"></a>
-
 #### Backing up a root partition using rsync [🔝](#contents)
+
+<a name="universal-rsync-backup-root-partition"></a>
 
 > The below write up will demonstrate how to backup an SD card that contains Raspbian on it.
 
@@ -178,9 +179,36 @@ A typical rsync excludes file, ie. **rsync-excludes**  will contain
 /etc/network/interfaces
 ```
 
-<a id="rsync-backup-across-lan"></a>
+### macos / rsync / backing up to zfs filesystem/disk
+
+<a name="macos-rsync-bkp-zfs-disk"></a>
+
+to use rsync to backup data to a zfs formatted disk/storage medium one first has to have zfs support working on macos, then has to run the below command to mount the filesystem. [learn more][lm1]
+
+```shell
+sudo zpool import [NAME_OF_POOL]
+```
+
+to list the _name_ of available zfs pools
+
+```shell
+diskutil list
+
+echo "look for the NAME of the ZFS partition"
+```
+
+to verify the volume is mounted
+
+```shell
+mount
+```
+
+[lm1]: <https://openzfsonosx.org/wiki/Install#Migrating_old_pools_.28from_MacZFS_or_ZEVO.29>
+
 
 ### rsync > Backing up across a network, ie. LAN
+
+<a id="rsync-backup-across-lan"></a>
 
 **rsync** is useful for backing up files and folders across a network attached disk, ie. a large mass storage device attached to a Raspberry Pi on a LAN.  However, there are some gotchas to be aware of.
 
