@@ -85,7 +85,12 @@ The internal Retina LCD panel is **IPS** and has a refresh rate of 60Hz, as most
 There are two main manufactures of display assemblies for a MacBook Pro 2013 late model.
 
 - Samsung
-- LG
+- LG 
+```
+Color LCD 
+LP154WT1-SJE1
+DCN33940GMRFD4NA0
+```
 
 To determine the manufacture of the LCD display on macOS
 
