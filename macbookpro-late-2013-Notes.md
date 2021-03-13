@@ -90,10 +90,16 @@ There are two main manufactures of display assemblies for a MacBook Pro 2013 lat
 To determine the manufacture of the LCD display on macOS
 
 ```shell
-oreg -lw0 \
+ioreg -lw0 \
 | grep \"EDID\" \
 | sed "/[^<]*</s///" \
 | xxd -p -r | strings -6
+```
+
+**copypasta**
+
+```shell
+ioreg -lw0 | /usr/bin/grep \"EDID\" | sed "/[^<]*</s///" | xxd -p -r | strings -6
 ```
 
 > Some LCD panels are known to have a yellowish tint to them, that said macOS provides an ICC profiler adjustment utility in **System Preferences.app**.  There is another app known as **Color Sync Utility.app** that is useful for diagnosing ICC profiles for computer monitors, ie. LCD display assemblies / panels.
