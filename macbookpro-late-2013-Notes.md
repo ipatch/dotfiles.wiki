@@ -87,6 +87,7 @@ There are two main manufactures of display assemblies for a MacBook Pro 2013 lat
 - Samsung
 - LG 
 ```
+echo "output of LG panel"
 Color LCD 
 LP154WT1-SJE1
 DCN33940GMRFD4NA0
