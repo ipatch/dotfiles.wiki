@@ -1,6 +1,6 @@
-<a id="contents"></a>
-
 ## Contents
+
+<a name="contents"></a>
 
 - [My daily driver](#my-daily-driver)
   - [Hardware](#hardware)
@@ -30,23 +30,24 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a id="my-daily-driver"></a>
 
 ## My daily [🚗er](https://everymac.com/systems/apple/macbook_pro/specs/macbook-pro-core-i7-2.3-15-iris-only-late-2013-retina-display-specs.html) [Apple ⌘](https://support.apple.com/kb/SP690?locale=en_US)
+
+<a id="my-daily-driver"></a>
 
 > the early 2013 MBPr model # is A1398 _Ivy Bridge_<br />
 > the late 2013 MBPr model # is A1398 _Haswell_
 
-<a id="hardware"></a>
-
 ### daily driver > Hardware
+
+<a id="hardware"></a>
 
 - **Network Adapter** Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter, **AC 1300** ie. 1.3 Gb/s [link](https://www.broadcom.com/products/wireless/wireless-lan-infrastructure/bcm4360)
 - Native screen resolution - 2880 x 1800
 
-<a id="nvidia-dgpu"></a>
-
 #### daily driver > hardware > GPU > Nvidia dGPU GT750m
+
+<a id="nvidia-dgpu"></a>
 
 - dGPU > GT750m > [Nvidia Keppler](https://www.geforce.com/hardware/notebook-gpus/geforce-gt-750m/description)
 - GT750m > supported tech
@@ -55,9 +56,9 @@
 
 For device matrix of Nvidia hardware that works with the CUDA toolkit provided by Nvidia [see](https://developer.nvidia.com/cuda-gpus)
 
-<a id="nvidia-web-drivers-macos"></a>
-
 ##### software > dGPU > driver(s) > Nvidia web drivers for macOS
+
+<a id="nvidia-web-drivers-macos"></a>
 
 Apple rolls out it's own drivers for macOS, however there are alternate Nvidia developed drivers for Nvidia GPUs that work with macOS 10.13.x  for 10.14 ...that is kindof a different story at the moment.  All that said, to get the Nvidia web drivers going on macOS 10.13 _High Sierra_
 
@@ -76,9 +77,9 @@ My particular **late** 2013 MBP has **two** _Thunderbolt 2_ ports compatible wit
 
 A quick note about _Thunderbolt 2_ it doubled the bandwidth of the bus from 10GBPs to 20GBPs.  And a _DisplayPort 1.2_ interface with compatible cable should be capbable of displaying a 4K resolution image at 60Hz on a compatible screen.
 
-<a id="display-assembly"></a>
-
 ### Display Assembly
+
+<a id="display-assembly"></a>
 
 The internal Retina LCD panel is **IPS** and has a refresh rate of 60Hz, as most if not all laptop monitors do.
 
@@ -110,9 +111,13 @@ ioreg -lw0 | /usr/bin/grep \"EDID\" | sed "/[^<]*</s///" | xxd -p -r | strings -
 
 > Some LCD panels are known to have a yellowish tint to them, that said macOS provides an ICC profiler adjustment utility in **System Preferences.app**.  There is another app known as **Color Sync Utility.app** that is useful for diagnosing ICC profiles for computer monitors, ie. LCD display assemblies / panels.
 
-<a id="upgrade-ssd-to-owc-aura-pro"></a>
+for a howto on replacing the physical LCD panel from the display assembly, [**youtube**][ullnk1]
+
+[ullnk1]: <https://www.youtube.com/watch?v=46P447nrMKI>
 
 #### Upgrading the SSD to an OWC Aura Pro
+
+<a id="upgrade-ssd-to-owc-aura-pro"></a>
 
 > To upgrade a MBP 2013 _late model_ to an OWC Aura Pro 2TB drive, macOS 10.13 will be required because apparently 10.12 will not recognize the drive because there is a Boot ROM Version upgrade when installing the macOS High Sierra upgrade.
 
