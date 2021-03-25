@@ -1170,9 +1170,24 @@ To restart / kickstart a **gpg-agent**
 gpg-connect-agent reloadagent /bye
 ```
 
+### Working with git and GnuPG [🔝](#contents)
+
 <a id="working-with-gnupg"></a>
 
-### Working with git and GnuPG [🔝](#contents)
+#### git / gnugpg / Useful Links
+
+##### ../../../ setting up a new computer to work with existing GNUGPG keys
+
+- [setup new box with existing GPG keys][ul2], _in short_, export existing public/private keypair scp keys to new box, import new keys
+
+troubleshooting, _search query_, linux git credential-osxkeychain is not a git command
+
+[fcc git setting credential helper][ul1]
+
+[ul1]: <https://www.freecodecamp.org/news/how-to-fix-git-always-asking-for-user-credentials/>
+[ul2]: <https://www.debuntu.org/how-to-importexport-gpg-key-pair/>
+
+---
 
 To set the PGP program to GnuPG within a `.gitconfig`
 
