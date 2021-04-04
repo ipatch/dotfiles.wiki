@@ -1,6 +1,6 @@
-<a id="contents"></a>
-
 ## Contents
+
+<a id="contents"></a>
 
 - [Working with iTerm2](#working-with-iterm2)
   - [iTerm2 **Gotchas**](#iterm2-gotchas)
@@ -12,13 +12,13 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a id="working-with-iterm2"></a>
-
 ## Working with iTerm2
 
-<a id="iterm2-gotchas"></a>
+<a id="working-with-iterm2"></a>
 
 ### iTerm2 Gotchas
+
+<a id="iterm2-gotchas"></a>
 
 When messing around with locale settings make sure,
 
@@ -55,6 +55,10 @@ defaults read -g AppleLocale
 <a id="working-with-alacritty"></a>
 
 ## Working with Alacritty
+
+- [**github** alacritty color schemes][ul1]
+
+[ul1]: <https://github.com/alacritty/alacritty/wiki/Color-schemes>
 
 Working with different font sizes within Alacritty.  The font size within a terminal can be adjusted using <kbd>meta +</kbd> or <kbd>meta -</kbd>.  Keep in mind the actual font size or adjusted font size can not be printed to the terminal or read from the active terminal session.  A possible work around is to open another terminal with the below command
 
