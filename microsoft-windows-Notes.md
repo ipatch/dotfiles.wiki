@@ -420,6 +420,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 <a name="useful-links"></a>
 
+- [useful commands for tshooting **bootrec** issues][ul6]
 - [uefi-boot from a windows 7 install iso][ul5]
 - _manually restoring clonezilla disk, {.aa,.ab,.ac}_ [drbl.org FAQ][ul4]
 - _converting a mbr disk to gpt_ [aomei partition assistant][ul3]
@@ -436,6 +437,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 - [chocolatey.org - Package Manager](https://chocolatey.org/)
 - [microsoft.com - Windows 10 download](https://www.microsoft.com/en-us/software-download/windows10ISO)
 
+[ul6]: <https://www.pntbrother.com/fix-bootrec-rebuildbcd-fails-the-requested-system-device-cannot-be-found-windows-10-8-7/>
 [ul5]: <https://www.easy2boot.com/add-payload-files/win7-uefi/>
 [ul4]: <https://drbl.org/faq/fine-print.php?path=./2_System/42_manually_ntfsclone.faq#42_manually_ntfsclone.faq>
 [ul1]: <https://gallery.technet.microsoft.com/scriptcenter/Reset-WindowsUpdateps1-e0c5eb78>
