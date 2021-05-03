@@ -1356,6 +1356,12 @@ locale
 
 ### macOS > Working with Users and Groups [🔝](#contents)
 
+to add a user to the `wheel` group
+
+```shell
+dscl . append /Groups/wheel GroupMembership [USERNAME]
+```
+
 To list all users on a macOS
 
 ```shell
