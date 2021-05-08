@@ -364,12 +364,17 @@ tmux new-session -s apples-and-oranges
 tmux new-session -t apples-and-oranges -s user2session
 ```
 
-<a id="useful-links"></a>
 
 ## Useful Links 🔗
 
+<a name="useful-links"></a>
+
+- [http://tmuxcheatsheet.com][ul1]
 - [How to fix mouse breakage in tmux](https://gist.github.com/subfuzion/814b3360e9f0b2d89c08)
 - [hackernoon.com - Gentle Intro to tmux](https://codeburst.io/all-about-node-js-you-wanted-to-know-25f3374e0be7)
+
+
+[ul1]: <http://tmuxcheatsheet.com>
 
 <a id="todos"></a>
 
