@@ -107,9 +107,13 @@ brew -v reinstall --build-from-source vim
 
 [More information](https://docs.brew.sh/Taps) for working with taps
 
-<a id="brew-troubleshooting"></a>
-
 ## Troubleshooting brew
+
+<a name="brew-troubleshooting"></a>
+
+for reasons unbenounced to me, brew does not install the latest version of Xcode cli tools (CLT) and apple app store or apple softwareupdate cli tools do not install the latest version of the Xcode CLT(s) either. to get around this **1.** remove the old version of xcode cli tools as described in the ouput of `brew` then download the xcode clt dmg, and issue should be resolved. **for a complete troubleshooting session, see the [homebrew discussion thread][ul1] i started**
+
+[ul1]: <https://github.com/Homebrew/discussions/discussions/1445>
 
 ### Troubleshooting Linuxbrew
 
@@ -389,5 +393,5 @@ shasum -a 256 <name_of_file> | awk '{printf $1}' | pbcopy
 
 ## TODOs
 
-- [x] add entries to table of contents for this .md file
+- [x] ~~add entries to table of contents for this .md file~~
 - [ ] figure out which binaries belong to which packages, ie. which package installed `locate`
