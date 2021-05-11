@@ -747,6 +747,8 @@ EOF
 
 To disable the little magnifying glass from the apple menu bar on macos 10.14 [**learn more**][ul1]
 
+> **query terms** #spotlight #menubar #disable #remove #icon
+
 ```shell
 cd /System/Library/CoreServices/Spotlight.app/Contents/MacOS
 sudo cp Spotlight Spotlight.bak
