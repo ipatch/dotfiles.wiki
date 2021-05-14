@@ -102,6 +102,17 @@ Note, when moving a Windows install from a SATA/IDE to a different storage mediu
 
 <a name="troubleshooting-sysprep"></a>
 
+**may 13, 2021**
+
+recently, i wanted to create an image of my current windows 10 install, ran into several issues running sysprep.
+
+- from what i can tell, WSL has to be uninstalled removed before sysprep will work
+- also had to remove microsoft oneconnect (i have no idea what this is)
+
+  - i had to list all packages that were installed via powershell in order to remove onecconnect and to be able to complete the sysprep process, [learn more][ul22]
+
+[ul22]: <https://virtuallyinclined.com/2017/01/08/windows-10-appx-packages-can-break-sysprep/>
+
 > search query `windows 7 drmv2clt.dll` [learn more][lm1]
 
 When using `sysprep` to prepare a HDD or SDD, and if the sysprep utility outputs an error with above search term, disable above such related service then rerun the sysprep utility.
@@ -420,6 +431,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 <a name="useful-links"></a>
 
+- [blog post, running sysprep more than 3 times on windows 10][ul7]
 - [useful commands for tshooting **bootrec** issues][ul6]
 - [uefi-boot from a windows 7 install iso][ul5]
 - _manually restoring clonezilla disk, {.aa,.ab,.ac}_ [drbl.org FAQ][ul4]
@@ -437,6 +449,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 - [chocolatey.org - Package Manager](https://chocolatey.org/)
 - [microsoft.com - Windows 10 download](https://www.microsoft.com/en-us/software-download/windows10ISO)
 
+[ul7]: <https://system-center.me/miscellaneous/sysprep-your-windows-os-for-more-then-3-times/>
 [ul6]: <https://www.pntbrother.com/fix-bootrec-rebuildbcd-fails-the-requested-system-device-cannot-be-found-windows-10-8-7/>
 [ul5]: <https://www.easy2boot.com/add-payload-files/win7-uefi/>
 [ul4]: <https://drbl.org/faq/fine-print.php?path=./2_System/42_manually_ntfsclone.faq#42_manually_ntfsclone.faq>
