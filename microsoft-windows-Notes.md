@@ -334,7 +334,7 @@ A decent window size for power shell is
 
 ## Working with PowerShell on Windows 10
 
-To avoid the  ** `mr-fancy-script.ps1` is not digitally signed.**
+To avoid the  **`mr-fancy-script.ps1` is not digitally signed.**
 
 ```shell
 Set-ExecutionPolicy -Scope CurrentUser Bypass
