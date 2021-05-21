@@ -431,6 +431,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 
 <a name="useful-links"></a>
 
+- [**youtube** ssd optimizations for windows 10 🔥][ul11] 
 - [blog post, running sysprep more than 3 times on windows 10][ul7]
 - [useful commands for tshooting **bootrec** issues][ul6]
 - [uefi-boot from a windows 7 install iso][ul5]
@@ -449,6 +450,7 @@ The IP address of the SMB server can be specified or the local discoverable name
 - [chocolatey.org - Package Manager](https://chocolatey.org/)
 - [microsoft.com - Windows 10 download](https://www.microsoft.com/en-us/software-download/windows10ISO)
 
+[ul11]: <https://www.youtube.com/watch?v=q-2cQL-Q4IM>
 [ul7]: <https://system-center.me/miscellaneous/sysprep-your-windows-os-for-more-then-3-times/>
 [ul6]: <https://www.pntbrother.com/fix-bootrec-rebuildbcd-fails-the-requested-system-device-cannot-be-found-windows-10-8-7/>
 [ul5]: <https://www.easy2boot.com/add-payload-files/win7-uefi/>
