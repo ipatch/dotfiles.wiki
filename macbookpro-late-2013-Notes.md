@@ -38,14 +38,22 @@
 > the early 2013 MBPr model # is A1398 _Ivy Bridge_<br />
 > the late 2013 MBPr model # is A1398 _Haswell_
 
-### daily driver > Hardware
+### my daily driver / Hardware
 
 <a id="hardware"></a>
 
 - **Network Adapter** Broadcom Corporation BCM4360 802.11ac Wireless Network Adapter, **AC 1300** ie. 1.3 Gb/s [link](https://www.broadcom.com/products/wireless/wireless-lan-infrastructure/bcm4360)
 - Native screen resolution - 2880 x 1800
 
-#### daily driver > hardware > GPU > Nvidia dGPU GT750m
+#### my daily driver / hardware / upgrades
+
+in short my 2013 late macbook pro has a intel haswell i7 processor with a bga1364 socket. the same mobile i7 was used in apple computers til mid 2014. my particular model has a intel **4850hq** whereas the mid 2014 has a **4980hq** and the first versions of the [broadwell microarch][bwma] use the same **bga1364**
+
+in a different _time line_🔮 it'd be fun to buy an extra board an attempt to reball / solder a broadwell i7 to see if it would work with either the 2013 or 2014 boards. and might well see if the 1GB memory chips i purchased would work as well.
+
+[bwma]: <https://www.cpu-world.com/Related_CPUs/BGA1364_Broadwell.html>
+
+#### daily driver / hardware / GPU / Nvidia dGPU GT750m
 
 <a id="nvidia-dgpu"></a>
 
