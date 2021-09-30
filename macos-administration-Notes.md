@@ -1358,6 +1358,19 @@ locale
 
 ### macOS > Working with Users and Groups [🔝](#contents)
 
+**TL;DR** after upgrading my system from high sierra to mojave, i ended with a user account that i could not delete. long store short, the only way i could delete the _undeleteable_ account was to delete the `.AppleSetupDone` file from booting into single user mode, and rerunning Setup Assitant, then i was able to grant my primary user a _secure access token_. macos will not let you delete the last and only user who has a _secure access token_, so use setup assistant to create a new user with a _secure access token_. use the new admin user to grant other users _SAT_'s. after than delete the undeleteable account.
+
+to grant a user with a secureaccesstoken after a system upgrade.
+
+- follow the instructions [here][rerunSAlnk]
+- the new admin user will have a secure access token.
+- use `sysadminctl` to grant & check the status of secure access tokens. [learn more][ytLnkSAT]
+
+
+[rerunSAlnk]: <http://www.theinstructional.com/guides/how-to-re-run-the-os-x-setup-assistant>
+[ytLnkSAT]: <https://www.youtube.com/watch?v=8vXoCTQH1LU>
+
+
 to add a user to the `wheel` group
 
 ```shell
