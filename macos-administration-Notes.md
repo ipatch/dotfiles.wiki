@@ -1365,10 +1365,12 @@ to grant a user with a secureaccesstoken after a system upgrade.
 - follow the instructions [here][rerunSAlnk]
 - the new admin user will have a secure access token.
 - use `sysadminctl` to grant & check the status of secure access tokens. [learn more][ytLnkSAT]
+- a decent [blog post][satul1lnk]
 
 
 [rerunSAlnk]: <http://www.theinstructional.com/guides/how-to-re-run-the-os-x-setup-assistant>
 [ytLnkSAT]: <https://www.youtube.com/watch?v=8vXoCTQH1LU>
+[satul1lnk]: <http://www.aixperts.co.uk/?p=214>
 
 
 to add a user to the `wheel` group
