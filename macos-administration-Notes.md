@@ -1154,6 +1154,15 @@ cat /usr/include/ncurses.h | grep -i "version"
 
 🔥 When attempting to stop a **LaunchDaemon** macos use `sudo` to unload the daemon or else it may respawn and start a new process.
 
+#### useful permissions to have when working with ssh
+
+```
+chmod 700 .ssh
+sudo chmod 640 .ssh/authorized_keys
+sudo chown $USER .ssh
+sudo chown $USER .ssh/authorized_keys
+```
+
 When troubleshooting OpenSSH, and making changes to `~/.ssh/config` for particular host entries, neither the OpenSSH server or the current shell need to be restarted, ie. reinvoked as changes made to `~/.ssh/config` are reflected in realtime when using `ssh`.
 
 For an incompetent guide comparing LibreSSL to OpenSSL, see [this](https://github.com/ipatch/re/wiki/ssl-battle)
