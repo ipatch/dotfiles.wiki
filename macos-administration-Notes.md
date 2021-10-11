@@ -1150,6 +1150,10 @@ cat /usr/include/ncurses.h | grep -i "version"
 
 ### Working with OpenSSH [🔝](#contents)
 
+🔥, for reasons above my paygrade when attempting to ssh into another local user who's `$HOME` dir was set to 775, ssh refused to let me login. ie. use `755` for `/Users/mr-fancy`
+
+🔥 When attempting to stop a **LaunchDaemon** macos use `sudo` to unload the daemon or else it may respawn and start a new process.
+
 When troubleshooting OpenSSH, and making changes to `~/.ssh/config` for particular host entries, neither the OpenSSH server or the current shell need to be restarted, ie. reinvoked as changes made to `~/.ssh/config` are reflected in realtime when using `ssh`.
 
 For an incompetent guide comparing LibreSSL to OpenSSL, see [this](https://github.com/ipatch/re/wiki/ssl-battle)
