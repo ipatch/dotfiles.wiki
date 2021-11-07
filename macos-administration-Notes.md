@@ -1235,8 +1235,13 @@ OpenSSH_7.7p1, LibreSSL 2.7.3
 
 - To stop the Apple provided OpenSSH daemon if it is currently running, and prevent it from launching in the [future](https://www.youtube.com/watch?v=Vm8S331kUPQ)
 
+To restart the Apple provided ssh server
+
+- https://superuser.com/a/1488071/148584
+
 ```shell
-launchctl stop com.openssh.sshd
+sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist
+sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 ```
 
 - To unload the service from launchd
