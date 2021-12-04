@@ -9,7 +9,7 @@
 - [GitHub Useful Links](#git-github-useful-links)
 - [git Submodules](#git-submodules)
 
-### Contents > Sub commands
+### Contents / Sub commands
 
 - [git rebase](#git-rebase)
 - [git reset](#git-reset)
@@ -25,7 +25,7 @@
 - [git remote](#git-remote)
 - [.gitignore](#gitignore)
 
-### Contents > Tooling
+### Contents / Tooling
 
 - [Comparing two different git branches](#git-tooling-comparing-two-different-git-branches)
 - [Working with `git-crypt`](#git-tooling-working-with-git-crypt)
@@ -1502,7 +1502,59 @@ git reset
 
 ## Unsorted
 
-## Unsorted _Working with Git LFS_
+<a name="unsorted"></a>
+
+### Unsorted / backporting a feature PR or bugfix to a prior release
+
+the below block of text probably deserves a blog post of some sort, but don't really have an active blog going at the moment, so i guess this copy paste random braindump will have todo for the time being.
+
+in short, i've been working with the freecad homebrew tap trying to get a working freecad formula file without much luck. there was an official 0.19.2 release earlier in 2021, however that build did not quite work on macos and from what i understand the macos CI was disabled when the CI was using travis due to macos cpu time limitations ie. the (builds were taking too long).
+
+so when attempting to build freecad from the 0.19.2 tarball which brew install will do, because it is the most recent (insert air quotes) stable version of freecad. however the build can fail due to the capitalizations of certain files containing XERCESC instead of XercesC.
+
+i still would prefer to build from the 0.19.2 tarball and use the pr #4960 from upstream freecad repo to fix the brew install issues. however applying the commit patch from the PR that github provides will fail due to the files having multiple changes, and for the fact there the PR fixes a file that isn't part of the 0.19.2 release.
+
+now that, that is out of the way, a couple of useful commands and links below for attempting to backport a PR patch/diff to fix a bug
+
+1. a pretty good blogpost or tech article about using patch and diff
+  https://www.howtogeek.com/415442/how-to-apply-a-patch-to-a-file-and-create-patches-in-linux/
+
+one way to go about backporting the PR is to download the tarball make the necessary changes to the affected files. then extract the tarball again, and then create a patch file using the diff command. homebrew should be able to "slipstream" the patch into the install process.
+
+so to create a patch from the two extracted tarballs of the freecad 0.19.2 release.
+
+```
+echo "below is the cmd i used to create a custom patch file of pr4960 for the 0.19.2 release"
+
+diff -ruN FreeCAD-0.19.2/ FreeCAD-0.19.2.pr4960/ > backport.pr4960
+```
+
+some other useful  commands i came across were,
+
+```
+git am ...
+git apply ...
+```
+
+👆 those two commands are useful for working with patch files in a git repository
+
+to generate a `.patch` file from a working commit id in a git repository
+
+```
+$ git format-patch -1 commit-id
+```
+
+a good stackoverflow answer about resolving whitespace issues with git patches
+https://stackoverflow.com/a/34883081/708807
+
+a decent stackoverflow answer about troubleshooting git merge conflicts after attempting to apply patch file
+https://stackoverflow.com/a/63148678/708807
+
+a decent writeup on howto resolve git merge conflicts which can happen when attempting to apply a patch file to a working git repository
+https://phoenixnap.com/kb/how-to-resolve-merge-conflicts-in-git
+
+
+### Unsorted / _Working with Git LFS_
 
 - To setup a git repo to work with **git lfs** support [see](https://git-lfs.github.com/)
 - To remove **git lfs** support from a repo [see](https://help.github.com/en/github/managing-large-files/removing-files-from-git-large-file-storage)
@@ -1524,9 +1576,9 @@ git log --diff-filter=A -- /path/to/file
 
 > the complete path to the file must be present, ie. just specifying only a filename will **NOT**  🌭 work. 
 
-<a id="git-useful-links"></a>
-
 ## Useful Links 🔗 [🔝](#contents)
+
+<a name="git-useful-links"></a>
 
 - [do not issue pull requests to master branch](https://blog.jasonmeridth.com/posts/do-not-issue-pull-requests-from-your-master-branch/)
 - [gist.github.com | how to test / experiment with github PR](https://gist.github.com/adam-p/15413fabef6cffecd897)
@@ -1536,9 +1588,10 @@ git log --diff-filter=A -- /path/to/file
 - [DigitalOcean - Setting Up a `git` server](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-git-server-on-a-vps)
 - [StackOverflow - **git mergetool**](https://stackoverflow.com/a/163659/708807)
 
-<a id="git-todos"></a>
 
 ## TODOs [🔝](#contents)
+
+<a name="git-todos"></a>
 
 - [x] ~~add a Table on Contents to this document.~~
 - [x] ~~figure out how to work with submodules, ie. `add`, `commit`, `push`~~
