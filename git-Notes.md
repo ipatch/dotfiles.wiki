@@ -1516,7 +1516,7 @@ i still would prefer to build from the 0.19.2 tarball and use the pr #4960 from 
 
 now that, that is out of the way, a couple of useful commands and links below for attempting to backport a PR patch/diff to fix a bug
 
-1. a pretty good blogpost or tech article about using patch and diff
+1. a pretty good blogpost or tech article about using patch and diff<br />
   https://www.howtogeek.com/415442/how-to-apply-a-patch-to-a-file-and-create-patches-in-linux/
 
 one way to go about backporting the PR is to download the tarball make the necessary changes to the affected files. then extract the tarball again, and then create a patch file using the diff command. homebrew should be able to "slipstream" the patch into the install process.
@@ -1544,15 +1544,14 @@ to generate a `.patch` file from a working commit id in a git repository
 $ git format-patch -1 commit-id
 ```
 
-a good stackoverflow answer about resolving whitespace issues with git patches
+a good stackoverflow answer about resolving whitespace issues with git patches<br />
 https://stackoverflow.com/a/34883081/708807
 
-a decent stackoverflow answer about troubleshooting git merge conflicts after attempting to apply patch file
+a decent stackoverflow answer about troubleshooting git merge conflicts after attempting to apply patch file<br />
 https://stackoverflow.com/a/63148678/708807
 
-a decent writeup on howto resolve git merge conflicts which can happen when attempting to apply a patch file to a working git repository
+a decent writeup on howto resolve git merge conflicts which can happen when attempting to apply a patch file to a working git repository<br />
 https://phoenixnap.com/kb/how-to-resolve-merge-conflicts-in-git
-
 
 ### Unsorted / _Working with Git LFS_
 
