@@ -634,6 +634,8 @@ for f in mr-fancy-file[0-9]*; do mv $f `printf mr-fancy-file%05d ${f#mr-fancy-fi
 for f in *; do mv "$f" "f.mr-fancy-file-extension"; done
 ```
 
+---
+
 another alternative way to rename a directory of files with incrementing numbers ie. `file name with spaces.mp4` to `001.file name with spaces.mp4` is see below link
 
 https://askubuntu.com/a/1095649/134740 requires installing the perl script rename ie. `brew install rename`
