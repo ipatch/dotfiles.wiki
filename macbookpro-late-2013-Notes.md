@@ -51,6 +51,21 @@ in short my 2013 late macbook pro has a intel haswell i7 processor with a bga136
 
 in a different _time line_ 🔮 it'd be fun to buy an extra board an attempt to reball / solder a broadwell i7 to see if it would work with either the 2013 or 2014 boards. and might well see if the 1GB memory chips i purchased would work as well.
 
+##### my daily driver / hardware / RAM upgrade 16gb to 32gb
+
+pretty sure the apple board number on my logic board is `820-00426` as that's the board with a 2.3GHz i7 with 16gb RAM and a discrete GPU (dGPU).
+
+###### .. / useful search terms & links
+
+```
+dram spd straps
+```
+
+- https://gregdavill.github.io/posts/dell-xps13-ram-upgrade/
+- https://www.youtube.com/watch?v=CTsEJ49LLsQ
+- https://www.youtube.com/watch?v=i0m81_7k6Hc
+- https://www.youtube.com/watch?v=UIsMx28Pakg
+
 [bwma]: <https://www.cpu-world.com/Related_CPUs/BGA1364_Broadwell.html>
 
 #### daily driver / hardware / GPU / Nvidia dGPU GT750m
@@ -378,7 +393,7 @@ In UNIX / Linux a process is created using _**fork()**_ and is composed of
 
 <details>
 <summary> <strong>hello.c</strong> </summary>
-<pre>
+```c
 #include <linux/init.h>
 #include <linux/module.h>
 
@@ -393,7 +408,7 @@ static void hello_exit(void) {
 
 module_init(hello_init);
 module_exit(hello_exit);
-</pre>
+```
 </details>
 
 <a id="troubleshooting-audio"></a>
