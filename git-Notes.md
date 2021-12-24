@@ -1170,6 +1170,39 @@ To restart / kickstart a **gpg-agent**
 gpg-connect-agent reloadagent /bye
 ```
 
+## git troubleshooting / gpg, gnupg
+
+on my arch linux box i had to type in my personal access (github PAT) every time i ran `git push` in order persist my credentials through reboots i settle on installing `yay -S git-credential-manager-core-bin` followed by `yay -S pass`. with those two utilities and properly configured `.gitconfig` git with **gpg** should be able to persist crendentials through reboots, similiar to how macos stores credentials within its keychain(s). 
+
+see my **todos** in the main repo readme for links & refs to setup **git-credential-manager** with **pass**
+
+ > error message / gpg #search term #searchterm
+
+```
+There is no assurance this key belongs to the named user
+```
+
+to resolve the above error message [learn more][lm5]
+
+```
+gpg --edit-key <KEY_ID>
+gpg> trust
+
+1 = I don't know or won't say
+2 = I do NOT trust
+3 = I trust marginally
+4 = I trust fully
+5 = I trust ultimately
+m = back to the main menu
+
+Your decision? 5
+Do you really want to set this key to ultimate trust? (y/N) y
+
+gpg> quit
+```
+
+[lm5]: <https://stackoverflow.com/a/34132924/708807>
+
 ### Working with git and GnuPG [🔝](#contents)
 
 <a id="working-with-gnupg"></a>
