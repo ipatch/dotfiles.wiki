@@ -56,6 +56,19 @@ defaults read -g AppleLocale
 
 ## Working with Alacritty
 
+### i need emojis, ...what i can say
+
+i spent the afternoon brushing up some git skillz, just so i could finally insert an emoji #forfuckssake using alacritty. long story short, somebody had already got the emoji input menu working on macos (god bless your soul & your time).
+
+https://github.com/alacritty/alacritty/pull/3561
+
+that pr was never merged into the upstream master branch of alacritty (WHATTTTEVERRR).
+
+there have been several open issues about getting the emoji/input pickers going with alacritty but none have been implemented upstream. decided to rebase the PR ontop of the current git master so i can insert emojis in alacritty and when i type markdown docs using neovim yay 🙌.
+
+- https://github.com/alacritty/alacritty/issues/1895 **(Can't bring up input menu)**
+- https://github.com/alacritty/alacritty/issues/3245 **(Missing native menu items on macOS)**
+
 - [**github** alacritty color schemes][ul1]
 
 [ul1]: <https://github.com/alacritty/alacritty/wiki/Color-schemes>
