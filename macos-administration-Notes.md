@@ -1364,7 +1364,11 @@ ssh -Y [user]@[host]
 
 #### Useful Links OpenSSH [🔝](#contents)
 
+i was recently requested to create a new Ed25519 ssh key for a server i needed to login to, the below medium article does a decent job of setting up a Ed25519 key
+  - [medium article upgrade ssh key to Ed25519][lm5]
 - [coderwall.com _using SSH provided by homebrew_](https://coderwall.com/p/qdwcpg/using-the-latest-ssh-from-homebrew-on-osx)
+
+[lm5]: <https://medium.com/risan/upgrade-your-ssh-key-to-ed25519-c6e8d60d3c54>
 
 <a id="working-with-locales-on-macOS"></a>
 
