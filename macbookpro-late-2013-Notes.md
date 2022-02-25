@@ -51,6 +51,11 @@ in short my 2013 late macbook pro has a intel haswell i7 processor with a bga136
 
 in a different _time line_ 🔮 it'd be fun to buy an extra board an attempt to reball / solder a broadwell i7 to see if it would work with either the 2013 or 2014 boards. and might well see if the 1GB memory chips i purchased would work as well.
 
+#### .. / .. / .. / useful links
+
+- replacement heatsink ifixit
+  - https://www.ifixit.com/Store/Mac/MacBook-Pro-15-Inch-Retina-Late-2013-Mid-2015-Dual-Graphics-Heat-Sink/IF117-036?o=1
+
 ##### my daily driver / hardware / RAM upgrade 16gb to 32gb
 
 pretty sure the apple board number on my logic board is `820-00426` as that's the board with a 2.3GHz i7 with 16gb RAM and a discrete GPU (dGPU).
