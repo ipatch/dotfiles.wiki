@@ -1612,6 +1612,7 @@ git log --diff-filter=A -- /path/to/file
 
 <a name="git-useful-links"></a>
 
+- [digitalocean, How To Rebase and Update a Pull Request][ul1]
 - [do not issue pull requests to master branch](https://blog.jasonmeridth.com/posts/do-not-issue-pull-requests-from-your-master-branch/)
 - [gist.github.com | how to test / experiment with github PR](https://gist.github.com/adam-p/15413fabef6cffecd897)
 - [git-scm.com - working with submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
@@ -1619,6 +1620,8 @@ git log --diff-filter=A -- /path/to/file
 - [StackOverflow - Great 👌 answer for working with SVG on GitHub](https://stackoverflow.com/a/16462143/708807)
 - [DigitalOcean - Setting Up a `git` server](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-private-git-server-on-a-vps)
 - [StackOverflow - **git mergetool**](https://stackoverflow.com/a/163659/708807)
+
+[ul1]: <https://www.digitalocean.com/community/tutorials/how-to-rebase-and-update-a-pull-request>
 
 
 ## TODOs [🔝](#contents)
