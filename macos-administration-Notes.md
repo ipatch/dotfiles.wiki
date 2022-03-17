@@ -745,7 +745,11 @@ EOF
 
 ##### Using mdfind aka. spotlight
 
+> #protip ✅
+
 To disable the little magnifying glass from the apple menu bar on macos 10.14 [**learn more**][ul1]
+
+**UPDATE** macos big sur requires an additional workaround 🙄 [**learn more**][lm6]
 
 > **query terms** #spotlight #menubar #disable #remove #icon
 
@@ -764,6 +768,7 @@ sudo killall Spotlight
 ```
 
 [ul1]: <https://www.idownloadblog.com/2017/02/02/disable-spotlight-remove-menu-bar/>
+[lm6]: <https://apple.stackexchange.com/questions/395508/can-i-mount-the-root-system-filesystem-as-writable-in-big-sur>
 
 To search for all files in **/opt/Code/dotfiles** with a **fish** extension using one of the below search tools, and print an integer of all files contained within the search.
 
