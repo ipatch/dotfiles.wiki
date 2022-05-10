@@ -549,6 +549,10 @@ When searching for the phrase **set showmode** grep will not return any results 
 
 ### Working with GNU sed [🔝](#contents)
 
+macos does not provide gnu based `sed` out of the box, but rather provides the bsd version of sed, which IMHO is missing some of the bells and whistles of the gnu based sed. either way, to edit a file in place with bsd flavored sed see below link,
+
+https://stackoverflow.com/a/7573438/708807
+
 To iterate over all files in a directory and search for a pattern and remove all occurrences of the pattern within the files.
 
 ```shell
