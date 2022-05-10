@@ -1,6 +1,4 @@
 
-<!-- hacky way to get pseudo code folding tmp working witn vim, add empty heading -->
-
 ##
 
 <details open>
@@ -997,4 +995,4 @@ unsupported compression method 99
 
 ## TODOs [🔝](#contents)
 
-- [x] ~~~Add Table of Contents to this document.~~~
+- [x] ~~Add Table of Contents to this document.~~
