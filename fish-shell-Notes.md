@@ -171,7 +171,9 @@ To debug and direct **all** output from a command run via a fish shell
 fish -d 3 /path/to/mr_buggy.fish > /path/to/all/output ^&1
 ```
 
-More detailed info on redirection with the fish shell [see](https://fishshell.com/docs/current/index.html#redirects)
+More detailed info on redirection with the fish shell [see](https://fishshell.com/docs/current/tutorial.html#pipes-and-redirections)
+
+
 
 To create four new files using ___brace___ expansion
 
