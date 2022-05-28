@@ -249,6 +249,14 @@ To clear scroll back history for a tmux pane
 
 ### Working with Windows
 
+To move _grab_ a window from a separate session into the current session [learn more][lm1]
+
+```
+move-window -s $session_name:$window_index # move window from session into current active session
+```
+
+[lm1]: <https://stackoverflow.com/a/48478257/708807>
+
 To quickly **jump** between the previous and next window regardless of the window location within a session.
 
 <kbd>prefix</kbd>+<kbd>L</kbd>
