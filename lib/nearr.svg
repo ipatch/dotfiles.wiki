@@ -4,10 +4,6 @@
    height="16"
    width="16"
    version="1.1"
-   sodipodi:docname="nearr.svg"
-   inkscape:version="1.2 (dc2aeda, 2022-05-15)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -15,35 +11,6 @@
    xmlns:dc="http://purl.org/dc/elements/1.1/">
   <defs
      id="defs634" />
-  <sodipodi:namedview
-     id="namedview632"
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1.0"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     showgrid="true"
-     showguides="true"
-     inkscape:zoom="39.687499"
-     inkscape:cx="3.4393701"
-     inkscape:cy="9.2346458"
-     inkscape:window-width="1440"
-     inkscape:window-height="855"
-     inkscape:window-x="0"
-     inkscape:window-y="114"
-     inkscape:window-maximized="0"
-     inkscape:current-layer="svg2">
-    <inkscape:grid
-       type="xygrid"
-       id="grid2250" />
-    <sodipodi:guide
-       position="-2,12"
-       orientation="0,-1"
-       id="guide3743"
-       inkscape:locked="false" />
-  </sodipodi:namedview>
   <metadata
      id="metadata7">
     <rdf:RDF>
@@ -70,12 +37,10 @@
     <path
        id="rect.lower.left"
        d="m 0.01259843,1042.4 v 8 c 0,1.0938 0.8979253,2.0021 1.99183527,2.0021 h 8.0625003 c 1.0939,0 1.9688,-0.8749 1.9688,-1.9687 v -6.0313 h -1 v 6 c 0,0.554 -0.446,1 -1,1 H 2.0357337 c -0.554,0 -1,-0.446 -1,-1 v -8 c 0,-0.554 0.4228648,-1.0023 0.9768647,-1.0021 l 6.0231353,0 v -1 l -6.0231353,-0 c -0.5469499,-2e-4 -1.99999997,0.9 -1.99999997,2 z"
-       sodipodi:nodetypes="sssssccssssssccss"
        style="fill:#58a6ff;fill-opacity:1" />
     <path
        id="rect.arrow"
-       d="m 8.0204725,1039.4 c 1,0 4.2920275,0 4.2920275,0 l -8.5,8.5 0.6875,0.6875 8.5,-8.5 v 4.3171 h 1 v -4.9921 -1 c 0,0 -4.9795275,-0.012 -5.9795275,0 z"
-       style="fill:#58a6ff;fill-opacity:1"
-       sodipodi:nodetypes="ccccccccccc" />
+       d="M 8.0204725,1039.4 H 12.3125 l -6.7362204,6.7362 0.6875,0.6875 L 13,1040.0875 v 4.3171 h 1 v -4.9921 -1 c 0,0 -4.9795275,-0.012 -5.9795275,0 z"
+       style="fill:#58a6ff;fill-opacity:1" />
   </g>
 </svg>
