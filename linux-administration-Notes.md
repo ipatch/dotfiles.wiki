@@ -1,3 +1,5 @@
+##
+
 <details open>
 <summary><strong>Contents for Linux & macOS Administration Notes</strong></summary><a id="contents"></a>
   <details>
