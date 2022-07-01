@@ -74,7 +74,8 @@
        style="fill:#58a6ff;fill-opacity:1" />
     <path
        id="rect.arrow"
-       d="m 7,1038.4 v 1 h 5.3125 l -8.5,8.5 0.6875,0.6875 8.5,-8.5 v 5.325 h 1 v -6 -1 H 7 Z"
-       style="fill:#58a6ff;fill-opacity:1" />
+       d="m 8.0204725,1039.4 c 1,0 4.2920275,0 4.2920275,0 l -8.5,8.5 0.6875,0.6875 8.5,-8.5 v 4.3171 h 1 v -4.9921 -1 c 0,0 -4.9795275,-0.012 -5.9795275,0 z"
+       style="fill:#58a6ff;fill-opacity:1"
+       sodipodi:nodetypes="ccccccccccc" />
   </g>
 </svg>
