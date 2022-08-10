@@ -8,15 +8,12 @@
   - [Working with for loops](#working-with-for-loops)
   - [Iterating files with fish](#fish-iterating-files-with-fish)
 - [Working with find](#working-with-find)
-- [Working with lambda theme](#working-with-lambda-theme)
-  - [Lambda theme _sub shells_](#lambda-theme-sub-shells)
     - [Character encoding rabbit hole](#character-encoding-rabbit-hole)
     - [Character encoding rabbit hole _Useful Links_](#character-encoding-rabbit-hole-useful-links)
     - [Character Encoding on macOS](#character-encoding-on-macos)
 - [Working with jobs](#working-with-jobs)
   - [Moving a job / process from foreground and running it in the background](#moving-jobs-fg-bg)
 - [Searching For Patterns **the_platinum_searcher**](#the-platinum-searcher)
-- [Working with lambda theme](#working-with-lambda-theme)
 - [Working with jobs](#working-with-jobs)
   - [Moving a jobs _to_ and _from_ foreground to background](#moving-jobs-fg-bg)
 - [Working with PATHs](#working-with-paths)
@@ -250,16 +247,6 @@ pt [mr-fancy-expression-to-search-for]
 ```
 
 The above command is quite useful for finding syntax errors that are scattered through a directory structure, and the specific file / line is not specified within standard error output.
-
-<a id="working-with-lambda-theme"></a>
-
-## working with [lambda theme](https://github.com/hasanozgan/theme-lambda)
-
-<a href="lambda-theme-sub-shells"></a>
-
-### lambda theme _sub shells_
-
-> The idea 💡  display a "number in exponential notation" when a subshell is invoked, ie. provide some form / sort of feedback to let the user know if their within a nested shell.
 
 <a id="character-encoding-rabbit-hole"></a>
 
