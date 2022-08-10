@@ -276,6 +276,10 @@ To input a specific Unicode character by its four digit sequence using the `Emoj
 
 ## Working with jobs
 
+recently i ran `brew install qt@5 -v -s` and the job too ~ 24hrs to run on the mojave virtual machine, and using <kbd>control</kbd>+<kbd>z</kbd> to suspend the job was not working and and did not start the task within a tmux or screen session. what to do? fortunately i was able to use the kill command to _stop_ the process and then later resume the process from a different ssh session. 👍 thanks to [this][ul1] stackoverflow **q/a**.
+
+[ul1]: <https://stackoverflow.com/a/50339497/708807>
+
 <a id="moving-jobs-fg-bg"></a>
 
 ### Moving a job / process from foreground and running it in the background
