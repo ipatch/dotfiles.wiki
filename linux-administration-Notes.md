@@ -328,6 +328,16 @@ rsync -ah --append-verify --info=progress2 /path/to/lrg/src/file /path/to/lrg/de
 
 ### Security [🔝](#contents)
 
+#### security / working with drives, disks
+
+- one way to securely wipe a hard disk, disk drive, ssd, [learn more][lm1]
+
+```
+sudo badblocks -wsv -t 0x00 /dev/sdd
+```
+
+[lm1]: <https://askubuntu.com/questions/17640/how-can-i-securely-erase-a-hard-drive>
+
 To calculate the **SHA1** of a file
 
 ```shell
