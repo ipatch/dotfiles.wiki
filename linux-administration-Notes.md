@@ -313,7 +313,7 @@ rsync -ah --append-verify --info=progress2 /path/to/lrg/src/file /path/to/lrg/de
 
 #### security / working with drives, disks
 
-one way to securely wipe a hard disk, disk drive, ssd, [learn more][lm1]
+one way to securely wipe a hard disk, disk drive, ssd, [learn more][lm1]<br />
 an additional useful link for preparing a disk for resale [learn more][lm2], and [one more][lm3]
 
 ```
