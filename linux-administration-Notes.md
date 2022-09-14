@@ -671,17 +671,9 @@ My friendly message 8)
 EOF
 ```
 
-<a id="working-with-different-search-utilities"></a>
-
-### Working with different search utilities [🔝](#contents)
-
-<a id="searching-for-files-in-a-directory-with-a-specific-file-extension"></a>
-
-#### Searching for files in a directory with a specific file extension [🔝](#contents)
+##### Using mdfind
 
 <a id="using-mdfind"></a>
-
-##### Using mdfind
 
 To search for all files in **/opt/Code/dotfiles** with a **fish** extension using one of the below search tools, and print an integer of all files contained within the search.
 
@@ -692,14 +684,6 @@ mdfind -onlyin /opt/Code/dotfiles -name .fish -count
 ```
 
 > The above command can report false positives, ie. a file with the name of `mr-fancy.fish=`
-
-<a id="using-gnu-find"></a>
-
-##### Using GNU `find` [🔝](#contents)
-
-```shell
-find -name "*.fish" | wc -l
-```
 
 ###### Useful `find` commands
 
@@ -751,29 +735,9 @@ To search for all files with a **fish** extension using GNU **locate**
 /usr/local/bin/locate -c '/opt/Code/dotfiles/*ME.md' --database=/path/to/gnu-locate-database-file
 ```
 
-<a id="using-the-platinum-searcher"></a>
-
-##### Using the_platinum_searcher `pt` [🔝](#contents)
-
-```shell
-TODO
-```
-
-<a id="using-ripgrep"></a>
-
-##### Using ripgrep `rg` [🔝](#contents)
-
-```shell
-TODO
-```
-
-<a id="working-with-x11"></a>
-
-### Working with X11
+#### Working with X11 on macOS
 
 <a id="working-with-x11-on-macos"></a>
-
-#### Working with X11 on macOS
 
 To print a list of available resolutions supported by X11
 
@@ -930,15 +894,15 @@ unsupported compression method 99
 7z x -p 4242 /path/to/file.zip
 ```
 
-<a id="linux"></a>
 
 ## Linux [🔝](#contents)
 
-- [ ] **TODO** Add a graphic to symbolize GNU+Linux to quickly see when browsing document in a web browser!
+<a id="linux"></a>
 
-<a id="working-with-dkms"></a>
 
 ### Working with dkms
+
+<a id="working-with-dkms"></a>
 
 To print a list of _added_ dkms modules in the various versions of linux kernels
 
