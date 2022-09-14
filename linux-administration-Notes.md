@@ -332,7 +332,7 @@ rsync -ah --append-verify --info=progress2 /path/to/lrg/src/file /path/to/lrg/de
 
 - one way to securely wipe a hard disk, disk drive, ssd, [learn more][lm1]
 
-an additional useful link for preparing a disk for resale [learn more][lm2]
+an additional useful link for preparing a disk for resale [learn more][lm2], and [one more][lm3]
 
 ```
 sudo badblocks -wsv -t 0x00 /dev/sdd
@@ -340,6 +340,7 @@ sudo badblocks -wsv -t 0x00 /dev/sdd
 
 [lm1]: <https://askubuntu.com/questions/17640/how-can-i-securely-erase-a-hard-drive>
 [lm2]: <https://code.mendhak.com/securely-wipe-ssd/>
+[lm3]: <https://grok.lsu.edu/article.aspx?articleid=16716>
 
 To calculate the **SHA1** of a file
 
