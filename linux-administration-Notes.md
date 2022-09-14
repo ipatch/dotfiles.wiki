@@ -930,16 +930,6 @@ To print the **UUID** for a hard disk or a partition of a hard disk
 blkid
 ```
 
-To find the `/dev` node asosciated with a removable storage device, ie. a USB flash drive.
-
-```shell
-dmesg
-```
-
-Run the above mentioned command after attaching a USB disk to see what the `/dev` node, ie. `/dev/sdd` is asosciated with the device.
-
-> Partitions for a particular USB drive are listed as `/dev/sdd1`, `/dev/sdd2`, etc. etc.
-
 To print the major & minor release version of a Debian system
 
 ```shell
