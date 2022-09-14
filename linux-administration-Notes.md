@@ -219,9 +219,9 @@ then issues could arise where when **rsync**ing file to the remote filesystem wi
 cannot delete non-empty directory:
 ```
 
-<a id="useful-rsync-commands"></a>
-
 #### Useful `rsync` commands [🔝](#contents)
+
+<a id="useful-rsync-commands"></a>
 
 **dat new new new** rsync command
 
@@ -265,19 +265,6 @@ A useful command that can compliment the above rsync command when backing up fil
 
 > There may be a yarn / NPM package that installs a `watch` binary that can conflict with the `watch` command installed by **brew** that is located in `/usr/local/bin`, so the **watch** package may need to be relinked, or specify the absolute path to **watch**
 
-```shell
-/usr/local/Cellar/watch/3.3.15/bin/watch
-```
-
-##### Complimentary `watch` commands
-
-```shell
-watch -n 1 -d 'du -hs ~/path/of/dir/to/watch
-echo "the below two cmds not hotdog recently"
-watch -d -n1 -c -x du -hs /path/to/bkup/dir/to/watch/
-watch -d -n1 -c -x du -s /path/to/bkup/dir/to/watch/
-```
-
 To copy files using **rsync** and **ssh** across a network
 
 ```shell
@@ -297,31 +284,25 @@ rsync -ah --progress /path/to/src/file_or_dir[/] /path/to/dest/file_or_dir
 
 > The above command is useful for displaying a progress bar when copying large files or directories.
 
-##### rsync > Copying large files over a network or between filesystems
+##### rsync / Copying large files over a network or between filesystems
 
 There are times were extremely large files need to be copied across filesystems and if the rsync command does not complete or fails for whatever reason it's useful to how to resume a failed rsync operation.
 
 To start a rsync operation that can be resumed
 
 ```shell
-rsync -ah --partial --info=progress2 /path/to/lrg/src/file /path/to/lrg/dest/file
+rsync -ah --partial --info=progress2 /path/to/lrg/src/file /path/to/lrg/dest/file ;
+
+echo "resume cmd";
+rsync -ah --append-verify --info=progress2 /path/to/lrg/src/file /path/to/lrg/dest/file ;
 ```
-
-If the above rsync operation fails / stops for whatever reason run the below command to **resume**
-
-```shell
-rsync -ah --append-verify --info=progress2 /path/to/lrg/src/file /path/to/lrg/dest/file
-```
-
-> If **screen** or **tmux** is installed on the box running the rsync commands run the **rsync** command within **tmux** so one can logout or exit the current terminal / shell session and bring the job back to the foreground at a later date.
 
 > ❗️ If a rsync job is started in the foreground and not within a terminal multiplexer the job can be suspended and moved to the background, however if the job is disowned then there is not an easy way to associate the disowned job back with the $USER who started the job and the rsync command will more than like fail for reasons I do not yet know.  All that said **run** rsync within a terminal multiplexer to avoid this nonsense.
 
-<a id="useful-links-rsync"></a>
-
 #### Useful Links _rsync_ [🔝](#contents)
 
-- [**wiki.archlinux** rsync](https://wiki.archlinux.org/index.php/Rsync)
+<a id="useful-links-rsync"></a>
+
 - [Using `rsync` a la Apple Time Machine](https://blog.interlinked.org/tutorials/rsync_time_machine.html)
 
 <a id="universal-tooling-security"></a>
@@ -349,9 +330,9 @@ To calculate the **SHA1** of a file
 sha1sum /path/to/file.tar.bz
 ```
 
-<a id="working-with-find"></a>
-
 ### Working with find [🔝](#contents)
+
+<a id="working-with-find"></a>
 
 To find / search for particular information on a topic through the system man pages, ie. `editor`
 
@@ -375,13 +356,11 @@ To delete all files within a particular folder / directory and preserve the fold
 find . -path ['*/mr_fancy_pants_dir/*'] -delete
 ```
 
-A practical example
+Example
 
 ```shell
 find . -path '*/node_modules/*' -delete
 ```
-
-will delete all files and directories within the `node_modules` directory.
 
 To find all directories on a file system with a particular name
 
@@ -413,20 +392,17 @@ find /opt/code -executable -type f -exec chmod a+x {} \;
 /Library/Application Support/VirtualBox/
 ```
 
-To find all regular files with a specific criteria on a system using `find`
-
-```shell
-find / -name '[mr-fancy-pants]' -type f
-```
-
 To replace all spaces <kbd>␣</kbd> with a hyphen `-` for files and directories
 
 ```shell
-find -name "* *" -print0 | sort -rz | \
-while read -d $'\0' f; do mv -v "$f" "$(dirname "$f")/$(basename "${f// /_}")"; done
+find -name "* *" -print0 | \
+sort -rz | \
+while read -d $'\0' f; 
+  do mv -v "$f" "$(dirname "$f")/$(basename "${f// /_}")"; 
+done;
 ```
 
-> The above command needs be run with a **POSIX** shell, ie. bash or zsh
+> The above command requires a **POSIX** shell
 
 To change permissions of files and **not** folders recursively
 
@@ -442,9 +418,9 @@ find /path/to/directory -type f | wc -l
 
 > The above command will output the total count of the files and directories within the path specified.  An alternative, but much more verbose solution is to use the **tree** command with the **a** flag. Personally, 🙋‍♂️ I would not recommend this solution.
 
-<a id="useful-examples-using-find"></a>
-
 ### Useful Examples using `find` command [🔝](#contents)
+
+<a id="useful-examples-using-find"></a>
 
 To find all **.DS_Store** files on a file sytem without printing errors to **STDERR**
 
@@ -452,11 +428,11 @@ To find all **.DS_Store** files on a file sytem without printing errors to **STD
 find / 2>/dev/null -type f -name ".DS_Store"
 ```
 
-> The above command will redirect all error output ie. **Permission denied** messages to **/dev/null** and NOT to the screen or console, thus making **STDOUT** more terse.
-
-<a id="useful-links-find"></a>
+> The above command will redirect all error output ie. `Permission denied` messages to `/dev/null` and NOT to the screen or console, thus making `STDOUT` more terse.
 
 #### Useful Links find [🔝](#contents)
+
+<a id="useful-links-find"></a>
 
 - [superuser.com **question**](https://superuser.com/questions/1299649)
 - [cyberciti.biz **using find**](https://www.cyberciti.biz/faq/howto-find-a-directory-linux-command/)
