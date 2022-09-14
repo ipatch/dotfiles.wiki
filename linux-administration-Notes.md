@@ -1016,7 +1016,7 @@ To print the **GID** of a group name of macOS
 dscl . -read /Group/staff | awk '($1 == "PrimaryGroupID:") { print $2 }'
 ```
 
-#### Raspbian > Working with sudo
+#### Raspbian / Working with sudo
 
 To set an empty / blank password for the user **pi** on Raspbian
 
@@ -1054,28 +1054,23 @@ A quick way to list **tty**'s / **pts**'s on a GNU+Linux distro
 w
 ```
 
-- ❗️ On **macOS** listing all active terminal sessions is a little different, and the **w** command only shows the initial console session when running `w`. However, a crude count can be obtained by listing all **/dev/ttysXXX*** devices within the **dev** directory.
-
-- [To print print the active pseudo terminal / tty for a shell
+❗️ On **macOS** listing all active terminal sessions is a little different, and the **w** command only shows the initial console session when running `w`. However, a crude count can be obtained by listing all **/dev/ttysXXX*** devices within the **dev** directory.
+To print the active pseudo terminal / tty for a shell
 
 ```shell
 tty
 ```
 
-- To kill a different tty from an existing tty session
+To kill a different tty from an existing tty session
 
 ```shell
 pkill -9 -t pts/[NUMBER]
 ```
 
-<strong>TODO</strong>
-
 ```shell
 ps -ft pts/[NUMBER] pts/42 pts/24
 kill [PID] [PID]
 ```
-
-> ❗️ BSD and macOS are different beasts from GNU+Linux
 
 To list the default options that will be applied when creating a new user on the system
 
@@ -1245,9 +1240,9 @@ udiskctl power-off -b /dev/sd[A,B,C]
 To safely remove a USB mass storage, 1) unmount the disks, 2) then power down the drive
 
 ```shell
-sudo udisks --unmount /dev/sd[???]
-echo "the below command will power down the drive
-sudo udisks --detach /dev/[sd[???]
+sudo udisks --unmount /dev/sd[???];
+echo "the below command will power down the drive";
+sudo udisks --detach /dev/[sd[???];
 ```
 
 #### Working with autofs
@@ -1258,9 +1253,9 @@ To unmount all filesystems that have been mounted with **autofs**
 umount -a -t autofs
 ```
 
-<a id="working-with-udev"></a>
-
 ### Working with udev [🔝](#contents)
+
+<a id="working-with-udev"></a>
 
 For an exhaustive guide to working with udev, [see](http://www.reactivated.net/writing_udev_rules.html)
 
@@ -1314,25 +1309,19 @@ To list / show the current setup / active _display manager_ on Debian
 cat /etc/X11/default-display-manager
 ```
 
-if _systemd_ is installed and in use
-
-```
-
-```
-
 To display the setup active resolution for the display manager on Debian
 
 ```shell
 xdpyinfo | grep -B 2 resolution
 ```
 
-<a name="linux-debian"></a>
-
 ### Debian [🔝](#contents)
 
-<a href="linux-setting-up-backports-on-debian-stretch"></a>
+<a name="linux-debian"></a>
 
 #### Setting up backports on Debian Stretch [🔝](#contents)
+
+<a href="linux-setting-up-backports-on-debian-stretch"></a>
 
 To setup Debian Stretch 9.x to work with a **backports-repo**
 
@@ -2346,12 +2335,6 @@ To print the ld search path, see [🙈](https://stackoverflow.com/questions/9922
 
 ## All Useful Links [🔝](#contents)
 
-- [DigitalOcean - Setting up a LEMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04)
 - [DigitalOcean - How to install an SSL cert](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority)
 - [linuxjourney.com - A pleasant site for learning Linux](https://linuxjourney.com/)
 
-<a id="todos"></a>
-
-## TODOs [🔝](#contents)
-
-- [x] ~~Add Table of Contents to this document.~~
