@@ -138,6 +138,10 @@ I installed Windows 10 on a HDD then upgraded the system to a SSD, then used GPa
 
 Once in the repair console / command prompt issue the below commands to resolve 🤞 boot issues.
 
+Use the command prompt <kbd>shift</kbd>+<kbd>f10</kbd> from the Windows Installer USB
+
+> launch a command prompt once the setup dialog appears
+
 ```
 BOOTREC /FIXMBR
 BOOTREC /FIXBOOT
