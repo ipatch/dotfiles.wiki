@@ -1,6 +1,6 @@
-<a id="contents"></a>
-
 ## Contents
+
+<a id="contents"></a>
 
 - [Gotchas](#gotchas)
   - [truecolor support](#truecolor-support)
@@ -245,14 +245,15 @@ To clear scroll back history for a tmux pane
 :clear-history
 ```
 
-<a href="working-with-windows"></a>
-
 ### Working with Windows
+
+<a id="working-with-windows"></a>
 
 To move _grab_ a window from a separate session into the current session [learn more][lm1]
 
 ```
-move-window -s $session_name:$window_index # move window from session into current active session
+# move window from session into current active session
+move-window -s $session_name:$window_index 
 ```
 
 [lm1]: <https://stackoverflow.com/a/48478257/708807>
