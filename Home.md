@@ -1,8 +1,17 @@
 # ipatch's ⚓️ dotfiles wiki
 
-<a id="contents"></a>
+```
+# run the below cmds when editing wiki on new box
+git submodule init;
+git submodule update --recursive --remote;
+# more than likely submodules will requiring setting \
+# branch to master from detached HEAD
+```
 
 ## Contents
+
+<a id="contents"></a>
+
 
 - [Awesome Wikis](#awesome-wikis)
 - [Useful Links](#useful-links)
