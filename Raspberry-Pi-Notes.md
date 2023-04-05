@@ -87,7 +87,7 @@ sudo apt-get remove --purge wolfram-engine libreoffice* nuscratch
 
 ### working with raspbian / installing fish-shell from git source
 
-## working with raspbian / installing neovim from git source
+### working with raspbian / installing neovim from git source
 
 ### Upgrading Raspbian > Going from Stretch to Buster
 
