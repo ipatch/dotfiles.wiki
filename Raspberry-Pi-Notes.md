@@ -1,6 +1,7 @@
-<a id="contents"></a>
 
 ## Contents
+
+<a id="contents"></a>
 
 - [SD Card Setup](#sd-card-setup)
   - [SD Card Setup **SSH**](#sd-card-setup-ssh)
@@ -25,9 +26,9 @@
 - [Kodi **Articles**](#kodi-articles)
 - [TODOs](#todos)
 
-<a id="sd-card-setup"></a>
-
 ## SD card Setup
+
+<a id="sd-card-setup"></a>
 
 1. Download the Raspbian distro from the [downloads page](https://www.raspberrypi.org/downloads/raspbian/).
 2. Use [Etcher](https://etcher.io/) to burn the `.img` to the SD card.
@@ -83,6 +84,10 @@ sudo apt-get remove --purge wolfram-engine libreoffice* nuscratch
 <a id="working-with-raspbian"></a>
 
 ## Working with Raspbian
+
+### working with raspbian / installing fish-shell from git source
+
+## working with raspbian / installing neovim from git source
 
 ### Upgrading Raspbian > Going from Stretch to Buster
 
