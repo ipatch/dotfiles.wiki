@@ -1,6 +1,7 @@
-<a id="contents"></a>
 
 ## Contents
+
+<a id="contents"></a>
 
 - [Working with Aspect Ratios](#working-with-aspect-ratios)
 - [Working with Blender as a Video Editor](#working-with-blender-video-editor)
@@ -11,9 +12,9 @@
 - [Useful Links](#useful-links)
 - [TODOs](#todos)
 
-<a id="working-with-aspect-ratios"></a>
-
 ## Working with Aspect Ratios
+
+<a id="working-with-aspect-ratios"></a>
 
 To calculate the aspect ratio of a screen given the resolution of a screen, ie. my MacBook Pro 2013; width = 1440 _pixels_ @ 2x | height = 900 _pixels_ @ 2x
 
@@ -33,23 +34,26 @@ Another way of saying the aspect ratio is that the screen is **16 by 10**
 
 A decent video for calculating aspect ratios [here](https://www.youtube.com/watch?v=gl_8dYHR5H4)
 
-<a id="working-with-blender-video-editor"></a>
 
 ## Working with Blender as a Video Editor
+
+<a id="working-with-blender-video-editor"></a>
 
 Blender can be used not only as a 3D animation / modeling program but also has support for editing video based files, ie. raw mpeg files, DVD mpeg 2 files, and so on.
 
 Blender stores its configuration directory, ie. **Blender** in different paths based on the system that Blender is running on, ie. if running Blender on macOS as a standard user, then Blender will store its configuration files in `$HOME/Library/Application\ Support/Blender`, whereas on most GNU+Linux distros, Blender will store it's configuration directory / files in `$XDG_CONFIG_HOME`, ie. `$HOME/.config/Blender`.
 
-<a id="avidemux"></a>
 
 ## Working with Avidemux
 
+<a id="avidemux"></a>
+
 In short, avidemux is a great lightweight utility for trimming the beginning and ending of a a video clip / movie, ie. if one has recorded a screencast using OBS, and wants to remove the first and end three seconds of the clip avidemux is a decent tool for the job.
 
-<a id="ffmpeg"></a>
 
 ## ffmpeg
+
+<a id="ffmpeg"></a>
 
 To install ffmpeg with all the goodies 🍩 🥃 🍪
 
@@ -59,10 +63,10 @@ brew install ffmpeg --with-tools --with-fdk-aac --with-libvpx --with-x265 --HEAD
 
 ##
 
-### ffmpeg > using ffmpeg for screen casting
+### ffmpeg / using ffmpeg for screen casting
 
 - general best practices for a smooth multimedia _video_ & _audio_ editing experience.
-  - try to use a _intraframe_ codec as opposed to using a coded with long GOPs _Group of Pictures_
+  - try to use a _intraframe_ codec as opposed to using a codec with long GOPs _Group of Pictures_
   - x264 can be recorded losslessly using a `-crf 0` setting when running the _ffmpeg_ command
   - some other codecs decent for video editing are ProRes from Apple, and DNxHD from Avid
 
