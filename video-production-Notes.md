@@ -83,7 +83,7 @@ ffmpeg -i video-input.mkv -i audio-input.aac \
 
 > The above command will take the two input files and merge the streams into a single container **mkv** file.
 
-#### ffmpeg > screen casting > useful links
+#### ffmpeg / screen casting / useful links
 
 - [**video.stackexchange** my little info dump 💩](https://video.stackexchange.com/a/29005/26843)
 - [ffmpeg.org capturing your desktop/ screen recording](https://trac.ffmpeg.org/wiki/Capture/Desktop)
