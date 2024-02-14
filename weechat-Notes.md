@@ -19,9 +19,10 @@
 - [Useful Links 🔗](#useful-links)
 - [TODO](#todo)
 
-<a id="universal-irc-commands"></a>
 
 ## Universal IRC commands
+
+<a id="universal-irc-commands"></a>
 
 To search for a particular channel on a specific server
 
@@ -57,7 +58,7 @@ To set IRC _realname_ setting
 
 <a id="set-autoconnect-and-auth-with-nickserv"></a>
 
-### Set autoconnect and authenticat with nickserver
+### Set autoconnect and authenticate with nickserver
 
 <strong>Ex</strong>
 
@@ -101,7 +102,7 @@ To hide the timestamps with the newly created trigger
 /toggle_time
 ```
 
-To show the timestaps
+To show the timestamps
 
 ```irc
 /toggle_time %H:%M:%S
@@ -145,7 +146,7 @@ To permanently remove a script from starting up in future weechat sessions
 To unload / remove a script from weechat
 
 ```irc
-/script unload <name_of_script>
+/script unload [name_of_script]
 ```
 
 Example
@@ -162,13 +163,14 @@ To toggle the buffer list, ie. the list of channels within weechat.
 
 > useful for when trying to read a description of a plugin for weechat.
 
-### Scripts _Useful Links
+### Scripts / Useful Links
 
-[**weechat.org** > userguide > scripts](https://weechat.org/files/doc/stable/weechat_user.en.html#scripts_plugins)
+[**weechat.org** > user guide > scripts](https://weechat.org/files/doc/stable/weechat_user.en.html#scripts_plugins)
 
-<a id="save-restore-weechat-servers-channels-to-disk"></a>
 
 ## Save & restore weechat servers & channels to disk
+
+<a id="save-restore-weechat-servers-channels-to-disk"></a>
 
 To auto-join a channel on the freenode server when starting weechat.
 
@@ -198,9 +200,9 @@ If installing weechat via homebrew make sure to enable python 🐍 support
 brew reinstall weechat --with-python
 ```
 
-<a id="updating-weechat-settings-that-have-been-encrypted-with-git-crypt"></a>
-
 ### Updating weechat settings that have been encrypted with git-crypt
+
+<a id="updating-weechat-settings-that-have-been-encrypted-with-git-crypt"></a>
 
 - make sure git repo is in an unlocked state
 
@@ -256,13 +258,13 @@ git push
 
 #### TODO
 
-- [ ] construct a more streemlined workflow for updating files that have been encrypted using **git-crypt**
+- [ ] construct a more streamlined workflow for updating files that have been encrypted using **git-crypt**
 
 <a id="weechat-installation-notes"></a>
 
 ## Weechat installation Notes using linuxbrew
 
-- make sure the linuxbrew implementation of `perl` is installed on the system and is properly configured in the `$PATH` ie. the linuxbrew verison `perl` is ahead of the system version of `perl` in the `$PATH`
+- make sure the linuxbrew implementation of `perl` is installed on the system and is properly configured in the `$PATH` ie. the linuxbrew version `perl` is ahead of the system version of `perl` in the `$PATH`
 
 > Weechat will compile from source using linuxbrew, however if linuxbrew perl is not installed, Weechat will compile from source however, the `perl` plugin will fail to load when trying to load from weechat. ¯\\_(ツ)_/¯
 
@@ -278,9 +280,9 @@ If all goes well, weechat should load `perl` the next time it is started, and ca
 /script install multiline.pl
 ```
 
-<a id="useful-keybindings"></a>
-
 ## Useful keybindings / macros
+
+<a id="useful-keybindings"></a>
 
 To toggle the nick list in weechat with a sane key binding
 
@@ -296,9 +298,10 @@ To toggle the buffer list in weechat with a sane key binding
 
 > The meta key is the <kbd>option</kbd> / <kbd>alt</kbd>
 
-<a id="useful-links"></a>
 
 ## Useful Links 🔗
+
+<a id="useful-links"></a>
 
 - [Obtaining a cloak on freenode](https://freenode-feminism.github.io/cloak/)
 - [Gist - Setting up WeeChat colors](https://gist.github.com/zer4tul/80bf7a8783b14cc10449)
@@ -308,9 +311,9 @@ To toggle the buffer list in weechat with a sane key binding
 - [GitHub - weechat fork to get to compile](https://github.com/ipatch/homebrew-core/blob/fix-python-support-for-weechat-2.0.1/Formula/weechat.rb)
 - [A Guide for Setting Up Weechat and Bitlbee](https://zanshin.net/2015/01/10/a-guide-for-setting-up-weechat-and-bitlbee/)
 
-<a id="useful-links-notfications"></a>
-
 ### Useful Links - Notifications
+
+<a id="useful-links-notifications"></a>
 
 - [**GitHub** weechat-pyrnotify](https://github.com/arnottcr/weechat-pyrnotify)
 - [**GitHub** weechat-notification-center](https://github.com/sindresorhus/weechat-notification-center)
