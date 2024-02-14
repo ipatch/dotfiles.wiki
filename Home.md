@@ -4,7 +4,7 @@
 # run the below cmds when editing wiki on new box
 git submodule init;
 git submodule update --recursive --remote;
-# more than likely submodules will requiring setting \
+# more than likely submodules will require setting \
 # branch to master from detached HEAD
 ```
 
