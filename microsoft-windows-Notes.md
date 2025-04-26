@@ -229,7 +229,7 @@ To get a diagnostic report, a la **System Inoformation** on macOS on Windowsâ„¢ï
 
 <a id="windows-7-gneral-notes"></a>
 
-## Windows 7 > General Notes
+## Windows 7 / General Notes
 
 To enable password less login on Windows 7 [see](https://support.microsoft.com/en-us/help/324737/how-to-turn-on-automatic-logon-in-windows)
 
@@ -245,7 +245,14 @@ bootsect.exe /nt60 all /force
 bootrec.exe /rebuildbcd
 ```
 
+### extending windows 7 sysprep limit
+
+[see][lm3]
+
+**TODO:** copy instructions from post into this document for preservation reasons.
+
 [lm2]: <https://neosmart.net/wiki/recovering-windows-bootloader/>
+[lm3]: <https://community.spiceworks.com/t/rearming-sysprep/219155/8>
 
 ### Working with environment variables on Windows 10
 
