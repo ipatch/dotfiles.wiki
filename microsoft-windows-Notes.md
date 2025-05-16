@@ -145,6 +145,7 @@ Use the command prompt <kbd>shift</kbd>+<kbd>f10</kbd> from the Windows Installe
 ```
 BOOTREC /FIXMBR
 BOOTREC /FIXBOOT
+bootrec /scanos
 BOOTREC /RebuildBcd
 ```
 
